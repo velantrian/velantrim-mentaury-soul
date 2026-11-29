@@ -14,7 +14,7 @@ import time
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Self
+from typing import TYPE_CHECKING, Final, Self
 
 from mentaury.contracts import (
     ActorRef,
@@ -26,6 +26,13 @@ from mentaury.contracts import (
 )
 from mentaury.validation import SchemaRegistry
 
+from ._bounded_read import (
+    PayloadStorageError,
+    admit_and_load,
+    consistent_read,
+    payload_exists,
+    require_total_loaded_bytes,
+)
 from ._event_rows import insert_event_row
 from .budget import VerificationBudget
 from .concurrency import (
@@ -37,6 +44,8 @@ from .concurrency import (
     commit_with_retry,
     is_busy_error,
     is_stream_version_conflict,
+    require_idle_connection,
+    rollback_after_failure,
 )
 from .sealing import (
     compute_event_hash,
@@ -55,6 +64,9 @@ from .stream_meta import (
 SCHEMA_VERSION: Final[int] = 4
 MINIMUM_SQLITE_VERSION: Final[tuple[int, int, int]] = (3, 37, 0)
 
+
+if TYPE_CHECKING:
+    from mentaury.contracts import OperationAdmissionState
 
 class StorageError(RuntimeError):
     """Base error for controlled P0 storage failures."""
@@ -312,6 +324,10 @@ class SQLiteEventPayloadStore:
         ):
             raise TypeError("migration_budget must be a VerificationBudget or None")
 
+        # executescript() implicitly COMMITs a pending transaction in legacy
+        # transaction-control mode, so an externally owned transaction must be
+        # refused before any script, DDL or PRAGMA runs.
+        require_idle_connection(self._connection, "initialize_schema")
         self._connection.executescript(_SCHEMA_SQL)
         version = self._connection.execute(
             "SELECT schema_version FROM p0_schema_meta WHERE singleton = 1"
@@ -322,14 +338,13 @@ class SQLiteEventPayloadStore:
         if current == 1:
             try:
                 self._connection.executescript(_MIGRATE_1_TO_2_SQL)
-            except Exception:
-                if self._connection.in_transaction:
-                    self._connection.execute("ROLLBACK")
+            except Exception as exc:
+                rollback_after_failure(self._connection, exc)
                 raise
             current = 2
         if current == 2:
+            begin_immediate(self._connection, self._busy_policy)
             try:
-                begin_immediate(self._connection, self._busy_policy)
                 _verify_v2_ledger_before_migration(
                     self._connection,
                     migration_registry,
@@ -341,23 +356,21 @@ class SQLiteEventPayloadStore:
                     "UPDATE p0_schema_meta SET schema_version = 3 WHERE singleton = 1"
                 )
                 commit_with_retry(self._connection, self._busy_policy)
-            except Exception:
-                if self._connection.in_transaction:
-                    self._connection.execute("ROLLBACK")
+            except Exception as exc:
+                rollback_after_failure(self._connection, exc)
                 raise
             current = 3
         if current == 3:
+            begin_immediate(self._connection, self._busy_policy)
             try:
-                begin_immediate(self._connection, self._busy_policy)
                 for statement in _CREATE_REDACTIONS_STATEMENTS:
                     self._connection.execute(statement)
                 self._connection.execute(
                     "UPDATE p0_schema_meta SET schema_version = 4 WHERE singleton = 1"
                 )
                 commit_with_retry(self._connection, self._busy_policy)
-            except Exception:
-                if self._connection.in_transaction:
-                    self._connection.execute("ROLLBACK")
+            except Exception as exc:
+                rollback_after_failure(self._connection, exc)
                 raise
             current = 4
         if current != SCHEMA_VERSION:
@@ -415,8 +428,14 @@ class SQLiteEventPayloadStore:
         payload: Mapping[str, object],
         *,
         registry: SchemaRegistry,
+        admission: OperationAdmissionState | None = None,
     ) -> EventEnvelope:
         """Validate, seal, and atomically commit one event and its payload.
+
+        With an explicit ``admission`` the payload admission, the schema
+        validation and the hash projection all run through the bounded paths of
+        that one operation budget; a refusal happens before the transaction (or
+        rolls back this operation's own one) and writes nothing.
 
         Input digest/hash/previous-hash fields are non-authoritative. The
         committed envelope is returned with fields allocated under the stream
@@ -430,12 +449,16 @@ class SQLiteEventPayloadStore:
                 "single-event append requires batch_size 1 and batch_index 0"
             )
         self._require_initialized()
-        payload_bytes = validate_event_for_commit(event, payload, registry)
+        payload_bytes = validate_event_for_commit(
+            event, payload, registry, admission
+        )
         created_at = canonical_timestamp(event.recorded_at)
         committed: EventEnvelope | None = None
 
+        # Ownership is established only once BEGIN succeeds; a refusal or busy
+        # exhaustion here must not reach the rollback handlers below.
+        begin_immediate(self._connection, self._busy_policy)
         try:
-            begin_immediate(self._connection, self._busy_policy)
             previous_meta = require_expected_stream_version(
                 self._connection, event
             )
@@ -443,22 +466,21 @@ class SQLiteEventPayloadStore:
                 event,
                 payload_bytes,
                 previous_hash=previous_meta.last_event_hash,
+                admission=admission,
             )
             self._insert_payload(committed, payload_bytes, created_at)
             self._insert_event(committed)
             update_stream_meta(self._connection, (committed,), previous_meta)
         except sqlite3.IntegrityError as exc:
-            if self._connection.in_transaction:
-                self._connection.execute("ROLLBACK")
+            rollback_after_failure(self._connection, exc)
             if is_stream_version_conflict(exc):
                 raise VersionConflictError(
                     event.stream_id,
                     event.stream_version,
                 ) from exc
             raise
-        except Exception:
-            if self._connection.in_transaction:
-                self._connection.execute("ROLLBACK")
+        except Exception as exc:
+            rollback_after_failure(self._connection, exc)
             raise
         else:
             commit_with_retry(self._connection, self._busy_policy)
@@ -493,23 +515,68 @@ class SQLiteEventPayloadStore:
             return None
         return _event_from_row(row)
 
-    def load_payload(self, payload_ref: str) -> StoredPayload | None:
+    def load_payload(
+        self,
+        payload_ref: str,
+        budget: VerificationBudget | None = None,
+        *,
+        total_loaded_bytes: int = 0,
+    ) -> StoredPayload | None:
+        """Load one payload.
+
+        Without ``budget`` this is the legacy unbounded read (unchanged). With an
+        explicit ``VerificationBudget`` the size and SQLite type are probed first
+        and the BLOB is fetched only if it fits both ``max_payload_bytes`` and the
+        aggregate limit given what the caller already loaded
+        (``total_loaded_bytes``); otherwise ``ResourceBudgetExceeded`` is raised
+        and nothing was fetched. A non-BLOB stored value raises
+        ``PayloadStorageTypeError`` instead of being converted. Probe and fetch
+        share one snapshot (the caller's transaction, or this call's own).
+        ``total_loaded_bytes`` must be a genuine non-negative ``int`` (validated
+        before anything is read).
+        """
+
+        total_loaded = require_total_loaded_bytes(total_loaded_bytes)
         self._require_initialized()
-        row = self._connection.execute(
-            """
-            SELECT payload_ref, payload_bytes, created_at
-            FROM event_payloads
-            WHERE payload_ref = ?
-            """,
-            (payload_ref,),
-        ).fetchone()
-        if row is None:
-            return None
+        if budget is None:
+            row = self._connection.execute(
+                """
+                SELECT payload_ref, payload_bytes, created_at
+                FROM event_payloads
+                WHERE payload_ref = ?
+                """,
+                (payload_ref,),
+            ).fetchone()
+            if row is None:
+                return None
+            return StoredPayload(
+                payload_ref=row["payload_ref"],
+                payload_bytes=bytes(row["payload_bytes"]),
+                created_at=row["created_at"],
+            )
+        if not isinstance(budget, VerificationBudget):
+            raise TypeError("budget must be a VerificationBudget")
+        with consistent_read(self._connection):
+            loaded = admit_and_load(
+                self._connection, payload_ref, budget, total_loaded
+            )
+            if loaded is None:
+                return None
+            created_at = self._connection.execute(
+                "SELECT created_at FROM event_payloads WHERE payload_ref = ?",
+                (payload_ref,),
+            ).fetchone()[0]
         return StoredPayload(
-            payload_ref=row["payload_ref"],
-            payload_bytes=bytes(row["payload_bytes"]),
-            created_at=row["created_at"],
+            payload_ref=payload_ref,
+            payload_bytes=loaded.payload_bytes,
+            created_at=created_at,
         )
+
+    def payload_exists(self, payload_ref: str) -> bool:
+        """Existence only; no payload content is read."""
+
+        self._require_initialized()
+        return payload_exists(self._connection, payload_ref)
 
     def list_stream(self, stream_id: str) -> tuple[EventEnvelope, ...]:
         self._require_initialized()
@@ -588,16 +655,20 @@ def _verify_v2_ledger_before_migration(
         if event.previous_hash != expected_previous_hash:
             raise StorageError("v2 migration rejected: previous_hash mismatch")
 
-        payload_row = connection.execute(
-            "SELECT payload_bytes FROM event_payloads WHERE payload_ref = ?",
-            (event.payload_ref,),
-        ).fetchone()
-        if payload_row is None:
+        # Probe, admit, then load inside the migration's own write transaction:
+        # an oversized or mistyped BLOB is refused before it is fetched.
+        try:
+            loaded = admit_and_load(
+                connection, event.payload_ref, budget, total_payload_bytes
+            )
+        except PayloadStorageError as exc:
+            raise StorageError(
+                f"v2 migration rejected: payload storage invalid ({type(exc).__name__})"
+            ) from exc
+        if loaded is None:
             raise StorageError("v2 migration rejected: payload missing")
-        payload_bytes = bytes(payload_row["payload_bytes"])
-        budget.require_payload_size(len(payload_bytes))
-        total_payload_bytes += len(payload_bytes)
-        budget.require_total_payload_size(total_payload_bytes)
+        payload_bytes = loaded.payload_bytes
+        total_payload_bytes += loaded.size
         try:
             decoded = json.loads(payload_bytes.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:

@@ -1,5 +1,10 @@
 """Explicit P0 storage, trusted-write, batch, and idempotency primitives."""
 
+from ._bounded_read import (
+    PayloadChangedError,
+    PayloadStorageError,
+    PayloadStorageTypeError,
+)
 from .atomic_batch import (
     BatchAppendReceipt,
     BatchEntry,
@@ -11,6 +16,7 @@ from .concurrency import (
     DEFAULT_BUSY_RETRY_POLICY,
     BusyRetryPolicy,
     StoreBusyError,
+    TransactionOwnershipError,
     VersionConflictError,
 )
 from .integrity import (
@@ -26,6 +32,7 @@ from .redaction import (
     CrossStreamRedactionError,
     RedactionConflictError,
     RedactionError,
+    RedactionEvidenceInUseError,
     RedactionRequest,
     RedactionResult,
     RedactionStatus,
@@ -73,12 +80,16 @@ __all__ = [
     "IntegrityFailure",
     "R0IntegrityReport",
     "R0IntegrityVerifier",
+    "PayloadChangedError",
+    "PayloadStorageError",
+    "PayloadStorageTypeError",
     "REDACTION_EVENT_TYPE",
     "REDACTION_IDEMPOTENCY_PROFILE",
     "REDACTION_PAYLOAD_SCHEMA",
     "CrossStreamRedactionError",
     "RedactionConflictError",
     "RedactionError",
+    "RedactionEvidenceInUseError",
     "RedactionRequest",
     "RedactionResult",
     "RedactionStatus",
@@ -112,6 +123,7 @@ __all__ = [
     "StoredPayload",
     "StoreBusyError",
     "StoreNotInitializedError",
+    "TransactionOwnershipError",
     "VersionConflictError",
     "compute_event_hash",
     "compute_payload_digest",
