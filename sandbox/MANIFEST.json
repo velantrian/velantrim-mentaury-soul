@@ -1,8 +1,9 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_04_EXECUTION_COMPLETE_AUTH_CLOSED",
+  "status": "LIVE_PILOT_04_POST_RUN_RCA_COMPLETE_AUTH_CLOSED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "checkpoint_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
+  "checkpoint_journal": "sandbox/journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md",
+  "execution_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
   "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
   "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
   "live_authorization": "CLOSED",
@@ -136,8 +137,10 @@
   },
   "live_pilot_04": {
     "path": "sandbox/experiments/LIVE-PILOT-04",
-    "status": "EXECUTION_COMPLETE_AUTH_CLOSED",
-    "journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
+    "status": "POST_RUN_RCA_COMPLETE_AUTH_CLOSED",
+    "journal": "sandbox/journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md",
+    "execution_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
+    "post_run_analysis": "sandbox/experiments/LIVE-PILOT-04/post_run_analysis/",
     "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
     "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
     "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
@@ -162,8 +165,10 @@
     "real_live_auth_template_pointer": "sandbox/experiments/LIVE-PILOT-04/REAL_LIVE_AUTH_TEMPLATE_POINTER.json",
     "evidence": [
       "sandbox/experiments/LIVE-PILOT-04/LIVE_EXECUTION_REPORT.md",
-      "sandbox/experiments/LIVE-PILOT-04/live_execution/"
+      "sandbox/experiments/LIVE-PILOT-04/live_execution/",
+      "sandbox/experiments/LIVE-PILOT-04/post_run_analysis/"
     ],
+    "evidence_head": "a1adbfbb28b86aff29237248416d65e709f12ce2",
     "run_id": "LP04-LIVE-20261201A",
     "execution_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
     "api_calls": "204/204",
