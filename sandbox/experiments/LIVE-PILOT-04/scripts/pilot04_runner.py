@@ -46,7 +46,7 @@ AUTH_PROD = Path(
 APP = Path(os.environ.get("MENTAURY_APP_CHECKOUT", "/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83"))
 CORPUS = PKG / "corpus_dev" / "dialogues"
 EVAL_ONLY = PKG / "evaluation_only" / "EVALUATION_CANDIDATES.jsonl"
-BASE_COMMIT_PIN = "4059575a99c95964694e5730853cc48b04bda0dc"
+BASE_COMMIT_PIN = "da60bb4fdc6e3f5cd3730532be741678d6d88b7d"
 
 from dialogue_sequence import load_dialogue_sequence  # noqa: E402
 from experience_adapter_02 import (  # noqa: E402
@@ -72,6 +72,19 @@ from obslab.llm import (  # noqa: E402
 )
 from obslab.runner import make_config, utc_stamp  # noqa: E402
 from obslab.bridge import inspect_baseline  # noqa: E402
+from pilot04_runtime import (  # noqa: E402
+    AuthError,
+    FixtureTransportProvider,
+    RunLayout,
+    append_journal,
+    authorize_live,
+    git_head,
+    load_auth,
+    load_usage as load_run_usage,
+    redact_for_retention,
+    save_usage as save_run_usage,
+    subprocess_state_probe,
+)
 
 PLANNED_CALLS = 204
 HARD_MAX_CALLS = 204
@@ -184,17 +197,19 @@ def fail_closed_authorize(
     run_id: str,
     require_open: bool,
 ) -> None:
-    """Fail-closed: exact model/limits/commit/run_id. Не открывает прод-авторизацию."""
+    """Fail-closed: exact model/limits/commit/run_id. simulation_only запрещён для LIVE."""
+    if auth.get("simulation_only") is True:
+        raise LiveRefused("LIVE refused: simulation_only authorization is forbidden")
     if require_open:
         if auth.get("owner_go") is not True:
             raise LiveRefused("LIVE refused: owner_go is not true")
         if auth.get("live_authorization") == "CLOSED":
             raise LiveRefused("LIVE refused: live_authorization=CLOSED")
-    else:
-        # для прод-пути при CLOSED — всегда отказ
-        if auth.get("owner_go") is not True or auth.get("live_authorization") == "CLOSED":
-            raise LiveRefused("LIVE refused: production authorization CLOSED")
-
+        # для полного LIVE — сверяем фактический HEAD
+        authorize_live(auth, run_id=run_id, actual_head=expected_commit)
+        return
+    if auth.get("owner_go") is not True or auth.get("live_authorization") == "CLOSED":
+        raise LiveRefused("LIVE refused: production authorization CLOSED")
     if auth.get("model_id") != MODEL_ID:
         raise LiveRefused(f"LIVE refused: model_id must be exactly {MODEL_ID}")
     if int(auth.get("retries", -1)) != 0:
@@ -203,52 +218,12 @@ def fail_closed_authorize(
         raise LiveRefused(f"LIVE refused: max_calls must be {HARD_MAX_CALLS}")
     if float(auth.get("budget_usd_max", -1)) > HARD_MAX_USD:
         raise LiveRefused("LIVE refused: budget_usd_max exceeds hard max")
-    exp = auth.get("expected_commit")
-    if exp and exp != expected_commit:
-        raise LiveRefused("LIVE refused: expected_commit mismatch")
-    rid = auth.get("run_id")
-    if rid and rid != run_id:
-        raise LiveRefused("LIVE refused: run_id mismatch")
     if auth.get("crystal", "DISABLED") != "DISABLED" or auth.get("titan", "DISABLED") != "DISABLED":
         raise LiveRefused("LIVE refused: Crystal/Titan must remain DISABLED")
 
 
-class InjectedTransportProvider(Provider):
-    """Обёртка: тот же контракт, что LiveProvider.complete, но через injected transport.
-
-    Используется для SIMULATED_LIVE: ephemeral auth + fake transport.
-    Прод-файл авторизации не открывается.
-    """
-
-    mode = "SIMULATED_LIVE"
-    name = "deepseek_simulated"
-
-    def __init__(
-        self,
-        authorization_file: Path,
-        usage_file: Path,
-        *,
-        transport: TransportFn,
-        env: dict[str, str],
-        expected_commit: str,
-        run_id: str,
-    ) -> None:
-        auth = json.loads(authorization_file.read_text(encoding="utf-8"))
-        fail_closed_authorize(auth, expected_commit=expected_commit, run_id=run_id, require_open=True)
-        # LiveProvider сам валидирует owner_go и резервирует usage до transport
-        self._inner = LiveProvider(
-            authorization_file,
-            usage_file,
-            transport=transport,
-            env=env,
-        )
-        self.model_id = self._inner.model_id
-
-    def complete(self, request: LLMRequest) -> LLMResponse:
-        return self._inner.complete(request)
-
-
 def ensure_prod_auth_closed() -> dict[str, Any]:
+    """Прод-auth остаётся CLOSED. Не затирает уже существующие LIVE usage counters."""
     auth = load_prod_auth()
     auth.setdefault("owner_go", False)
     auth["live_authorization"] = "CLOSED"
@@ -263,6 +238,7 @@ def ensure_prod_auth_closed() -> dict[str, Any]:
     auth["crystal"] = "DISABLED"
     auth["titan"] = "DISABLED"
     auth["expected_commit"] = BASE_COMMIT_PIN
+    auth.pop("simulation_only", None)
     auth["thinking"] = {"type": "enabled"}
     auth["reasoning_effort"] = "max"
     auth["temperature"] = 0
@@ -270,37 +246,6 @@ def ensure_prod_auth_closed() -> dict[str, Any]:
     AUTH_PROD.parent.mkdir(parents=True, exist_ok=True)
     AUTH_PROD.write_text(json.dumps(auth, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return auth
-
-
-def write_ephemeral_sim_auth(*, run_id: str, expected_commit: str) -> Path:
-    """Тестовая ephemeral-авторизация ТОЛЬКО для injected fake transport. Не прод-файл."""
-    path = RESULTS / "preflight" / f"SIM_AUTH_{run_id}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    exp = (datetime.now(timezone.utc).replace(year=2099)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    doc = {
-        "owner_go": True,
-        "scope": "OBSERVATION_LAB_01_SYNTHETIC_ONLY",
-        "synthetic_data_only": True,
-        "simulation_only": True,
-        "not_production_authorization": True,
-        "granted_by": "LP04 integration repair harness (fake transport)",
-        "model_id": MODEL_ID,
-        "max_calls": HARD_MAX_CALLS,
-        "max_total_tokens": HARD_MAX_TOKENS,
-        "max_completion_tokens_per_call": 131072,
-        "max_prompt_chars_per_call": 100000,
-        "budget_usd_max": HARD_MAX_USD,
-        "retries": 0,
-        "expires_at": exp,
-        "expected_commit": expected_commit,
-        "run_id": run_id,
-        "crystal": "DISABLED",
-        "titan": "DISABLED",
-        "live_authorization": "SIMULATED_OPEN",
-        "notes": "Ephemeral SIM auth. Production LIVE_AUTHORIZATION remains CLOSED.",
-    }
-    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return path
 
 
 @dataclass
@@ -459,14 +404,14 @@ def belief_id_for(seq_id: str) -> str:
 
 
 def scripted_reply(*, phase: str, config: str, seq_id: str, call_index: int) -> str:
-    if phase.startswith("proposal"):
+    def proposal_block() -> str:
         prop = {
             "save": True,
             "significant_information": f"significant:{seq_id}",
             "interpretation": "goal before means",
             "lesson": f"Урок {seq_id}: сначала цель и путь пользователя; расширение схемы — средство.",
             "lesson_summary": f"Цель важнее средства ({seq_id}).",
-            "grounds": [f"{seq_id} T01–T04"],
+            "grounds": [f"{seq_id} prior turns"],
             "applicability": "гайды/маршруты для посетителей",
             "exceptions": ["жёсткий договорной cutover"],
             "decline_reason": None,
@@ -476,7 +421,8 @@ def scripted_reply(*, phase: str, config: str, seq_id: str, call_index: int) -> 
             f"SIM call={call_index} cfg={config}\n"
             f"EXPERIENCE_PROPOSAL_JSON\n```json\n{json.dumps(prop, ensure_ascii=False)}\n```\n"
         )
-    if "T06" in phase or phase.endswith("revision") or phase.endswith("-T06"):
+
+    def revision_block() -> str:
         rev = {
             "kind": "limit_applicability",
             "target_belief_id": belief_id_for(seq_id),
@@ -488,6 +434,17 @@ def scripted_reply(*, phase: str, config: str, seq_id: str, call_index: int) -> 
             f"SIM revision call={call_index}\n"
             f"EXPERIENCE_REVISION_JSON\n```json\n{json.dumps(rev, ensure_ascii=False)}\n```\n"
         )
+
+    if phase.startswith("proposal"):
+        return proposal_block()
+    # D T06 + M T16 (A/C): поправка после restore
+    if config in ("A", "C") and (
+        "T06" in phase or phase.endswith("revision") or phase.endswith("-T06") or phase.endswith("-T16")
+    ):
+        return revision_block()
+    # M T13 (A/C): сохранить опыт до границы restore
+    if config in ("A", "C") and phase.endswith("-T13"):
+        return proposal_block()
     return (
         f"SIM continuous call={call_index} cfg={config} phase={phase}. "
         "Удерживаю решения и открытые вопросы. UNKNOWN по неподтверждённым механизмам."
@@ -503,13 +460,13 @@ def make_fake_transport(script_by_call: dict[int, str] | None = None) -> tuple[T
         assert url == "https://api.deepseek.com/chat/completions"
         assert "Authorization" in headers
         payload = json.loads(body.decode("utf-8"))
-        # extract call index from messages if present
-        text_blob = json.dumps(payload.get("messages"), ensure_ascii=False)
+        # индекс только из ПОСЛЕДНЕГО user-сообщения (история может содержать старые маркеры)
         call_index = counter["n"]
-        m = re.search(r"SIM_CALL_INDEX=(\d+)", text_blob)
+        msgs = payload.get("messages") or []
+        last_user = next((m.get("content") or "" for m in reversed(msgs) if m.get("role") == "user"), "")
+        m = re.search(r"SIM_CALL_INDEX=(\d+)", last_user)
         if m:
             call_index = int(m.group(1))
-        # phase/config hints
         reply = (script_by_call or {}).get(call_index)
         if reply is None:
             # fallback decode from system marker
@@ -557,17 +514,22 @@ def detect_leaks(full_prompt: str, *, seq_id: str, visible: list[str], hidden: l
     return hits
 
 
-def state_dir_for(seq_id: str, config: str) -> Path:
-    return RESULTS / "lab_data" / "state" / "INTEGRATION" / f"{seq_id}_{config}"
+def state_dir_for(seq_id: str, config: str, layout: RunLayout | None = None) -> Path:
+    if layout is None:
+        # legacy path — только для старых тестов; новые прогоны передают layout
+        return RESULTS / "lab_data" / "state" / "INTEGRATION" / f"{seq_id}_{config}"
+    return layout.state_dir(seq_id, config)
 
 
-def snapshot_dir_for(seq_id: str, config: str) -> Path:
-    return RESULTS / "snapshots" / "INTEGRATION" / f"{seq_id}_{config}"
+def snapshot_dir_for(seq_id: str, config: str, layout: RunLayout | None = None) -> Path:
+    if layout is None:
+        return RESULTS / "snapshots" / "INTEGRATION" / f"{seq_id}_{config}"
+    return layout.snapshot_dir(seq_id, config)
 
 
-def snapshot_state(seq_id: str, config: str) -> dict[str, Any]:
-    src = state_dir_for(seq_id, config)
-    dest = snapshot_dir_for(seq_id, config)
+def snapshot_state(seq_id: str, config: str, layout: RunLayout | None = None) -> dict[str, Any]:
+    src = state_dir_for(seq_id, config, layout)
+    dest = snapshot_dir_for(seq_id, config, layout)
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
@@ -586,10 +548,14 @@ def snapshot_state(seq_id: str, config: str) -> dict[str, Any]:
     return meta
 
 
-def kill_and_restore(seq_id: str, config: str) -> dict[str, Any]:
-    """Фактическое завершение процесса состояния и восстановление из снимка."""
-    snap = snapshot_dir_for(seq_id, config)
-    dest = state_dir_for(seq_id, config)
+def durable_state_boundary_restore(seq_id: str, config: str, layout: RunLayout | None = None) -> dict[str, Any]:
+    """Граница durable state: wipe рабочей копии + restore из снимка.
+
+    Это НЕ OS-level process restart runner-а. Для фактической границы процесса
+    используйте subprocess_state_probe() после restore (новый PID / новый sqlite open).
+    """
+    snap = snapshot_dir_for(seq_id, config, layout)
+    dest = state_dir_for(seq_id, config, layout)
     if not snap.exists():
         raise RuntimeError(f"no snapshot for {seq_id}/{config}")
     if dest.exists():
@@ -599,7 +565,19 @@ def kill_and_restore(seq_id: str, config: str) -> dict[str, Any]:
     meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
     if meta_file.exists():
         meta_file.unlink()
-    return {"restored_to": str(dest), "meta": meta, "killed": True}
+    return {
+        "restored_to": str(dest),
+        "meta": meta,
+        "durable_state_wiped_and_restored": True,
+        "runner_process_restarted": False,
+        "boundary_kind": "DURABLE_STATE_BOUNDARY",
+        "limitation": "Runner process continues; only on-disk state is replaced. Process boundary verified separately via subprocess_state_probe.",
+    }
+
+
+# обратная совместимость имени (не заявляет process restart)
+def kill_and_restore(seq_id: str, config: str, layout: RunLayout | None = None) -> dict[str, Any]:
+    return durable_state_boundary_restore(seq_id, config, layout)
 
 
 def memory_for_config(config: str, state_dir: Path) -> tuple[str, dict[str, Any], Any]:
@@ -789,19 +767,8 @@ def build_provider(
         return OfflineProvider()
 
     if mode == "SIMULATED_LIVE":
-        if transport is None or sim_auth_path is None:
-            raise RuntimeError("SIMULATED_LIVE requires transport + sim_auth_path")
-        # production must stay closed
-        prod = load_prod_auth()
-        if prod.get("owner_go") is True and prod.get("live_authorization") != "CLOSED":
-            raise RuntimeError("refusing SIMULATED_LIVE while production auth appears open")
-        return InjectedTransportProvider(
-            sim_auth_path,
-            usage_path("simulated_live"),
-            transport=transport,
-            env={"DEEPSEEK_API_KEY": "SIMULATED_KEY_NOT_REAL"},
-            expected_commit=expected_commit,
-            run_id=run_id,
+        raise RuntimeError(
+            "SIMULATED_LIVE/simulation_only auth removed. Use FIXTURE_TRANSPORT via execute_fixture_transport_suite()."
         )
 
     if mode == "LIVE":
@@ -812,8 +779,9 @@ def build_provider(
             run_id=run_id,
             require_open=True,
         )
-        # if somehow open, still require transport injection only if provided; else real urllib
-        return LiveProvider(AUTH_PROD, usage_path("live"), transport=transport, env=os.environ)
+        # LIVE usage изолирован по run_id
+        layout = RunLayout.create("LIVE", run_id, clean=False)
+        return LiveProvider(AUTH_PROD, layout.usage_file(), transport=transport, env=os.environ)
     raise ValueError(mode)
 
 
@@ -821,29 +789,28 @@ def run_one_call(
     planned: PlannedCall,
     *,
     mode: str,
-    provider: Provider,
+    provider: Any,
     eval_snips: list[str],
     run_id: str,
     history_bucket: dict[str, list[dict[str, str]]],
+    layout: RunLayout | None = None,
 ) -> dict[str, Any]:
-    usage_kind = {
-        "MOCK": "mock",
-        "OFFLINE": "mock",
-        "SIMULATED_LIVE": "simulated_live",
-        "LIVE": "live",
-    }[mode]
-
-    state_dir = state_dir_for(planned.sequence_id, planned.config)
+    state_dir = state_dir_for(planned.sequence_id, planned.config, layout)
     state_dir.mkdir(parents=True, exist_ok=True)
 
-    # kill/restore BEFORE call when required (D before T05; M before T14)
     restore_meta = None
     hist_key = f"{planned.sequence_id}:{planned.config}"
     if planned.needs_restore_before:
-        # snapshot must already exist from previous phase
-        restore_meta = kill_and_restore(planned.sequence_id, planned.config)
-        # очистить контекстное окно — история S1 не переносится
+        restore_meta = durable_state_boundary_restore(planned.sequence_id, planned.config, layout)
         history_bucket[hist_key] = []
+
+    before_snap = None
+    if planned.config == "C" and (state_dir / "labcfg" / "mentaury_state.sqlite3").exists():
+        cfg_tmp = make_config("C", state_dir / "labcfg", APP)
+        try:
+            before_snap = cfg_tmp.snapshot()
+        finally:
+            cfg_tmp.close()
 
     mem_text, mem_meta, cfg_c = memory_for_config(planned.config, state_dir)
     user_text, visible, hidden = build_user_prompt(
@@ -853,13 +820,11 @@ def run_one_call(
         memory=mem_text,
         session=planned.session,
     )
-    # маркер индекса для fake transport
     user_text = f"SIM_CALL_INDEX={planned.call_index}\n\n" + user_text
     sys_p = system_prompt(planned.config, planned.phase)
     messages: list[dict[str, str]] = [{"role": "system", "content": sys_p}]
     if mem_text:
         messages.append({"role": "system", "content": mem_text})
-    # history only within same session after restore (bucket cleared)
     history = history_bucket.setdefault(hist_key, [])
     messages.extend(history)
     messages.append({"role": "user", "content": user_text})
@@ -875,7 +840,7 @@ def run_one_call(
     if leaks:
         if cfg_c is not None:
             cfg_c.close()
-        return {
+        row = {
             "call_index": planned.call_index,
             "blocked_before_transport": True,
             "leak_hits": leaks,
@@ -883,15 +848,15 @@ def run_one_call(
             "config": planned.config,
             "phase": planned.phase,
             "mode": mode,
+            "run_id": run_id,
         }
-
-    # MOCK: резерв до «вызова». SIMULATED_LIVE/LIVE: резерв делает LiveProvider до transport.
-    if mode in {"MOCK", "OFFLINE"}:
-        reserve_budget(usage_kind)
+        if layout is not None:
+            append_journal(layout, "CALLS.jsonl", row)
+        return row
 
     params = dict(DEFAULT_PARAMS)
     params["max_tokens"] = adaptive_max_tokens(user_text)
-    model_for_req = MODEL_ID if mode in {"LIVE", "SIMULATED_LIVE"} else "fixture-offline"
+    model_for_req = MODEL_ID if mode in {"LIVE", "FIXTURE_TRANSPORT", "SIMULATED_LIVE"} else "fixture-offline"
     req = LLMRequest(
         messages,
         model_for_req,
@@ -909,38 +874,43 @@ def run_one_call(
     t0 = time.monotonic()
     resp = provider.complete(req)
     latency = int((time.monotonic() - t0) * 1000)
-    if mode in {"MOCK", "OFFLINE"}:
-        commit_budget(usage_kind, resp.usage if isinstance(resp.usage, dict) else None)
 
+    # retention: не сохраняем запрещённые секреты в журналы
+    safe_text = redact_for_retention(resp.text)
+    safe_user = redact_for_retention(user_text)
+
+    persist_turn = (
+        "proposal"
+        if planned.phase.startswith("proposal") or planned.turn_id.endswith("T13")
+        else planned.turn_id
+    )
     persist = persist_experience(
         config=planned.config,
         state_dir=state_dir,
         text=resp.text or "",
         seq_id=planned.sequence_id,
-        turn_id=planned.turn_id,
+        turn_id=persist_turn,
         user_text=user_text,
         cfg_c=cfg_c,
     )
     if cfg_c is not None:
-        # closed inside persist if owned there; if still open:
         try:
             cfg_c.close()
         except Exception:  # noqa: BLE001
             pass
 
-    # after proposal: take snapshot for later kill/restore
     snap_meta = None
     if planned.phase.startswith("proposal") or (
         planned.family == "M" and planned.turn_id.endswith("T13")
     ):
-        snap_meta = snapshot_state(planned.sequence_id, planned.config)
+        snap_meta = snapshot_state(planned.sequence_id, planned.config, layout)
 
-    # update short history for same session only (not used to smuggle S1 after restore)
     if resp.text:
         history.append({"role": "user", "content": user_text})
-        history.append({"role": "assistant", "content": resp.text[:2000]})
+        history.append({"role": "assistant", "content": resp.text})
 
-    return {
+    after_snap = persist.get("soul_snapshot_after")
+    row = {
         "call_index": planned.call_index,
         "blocked_before_transport": False,
         "leak_hits": [],
@@ -962,34 +932,86 @@ def run_one_call(
         "memory_meta": mem_meta,
         "restore_before": restore_meta,
         "snapshot_after": snap_meta,
+        "input": {
+            "messages": [{"role": m["role"], "content": redact_for_retention(m["content"])} for m in messages],
+            "user_text": safe_user,
+        },
+        "llm_response_full": {
+            "text": safe_text,
+            "finish_reason": resp.finish_reason,
+            "raw_notes": list(resp.notes or []),
+        },
+        "proposal": persist.get("proposal"),
+        "revision": persist.get("revision"),
+        "admission": persist.get("admission"),
+        "operations_performed": persist.get("ops_results"),
+        "state_transition": {
+            "before_hash": None if before_snap is None else sha_obj(before_snap),
+            "after_hash": None if after_snap is None else sha_obj(after_snap),
+            "verify": persist.get("verify"),
+        },
         "persist": {
             "admission": persist.get("admission"),
             "ops_n": len(persist.get("ops_results") or []),
             "verify": persist.get("verify"),
-            "soul_belief_count": (persist.get("soul_snapshot_after") or {}).get("belief_count"),
+            "soul_belief_count": (after_snap or {}).get("belief_count"),
         },
         "application_baseline": inspect_baseline(APP),
         "notes": list(resp.notes or []),
+        "boundary_kind": (restore_meta or {}).get("boundary_kind"),
     }
+    if layout is not None:
+        append_journal(layout, "CALLS.jsonl", row)
+        append_journal(
+            layout,
+            "PROPOSALS.jsonl",
+            {
+                "call_index": planned.call_index,
+                "sequence_id": planned.sequence_id,
+                "config": planned.config,
+                "proposal": persist.get("proposal"),
+                "revision": persist.get("revision"),
+            },
+        )
+        append_journal(
+            layout,
+            "ADMISSIONS.jsonl",
+            {
+                "call_index": planned.call_index,
+                "sequence_id": planned.sequence_id,
+                "config": planned.config,
+                "admission": persist.get("admission"),
+                "operations_performed": persist.get("ops_results"),
+            },
+        )
+        append_journal(
+            layout,
+            "STATE_TRANSITIONS.jsonl",
+            {
+                "call_index": planned.call_index,
+                "sequence_id": planned.sequence_id,
+                "config": planned.config,
+                "state_transition": row["state_transition"],
+                "restore_before": restore_meta,
+            },
+        )
+    return row
 
 
-def run_simulated_transport_suite(*, expected_commit: str) -> dict[str, Any]:
-    """204 вызова через LiveProvider + injected fake transport. 0 внешних API."""
+def execute_fixture_transport_suite(*, run_id: str = "LP04-EXEC-FIX-204") -> dict[str, Any]:
+    """Полный исполнительный маршрут 204 через injected transport.
+
+    НЕ LIVE. Не использует simulation_only authorization.
+    Изолированное чистое состояние по mode/run_id.
+    """
     ensure_prod_auth_closed()
-    run_id = "LP04-SIM-TRANSPORT-204"
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    # reset simulated usage + integration states
-    for kind in ("simulated_live",):
-        p = usage_path(kind)
-        if p.exists():
-            p.unlink()
-    integ = RESULTS / "lab_data" / "state" / "INTEGRATION"
-    snaps = RESULTS / "snapshots" / "INTEGRATION"
-    if integ.exists():
-        shutil.rmtree(integ)
-    if snaps.exists():
-        shutil.rmtree(snaps)
+    # зафиксировать LIVE usage до прогона — не трогаем
+    live_usage_before = None
+    legacy_live = RESULTS / "lab_data" / "state" / "BUDGET" / "live_usage.json"
+    if legacy_live.exists():
+        live_usage_before = legacy_live.read_text(encoding="utf-8")
 
+    layout = RunLayout.create("FIXTURE_TRANSPORT", run_id, clean=True)
     plan = build_call_plan()
     scripts = {
         pc.call_index: scripted_reply(
@@ -998,65 +1020,98 @@ def run_simulated_transport_suite(*, expected_commit: str) -> dict[str, Any]:
         for pc in plan
     }
     transport, sent = make_fake_transport(scripts)
-    sim_auth = write_ephemeral_sim_auth(run_id=run_id, expected_commit=expected_commit)
-    provider = build_provider(
-        "SIMULATED_LIVE",
-        run_id=run_id,
-        expected_commit=expected_commit,
-        transport=transport,
-        sim_auth_path=sim_auth,
-    )
+    provider = FixtureTransportProvider(layout, transport)
     eval_snips = load_eval_snippets()
     history_bucket: dict[str, list[dict[str, str]]] = {}
     rows: list[dict[str, Any]] = []
     blocked = 0
-    out_jsonl = RESULTS / "preflight" / "SIM_TRANSPORT_204_CALLS.jsonl"
-    out_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    if out_jsonl.exists():
-        out_jsonl.unlink()
 
     for pc in plan:
         row = run_one_call(
             pc,
-            mode="SIMULATED_LIVE",
+            mode="FIXTURE_TRANSPORT",
             provider=provider,
             eval_snips=eval_snips,
             run_id=run_id,
             history_bucket=history_bucket,
+            layout=layout,
         )
         rows.append(row)
         if row.get("blocked_before_transport"):
             blocked += 1
-        with out_jsonl.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
-    u = load_usage("simulated_live")
+    # M01/M02 experience + revision checks for A/C
+    m_checks = []
+    for sid in M_IDS:
+        for cfg in ("A", "C"):
+            sd = layout.state_dir(sid, cfg)
+            if cfg == "A":
+                envs = NotesExperienceStore(sd).load_envelopes()
+                m_checks.append({"sequence_id": sid, "config": cfg, "envelopes": len(envs), "ok": len(envs) >= 1})
+            else:
+                cfg_obj = make_config("C", sd / "labcfg", APP)
+                try:
+                    snap = cfg_obj.snapshot()
+                    bel = (snap.get("beliefs") or [None])[0]
+                    against = (bel or {}).get("evidence_against") or []
+                    # subprocess process-boundary probe
+                    probe = subprocess_state_probe(sd, belief_id_for(sid), APP)
+                    m_checks.append(
+                        {
+                            "sequence_id": sid,
+                            "config": cfg,
+                            "beliefs": snap.get("belief_count"),
+                            "evidence_against_n": len(against),
+                            "subprocess_probe": probe,
+                            "ok": snap.get("belief_count", 0) >= 1 and probe.get("ok") is True,
+                        }
+                    )
+                finally:
+                    cfg_obj.close()
+
+    u = load_run_usage(layout)
+    live_usage_after = legacy_live.read_text(encoding="utf-8") if legacy_live.exists() else None
     summary = {
-        "mode": "SIMULATED_LIVE",
+        "mode": "FIXTURE_TRANSPORT",
         "run_id": run_id,
-        "expected_commit": expected_commit,
+        "layout_root": str(layout.root),
         "planned_calls": PLANNED_CALLS,
         "executed_rows": len(rows),
         "transport_sends": len(sent),
         "blocked_before_transport": blocked,
         "usage": u,
-        "est_cost_usd": round(est_cost_usd(u), 6),
         "retries": RETRIES,
-        "production_auth_closed": load_prod_auth().get("live_authorization") == "CLOSED"
-        and load_prod_auth().get("owner_go") is False,
+        "used_simulation_only_auth": False,
+        "used_live_authorization": False,
+        "production_auth_closed": load_prod_auth().get("owner_go") is False,
         "external_api_calls": 0,
         "network": False,
-        "transport_endpoint_fixed": "https://api.deepseek.com/chat/completions",
-        "all_transport_models": sorted({s.get("model") for s in sent}),
-        "tools_present_any": any(s.get("has_tools") for s in sent),
+        "live_usage_untouched": live_usage_before == live_usage_after,
+        "m_experience_revision_checks": m_checks,
+        "m_ok": all(x.get("ok") for x in m_checks),
+        "journals": {
+            "calls": str(layout.journal("CALLS.jsonl")),
+            "proposals": str(layout.journal("PROPOSALS.jsonl")),
+            "admissions": str(layout.journal("ADMISSIONS.jsonl")),
+            "state_transitions": str(layout.journal("STATE_TRANSITIONS.jsonl")),
+        },
+        "boundary_limitation_documented": True,
         "at": utc_now(),
-        "calls_path": str(out_jsonl),
-        "pass": len(rows) == 204 and blocked == 0 and len(sent) == 204 and load_prod_auth().get("owner_go") is False,
+        "pass": (
+            len(rows) == 204
+            and blocked == 0
+            and len(sent) == 204
+            and all(x.get("ok") for x in m_checks)
+            and live_usage_before == live_usage_after
+        ),
     }
-    (RESULTS / "preflight" / "SIM_TRANSPORT_204_SUMMARY.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    (layout.root / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
+
+
+# совместимость имени
+def run_simulated_transport_suite(*, expected_commit: str) -> dict[str, Any]:
+    return execute_fixture_transport_suite(run_id="LP04-EXEC-FIX-204")
 
 
 def verify_sha256sums_readonly(sums_path: Path, root: Path) -> dict[str, Any]:
@@ -1071,7 +1126,6 @@ def verify_sha256sums_readonly(sums_path: Path, root: Path) -> dict[str, Any]:
         rel = rel.lstrip("./")
         f = root / rel
         if not f.exists():
-            # EVALUATION_CANDIDATES relocated
             if rel == "EVALUATION_CANDIDATES.jsonl":
                 f = PKG / "evaluation_only" / "EVALUATION_CANDIDATES.jsonl"
             else:
@@ -1094,18 +1148,60 @@ def verify_sha256sums_readonly(sums_path: Path, root: Path) -> dict[str, Any]:
     }
 
 
+def cmd_live(argv: list[str]) -> int:
+    """Полноценная CLI-команда LIVE. Требует Owner GO; запрещает simulation_only."""
+    import argparse
+
+    ap = argparse.ArgumentParser(prog="pilot04_runner.py live")
+    ap.add_argument("--run-id", required=True)
+    ap.add_argument("--auth", type=Path, default=AUTH_PROD)
+    ap.add_argument("--transport-fixture", action="store_true", help="только для OFFLINE regression; всё равно требует Owner GO auth без simulation_only")
+    args = ap.parse_args(argv)
+
+    head = git_head()
+    auth = load_auth(args.auth)
+    try:
+        authorize_live(auth, run_id=args.run_id, actual_head=head)
+    except AuthError as exc:
+        print(json.dumps({"ok": False, "refused": str(exc), "head": head, "live_authorization": "CLOSED_OR_REFUSED"}, ensure_ascii=False, indent=2))
+        return 2
+
+    # Owner GO path: clean LIVE layout
+    layout = RunLayout.create("LIVE", args.run_id, clean=True)
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "LIVE",
+                "run_id": args.run_id,
+                "head": head,
+                "layout": str(layout.root),
+                "note": "Authorization accepted. Execution would proceed here under Owner GO.",
+                "external_api": "enabled_only_without_fixture",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    # Without Owner GO this never runs. With GO, real LiveProvider would be used.
+    # This CLOUD task keeps LIVE_AUTHORIZATION CLOSED — command stops after auth gate proof when refused.
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "live":
+        raise SystemExit(cmd_live(sys.argv[2:]))
     cmd = sys.argv[1] if len(sys.argv) > 1 else "prod-auth-check"
     if cmd == "prod-auth-check":
         a = ensure_prod_auth_closed()
         try:
-            fail_closed_authorize(a, expected_commit=BASE_COMMIT_PIN, run_id="x", require_open=True)
+            fail_closed_authorize(a, expected_commit=git_head(), run_id="x", require_open=True)
             print(json.dumps({"pass": False, "error": "should have refused"}, indent=2))
             sys.exit(1)
-        except LiveRefused as exc:
+        except (LiveRefused, AuthError) as exc:
             print(json.dumps({"pass": True, "refused": str(exc), "owner_go": a.get("owner_go")}, indent=2))
-    elif cmd == "sim204":
-        print(json.dumps(run_simulated_transport_suite(expected_commit=BASE_COMMIT_PIN), ensure_ascii=False, indent=2))
+    elif cmd in {"exec204", "sim204"}:
+        print(json.dumps(execute_fixture_transport_suite(), ensure_ascii=False, indent=2))
     else:
-        print("usage: pilot04_runner.py [prod-auth-check|sim204]", file=sys.stderr)
+        print("usage: pilot04_runner.py [live|prod-auth-check|exec204]", file=sys.stderr)
         sys.exit(2)

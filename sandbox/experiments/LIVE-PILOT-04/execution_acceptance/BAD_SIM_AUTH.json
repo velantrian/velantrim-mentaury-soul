@@ -1,0 +1,19 @@
+{
+  "owner_go": true,
+  "simulation_only": true,
+  "scope": "OBSERVATION_LAB_01_SYNTHETIC_ONLY",
+  "synthetic_data_only": true,
+  "model_id": "deepseek-flash",
+  "max_calls": 204,
+  "max_total_tokens": 5000000,
+  "max_completion_tokens_per_call": 131072,
+  "max_prompt_chars_per_call": 100000,
+  "budget_usd_max": 10.0,
+  "retries": 0,
+  "expires_at": "2099-01-01T00:00:00Z",
+  "expected_commit": "da60bb4fdc6e3f5cd3730532be741678d6d88b7d",
+  "run_id": "LP04-TEST",
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "live_authorization": "OPEN"
+}

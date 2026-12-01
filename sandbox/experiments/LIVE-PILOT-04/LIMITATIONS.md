@@ -8,3 +8,9 @@
 6. Базовый бюджет без optional B.
 7. EVALUATION_CANDIDATES — для оценщика, не для модели.
 8. Приватные оригиналы Notion не загружались и не публикуются.
+
+
+## DURABLE_STATE_BOUNDARY (execution fix)
+
+Restore выполняет wipe+copy on-disk state. Runner process сам по себе не перезапускается. Фактическая граница процесса проверяется `subprocess_state_probe` (новый PID открывает sqlite).
+Не заявлять OS process restart runner-а.

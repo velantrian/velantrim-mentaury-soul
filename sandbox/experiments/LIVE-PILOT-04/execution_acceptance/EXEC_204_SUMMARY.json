@@ -1,0 +1,79 @@
+{
+  "mode": "FIXTURE_TRANSPORT",
+  "run_id": "LP04-EXEC-FIX-204",
+  "layout_root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204",
+  "planned_calls": 204,
+  "executed_rows": 204,
+  "transport_sends": 204,
+  "blocked_before_transport": 0,
+  "usage": {
+    "calls": 204,
+    "total_tokens": 335354,
+    "prompt_tokens": 324206,
+    "completion_tokens": 12168,
+    "retries_attempted": 0,
+    "mode": "FIXTURE_TRANSPORT",
+    "run_id": "LP04-EXEC-FIX-204"
+  },
+  "retries": 0,
+  "used_simulation_only_auth": false,
+  "used_live_authorization": false,
+  "production_auth_closed": true,
+  "external_api_calls": 0,
+  "network": false,
+  "live_usage_untouched": true,
+  "m_experience_revision_checks": [
+    {
+      "sequence_id": "M01",
+      "config": "A",
+      "envelopes": 3,
+      "ok": true
+    },
+    {
+      "sequence_id": "M01",
+      "config": "C",
+      "beliefs": 1,
+      "evidence_against_n": 1,
+      "subprocess_probe": {
+        "ok": true,
+        "belief_id": "ea2-m01-proposal",
+        "status": "hypothesis",
+        "evidence_against_n": 1,
+        "pid": 12845,
+        "all_ok": true
+      },
+      "ok": true
+    },
+    {
+      "sequence_id": "M02",
+      "config": "A",
+      "envelopes": 3,
+      "ok": true
+    },
+    {
+      "sequence_id": "M02",
+      "config": "C",
+      "beliefs": 1,
+      "evidence_against_n": 1,
+      "subprocess_probe": {
+        "ok": true,
+        "belief_id": "ea2-m02-proposal",
+        "status": "hypothesis",
+        "evidence_against_n": 1,
+        "pid": 12850,
+        "all_ok": true
+      },
+      "ok": true
+    }
+  ],
+  "m_ok": true,
+  "journals": {
+    "calls": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/CALLS.jsonl",
+    "proposals": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/PROPOSALS.jsonl",
+    "admissions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/ADMISSIONS.jsonl",
+    "state_transitions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/STATE_TRANSITIONS.jsonl"
+  },
+  "boundary_limitation_documented": true,
+  "at": "2026-12-01T18:09:00Z",
+  "pass": true
+}

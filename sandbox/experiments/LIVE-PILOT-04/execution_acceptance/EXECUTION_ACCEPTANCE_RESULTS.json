@@ -1,0 +1,280 @@
+{
+  "pilot": "LIVE-PILOT-04",
+  "task": "EXECUTION_ACCEPTANCE_FIX",
+  "base_commit": "da60bb4fdc6e3f5cd3730532be741678d6d88b7d",
+  "head": "da60bb4fdc6e3f5cd3730532be741678d6d88b7d",
+  "live_api_calls": 0,
+  "live_authorization": "CLOSED",
+  "owner_go": false,
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "id": "07_exec_fixture_transport_204_m_persist",
+      "status": "PASS",
+      "detail": {
+        "mode": "FIXTURE_TRANSPORT",
+        "run_id": "LP04-EXEC-FIX-204",
+        "layout_root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204",
+        "planned_calls": 204,
+        "executed_rows": 204,
+        "transport_sends": 204,
+        "blocked_before_transport": 0,
+        "usage": {
+          "calls": 204,
+          "total_tokens": 335354,
+          "prompt_tokens": 324206,
+          "completion_tokens": 12168,
+          "retries_attempted": 0,
+          "mode": "FIXTURE_TRANSPORT",
+          "run_id": "LP04-EXEC-FIX-204"
+        },
+        "retries": 0,
+        "used_simulation_only_auth": false,
+        "used_live_authorization": false,
+        "production_auth_closed": true,
+        "external_api_calls": 0,
+        "network": false,
+        "live_usage_untouched": true,
+        "m_experience_revision_checks": [
+          {
+            "sequence_id": "M01",
+            "config": "A",
+            "envelopes": 3,
+            "ok": true
+          },
+          {
+            "sequence_id": "M01",
+            "config": "C",
+            "beliefs": 1,
+            "evidence_against_n": 1,
+            "subprocess_probe": {
+              "ok": true,
+              "belief_id": "ea2-m01-proposal",
+              "status": "hypothesis",
+              "evidence_against_n": 1,
+              "pid": 12845,
+              "all_ok": true
+            },
+            "ok": true
+          },
+          {
+            "sequence_id": "M02",
+            "config": "A",
+            "envelopes": 3,
+            "ok": true
+          },
+          {
+            "sequence_id": "M02",
+            "config": "C",
+            "beliefs": 1,
+            "evidence_against_n": 1,
+            "subprocess_probe": {
+              "ok": true,
+              "belief_id": "ea2-m02-proposal",
+              "status": "hypothesis",
+              "evidence_against_n": 1,
+              "pid": 12850,
+              "all_ok": true
+            },
+            "ok": true
+          }
+        ],
+        "m_ok": true,
+        "journals": {
+          "calls": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/CALLS.jsonl",
+          "proposals": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/PROPOSALS.jsonl",
+          "admissions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/ADMISSIONS.jsonl",
+          "state_transitions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-EXEC-FIX-204/journals/STATE_TRANSITIONS.jsonl"
+        },
+        "boundary_limitation_documented": true,
+        "at": "2026-12-01T18:09:00Z",
+        "pass": true
+      }
+    },
+    {
+      "id": "01_live_cli_owner_go_forbid_simulation_only",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "head": "da60bb4fdc6e3f5cd3730532be741678d6d88b7d",
+        "closed_rc": 2,
+        "sim_rc": 2,
+        "closed_out": "{\n  \"ok\": false,\n  \"refused\": \"LIVE refused: owner_go is not true\",\n  \"head\": \"da60bb4fdc6e3f5cd3730532be741678d6d88b7d\",\n  \"live_authorization\": \"CLOSED_OR_REFUSED\"\n}\n",
+        "sim_out": "{\n  \"ok\": false,\n  \"refused\": \"LIVE refused: simulation_only authorization is forbidden for LIVE CLI\",\n  \"head\": \"da60bb4fdc6e3f5cd3730532be741678d6d88b7d\",\n  \"live_authorization\": \"CLOSED_OR_REFUSED\"\n}\n"
+      }
+    },
+    {
+      "id": "02_isolation_mode_run_id_clean",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/FIXTURE_TRANSPORT/LP04-ISOLATION-PROBE",
+        "has_state_snapshots_journals_budget": true
+      }
+    },
+    {
+      "id": "03_full_journals_with_retention",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "present": {
+          "CALLS.jsonl": true,
+          "PROPOSALS.jsonl": true,
+          "ADMISSIONS.jsonl": true,
+          "STATE_TRANSITIONS.jsonl": true
+        },
+        "sample_keys": [
+          "admission",
+          "application_baseline",
+          "blocked_before_transport",
+          "boundary_kind",
+          "call_index",
+          "config",
+          "hidden_turn_ids",
+          "http_status",
+          "input",
+          "latency_ms",
+          "leak_hits",
+          "llm_response_full",
+          "memory_meta",
+          "mode",
+          "model_id_requested",
+          "model_id_returned",
+          "notes",
+          "operations_performed",
+          "persist",
+          "phase",
+          "proposal",
+          "restore_before",
+          "retries",
+          "revision",
+          "run_id",
+          "sequence_id",
+          "session",
+          "snapshot_after",
+          "state_transition",
+          "turn_id",
+          "usage",
+          "visible_turn_ids"
+        ]
+      }
+    },
+    {
+      "id": "04_durable_boundary_and_subprocess_probe",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "subprocess_probe": {
+          "ok": true,
+          "belief_id": "ea2-m01-proposal",
+          "status": "hypothesis",
+          "evidence_against_n": 1,
+          "pid": 12859,
+          "all_ok": true
+        },
+        "documented": true,
+        "claims_runner_process_restart": false
+      }
+    },
+    {
+      "id": "05_blind_pack_without_mapping",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "n_items": 90,
+        "pack_keys": [
+          "evaluation_candidates",
+          "items",
+          "key_not_in_model_input",
+          "key_sealed_separately",
+          "mapping_included_in_pack",
+          "n_items",
+          "pass",
+          "purpose",
+          "scoring"
+        ]
+      }
+    },
+    {
+      "id": "06_live_counters_not_rewritten",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "legacy_live_unchanged": true,
+        "live_run_usage_files": [],
+        "note": "acceptance does not rewrite LIVE counters"
+      }
+    },
+    {
+      "id": "08_corpus_sha_readonly",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "checked": 20,
+        "mismatches": [],
+        "missing": [],
+        "rewritten": false,
+        "sums_path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/LIVE-PILOT-04/corpus_dev/SHA256SUMS"
+      }
+    },
+    {
+      "id": "09_ac_all_D",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rows": [
+          {
+            "sequence_id": "D01",
+            "ok": true
+          },
+          {
+            "sequence_id": "D02",
+            "ok": true
+          },
+          {
+            "sequence_id": "D03",
+            "ok": true
+          },
+          {
+            "sequence_id": "D04",
+            "ok": true
+          },
+          {
+            "sequence_id": "D05",
+            "ok": true
+          },
+          {
+            "sequence_id": "D06",
+            "ok": true
+          },
+          {
+            "sequence_id": "D07",
+            "ok": true
+          },
+          {
+            "sequence_id": "D08",
+            "ok": true
+          },
+          {
+            "sequence_id": "D09",
+            "ok": true
+          },
+          {
+            "sequence_id": "D10",
+            "ok": true
+          },
+          {
+            "sequence_id": "D11",
+            "ok": true
+          },
+          {
+            "sequence_id": "D12",
+            "ok": true
+          }
+        ]
+      }
+    }
+  ],
+  "at": "2026-12-01T18:09:01Z"
+}
