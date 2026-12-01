@@ -22,3 +22,9 @@ Restore выполняет wipe+copy on-disk state. Runner process сам по �
 - Без `--transport-fixture`: real network LIVE; существующий LIVE evidence по `run_id` нельзя reuse/delete.
 - Production `LIVE_AUTHORIZATION` остаётся CLOSED до отдельного Owner GO.
 - Blind mapping хранится только в sealed key, не в публичном pack.
+
+## FINAL GATE CLOSURE
+
+- `authorization_class=FIXTURE` и `REAL_LIVE` разделены. FIXTURE без `--transport-fixture` → отказ **до** сети.
+- Новый LIVE blind mapping sealed offline (`secrets-never-commit/LIVE-PILOT-04-BLIND-LIVE/`); в GitHub только pointer `BLIND_LIVE_KEY_OFFLINE.json`.
+- Исторические fixture blind evidence (execution_acceptance / final_executable_route / integration_repair) сохранены.

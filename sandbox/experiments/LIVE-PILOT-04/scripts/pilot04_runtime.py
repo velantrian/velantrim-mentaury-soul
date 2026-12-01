@@ -40,7 +40,10 @@ LIVE_SCOPE = "OBSERVATION_LAB_01_SYNTHETIC_ONLY"
 LIVE_ENDPOINT = "https://api.deepseek.com/chat/completions"
 # Явный allow-list статусов авторизации (не «всё кроме CLOSED»).
 ALLOWED_LIVE_AUTH_STATUS = frozenset({"OPEN", "AUTHORIZED"})
+# Разделение тестового и реального LIVE auth.
+ALLOWED_AUTH_CLASS = frozenset({"FIXTURE", "REAL_LIVE"})
 SAFE_RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
 
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
@@ -198,13 +201,40 @@ def load_auth(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def resolve_authorization_class(auth: dict[str, Any]) -> str:
+    """Нормализует класс auth: FIXTURE | REAL_LIVE."""
+    raw = auth.get("authorization_class")
+    if raw is None and auth.get("fixture_transport_only") is True:
+        return "FIXTURE"
+    if raw is None:
+        raise AuthError(
+            "LIVE refused: authorization_class required "
+            f"(allowed: {sorted(ALLOWED_AUTH_CLASS)})"
+        )
+    cls = str(raw).strip().upper()
+    if cls not in ALLOWED_AUTH_CLASS:
+        raise AuthError(
+            f"LIVE refused: authorization_class must be one of {sorted(ALLOWED_AUTH_CLASS)} "
+            f"(got {raw!r})"
+        )
+    if cls == "FIXTURE" and auth.get("fixture_transport_only") is False:
+        raise AuthError("LIVE refused: FIXTURE class requires fixture_transport_only=true")
+    if cls == "REAL_LIVE" and auth.get("fixture_transport_only") is True:
+        raise AuthError("LIVE refused: REAL_LIVE class cannot set fixture_transport_only=true")
+    return cls
+
+
 def authorize_live(
     auth: dict[str, Any],
     *,
     run_id: str,
     actual_head: str,
-) -> None:
-    """Fail-closed для команды LIVE. simulation_only запрещён."""
+    transport_fixture: bool = False,
+) -> str:
+    """Fail-closed для команды LIVE. simulation_only запрещён.
+
+    Возвращает authorization_class. FIXTURE без --transport-fixture → отказ ДО сети.
+    """
     if auth.get("simulation_only") is True:
         raise AuthError("LIVE refused: simulation_only authorization is forbidden for LIVE CLI")
     if auth.get("not_production_authorization") is True:
@@ -217,6 +247,19 @@ def authorize_live(
             "LIVE refused: live_authorization must be explicit allowed status "
             f"in {sorted(ALLOWED_LIVE_AUTH_STATUS)} (got {status!r})"
         )
+
+    auth_class = resolve_authorization_class(auth)
+    # Разделение FIXTURE / REAL_LIVE — до любых provider/network вызовов.
+    if auth_class == "FIXTURE" and not transport_fixture:
+        raise AuthError(
+            "LIVE refused: FIXTURE authorization cannot open REAL LIVE; "
+            "use --transport-fixture or provide REAL_LIVE authorization"
+        )
+    if auth_class == "REAL_LIVE" and transport_fixture:
+        raise AuthError(
+            "LIVE refused: REAL_LIVE authorization cannot run under --transport-fixture"
+        )
+
     if auth.get("scope") != LIVE_SCOPE:
         raise AuthError(f"LIVE refused: scope must be {LIVE_SCOPE}")
     if auth.get("synthetic_data_only") is not True:
@@ -273,6 +316,7 @@ def authorize_live(
         raise AuthError("LIVE refused: expires_at must be YYYY-MM-DDTHH:MM:SSZ") from exc
     if expires <= datetime.now(timezone.utc):
         raise AuthError("LIVE refused: authorization expired")
+    return auth_class
 
 
 class FixtureTransportProvider:

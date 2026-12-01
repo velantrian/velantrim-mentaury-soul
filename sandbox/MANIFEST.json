@@ -1,7 +1,15 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_04_OFFLINE_PREP_LIVE_LOCKED",
+  "status": "LIVE_PILOT_04_FINAL_GATE_CLOSURE_LIVE_LOCKED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "checkpoint_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
+  "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
+  "live_authorization": "CLOSED",
+  "independent_acceptance": "HOLD",
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "c0_c6": "NOT_TESTED",
+
   "lab_version": "1.1.0",
   "environment_prep": {
     "python": "3.13.18",
@@ -129,13 +137,25 @@
   },
   "live_pilot_04": {
     "path": "sandbox/experiments/LIVE-PILOT-04",
-    "status": "EXECUTION_ACCEPTANCE_FIX_COMPLETE_LIVE_LOCKED",
+    "status": "FINAL_GATE_CLOSURE_COMPLETE_LIVE_LOCKED",
+    "journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
+    "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
     "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
     "offline": "10/10",
     "planned_calls": 204,
     "live_authorization": "CLOSED",
+    "independent_acceptance": "HOLD",
     "preflight": "8/8",
     "integration_repair": "11/11",
-    "execution_acceptance": "9/9"
+    "execution_acceptance": "9/9",
+    "final_executable_route": "8/8",
+    "gate_closure": "5/5",
+    "authorization_classes": ["FIXTURE", "REAL_LIVE"],
+    "future_live_blind_mapping": "offline_sealed_not_in_github",
+    "blind_live_pointer": "sandbox/experiments/LIVE-PILOT-04/BLIND_LIVE_KEY_OFFLINE.json",
+    "evidence": [
+      "sandbox/experiments/LIVE-PILOT-04/FINAL_EXECUTABLE_ROUTE.md",
+      "sandbox/experiments/LIVE-PILOT-04/GATE_CLOSURE.md"
+    ]
   }
 }

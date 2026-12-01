@@ -1,0 +1,22 @@
+{
+  "authorization_class": "FIXTURE",
+  "fixture_transport_only": true,
+  "owner_go": true,
+  "scope": "OBSERVATION_LAB_01_SYNTHETIC_ONLY",
+  "synthetic_data_only": true,
+  "model_id": "deepseek-flash",
+  "max_calls": 204,
+  "planned_calls": 204,
+  "max_total_tokens": 5000000,
+  "max_completion_tokens_per_call": 131072,
+  "max_prompt_chars_per_call": 100000,
+  "budget_usd_max": 10.0,
+  "retries": 0,
+  "expires_at": "2099-01-01T00:00:00Z",
+  "expected_commit": "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e",
+  "run_id": "LP04-GATE-FIXTURE-NO-NET",
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "live_authorization": "AUTHORIZED",
+  "notes": "FIXTURE authorization only; must not open REAL LIVE without --transport-fixture"
+}

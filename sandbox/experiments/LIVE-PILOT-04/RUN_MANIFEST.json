@@ -1,6 +1,6 @@
 {
   "pilot_id": "LIVE-PILOT-04",
-  "status": "FINAL_EXECUTABLE_ROUTE_COMPLETE_LIVE_LOCKED",
+  "status": "FINAL_GATE_CLOSURE_COMPLETE_LIVE_LOCKED",
   "date_utc": "2026-12-01",
   "branch": "research/portable-sandbox-01",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
@@ -18,5 +18,11 @@
   "integration_repair_passed": "11/11",
   "execution_acceptance_passed": "9/9",
   "final_executable_route_passed": "8/8",
-  "independent_acceptance": "HOLD"
+  "independent_acceptance": "HOLD",
+  "gate_closure_passed": "5/5",
+  "authorization_classes": [
+    "FIXTURE",
+    "REAL_LIVE"
+  ],
+  "future_live_blind_mapping": "offline_sealed_not_in_github"
 }

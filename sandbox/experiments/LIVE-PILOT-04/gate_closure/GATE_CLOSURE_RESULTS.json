@@ -1,0 +1,80 @@
+{
+  "pilot": "LIVE-PILOT-04",
+  "task": "FINAL_GATE_CLOSURE",
+  "base_commit": "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e",
+  "head": "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e",
+  "independent_acceptance": "HOLD",
+  "live_api_calls": 0,
+  "live_authorization": "CLOSED",
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "c0_c6": "NOT_TESTED",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "01_fixture_auth_refuses_real_live_before_network",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "refused_direct": true,
+        "cli_rc": 2,
+        "message": "LIVE refused: FIXTURE authorization cannot open REAL LIVE; use --transport-fixture or provide REAL_LIVE authorization",
+        "cli_out_tail": "{\n  \"ok\": false,\n  \"refused\": \"LIVE refused: FIXTURE authorization cannot open REAL LIVE; use --transport-fixture or provide REAL_LIVE authorization\",\n  \"head\": \"c4ebffd1077f9d699da0ae99dd5dddf662c8b53e\",\n  \"live_authorization\": \"CLOSED_OR_REFUSED\"\n}\n",
+        "no_live_layout": true,
+        "external_api_calls": 0,
+        "network_attempted": false
+      }
+    },
+    {
+      "id": "02_auth_class_cross_guard",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "fixture_class": "FIXTURE",
+        "real_with_fixture_flag_refused": true
+      }
+    },
+    {
+      "id": "03_live_blind_mapping_offline_not_in_github",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "offline_key": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE-PILOT-04-BLIND-LIVE/BLIND_EVAL_KEY.json",
+        "pointer_keys": [
+          "historical_fixture_evidence_kept",
+          "mapping_published_in_github",
+          "note",
+          "offline_dir",
+          "offline_key_path",
+          "purpose"
+        ],
+        "historical_preserved": true,
+        "mapping_differs_from_historical_fixture": true
+      }
+    },
+    {
+      "id": "04_start_here_manifest_j018",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "start_has_j018": true,
+        "manifest_status": "FINAL_GATE_CLOSURE_COMPLETE_LIVE_LOCKED",
+        "manifest_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
+        "manifest_live_authorization": "CLOSED"
+      }
+    },
+    {
+      "id": "05_sha256sums_and_live_closed",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "checked": 101,
+        "mismatches": [],
+        "live_authorization": "CLOSED",
+        "external_api_calls": 0
+      }
+    }
+  ],
+  "at": "2026-12-01T18:46:54Z"
+}

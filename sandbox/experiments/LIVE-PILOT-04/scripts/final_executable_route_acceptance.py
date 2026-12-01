@@ -79,6 +79,8 @@ def check(name: str, fn):
 
 def write_ephemeral_auth(*, run_id: str, head: str, path: Path, **overrides) -> Path:
     auth = {
+        "authorization_class": "FIXTURE",
+        "fixture_transport_only": True,
         "owner_go": True,
         "scope": "OBSERVATION_LAB_01_SYNTHETIC_ONLY",
         "synthetic_data_only": True,
@@ -153,27 +155,57 @@ def t01_cmd_live_refuses_closed_and_simulation_only():
 def t02_auth_strict_budget_tokens_head_run_id():
     head = git_head()
     cases = []
-    # bad budget
+    # bad budget (REAL_LIVE class so class-gate is not the first failure)
     p = OUT / "BAD_BUDGET.json"
-    write_ephemeral_auth(run_id="LP04-AUTH-STRICT", head=head, path=p, budget_usd_max=0)
+    write_ephemeral_auth(
+        run_id="LP04-AUTH-STRICT",
+        head=head,
+        path=p,
+        budget_usd_max=0,
+        authorization_class="REAL_LIVE",
+        fixture_transport_only=False,
+    )
     try:
-        authorize_live(json.loads(p.read_text()), run_id="LP04-AUTH-STRICT", actual_head=head)
+        authorize_live(json.loads(p.read_text()), run_id="LP04-AUTH-STRICT", actual_head=head, transport_fixture=False)
         cases.append({"case": "budget_zero", "ok": False})
     except AuthError as exc:
         cases.append({"case": "budget_zero", "ok": "finite positive" in str(exc) or "budget" in str(exc)})
     # token ceiling
     p2 = OUT / "BAD_TOKENS.json"
-    write_ephemeral_auth(run_id="LP04-AUTH-STRICT", head=head, path=p2, max_total_tokens=9_999_999)
+    write_ephemeral_auth(
+        run_id="LP04-AUTH-STRICT",
+        head=head,
+        path=p2,
+        max_total_tokens=9_999_999,
+        authorization_class="REAL_LIVE",
+        fixture_transport_only=False,
+    )
     try:
-        authorize_live(json.loads(p2.read_text()), run_id="LP04-AUTH-STRICT", actual_head=head)
+        authorize_live(
+            json.loads(p2.read_text()),
+            run_id="LP04-AUTH-STRICT",
+            actual_head=head,
+            transport_fixture=False,
+        )
         cases.append({"case": "token_ceiling", "ok": False})
     except AuthError as exc:
         cases.append({"case": "token_ceiling", "ok": "ceiling" in str(exc) or "max_total_tokens" in str(exc)})
     # head mismatch
     p3 = OUT / "BAD_HEAD.json"
-    write_ephemeral_auth(run_id="LP04-AUTH-STRICT", head="0" * 40, path=p3)
+    write_ephemeral_auth(
+        run_id="LP04-AUTH-STRICT",
+        head="0" * 40,
+        path=p3,
+        authorization_class="REAL_LIVE",
+        fixture_transport_only=False,
+    )
     try:
-        authorize_live(json.loads(p3.read_text()), run_id="LP04-AUTH-STRICT", actual_head=head)
+        authorize_live(
+            json.loads(p3.read_text()),
+            run_id="LP04-AUTH-STRICT",
+            actual_head=head,
+            transport_fixture=False,
+        )
         cases.append({"case": "head", "ok": False})
     except AuthError as exc:
         cases.append({"case": "head", "ok": "expected_commit" in str(exc)})
@@ -185,19 +217,34 @@ def t02_auth_strict_budget_tokens_head_run_id():
                     run_id="bad id",
                     head=head,
                     path=OUT / "BAD_RUNID.json",
+                    authorization_class="REAL_LIVE",
+                    fixture_transport_only=False,
                 ).read_text()
             ),
             run_id="bad id",
             actual_head=head,
+            transport_fixture=False,
         )
         cases.append({"case": "run_id", "ok": False})
     except AuthError as exc:
         cases.append({"case": "run_id", "ok": "run_id" in str(exc)})
     # status not in allow-list
     p4 = OUT / "BAD_STATUS.json"
-    write_ephemeral_auth(run_id="LP04-AUTH-STRICT", head=head, path=p4, live_authorization="PENDING")
+    write_ephemeral_auth(
+        run_id="LP04-AUTH-STRICT",
+        head=head,
+        path=p4,
+        live_authorization="PENDING",
+        authorization_class="REAL_LIVE",
+        fixture_transport_only=False,
+    )
     try:
-        authorize_live(json.loads(p4.read_text()), run_id="LP04-AUTH-STRICT", actual_head=head)
+        authorize_live(
+            json.loads(p4.read_text()),
+            run_id="LP04-AUTH-STRICT",
+            actual_head=head,
+            transport_fixture=False,
+        )
         cases.append({"case": "status", "ok": False})
     except AuthError as exc:
         cases.append({"case": "status", "ok": "allowed status" in str(exc)})
@@ -213,7 +260,14 @@ def t03_no_reuse_or_delete_live_evidence():
     j = layout.journal("CALLS.jsonl")
     j.write_text(json.dumps({"marker": "existing-live-evidence"}) + "\n", encoding="utf-8")
     head = git_head()
-    auth = write_ephemeral_auth(run_id=rid, head=head, path=OUT / "GUARD_AUTH.json", live_authorization="OPEN")
+    auth = write_ephemeral_auth(
+        run_id=rid,
+        head=head,
+        path=OUT / "GUARD_AUTH.json",
+        live_authorization="OPEN",
+        authorization_class="REAL_LIVE",
+        fixture_transport_only=False,
+    )
     r = subprocess.run(
         [
             sys.executable,

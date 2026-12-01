@@ -22,5 +22,7 @@
   "reasoning_effort": "max",
   "temperature": 0,
   "stream": false,
-  "notes": "ephemeral OFFLINE authorized fixture auth; NOT production OPEN"
+  "notes": "FIXTURE authorization only; NOT REAL_LIVE; NOT production OPEN",
+  "authorization_class": "FIXTURE",
+  "fixture_transport_only": true
 }

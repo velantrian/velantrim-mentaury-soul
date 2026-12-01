@@ -46,7 +46,7 @@ AUTH_PROD = Path(
 APP = Path(os.environ.get("MENTAURY_APP_CHECKOUT", "/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83"))
 CORPUS = PKG / "corpus_dev" / "dialogues"
 EVAL_ONLY = PKG / "evaluation_only" / "EVALUATION_CANDIDATES.jsonl"
-BASE_COMMIT_PIN = "6f070ddc76c9c1f33518b47dfebd658da3abdbc4"
+BASE_COMMIT_PIN = "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e"
 
 from dialogue_sequence import load_dialogue_sequence  # noqa: E402
 from experience_adapter_02 import (  # noqa: E402
@@ -73,6 +73,7 @@ from obslab.llm import (  # noqa: E402
 from obslab.runner import make_config, utc_stamp  # noqa: E402
 from obslab.bridge import inspect_baseline  # noqa: E402
 from pilot04_runtime import (  # noqa: E402
+    ALLOWED_AUTH_CLASS,
     ALLOWED_LIVE_AUTH_STATUS,
     AuthError,
     FixtureTransportProvider,
@@ -1188,12 +1189,22 @@ def execute_authorized_route(
     auth_path: Path,
     transport_fixture: bool,
 ) -> dict[str, Any]:
-    """Полный авторизованный маршрут после успешного authorize_live."""
+    """Полный авторизованный маршрут после успешного authorize_live.
+
+    FIXTURE auth без --transport-fixture уже отклонён в authorize_live ДО сети.
+    """
     head = git_head()
     auth = load_auth(auth_path)
-    authorize_live(auth, run_id=run_id, actual_head=head)
+    auth_class = authorize_live(
+        auth,
+        run_id=run_id,
+        actual_head=head,
+        transport_fixture=transport_fixture,
+    )
 
     if transport_fixture:
+        if auth_class != "FIXTURE":
+            raise AuthError("LIVE refused: --transport-fixture requires FIXTURE authorization_class")
         # Не пишем fixture-evidence в дерево LIVE/; reuse/deletion LIVE запрещены отдельно.
         layout = RunLayout.create("AUTHORIZED_FIXTURE", run_id, clean=True)
         plan = build_call_plan()
@@ -1220,6 +1231,7 @@ def execute_authorized_route(
             transport_fixture=True,
             auth_meta={
                 "auth_path": str(auth_path),
+                "authorization_class": auth_class,
                 "live_authorization": auth.get("live_authorization"),
                 "expected_commit": auth.get("expected_commit"),
                 "budget_usd_max": auth.get("budget_usd_max"),
@@ -1227,6 +1239,8 @@ def execute_authorized_route(
             },
         )
 
+    if auth_class != "REAL_LIVE":
+        raise AuthError("LIVE refused: real LIVE path requires REAL_LIVE authorization_class")
     # Real LIVE: layout без wipe существующего evidence.
     layout = RunLayout.create("LIVE", run_id, clean=False, forbid_existing_evidence=True)
     provider = build_authorized_live_provider(auth_path=auth_path, layout=layout, transport=None)
@@ -1243,6 +1257,7 @@ def execute_authorized_route(
         transport_fixture=False,
         auth_meta={
             "auth_path": str(auth_path),
+            "authorization_class": auth_class,
             "live_authorization": auth.get("live_authorization"),
             "expected_commit": auth.get("expected_commit"),
         },
@@ -1311,7 +1326,13 @@ def cmd_live(argv: list[str]) -> int:
     try:
         validate_safe_run_id(args.run_id)
         auth = load_auth(args.auth)
-        authorize_live(auth, run_id=args.run_id, actual_head=head)
+        # Классовое разделение FIXTURE/REAL_LIVE — до LiveProvider и до сети.
+        authorize_live(
+            auth,
+            run_id=args.run_id,
+            actual_head=head,
+            transport_fixture=bool(args.transport_fixture),
+        )
         # Защита LIVE evidence до старта исполнения.
         live_root = RESULTS / "runs" / "LIVE" / args.run_id
         if (not args.transport_fixture) and layout_has_evidence(live_root):
@@ -1353,10 +1374,11 @@ def cmd_live(argv: list[str]) -> int:
         "head": head,
         "summary": summary,
         "allowed_auth_statuses": sorted(ALLOWED_LIVE_AUTH_STATUS),
+        "allowed_auth_classes": sorted(ALLOWED_AUTH_CLASS),
         "note": (
-            "Authorized execution completed via injected transport; external API=0"
+            "Authorized FIXTURE execution via injected transport; external API=0"
             if args.transport_fixture
-            else "Authorized LIVE execution completed"
+            else "Authorized REAL_LIVE execution completed"
         ),
     }
     print(json.dumps(out, ensure_ascii=False, indent=2))
