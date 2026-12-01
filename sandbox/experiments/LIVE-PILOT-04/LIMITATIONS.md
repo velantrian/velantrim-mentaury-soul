@@ -28,3 +28,10 @@ Restore выполняет wipe+copy on-disk state. Runner process сам по �
 - `authorization_class=FIXTURE` и `REAL_LIVE` разделены. FIXTURE без `--transport-fixture` → отказ **до** сети.
 - Новый LIVE blind mapping sealed offline (`secrets-never-commit/LIVE-PILOT-04-BLIND-LIVE/`); в GitHub только pointer `BLIND_LIVE_KEY_OFFLINE.json`.
 - Исторические fixture blind evidence (execution_acceptance / final_executable_route / integration_repair) сохранены.
+
+## FINAL LAUNCH PREPARATION
+
+- LIVE blind mapping генерируется случайно при подготовке (`live_blind_eval.generate_random_live_mapping`); фиксированный mapping удалён из нового исполнительного маршрута.
+- Исторические α/β/γ maps запрещены для LIVE unblinding.
+- REAL_LIVE auth template offline: `owner_go=false`, `live_authorization=CLOSED` до Owner GO.
+- Память/опыт ≠ доказательство понимания/сознания.

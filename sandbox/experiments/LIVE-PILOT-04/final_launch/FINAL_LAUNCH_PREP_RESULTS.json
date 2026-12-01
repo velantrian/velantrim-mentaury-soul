@@ -1,0 +1,173 @@
+{
+  "pilot": "LIVE-PILOT-04",
+  "task": "FINAL_LAUNCH_PREPARATION",
+  "base_commit": "663db34ad7b2de8edbb26e863901a643c6dc7206",
+  "head": "663db34ad7b2de8edbb26e863901a643c6dc7206",
+  "run_id_planned": "LP04-LIVE-20261201A",
+  "launch_readiness": "READY_FOR_OWNER_GO",
+  "readiness_percent": 100,
+  "readiness_basis": "7/7 pre-launch checks PASS; executable route + gate closure complete; LIVE_AUTHORIZATION remains CLOSED pending Owner GO; blind key sealed offline with random mapping; API secret present; corpus/scoring unchanged.",
+  "live_authorization": "CLOSED",
+  "owner_go": false,
+  "external_api_calls": 0,
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "c0_c6": "NOT_TESTED",
+  "model": {
+    "model_id": "deepseek-flash",
+    "thinking": "enabled",
+    "reasoning_effort": "max",
+    "temperature": 0
+  },
+  "limits": {
+    "planned_calls": 204,
+    "max_calls": 204,
+    "max_total_tokens": 5000000,
+    "max_completion_tokens_per_call": 131072,
+    "max_prompt_chars_per_call": 100000,
+    "max_budget_usd": 10,
+    "retries": 0
+  },
+  "configurations": {
+    "N": "LLM without cross-session memory",
+    "A": "textual memory",
+    "C": "Soul + Experience Adapter 02 + Lab Ledger"
+  },
+  "scenarios": {
+    "D": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12"
+    ],
+    "M": [
+      "M01",
+      "M02"
+    ]
+  },
+  "auth_template_offline": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE_AUTHORIZATION_LIVE-PILOT-04_REAL_LIVE_TEMPLATE.json",
+  "launch_command_future": "python3 sandbox/experiments/LIVE-PILOT-04/scripts/pilot04_runner.py live --run-id LP04-LIVE-20261201A --auth /home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE_AUTHORIZATION_LIVE-PILOT-04_REAL_LIVE_TEMPLATE.json",
+  "limitations": [
+    "LIVE_AUTHORIZATION=CLOSED; Owner GO not granted — network LIVE not activated.",
+    "DURABLE_STATE_BOUNDARY: on-disk wipe+copy; runner process is not OS-restarted.",
+    "Blind LIVE key is offline; evaluators must not receive mapping until scoring complete.",
+    "Historical fixture blind maps (α/β/γ) are disclosed in old evidence — forbidden for LIVE unblinding.",
+    "C0–C6 NOT_TESTED; Crystal/Titan DISABLED; merge forbidden.",
+    "Memory/experience outcomes are not proof of understanding or consciousness."
+  ],
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "id": "01_head_and_application_baseline",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "repo_head": "663db34ad7b2de8edbb26e863901a643c6dc7206",
+        "base_commit_pin": "663db34ad7b2de8edbb26e863901a643c6dc7206",
+        "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "app_checkout": "/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83",
+        "app_checkout_present": true,
+        "app_git_head": "a8c41f83697fb281c051012260319b921cf2bde8"
+      }
+    },
+    {
+      "id": "02_corpus_and_scoring_unchanged",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "corpus": {
+          "pass": true,
+          "checked": 20,
+          "mismatches": [],
+          "missing": [],
+          "rewritten": false,
+          "sums_path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/LIVE-PILOT-04/corpus_dev/SHA256SUMS"
+        },
+        "scoring_present": true,
+        "scoring_rubric_sha256": "1eb2766a2016433e706f9d5b89b8c5e6a054017ccbf9bcf8a4d505a2a06d0e8a"
+      }
+    },
+    {
+      "id": "03_environment_and_clean_live_run",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "obslab_root": "/home/ubuntu/mentaury-portable-sandbox-01/restores/LIVE-PILOT-03-LAB/OBSERVATION-LAB-01",
+        "obslab_present": true,
+        "results_root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04",
+        "future_live_run_id": "LP04-LIVE-20261201A",
+        "live_run_clean": true,
+        "live_run_path": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A"
+      }
+    },
+    {
+      "id": "04_api_secret_present_no_disclosure",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "api_secret_present": true,
+        "env_vars_set": [
+          "DEEPSEEK_API_KEY"
+        ],
+        "value_disclosed": false
+      }
+    },
+    {
+      "id": "05_fixture_vs_real_live_separation",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "refused_before_network": true,
+        "message": "LIVE refused: FIXTURE authorization cannot open REAL LIVE; use --transport-fixture or provide REAL_LIVE authorization",
+        "allowed_auth_classes": [
+          "FIXTURE",
+          "REAL_LIVE"
+        ],
+        "external_api_calls": 0
+      }
+    },
+    {
+      "id": "06_blind_eval_random_offline_ready",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "public_fixed_mapping_offenders": [],
+        "blind_pack_safe": {
+          "pass": true,
+          "hits": [],
+          "n_items": 90
+        },
+        "historical_fixture_keys_preserved": true,
+        "offline_key_exists": true,
+        "structure_pack_items": 90,
+        "mapping_values_not_printed": true
+      }
+    },
+    {
+      "id": "07_journals_capability_prod_closed",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "journal_capability_from_prior_route": {
+          "CALLS.jsonl": true,
+          "PROPOSALS.jsonl": true,
+          "ADMISSIONS.jsonl": true,
+          "STATE_TRANSITIONS.jsonl": true
+        },
+        "production_owner_go": false,
+        "production_live_authorization": "CLOSED",
+        "external_api_calls": 0
+      }
+    }
+  ],
+  "at": "2026-12-01T20:06:43Z"
+}

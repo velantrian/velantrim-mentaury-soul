@@ -170,55 +170,27 @@ def t02_fixture_auth_still_works_with_transport_fixture_flag_only():
 
 
 def t03_new_live_blind_mapping_offline_not_in_github():
-    """Новый закрытый blind mapping для будущего LIVE — только offline secrets."""
-    LIVE_BLIND_DIR.mkdir(parents=True, exist_ok=True)
-    # Новый mapping (перестановка относительно исторических fixture α/β/γ).
-    mapping = {"N": "CFG-γ", "A": "CFG-α", "C": "CFG-β"}
-    inverse = {v: k for k, v in mapping.items()}
-    key = {
-        "purpose": "FUTURE_LIVE_BLIND_EVAL_ONLY",
-        "pilot": "LIVE-PILOT-04",
-        "mapping": mapping,
-        "inverse": inverse,
-        "sealed": True,
-        "not_in_github_until_evaluation": True,
-        "historical_fixture_keys_preserved": True,
-        "created_at": utc_now(),
-        "base_commit": BASE_COMMIT_PIN,
-    }
-    LIVE_BLIND_KEY.write_text(json.dumps(key, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.chmod(LIVE_BLIND_KEY, 0o600)
-
-    # В репозитории — только указатель без mapping.
-    pointer = {
-        "purpose": "pointer_only",
-        "mapping_published_in_github": False,
-        "offline_key_path": str(LIVE_BLIND_KEY),
-        "offline_dir": str(LIVE_BLIND_DIR),
-        "note": "Actual LIVE blind mapping is sealed offline until independent evaluation.",
-        "historical_fixture_evidence_kept": [
-            "execution_acceptance/BLIND_EVAL_KEY.json",
-            "execution_acceptance/BLIND_EVAL_PACK.json",
-            "final_executable_route/sealed/BLIND_EVAL_KEY.json",
-            "final_executable_route/BLIND_EVAL_PACK.json",
-            "integration_repair/BLIND_EVAL_KEY.json",
-            "integration_repair/BLIND_EVAL_PACK.json",
-        ],
-    }
-    (PKG / "BLIND_LIVE_KEY_OFFLINE.json").write_text(
-        json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (OUT / "BLIND_LIVE_KEY_POINTER.json").write_text(
-        json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    """Случайный LIVE mapping генерируется offline; фиксированных значений в коде нет."""
+    from live_blind_eval import (
+        FORBIDDEN_HISTORICAL_MAPS,
+        generate_random_live_mapping,
+        public_code_has_fixed_live_mapping,
+        seal_live_blind_key,
+        write_repo_pointer,
     )
 
-    # Проверка: offline key существует; pointer в git-дереве не содержит mapping.
-    hist_ok = all((PKG / p).exists() for p in pointer["historical_fixture_evidence_kept"])
+    mapping = generate_random_live_mapping()
+    seal_live_blind_key(mapping=mapping, head=git_head(), run_id="LP04-GATE-BLIND-SEAL", path=LIVE_BLIND_KEY)
+    write_repo_pointer(offline_key=LIVE_BLIND_KEY, out=PKG / "BLIND_LIVE_KEY_OFFLINE.json")
+    write_repo_pointer(offline_key=LIVE_BLIND_KEY, out=OUT / "BLIND_LIVE_KEY_POINTER.json")
+
     pointer_loaded = json.loads((PKG / "BLIND_LIVE_KEY_OFFLINE.json").read_text(encoding="utf-8"))
     offline = json.loads(LIVE_BLIND_KEY.read_text(encoding="utf-8"))
-    # Новый mapping отличается от исторического fixture α/β/γ порядка N→α,A→β,C→γ
     hist = json.loads((PKG / "final_executable_route" / "sealed" / "BLIND_EVAL_KEY.json").read_text())
+    hist_ok = all((PKG / p).exists() for p in pointer_loaded["historical_fixture_evidence_kept"])
     different = offline.get("mapping") != hist.get("mapping")
+    not_forbidden = offline.get("mapping") not in FORBIDDEN_HISTORICAL_MAPS
+    offenders = public_code_has_fixed_live_mapping(SCRIPTS)
     return {
         "pass": (
             LIVE_BLIND_KEY.exists()
@@ -226,12 +198,18 @@ def t03_new_live_blind_mapping_offline_not_in_github():
             and "mapping" not in pointer_loaded
             and hist_ok
             and different
+            and not_forbidden
             and offline.get("not_in_github_until_evaluation") is True
+            and not offenders
         ),
         "offline_key": str(LIVE_BLIND_KEY),
         "pointer_keys": sorted(pointer_loaded.keys()),
         "historical_preserved": hist_ok,
         "mapping_differs_from_historical_fixture": different,
+        "not_historical_forbidden_map": not_forbidden,
+        "public_fixed_mapping_offenders": offenders,
+        # не печатаем сам mapping в evidence
+        "mapping_label_set_size": len(set((offline.get("mapping") or {}).values())),
     }
 
 

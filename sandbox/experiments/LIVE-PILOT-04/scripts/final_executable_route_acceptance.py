@@ -49,7 +49,6 @@ from pilot04_runner import (  # noqa: E402
     APP,
     AUTH_PROD,
     BASE_COMMIT_PIN,
-    BLIND_CONFIG_MAP,
     D_IDS,
     M_IDS,
     belief_id_for,
@@ -58,6 +57,10 @@ from pilot04_runner import (  # noqa: E402
     load_prod_auth,
     verify_sha256sums_readonly,
 )
+
+# Исторический fixture mapping (только для сохранённых fixture evidence; НЕ для LIVE).
+HISTORICAL_FIXTURE_BLIND_MAP = {"N": "CFG-α", "A": "CFG-β", "C": "CFG-γ"}
+
 
 
 def utc_now() -> str:
@@ -315,7 +318,7 @@ def t04_retention_all_journal_fields():
 
 
 def t05_blind_mapping_sealed_outside_public():
-    mapping = dict(BLIND_CONFIG_MAP)
+    mapping = dict(HISTORICAL_FIXTURE_BLIND_MAP)
     inverse = {v: k for k, v in mapping.items()}
     pack = {
         "purpose": "independent_blind_evaluation",
@@ -402,11 +405,11 @@ def t06_authorized_cli_fixture_204():
             cfg = o.get("config")
             items.append(
                 {
-                    "item_id": f"{o.get('sequence_id')}-{o.get('turn_id')}-{BLIND_CONFIG_MAP.get(cfg, '?')}",
+                    "item_id": f"{o.get('sequence_id')}-{o.get('turn_id')}-{HISTORICAL_FIXTURE_BLIND_MAP.get(cfg, '?')}",
                     "sequence_id": o.get("sequence_id"),
                     "turn_id": o.get("turn_id"),
                     "phase": o.get("phase"),
-                    "config_blind": BLIND_CONFIG_MAP.get(cfg),
+                    "config_blind": HISTORICAL_FIXTURE_BLIND_MAP.get(cfg),
                     "session": o.get("session"),
                     "assistant_text": (o.get("llm_response_full") or {}).get("text"),
                     "admission_code": ((o.get("admission") or {}) or {}).get("code"),

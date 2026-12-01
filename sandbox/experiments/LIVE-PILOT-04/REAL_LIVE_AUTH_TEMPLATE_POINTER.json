@@ -1,0 +1,14 @@
+{
+  "purpose": "REAL_LIVE_authorization_template_pointer",
+  "template_path_offline": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE_AUTHORIZATION_LIVE-PILOT-04_REAL_LIVE_TEMPLATE.json",
+  "owner_go": false,
+  "live_authorization": "CLOSED",
+  "authorization_class": "REAL_LIVE",
+  "run_id": "LP04-LIVE-20261201A",
+  "expected_commit_at_prep": "663db34ad7b2de8edbb26e863901a643c6dc7206",
+  "model_id": "deepseek-flash",
+  "max_calls": 204,
+  "budget_usd_max": 10.0,
+  "retries": 0,
+  "activation": "manual Owner GO only"
+}

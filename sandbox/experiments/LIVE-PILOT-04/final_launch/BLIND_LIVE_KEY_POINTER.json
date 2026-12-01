@@ -1,0 +1,16 @@
+{
+  "purpose": "pointer_only",
+  "mapping_published_in_github": false,
+  "offline_key_path": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE-PILOT-04-BLIND-LIVE/BLIND_EVAL_KEY.json",
+  "offline_dir": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE-PILOT-04-BLIND-LIVE",
+  "note": "LIVE blind mapping is generated at prep time and sealed offline until evaluation.",
+  "historical_fixture_evidence_kept": [
+    "execution_acceptance/BLIND_EVAL_KEY.json",
+    "execution_acceptance/BLIND_EVAL_PACK.json",
+    "final_executable_route/sealed/BLIND_EVAL_KEY.json",
+    "final_executable_route/BLIND_EVAL_PACK.json",
+    "integration_repair/BLIND_EVAL_KEY.json",
+    "integration_repair/BLIND_EVAL_PACK.json"
+  ],
+  "labels_policy": "opaque CFG-P/Q/R randomly assigned; historical α/β/γ maps forbidden for LIVE"
+}

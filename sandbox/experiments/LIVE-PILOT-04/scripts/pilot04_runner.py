@@ -46,7 +46,7 @@ AUTH_PROD = Path(
 APP = Path(os.environ.get("MENTAURY_APP_CHECKOUT", "/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83"))
 CORPUS = PKG / "corpus_dev" / "dialogues"
 EVAL_ONLY = PKG / "evaluation_only" / "EVALUATION_CANDIDATES.jsonl"
-BASE_COMMIT_PIN = "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e"
+BASE_COMMIT_PIN = "663db34ad7b2de8edbb26e863901a643c6dc7206"
 
 from dialogue_sequence import load_dialogue_sequence  # noqa: E402
 from experience_adapter_02 import (  # noqa: E402
@@ -110,8 +110,7 @@ M_IDS = ["M01", "M02"]
 
 # lab mapping: N→A (stateless), A→notes envelope (ConfigA + NotesExperienceStore), C→Soul ConfigC
 LAB_MAP = {"N": "A", "A": "A", "C": "C"}
-# Слепой mapping конфигураций — только в sealed key, не в публичных evidence.
-BLIND_CONFIG_MAP = {"N": "CFG-α", "A": "CFG-β", "C": "CFG-γ"}
+# LIVE blind mapping НЕ хранится здесь. Генерируется offline: live_blind_eval.py
 
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
