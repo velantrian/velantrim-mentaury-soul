@@ -1,0 +1,45 @@
+{
+  "pilot_id": "LIVE-PILOT-01",
+  "utc_generated": "2026-12-01T12:59:15Z",
+  "api_requests_used": 27,
+  "api_request_limit": 30,
+  "tokens": {
+    "prompt": 6721,
+    "completion": 4184,
+    "reasoning_tokens_reported": 2903,
+    "total": 10905,
+    "prompt_cache_hit_tokens": 0,
+    "limit_total": 500000
+  },
+  "estimated_cost_usd_peak": 0.007037,
+  "budget_usd_max": 2.0,
+  "latency_ms": {
+    "n": 27,
+    "min": 954,
+    "max": 3444,
+    "mean": 1605.3
+  },
+  "model_id_requested": [
+    "deepseek-flash"
+  ],
+  "model_id_returned": [
+    "deepseek-flash"
+  ],
+  "live_errors": [],
+  "scenarios_or_episodes_seen": [
+    "ADHOC",
+    "R01",
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "pricing_basis": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "model": "deepseek-flash peak",
+    "input_cache_hit_per_m": 0.006,
+    "input_cache_miss_per_m": 0.3,
+    "output_per_m": 1.2,
+    "note": "Off-peak may be lower; estimate uses peak rates (conservative)."
+  }
+}

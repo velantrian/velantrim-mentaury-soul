@@ -1,0 +1,47 @@
+{
+  "pilot_id": "LIVE-PILOT-01",
+  "date_utc": "2026-12-01",
+  "branch": "research/portable-sandbox-01",
+  "sandbox_checkpoint_before": "8caa8354c06391d1f407b4194f0e3f341c27c3c6",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "lab_version": "1.1.0",
+  "mode": "LIVE",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "generation_params": {
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "thinking": {"type": "enabled"},
+    "reasoning_effort": "max"
+  },
+  "components": {
+    "mentaury_soul": "ACTIVE_READ_ONLY_CHECKOUT",
+    "observation_lab": "ACTIVE",
+    "deepseek_flash": "ACTIVE",
+    "crystal": "DISABLED",
+    "titan": "DISABLED",
+    "external_search": "DISABLED"
+  },
+  "limits": {
+    "max_calls": 30,
+    "max_completion_tokens_per_call": 8192,
+    "max_total_tokens": 500000,
+    "budget_usd_max": 2.0,
+    "retries": 0
+  },
+  "executed": [
+    {"id": "L1", "calls": 1},
+    {"id": "T03-ABC", "calls": 6},
+    {"id": "T01-ABC", "calls": 6},
+    {"id": "T02-ABC", "calls": 6},
+    {"id": "T05-ABC", "calls": 6},
+    {"id": "R01-RESUME-AB", "calls": 2}
+  ],
+  "not_executed": [
+    {"id": "T04-ABC", "reason": "insufficient remaining calls (needed 15, had 3 after R01 planning; stopped after R01 at 27/30)"}
+  ],
+  "api_requests_used": 27,
+  "tokens_used": 10905,
+  "estimated_cost_usd_peak": 0.007037
+}

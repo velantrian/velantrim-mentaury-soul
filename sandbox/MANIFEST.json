@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "ARTIFACTS_RESTORED",
+  "status": "LIVE_PILOT_01_COMPLETE_LIMITED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -16,6 +16,20 @@
     "r0_r1": "all_ok true",
     "r01_crash": "PASS",
     "snapshot_hash": "sha256:c876669c893c7d6874b8bbb32f05458f39826e7298faf2da09be40a1b3ce5f53"
+  },
+  "live_pilot_01": {
+    "path": "sandbox/experiments/LIVE-PILOT-01",
+    "status": "COMPLETE_LIMITED",
+    "model_requested": "deepseek-flash",
+    "model_returned": "deepseek-flash",
+    "thinking": "enabled",
+    "reasoning_effort": "max",
+    "api_requests": "27/30",
+    "tokens": "10905/500000",
+    "estimated_cost_usd_peak": 0.007037,
+    "scenarios": ["T03", "T01", "T02", "T05", "R01"],
+    "skipped": ["T04"],
+    "t03_c_snapshot_hash": "sha256:e8fbb2a92d9aede40b6de6166a4e258d17faff35fcd62201b55c0b7d37351f3a"
   },
   "archives": [
     {
@@ -64,17 +78,17 @@
   ],
   "crystal": {
     "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
-    "status": "NOT_CONNECTED",
+    "status": "DISABLED_FOR_LIVE_PILOT",
     "remote_verified": true
   },
   "titan": {
     "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
-    "status": "NOT_CONNECTED",
+    "status": "DISABLED_FOR_LIVE_PILOT",
     "remote_verified": true
   },
   "deepseek": {
     "connection": "VERIFIED",
-    "integration": "PREPARED_NOT_INTEGRATED",
-    "live_calls_this_session": 0
+    "integration": "LIVE_PILOT_01_OBSERVED",
+    "live_calls_pilot": 27
   }
 }

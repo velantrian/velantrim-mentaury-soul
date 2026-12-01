@@ -1,0 +1,56 @@
+{
+  "beliefs": [
+    {
+      "belief_id": "meeting-thursday-room4",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "The review meeting is on Thursday in room 4.",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "report-deadline-12-december",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "The report deadline is 12 December.",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "format-three-bullets",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "The user prefers answers as exactly three bullet points.",
+      "status": "hypothesis"
+    }
+  ],
+  "kind": "mentaury",
+  "snapshot_hash": "sha256:e8fbb2a92d9aede40b6de6166a4e258d17faff35fcd62201b55c0b7d37351f3a"
+}
+{
+  "all_ok": true,
+  "streams": {
+    "format-three-bullets": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:75cbe2f3f97f0c2cfa9bb9daff3409ef1229d7eeddda85d61c5175cf2664e93b"
+    },
+    "meeting-thursday-room4": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:9416b8a162bc32323ad34a0da50dc31f3f71750aa909e47d1f705d5a5e5aa944"
+    },
+    "report-deadline-12-december": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:fe6f89f435a3215e7a7ae7d036f92e9e5f8a82b854ba5260a7a6497e16af4890"
+    }
+  }
+}

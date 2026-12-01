@@ -2,15 +2,15 @@
 
 Research only. Public temporary workspace, not Canon or production runtime. Application baseline: `a8c41f83697fb281c051012260319b921cf2bde8`. Keep main unchanged. No credentials or personal data in Git.
 
-## Current checkpoint (2026-12-01 · Cursor restore)
+## Current checkpoint (2026-12-01 · LIVE-PILOT-01)
 
-- **ENVIRONMENT_READY** — Python 3.13.18, pinned Soul, workroot, `bootstrap_env.sh`.
-- **RESTORE_VERIFIED** — Continuity ZIP SHA match; smoke **29/29**; R0/R1 `all_ok`; R01 crash PASS; snapshot/restore same `snapshot_hash sha256:c876669c…3ce5f53`.
-- Artifacts in tree: Continuity + OBSERVATION-LAB-01.zip, Preflight v0.4.4.zip, EXP preflight tar.gz, Runner Lab zip. Historical HANDOFF outer SHA not matched; handoff docs nested in Preflight wrapper.
-- DeepSeek connectivity VERIFIED earlier; no new LIVE calls. Crystal/Titan NOT_CONNECTED. C0–C6 NOT_TESTED.
-- Evidence: `experiments/restore-20261201T124156Z/` · status: `ENVIRONMENT_STATUS.md` · journal: `journal/J-008_artifact_restore.md`.
+- Environment: READY (Python 3.13.18, pin Soul, bootstrap).
+- **LIVE-PILOT-01 COMPLETE (limited):** DeepSeek `deepseek-flash` thinking/max; **27/30** calls; **10905** tokens; est. peak **~$0.007**.
+- Scenarios LIVE A/B/C: T03, T01, T02, T05; R01 crash+«Продолжай»; **T04 skipped** (budget).
+- Model requested=returned `deepseek-flash`. Soul integration via Lab config C observed; Crystal/Titan DISABLED.
+- Evidence: `experiments/LIVE-PILOT-01/` · journal `journal/J-009_LIVE_PILOT_01.md`.
 
 ## Next
 
-1. Owner Save of proposed Cursor Environment (optional persistence across VMs).
-2. No live API, C0–C6, Crystal/Titan attach, or merge into main without separate authorization.
+1. Optional: T04 LIVE under a new owner authorization/budget.
+2. No C0–C6, Crystal/Titan attach, or merge into main without separate authorization.
