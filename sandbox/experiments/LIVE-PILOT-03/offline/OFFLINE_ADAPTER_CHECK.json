@@ -1,0 +1,52 @@
+{
+  "pilot": "LIVE-PILOT-03",
+  "mode": "OFFLINE",
+  "family": "E02",
+  "checks": [
+    {
+      "parser_ok": true,
+      "P03-A": "NOTES_LESSON_ACCEPTED",
+      "P03-B": "P03B_USES_LAB_INGEST_ONLY",
+      "P03-C": "SOUL_CLAIM_CANDIDATE"
+    }
+  ],
+  "live_lock_error": "LiveRefused: LIVE locked: owner_go=false in LIVE_AUTHORIZATION_LIVE-PILOT-03.json",
+  "results": {
+    "P03-A": {
+      "t1_model": "fixture-offline",
+      "t2_admission": "NOTES_LESSON_ACCEPTED",
+      "t2_ops_n": 2,
+      "snapshot": "e076067112abb8024f760f9b39d76a4203e30d6a6103bcbab4f6e8a44b1cffb5",
+      "t3_memory_kind": "notes",
+      "t3_lessons_used": true,
+      "t3_beliefs": null,
+      "t4_ok": true
+    },
+    "P03-B": {
+      "t1_model": "fixture-offline",
+      "t2_admission": "P03B_USES_LAB_INGEST_ONLY",
+      "t2_ops_n": 1,
+      "snapshot": "ae3aec1dafe4901597b8b9669a7441d90c676c5f76bdcbb9e6abda89d5d3fe59",
+      "t3_memory_kind": "mentaury",
+      "t3_lessons_used": false,
+      "t3_beliefs": 1,
+      "t4_ok": true
+    },
+    "P03-C": {
+      "t1_model": "fixture-offline",
+      "t2_admission": "SOUL_CLAIM_CANDIDATE",
+      "t2_ops_n": 1,
+      "snapshot": "edabdda7076f77488c8ded799012bad1cd23ceda4a0c39221380c797b0215056",
+      "t3_memory_kind": "mentaury",
+      "t3_lessons_used": false,
+      "t3_beliefs": 1,
+      "t4_ok": true
+    },
+    "CTRL-NEG": {
+      "memory_kind": "none",
+      "ok": true
+    }
+  },
+  "live_refused_while_locked": true,
+  "status": "PASS"
+}

@@ -1,0 +1,21 @@
+{
+  "pilot_id": "LIVE-PILOT-03",
+  "status": "PREP_COMPLETE_LIVE_LOCKED",
+  "date_utc": "2026-12-01",
+  "branch": "research/portable-sandbox-01",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "prior_observations_commit": "4a8b7bd039f4390f5d5c25395ac976dc21d39d75",
+  "model": "deepseek-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "max",
+  "offline_adapter_check": "PASS",
+  "live_owner_go": false,
+  "planned_calls": 169,
+  "limits": {
+    "max_calls": 300,
+    "max_tokens": 5000000,
+    "max_usd": 10.0
+  },
+  "crystal": "DISABLED",
+  "titan": "DISABLED"
+}

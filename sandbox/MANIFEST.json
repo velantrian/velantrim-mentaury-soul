@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_02_COMPLETE",
+  "status": "LIVE_PILOT_03_PREP_LIVE_LOCKED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -111,5 +111,13 @@
     "estimated_cost_usd_peak": 1.30397,
     "model": "deepseek-flash",
     "holdout_published": false
+  },
+  "live_pilot_03": {
+    "path": "sandbox/experiments/LIVE-PILOT-03",
+    "status": "PREP_OFFLINE_PASS_LIVE_LOCKED",
+    "offline": "PASS",
+    "planned_calls": 169,
+    "live_calls": 0,
+    "owner_go": false
   }
 }

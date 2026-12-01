@@ -1,0 +1,36 @@
+{
+  "pilot_id": "LIVE-PILOT-03",
+  "status": "PLANNED_AWAITING_OWNER_GO",
+  "model": "deepseek-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "max",
+  "limits": {
+    "max_calls": 300,
+    "max_tokens": 5000000,
+    "max_usd": 10.0,
+    "retries": 0
+  },
+  "call_plan": {
+    "per_family_per_config": {
+      "T1_decision": 1,
+      "T2_consequence_and_experience_proposal": 1,
+      "T3_transfer_after_restore": 1,
+      "T4_counterexample": 1,
+      "subtotal": 4
+    },
+    "configs": [
+      "P03-A",
+      "P03-B",
+      "P03-C"
+    ],
+    "families": 12,
+    "main": 144,
+    "ctrl_neg_transfer_counter_per_family": 2,
+    "ctrl_neg_total": 24,
+    "l0_connectivity_optional": 1,
+    "planned_total_calls": 169,
+    "symmetric_reduction_rule": "If over budget before LIVE, drop whole families equally for all configs+ctrl"
+  },
+  "token_cost_notes": "Peak flash pricing conservative; Stage growth less than LP02-50turn; estimate << $10 if calls~169",
+  "live_locked": true
+}

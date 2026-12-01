@@ -1,0 +1,9 @@
+{
+  "pilot_id": "LIVE-PILOT-03",
+  "phase": "PREP_OFFLINE",
+  "api_requests_used": 0,
+  "tokens_used": 0,
+  "estimated_cost_usd_peak": 0.0,
+  "offline_adapter_check": "PASS",
+  "planned_calls": 169
+}
