@@ -1,0 +1,26 @@
+{
+  "package": "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
+  "package_sha256": "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678",
+  "lab_version": "1.1.0",
+  "required_now": {
+    "mentaury_soul": {
+      "url": "https://github.com/velantrian/velantrim-mentaury-soul",
+      "sha": "a8c41f83697fb281c051012260319b921cf2bde8",
+      "note": "main tip 179ca3776137cb840b5599925346b8fc54f578e9 differs only in docs (src/, tests/, pyproject.toml trees identical)"
+    },
+    "python": "3.13 (Soul requires >=3.13,<3.14); verified here with 3.13.18",
+    "third_party_packages": "none (standard library only)"
+  },
+  "reference_only_not_connected": {
+    "crystal": {
+      "url": "https://github.com/velantrian/velantrim-exocortex-crystal",
+      "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
+      "license": "AGPL-3.0"
+    },
+    "titan": {
+      "url": "https://github.com/velantrian/Velantrim-ExoCortex-Titan",
+      "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
+      "license": "MIT"
+    }
+  }
+}
