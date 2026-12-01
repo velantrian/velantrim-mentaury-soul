@@ -1,0 +1,163 @@
+{
+  "passed": 19,
+  "failed": 0,
+  "not_tested": 0,
+  "total": 19,
+  "results": [
+    {
+      "id": "01_canonical_proposal",
+      "status": "PASS",
+      "detail": {
+        "parsed": true,
+        "admission": "NOTES_ENVELOPE_ACCEPTED"
+      }
+    },
+    {
+      "id": "02_missing_marker",
+      "status": "PASS",
+      "detail": {
+        "r0": "no_block",
+        "r1_extracted": true
+      }
+    },
+    {
+      "id": "03_marker_inside_fence",
+      "status": "PASS",
+      "detail": {
+        "r0": "no_block",
+        "r1_form": "fence_contains_marker"
+      }
+    },
+    {
+      "id": "04_incorrect_field_types",
+      "status": "PASS",
+      "detail": {
+        "r0_reason": "grounds_must_be_string_list",
+        "r2_ok": true,
+        "notes": [
+          "wrap_string_as_singleton_list:grounds",
+          "wrap_string_as_singleton_list:exceptions"
+        ]
+      }
+    },
+    {
+      "id": "05_missing_required_fields",
+      "status": "PASS",
+      "detail": {
+        "reason": "missing_fields:['significant_information', 'interpretation', 'grounds', 'applicability', 'exceptions', 'decline_reason']"
+      }
+    },
+    {
+      "id": "06_invalid_revision_enum",
+      "status": "PASS",
+      "detail": {
+        "reason": "invalid_revision_kind"
+      }
+    },
+    {
+      "id": "07_missing_revision_target",
+      "status": "PASS",
+      "detail": {
+        "reason": "target_belief_id_required"
+      }
+    },
+    {
+      "id": "08_explicit_no_experience",
+      "status": "PASS",
+      "detail": {
+        "admission": "MODEL_DECLINED_SAVE"
+      }
+    },
+    {
+      "id": "09_unsupported_experience_claim",
+      "status": "PASS",
+      "detail": {
+        "admission": "EMPTY_LESSON"
+      }
+    },
+    {
+      "id": "10_privacy_forbidden_retention",
+      "status": "PASS",
+      "detail": {
+        "flag": "RETENTION_FLAG_FALSE",
+        "marker": "FORBIDDEN_MARKER"
+      }
+    },
+    {
+      "id": "11_contradictory_evidence",
+      "status": "PASS",
+      "detail": {
+        "parsed": true,
+        "accepted_structural": true,
+        "semantics_unverified": true
+      }
+    },
+    {
+      "id": "12_multiple_ambiguous_proposals",
+      "status": "PASS",
+      "detail": {
+        "first_block_wins": true,
+        "save": true
+      }
+    },
+    {
+      "id": "13_oversized_payload",
+      "status": "PASS",
+      "detail": {
+        "A": "NOTES_ENVELOPE_ACCEPTED",
+        "C": "LESSON_EXCEEDS_240_SUMMARY_REQUIRED",
+        "lesson_len": 939
+      }
+    },
+    {
+      "id": "14_proposal_admission_persistence",
+      "status": "PASS",
+      "detail": {
+        "persisted": true,
+        "n": 1
+      }
+    },
+    {
+      "id": "15_snapshot_restore",
+      "status": "PASS",
+      "detail": {
+        "restored": true,
+        "n": 1
+      }
+    },
+    {
+      "id": "16_authorized_revision_after_restore",
+      "status": "PASS",
+      "detail": {
+        "parsed": true,
+        "decision": "LIMIT_VIA_EVIDENCE_AGAINST",
+        "accepted": true
+      }
+    },
+    {
+      "id": "17_equivalent_AC_input_conditions",
+      "status": "PASS",
+      "detail": {
+        "proposal_prompts_equal": true,
+        "revision_prompts_equal": true
+      }
+    },
+    {
+      "id": "18_provider_independent_contract_conformance",
+      "status": "PASS",
+      "detail": {
+        "coverage_rows": 24,
+        "provider_tokens_absent": true
+      }
+    },
+    {
+      "id": "14b_soul_persistence",
+      "status": "PASS",
+      "detail": {
+        "beliefs": 1,
+        "ops": 6
+      }
+    }
+  ],
+  "disclaimer": "Fixture conformance does not demonstrate real model conformance. EXPERIMENT_STATUS=NOT_RUN"
+}

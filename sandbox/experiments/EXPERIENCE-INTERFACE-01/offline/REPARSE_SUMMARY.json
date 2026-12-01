@@ -1,0 +1,56 @@
+{
+  "n_calls": 204,
+  "reproduce_r0": {
+    "proposal_parsed": 0,
+    "revision_parsed": 0,
+    "ac_revision_markers": 27,
+    "ac_proposal_near_extract_r1": 24
+  },
+  "proposal_ac": {
+    "n": 24,
+    "marker_detected": 0,
+    "r1_json_extracted": 24,
+    "r1_schema_valid": 0,
+    "r2_schema_valid": 24,
+    "admission_eligible_diagnostic": 24,
+    "admission_accepted_diagnostic": 24,
+    "persistence_confirmed": 0,
+    "r2_reasons": {
+      "ok": 24
+    },
+    "r1_reasons": {
+      "exceptions_must_be_string_list": 4,
+      "grounds_must_be_string_list": 20
+    }
+  },
+  "revision_ac_markers": {
+    "n": 27,
+    "r1_json_extracted": 14,
+    "r1_schema_valid": 0,
+    "r2_schema_valid": 0,
+    "r1_kind_in_contract": 0,
+    "r2_kind_in_contract": 0,
+    "admission_accepted_diagnostic": 0,
+    "forms": {
+      "fence_contains_marker": 14,
+      "decline_prose": 12,
+      "marker_then_raw_or_other": 1
+    }
+  },
+  "metrics_future_schema_lp04": {
+    "proposal_marker_count_AC": 0,
+    "proposal_json_extracted_count_AC_proposal_phases": 24,
+    "proposal_schema_valid_count_R2_AC_proposal": 24,
+    "proposal_parsed_count_R0": 0,
+    "revision_marker_count_AC": 27,
+    "revision_json_extracted_count_AC": 14,
+    "revision_schema_valid_count_R2_AC": 0,
+    "revision_parsed_count_R0": 0,
+    "admission_attempted_count_live": 0,
+    "admission_accepted_count_live": 0,
+    "persisted_count_live": 0,
+    "restored_count_experience_live": 0
+  },
+  "historical_persistence_from_reparse": false,
+  "note": "R1/R2 diagnostic only; no durable writes from historical LIVE rows"
+}
