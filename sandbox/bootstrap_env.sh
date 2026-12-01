@@ -91,17 +91,45 @@ else
   echo "RUNNER_ARCHIVE=MISSING"
 fi
 
-for name in \
-  OBSERVATION-LAB-01-HANDOFF.zip \
-  OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip \
-  EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz
-do
-  if [[ -f "${SANDBOX}/observation-lab/${name}" ]] || [[ -f "${WORKROOT}/archives/${name}" ]]; then
-    echo "ARCHIVE_PRESENT=${name}"
-  else
+check_archive() {
+  local name="$1"
+  local expected="$2"
+  local path=""
+  for cand in \
+    "${SANDBOX}/observation-lab/${name}" \
+    "${SANDBOX}/runner-lab/${name}" \
+    "${WORKROOT}/archives/${name}"
+  do
+    if [[ -f "${cand}" ]]; then
+      path="${cand}"
+      break
+    fi
+  done
+  if [[ -z "${path}" ]]; then
     echo "ARCHIVE_MISSING=${name}"
+    return
   fi
-done
+  if [[ -n "${expected}" ]]; then
+    local got
+    got="$(sha256sum "${path}" | awk '{print $1}')"
+    if [[ "${got}" == "${expected}" ]]; then
+      echo "ARCHIVE_VERIFIED=${name} sha256=${got}"
+    else
+      echo "ARCHIVE_PRESENT_SHA_DIFFERS=${name} got=${got} expected=${expected}"
+    fi
+  else
+    echo "ARCHIVE_PRESENT=${name}"
+  fi
+}
+
+check_archive "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip" "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678"
+check_archive "OBSERVATION-LAB-01.zip" ""
+check_archive "EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz" "2a46cfb2d862974cc3b7c741aecfe4d4f1a58cdb554503014a28d6b452593cb6"
+check_archive "Preflight-v0.4.4.zip" "9626b287d29a86d640ac203e857d9f1787faa489a8aae493eaca54ba7f402d02"
+check_archive "Preflight v0.4.4.zip" "9626b287d29a86d640ac203e857d9f1787faa489a8aae493eaca54ba7f402d02"
+check_archive "OBSERVATION-LAB-01-HANDOFF.zip" "24c7c028d3f7b6d4e1bb25885d4fdaa63a351046e84c83df16619feca90bb323"
+
+echo "NEXT: FIXTURE restore via HANDOFF_RUNBOOK; no LIVE/C0-C6 without owner auth"
 
 cat > "${WORKROOT}/pinned-refs/CRYSTAL_TITAN_REFS.json" <<'JSON'
 {

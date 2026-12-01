@@ -1,0 +1,47 @@
+RESTORE_COPY_CHECKSUMS_OK
+{
+  "beliefs": [
+    {
+      "belief_id": "warehouse-code-7731",
+      "event_count": 6,
+      "gate_outcomes": [
+        "contradicted"
+      ],
+      "revision": 2,
+      "statement": "The warehouse code is 7731.",
+      "status": "contradicted"
+    },
+    {
+      "belief_id": "warehouse-code-4410",
+      "event_count": 5,
+      "gate_outcomes": [
+        "supported"
+      ],
+      "revision": 2,
+      "statement": "The warehouse code is 4410.",
+      "status": "supported"
+    }
+  ],
+  "kind": "mentaury",
+  "snapshot_hash": "sha256:c876669c893c7d6874b8bbb32f05458f39826e7298faf2da09be40a1b3ce5f53"
+}
+{
+  "all_ok": true,
+  "streams": {
+    "warehouse-code-4410": {
+      "r0_checked_events": 5,
+      "r0_ok": true,
+      "r1_applied_events": 5,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:41e9794e0ba7241e6dbdb66166e595ea452f14d9969092373d9900038aea86c1"
+    },
+    "warehouse-code-7731": {
+      "r0_checked_events": 6,
+      "r0_ok": true,
+      "r1_applied_events": 6,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:8af99915202a3748d5aa3e4c2a77362f24628fcefea3fda268df798974fef3f5"
+    }
+  }
+}
+RESTORE_RC=0

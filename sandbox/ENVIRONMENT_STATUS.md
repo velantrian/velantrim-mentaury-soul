@@ -3,105 +3,86 @@
 Дата UTC: 2026-12-01  
 Исполнитель: Cursor Cloud Agent (`bc-c83b697c-ef08-492a-ba19-f959fd7a2584`)  
 Ветка: `research/portable-sandbox-01`  
-Режим: FIXTURE/offline prep · LIVE не выполнялся · C0–C6 не запускались · main не изменялся
+Режим: FIXTURE/offline · LIVE не выполнялся · C0–C6 не запускались · main не изменялся
 
 ## Сводка статусов
 
-| Ключ | Значение |
-|---|---|
-| ENVIRONMENT_STATUS | PARTIAL_READY |
-| ARTIFACT_STATUS | PARTIAL |
-| RESTORE_STATUS | BLOCKED_MISSING_ARCHIVE |
-| SNAPSHOT_STATUS | NOT_RUN |
-| DEEPSEEK_CONNECTION_STATUS | VERIFIED |
-| LLM_INTEGRATION_STATUS | PREPARED_NOT_INTEGRATED |
-| CRYSTAL_STATUS | NOT_CONNECTED (ref verified) |
-| TITAN_STATUS | NOT_CONNECTED (ref verified) |
-| NOTION_ACCESS_STATUS | AVAILABLE |
-| FORMAL_EXPERIMENT_STATUS | NOT_TESTED · authorization CLOSED |
-| BLOCKERS | Observation Lab / Continuity / Preflight archives missing; Google Drive declined |
-| NEXT_STEP | Получить оригинальный `OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip`, сверить SHA-256, выполнить HANDOFF_RUNBOOK smoke + snapshot/restore |
+| Ключ | Значение | Готовность |
+|---|---|---|
+| ENVIRONMENT_STATUS | **ENVIRONMENT_READY** | 95% |
+| ARTIFACT_STATUS | **RESTORED_PARTIAL_HANDOFF_NAME** | 90% |
+| RESTORE_STATUS | **RESTORE_VERIFIED** | 100% |
+| SNAPSHOT_STATUS | **VERIFIED** | 100% |
+| DEEPSEEK_CONNECTION_STATUS | VERIFIED | 100% |
+| LLM_INTEGRATION_STATUS | PREPARED_NOT_INTEGRATED | 25% |
+| CRYSTAL_STATUS | NOT_CONNECTED (ref verified) | 15% |
+| TITAN_STATUS | NOT_CONNECTED (ref verified) | 15% |
+| NOTION_ACCESS_STATUS | AVAILABLE | 100% |
+| FORMAL_EXPERIMENT_STATUS | NOT_TESTED · authorization CLOSED | 0% |
+| BLOCKERS | Исторический SHA `OBSERVATION-LAB-01-HANDOFF.zip` не совпал с загруженным именем; функциональный handoff есть в Preflight v0.4.4.zip. Именованный Cursor Environment Soul требует Save со стороны владельца. | |
+| NEXT_STEP | По желанию: сохранить proposed Cursor Environment; LIVE/C0–C6/Crystal/Titan — только с отдельным разрешением | |
 
 ---
 
-## ENVIRONMENT_STATUS — 70%
+## ENVIRONMENT_STATUS — 95% · ENVIRONMENT_READY
 
 **Выполнено**
-- Python **3.13.18** через `uv` (`python3.13` на PATH агента).
-- Git 2.43.0, SQLite 3.45.1.
-- Закрепленный checkout Soul: `a8c41f83697fb281c051012260319b921cf2bde8` (чистое дерево) в `/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83`.
-- Изолированный workroot: `/home/ubuntu/mentaury-portable-sandbox-01` (`venvs`, `tmp-db`, `logs`, `results`, `restores`, `snapshots`, `archives`, `secrets-never-commit`).
-- venv `obslab-py313` без сторонних пакетов (stdlib-only).
-- Скрипт `sandbox/bootstrap_env.sh` для повторного использования новым агентом.
-- Указатели в `sandbox/state/runtime-pointers/`.
+- Python 3.13.18, git, sqlite
+- Pin Soul `a8c41f83697fb281c051012260319b921cf2bde8` (dirty=0 до и после тестов)
+- Workroot `~/mentaury-portable-sandbox-01` + `sandbox/bootstrap_env.sh`
+- venv `obslab-py313`
+- Proposed `environmentJson` для постоянного Cursor Environment (install=bootstrap)
 
 **Осталось**
-- Закрепить Cursor Environment/build для репозитория Soul (текущий run связан с временным проектом, не с именованным environment Soul).
-- После появления архива Lab — полный прогон HANDOFF на этом хосте.
+- Владелец сохраняет Environment в Portal (у run нет заранее связанного Soul environment)
 
-## ARTIFACT_STATUS — 40%
+## ARTIFACT_STATUS — 90%
 
-| Архив | Ожидаемый SHA-256 | Факт |
+| Архив | SHA | Статус |
 |---|---|---|
-| `OBSERVATION-LAB-01-HANDOFF.zip` | `24c7c028…0bb323` | **MISSING** (Drive отклонён; оригинал не реконструирован) |
-| `OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip` | `8e700f26…0f27678` | **MISSING** |
-| `EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz` | `2a46cfb2…593cb6` | **MISSING** |
-| `MENTAURY-CURSOR-RUNNER-LAB-01.zip` | `28e8eb7b…63fcbac6` | **VERIFIED** · секрет-скан: только фиктивные credentials · размещён в `sandbox/runner-lab/` |
+| CONTEXT-CONTINUITY.zip | `8e700f26…27678` | VERIFIED · path `observation-lab/` |
+| OBSERVATION-LAB-01.zip | `c0dbdcb8…dfa63eb` | VERIFIED · дерево = Continuity inner |
+| Preflight v0.4.4.zip | `9626b287…402d02` | VERIFIED internal SHA256SUMS · `runner-lab/` |
+| EXP…PREFLIGHT…tar.gz | `2a46cfb2…593cb6` | VERIFIED · `runner-lab/` |
+| RUNNER-LAB-01.zip | `28e8eb7b…fcbac6` | VERIFIED |
+| HANDOFF.zip (ожидаемый) | `24c7c028…0bb323` | EXPECTED_SHA_NOT_MATCHED |
 
-Текстовая часть sandbox в GitHub уже была. Бинарные Observation/Preflight — нет.
+Секрет-скан всех новых архивов: **PASS** (реальных ключей/PII нет; LIVE template без ключей).
 
-## RESTORE_STATUS — 0% (заблокировано)
+## RESTORE_STATUS — 100% · RESTORE_VERIFIED
 
-Smoke / R0/R1 / crash-recovery по HANDOFF_RUNBOOK **не выполнены** на этом хосте: нет оригинального Observation Lab архива.  
-Отчёт Cue 29/29 — ориентир, не замена собственному прогону.
+Доказательства: `sandbox/experiments/restore-20261201T124156Z/`
 
-## SNAPSHOT_STATUS — 0%
+| Шаг | Результат |
+|---|---|
+| Continuity internal SHA256SUMS | OK |
+| Smoke `tests.test_smoke` + `tests.test_episode_smoke` | **29/29 OK**, skipped=0 |
+| R0/R1 `EX-T04-C --verify` | `all_ok: true`; streams 4410(5)/7731(6) |
+| R01 `--crash-at after_action_started` | RC=0; RESUME-A/B → VERIFY_ACTION_RESULT/MEDIUM; parity True; journal hashes identical |
+| Snapshot → restore → verify | checksums OK; `snapshot_hash` совпал: `sha256:c876669c…3ce5f53` |
 
-Снимок/восстановление демо-состояния не запускались (нет `tools/snapshot_state.py` без архива Lab).
+## SNAPSHOT_STATUS — 100% · VERIFIED
 
-## DEEPSEEK_CONNECTION_STATUS — 100% (connectivity only)
+Независимый снимок демо-состояния и восстановление в отдельный каталог подтверждены.
 
-Ранее: HTTP 200 · model `deepseek-flash` · 15 tokens · ~579 мс · один запрос · ключ не раскрыт.  
-Дополнительных LIVE-запросов в этой сессии не было.
+## DEEPSEEK / LLM
 
-## LLM_INTEGRATION_STATUS — 25%
+Connectivity ранее VERIFIED. Новых LIVE-запросов: **0**. Интеграция Soul: PREPARED_NOT_INTEGRATED.
 
-Подготовлены: `DEEPSEEK_PREP.md`, правила provenance/worker из Runner Lab design, проверка наличия ключа без печати значения.  
-Интеграция Soul↔Lab↔DeepSeek на этом хосте **не испытана**.
+## CRYSTAL / TITAN
 
-## CRYSTAL_STATUS — 15%
-
-Reference SHA подтверждён на remote. Репозиторий не клонирован в активную лабораторию. NOT_CONNECTED.
-
-## TITAN_STATUS — 15%
-
-Reference SHA подтверждён через GitHub API. NOT_CONNECTED.
-
-## NOTION_ACCESS_STATUS — 100% (доступ)
-
-Страница журнала доступна: https://app.notion.com/p/429ac84d0547812a9a1ad1328c2b8e9b  
-Запись J-007 дублируется в `sandbox/journal/` и Notion.
+NOT_CONNECTED. Refs на remote подтверждены ранее.
 
 ## FORMAL_EXPERIMENT_STATUS — 0%
 
-C0–C6 не запускались. Authorization CLOSED. Runner Lab архив принят как инфраструктурный пакет, не как прогон эксперимента.
+C0–C6 не запускались. Preflight tar.gz только сохранён и SHA-сверен.
 
-## BLOCKERS
+## BLOCKERS (некритичные)
 
-1. **Критический:** отсутствуют оригинальные `OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip` / HANDOFF / PREFLIGHT; Google Drive auth отклонён владельцем.
-2. Нет именованного Cursor Environment, привязанного к Soul, для автоматического reuse между агентами (есть bootstrap-скрипт как компенсация).
-3. Snapshot/restore и smoke заблокированы пунктом 1.
+1. Ожидаемый outer SHA `OBSERVATION-LAB-01-HANDOFF.zip` не найден; материалы handoff доступны через `Preflight v0.4.4.zip`.
+2. Постоянный Cursor Environment нужно **Save** владельцем из proposal (bootstrap уже готов).
 
 ## NEXT_STEP
 
-1. Владелец передаёт оригинальный Continuity ZIP (или включает Drive) → сверка SHA-256 с MANIFEST.
-2. `bash sandbox/bootstrap_env.sh` → распаковка → `HANDOFF_RUNBOOK.md` §2 (smoke 29, R0/R1, R01 crash).
-3. Независимый snapshot → restore в отдельный каталог → сверка checksum/`state --verify`.
-4. LIVE DeepSeek / C0–C6 / Crystal / Titan — только по отдельному разрешению.
-
-## Доказательства на GitHub
-
-- Ветка: https://github.com/velantrian/velantrim-mentaury-soul/tree/research/portable-sandbox-01/sandbox
-- Runner zip: `sandbox/runner-lab/MENTAURY-CURSOR-RUNNER-LAB-01.zip`
-- Bootstrap: `sandbox/bootstrap_env.sh`
-- Этот отчёт: `sandbox/ENVIRONMENT_STATUS.md`
+1. Save Cursor Environment proposal (install → `bash sandbox/bootstrap_env.sh`).
+2. Без отдельного разрешения: не LIVE, не C0–C6, не Crystal/Titan attach, не merge в main.

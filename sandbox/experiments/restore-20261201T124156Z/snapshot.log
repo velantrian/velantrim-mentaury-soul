@@ -1,0 +1,8 @@
+snapshot ok: /home/ubuntu/mentaury-portable-sandbox-01/snapshots/EX-T04-C-20261201T124205Z
+SNAP_RC=0
+total 16
+drwxr-xr-x 3 ubuntu ubuntu 4096 Dec  1 12:42 .
+drwxr-xr-x 3 ubuntu ubuntu 4096 Dec  1 12:42 ..
+drwxr-xr-x 2 ubuntu ubuntu 4096 Dec  1 12:42 C
+-rw-r--r-- 1 ubuntu ubuntu  187 Dec  1 12:42 SHA256SUMS
+SNAPSHOT_CHECKSUMS_OK

@@ -1,29 +1,58 @@
 {
   "date": "2026-12-01",
-  "status": "PARTIAL_TRANSFER",
+  "status": "ARTIFACTS_RESTORED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
     "python": "3.13.18",
     "bootstrap": "sandbox/bootstrap_env.sh",
     "workroot_default": "~/mentaury-portable-sandbox-01",
-    "status": "PARTIAL_READY"
+    "status": "ENVIRONMENT_READY"
+  },
+  "restore": {
+    "status": "RESTORE_VERIFIED",
+    "evidence": "sandbox/experiments/restore-20261201T124156Z",
+    "smoke": "29/29 OK",
+    "r0_r1": "all_ok true",
+    "r01_crash": "PASS",
+    "snapshot_hash": "sha256:c876669c893c7d6874b8bbb32f05458f39826e7298faf2da09be40a1b3ce5f53"
   },
   "archives": [
     {
       "name": "OBSERVATION-LAB-01-HANDOFF.zip",
       "sha256": "24c7c028d3f7b6d4e1bb25885d4fdaa63a351046e84c83df16619feca90bb323",
-      "status": "MISSING_DRIVE_DECLINED"
+      "status": "EXPECTED_SHA_NOT_MATCHED",
+      "note": "Uploaded Preflight v0.4.4.zip provides handoff docs + nested Continuity; outer SHA differs from historical HANDOFF name"
     },
     {
       "name": "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
       "sha256": "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678",
-      "status": "MISSING_DRIVE_DECLINED"
+      "status": "VERIFIED",
+      "path": "sandbox/observation-lab/OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
+      "secret_scan": "PASS"
+    },
+    {
+      "name": "OBSERVATION-LAB-01.zip",
+      "sha256": "c0dbdcb813d80fb052be33fc462c6515752c3dd0b5eab10208c7c4637dfa63eb",
+      "status": "VERIFIED_CONTENT_IDENTICAL_TO_CONTINUITY_TREE",
+      "path": "sandbox/observation-lab/OBSERVATION-LAB-01.zip",
+      "note": "Root tree identical to Continuity's OBSERVATION-LAB-01/; outer zip hash differs by packaging",
+      "secret_scan": "PASS"
+    },
+    {
+      "name": "Preflight v0.4.4.zip",
+      "sha256": "9626b287d29a86d640ac203e857d9f1787faa489a8aae493eaca54ba7f402d02",
+      "status": "VERIFIED_INTERNAL_SHA256SUMS",
+      "path": "sandbox/runner-lab/Preflight v0.4.4.zip",
+      "contains": ["OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip", "HANDOFF_RUNBOOK.md", "tools/snapshot_state.py"],
+      "secret_scan": "PASS"
     },
     {
       "name": "EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz",
       "sha256": "2a46cfb2d862974cc3b7c741aecfe4d4f1a58cdb554503014a28d6b452593cb6",
-      "status": "MISSING_DRIVE_DECLINED"
+      "status": "VERIFIED",
+      "path": "sandbox/runner-lab/EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz",
+      "secret_scan": "PASS"
     },
     {
       "name": "MENTAURY-CURSOR-RUNNER-LAB-01.zip",

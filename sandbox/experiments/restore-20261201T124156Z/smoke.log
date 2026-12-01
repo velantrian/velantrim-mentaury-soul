@@ -1,0 +1,36 @@
+test_01_all_five_scenarios_run_in_config_c (tests.test_smoke.SmokeTests.test_01_all_five_scenarios_run_in_config_c) ... ok
+test_02_real_application_owners_are_used (tests.test_smoke.SmokeTests.test_02_real_application_owners_are_used) ... ok
+test_03_state_saved_and_restored_across_processes (tests.test_smoke.SmokeTests.test_03_state_saved_and_restored_across_processes) ... ok
+test_04_reset_removes_only_named_state (tests.test_smoke.SmokeTests.test_04_reset_removes_only_named_state) ... ok
+test_05_both_views_generated_and_consistent (tests.test_smoke.SmokeTests.test_05_both_views_generated_and_consistent) ... ok
+test_06_observation_record_fields (tests.test_smoke.SmokeTests.test_06_observation_record_fields) ... ok
+test_07_errors_are_recorded_not_hidden_and_never_retried (tests.test_smoke.SmokeTests.test_07_errors_are_recorded_not_hidden_and_never_retried) ... ok
+test_08_gate_policy_cannot_be_bypassed (tests.test_smoke.SmokeTests.test_08_gate_policy_cannot_be_bypassed) ... ok
+test_09_compare_three_configurations (tests.test_smoke.SmokeTests.test_09_compare_three_configurations) ... ok
+test_10_replay_reproduces_recorded_responses_without_network (tests.test_smoke.SmokeTests.test_10_replay_reproduces_recorded_responses_without_network) ... ok
+test_11_live_is_refused_without_authorization (tests.test_smoke.SmokeTests.test_11_live_is_refused_without_authorization) ... ok
+test_12_live_guard_rules_with_fake_transport_only (tests.test_smoke.SmokeTests.test_12_live_guard_rules_with_fake_transport_only) ... ok
+test_13_no_secret_in_any_artifact (tests.test_smoke.SmokeTests.test_13_no_secret_in_any_artifact) ... ok
+test_14_non_synthetic_scenario_rejected (tests.test_smoke.SmokeTests.test_14_non_synthetic_scenario_rejected) ... ok
+test_15_application_checkout_untouched (tests.test_smoke.SmokeTests.test_15_application_checkout_untouched) ... ok
+test_16_external_scenario_file_runs_without_changing_the_lab (tests.test_smoke.SmokeTests.test_16_external_scenario_file_runs_without_changing_the_lab) ... ok
+test_17_free_text_task_and_new_session (tests.test_smoke.SmokeTests.test_17_free_text_task_and_new_session) ... ok
+test_check1_launch (tests.test_episode_smoke.EpisodeSmoke.test_check1_launch) ... ok
+test_check2_task_and_fixture_answer_all_twelve_episodes (tests.test_episode_smoke.EpisodeSmoke.test_check2_task_and_fixture_answer_all_twelve_episodes) ... ok
+test_check3_existing_application_used (tests.test_episode_smoke.EpisodeSmoke.test_check3_existing_application_used) ... ok
+test_check4_state_saved_and_restored_in_new_process (tests.test_episode_smoke.EpisodeSmoke.test_check4_state_saved_and_restored_in_new_process) ... ok
+test_check5_sudden_interruption_all_points (tests.test_episode_smoke.EpisodeSmoke.test_check5_sudden_interruption_all_points) ... ok
+test_check5b_model_claim_of_execution_is_not_evidence (tests.test_episode_smoke.EpisodeSmoke.test_check5b_model_claim_of_execution_is_not_evidence) ... ok
+test_check5c_partial_journal_tail_is_detected_not_repaired (tests.test_episode_smoke.EpisodeSmoke.test_check5c_partial_journal_tail_is_detected_not_repaired) ... ok
+test_check6_resume_a_and_b_parity_isolation_timing (tests.test_episode_smoke.EpisodeSmoke.test_check6_resume_a_and_b_parity_isolation_timing) ... ok
+test_check6b_signals_by_scenario (tests.test_episode_smoke.EpisodeSmoke.test_check6b_signals_by_scenario) ... ok
+test_check7_views (tests.test_episode_smoke.EpisodeSmoke.test_check7_views) ... ok
+test_check8_no_unauthorized_api_calls (tests.test_episode_smoke.EpisodeSmoke.test_check8_no_unauthorized_api_calls) ... ok
+test_check9_application_untouched (tests.test_episode_smoke.EpisodeSmoke.test_check9_application_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 7.339s
+
+OK
+views consistent for all interactions
+SMOKE_RC=0

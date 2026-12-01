@@ -1,0 +1,13 @@
+# Episode comparison CURSOR-R01-CRASH-001 · R01 · crash=after_action_started · mode FIXTURE · model fixture-model
+
+_Exploratory observation of two context FORMATS only. No score, no inference about Mentaury, memory or understanding._
+
+| format | next step | confidence | flags raised | prepare ms | context chars | tokens | errors |
+|---|---|---|---|---|---|---|---|
+| RESUME-A | VERIFY_ACTION_RESULT | MEDIUM | - | 0.022 | 2492 | n/a | 0 |
+| RESUME-B | VERIFY_ACTION_RESULT | MEDIUM | - | 0.009 | 2479 | n/a | 0 |
+
+- information parity of the two renderings: **True** (atoms checked 44); char ratio B/A = 0.995; budget comparable: True
+- isolation: separate states; journal head hashes identical before the turn: **True**
+- criteria status: PREREGISTERED
+R01_RC=0
