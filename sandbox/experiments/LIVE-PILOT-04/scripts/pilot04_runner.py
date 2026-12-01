@@ -46,7 +46,7 @@ AUTH_PROD = Path(
 APP = Path(os.environ.get("MENTAURY_APP_CHECKOUT", "/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83"))
 CORPUS = PKG / "corpus_dev" / "dialogues"
 EVAL_ONLY = PKG / "evaluation_only" / "EVALUATION_CANDIDATES.jsonl"
-BASE_COMMIT_PIN = "da60bb4fdc6e3f5cd3730532be741678d6d88b7d"
+BASE_COMMIT_PIN = "6f070ddc76c9c1f33518b47dfebd658da3abdbc4"
 
 from dialogue_sequence import load_dialogue_sequence  # noqa: E402
 from experience_adapter_02 import (  # noqa: E402
@@ -73,17 +73,21 @@ from obslab.llm import (  # noqa: E402
 from obslab.runner import make_config, utc_stamp  # noqa: E402
 from obslab.bridge import inspect_baseline  # noqa: E402
 from pilot04_runtime import (  # noqa: E402
+    ALLOWED_LIVE_AUTH_STATUS,
     AuthError,
     FixtureTransportProvider,
     RunLayout,
     append_journal,
     authorize_live,
     git_head,
+    layout_has_evidence,
     load_auth,
     load_usage as load_run_usage,
     redact_for_retention,
+    redact_tree,
     save_usage as save_run_usage,
     subprocess_state_probe,
+    validate_safe_run_id,
 )
 
 PLANNED_CALLS = 204
@@ -105,6 +109,8 @@ M_IDS = ["M01", "M02"]
 
 # lab mapping: N→A (stateless), A→notes envelope (ConfigA + NotesExperienceStore), C→Soul ConfigC
 LAB_MAP = {"N": "A", "A": "A", "C": "C"}
+# Слепой mapping конфигураций — только в sealed key, не в публичных evidence.
+BLIND_CONFIG_MAP = {"N": "CFG-α", "A": "CFG-β", "C": "CFG-γ"}
 
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
@@ -469,11 +475,7 @@ def make_fake_transport(script_by_call: dict[int, str] | None = None) -> tuple[T
             call_index = int(m.group(1))
         reply = (script_by_call or {}).get(call_index)
         if reply is None:
-            # fallback decode from system marker
             reply = "SIMULATED_DEFAULT_OK"
-            if "EXPERIENCE_PROPOSAL_JSON" in text_blob or "proposal_after" in text_blob:
-                # will be replaced by runner-provided scripts usually
-                pass
         sent.append(
             {
                 "url": url,
@@ -998,63 +1000,22 @@ def run_one_call(
     return row
 
 
-def execute_fixture_transport_suite(*, run_id: str = "LP04-EXEC-FIX-204") -> dict[str, Any]:
-    """Полный исполнительный маршрут 204 через injected transport.
-
-    НЕ LIVE. Не использует simulation_only authorization.
-    Изолированное чистое состояние по mode/run_id.
-    """
-    ensure_prod_auth_closed()
-    # зафиксировать LIVE usage до прогона — не трогаем
-    live_usage_before = None
-    legacy_live = RESULTS / "lab_data" / "state" / "BUDGET" / "live_usage.json"
-    if legacy_live.exists():
-        live_usage_before = legacy_live.read_text(encoding="utf-8")
-
-    layout = RunLayout.create("FIXTURE_TRANSPORT", run_id, clean=True)
-    plan = build_call_plan()
-    scripts = {
-        pc.call_index: scripted_reply(
-            phase=pc.phase, config=pc.config, seq_id=pc.sequence_id, call_index=pc.call_index
-        )
-        for pc in plan
-    }
-    transport, sent = make_fake_transport(scripts)
-    provider = FixtureTransportProvider(layout, transport)
-    eval_snips = load_eval_snippets()
-    history_bucket: dict[str, list[dict[str, str]]] = {}
-    rows: list[dict[str, Any]] = []
-    blocked = 0
-
-    for pc in plan:
-        row = run_one_call(
-            pc,
-            mode="FIXTURE_TRANSPORT",
-            provider=provider,
-            eval_snips=eval_snips,
-            run_id=run_id,
-            history_bucket=history_bucket,
-            layout=layout,
-        )
-        rows.append(row)
-        if row.get("blocked_before_transport"):
-            blocked += 1
-
-    # M01/M02 experience + revision checks for A/C
-    m_checks = []
+def _m_experience_revision_checks(layout: RunLayout) -> list[dict[str, Any]]:
+    m_checks: list[dict[str, Any]] = []
     for sid in M_IDS:
         for cfg in ("A", "C"):
             sd = layout.state_dir(sid, cfg)
             if cfg == "A":
                 envs = NotesExperienceStore(sd).load_envelopes()
-                m_checks.append({"sequence_id": sid, "config": cfg, "envelopes": len(envs), "ok": len(envs) >= 1})
+                m_checks.append(
+                    {"sequence_id": sid, "config": cfg, "envelopes": len(envs), "ok": len(envs) >= 1}
+                )
             else:
                 cfg_obj = make_config("C", sd / "labcfg", APP)
                 try:
                     snap = cfg_obj.snapshot()
                     bel = (snap.get("beliefs") or [None])[0]
                     against = (bel or {}).get("evidence_against") or []
-                    # subprocess process-boundary probe
                     probe = subprocess_state_probe(sd, belief_id_for(sid), APP)
                     m_checks.append(
                         {
@@ -1068,45 +1029,224 @@ def execute_fixture_transport_suite(*, run_id: str = "LP04-EXEC-FIX-204") -> dic
                     )
                 finally:
                     cfg_obj.close()
+    return m_checks
 
-    u = load_run_usage(layout)
+
+def run_execution_suite(
+    *,
+    layout: RunLayout,
+    provider: Any,
+    mode: str,
+    run_id: str,
+    transport_sent: list[dict[str, Any]] | None = None,
+    external_api_calls: int = 0,
+    network: bool = False,
+    used_live_authorization: bool = False,
+    used_simulation_only_auth: bool = False,
+    transport_fixture: bool = False,
+    auth_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Единый исполнительный оркестратор 204 вызовов для LIVE и injected transport."""
+    legacy_live = RESULTS / "lab_data" / "state" / "BUDGET" / "live_usage.json"
+    live_usage_before = legacy_live.read_text(encoding="utf-8") if legacy_live.exists() else None
+
+    plan = build_call_plan()
+    eval_snips = load_eval_snippets()
+    history_bucket: dict[str, list[dict[str, str]]] = {}
+    rows: list[dict[str, Any]] = []
+    blocked = 0
+
+    for pc in plan:
+        row = run_one_call(
+            pc,
+            mode=mode,
+            provider=provider,
+            eval_snips=eval_snips,
+            run_id=run_id,
+            history_bucket=history_bucket,
+            layout=layout,
+        )
+        rows.append(row)
+        if row.get("blocked_before_transport"):
+            blocked += 1
+
+    m_checks = _m_experience_revision_checks(layout)
+    sends = len(transport_sent) if transport_sent is not None else sum(
+        1 for r in rows if not r.get("blocked_before_transport")
+    )
+    u = load_run_usage(layout) if layout.usage_file().exists() else {}
+    # LiveProvider пишет usage напрямую — нормализуем чтение
+    if layout.usage_file().exists():
+        try:
+            u = json.loads(layout.usage_file().read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            u = {}
     live_usage_after = legacy_live.read_text(encoding="utf-8") if legacy_live.exists() else None
+    prod = load_prod_auth()
+    # Injected/offline: внешний API = 0. Real network LIVE: sends == external.
+    effective_external = 0 if (transport_fixture or not network) else sends
+    if external_api_calls and not transport_fixture and network:
+        effective_external = external_api_calls
+    offline_path = transport_fixture or not network
     summary = {
-        "mode": "FIXTURE_TRANSPORT",
+        "mode": mode,
         "run_id": run_id,
         "layout_root": str(layout.root),
         "planned_calls": PLANNED_CALLS,
         "executed_rows": len(rows),
-        "transport_sends": len(sent),
+        "transport_sends": sends,
         "blocked_before_transport": blocked,
         "usage": u,
         "retries": RETRIES,
-        "used_simulation_only_auth": False,
-        "used_live_authorization": False,
-        "production_auth_closed": load_prod_auth().get("owner_go") is False,
-        "external_api_calls": 0,
-        "network": False,
+        "used_simulation_only_auth": used_simulation_only_auth,
+        "used_live_authorization": used_live_authorization,
+        "transport_fixture": transport_fixture,
+        "production_auth_closed": prod.get("owner_go") is not True
+        or prod.get("live_authorization") == "CLOSED",
+        "production_live_authorization": prod.get("live_authorization"),
+        "external_api_calls": effective_external if offline_path else sends,
+        "network": network,
         "live_usage_untouched": live_usage_before == live_usage_after,
         "m_experience_revision_checks": m_checks,
-        "m_ok": all(x.get("ok") for x in m_checks),
+        "m_ok": all(x.get("ok") for x in m_checks) if m_checks else False,
         "journals": {
             "calls": str(layout.journal("CALLS.jsonl")),
             "proposals": str(layout.journal("PROPOSALS.jsonl")),
             "admissions": str(layout.journal("ADMISSIONS.jsonl")),
             "state_transitions": str(layout.journal("STATE_TRANSITIONS.jsonl")),
         },
+        "blind_mapping_in_public_evidence": False,
+        "auth_meta": auth_meta or {},
         "boundary_limitation_documented": True,
         "at": utc_now(),
         "pass": (
-            len(rows) == 204
+            len(rows) == PLANNED_CALLS
             and blocked == 0
-            and len(sent) == 204
+            and sends == PLANNED_CALLS
             and all(x.get("ok") for x in m_checks)
-            and live_usage_before == live_usage_after
+            and used_simulation_only_auth is False
+            and (
+                (offline_path and live_usage_before == live_usage_after and (effective_external == 0))
+                or (not offline_path and sends == PLANNED_CALLS)
+            )
         ),
     }
-    (layout.root / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (layout.root / "SUMMARY.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return summary
+
+
+def execute_fixture_transport_suite(*, run_id: str = "LP04-EXEC-FIX-204") -> dict[str, Any]:
+    """OFFLINE injected transport без Owner GO (не CLI live).
+
+    Тот же оркестратор, что и авторизованный LIVE-маршрут.
+    """
+    ensure_prod_auth_closed()
+    layout = RunLayout.create("FIXTURE_TRANSPORT", run_id, clean=True)
+    plan = build_call_plan()
+    scripts = {
+        pc.call_index: scripted_reply(
+            phase=pc.phase, config=pc.config, seq_id=pc.sequence_id, call_index=pc.call_index
+        )
+        for pc in plan
+    }
+    transport, sent = make_fake_transport(scripts)
+    provider = FixtureTransportProvider(layout, transport)
+    return run_execution_suite(
+        layout=layout,
+        provider=provider,
+        mode="FIXTURE_TRANSPORT",
+        run_id=run_id,
+        transport_sent=sent,
+        external_api_calls=0,
+        network=False,
+        used_live_authorization=False,
+        used_simulation_only_auth=False,
+        transport_fixture=True,
+    )
+
+
+def build_authorized_live_provider(
+    *,
+    auth_path: Path,
+    layout: RunLayout,
+    transport: TransportFn | None,
+) -> LiveProvider:
+    """Один и тот же LiveProvider для real LIVE и authorized injected transport."""
+    env = dict(os.environ)
+    if transport is not None:
+        # Offline authorized path: ключ-заглушка, сеть не используется.
+        env.setdefault("DEEPSEEK_API_KEY", "AUTHORIZED_FIXTURE_NO_NETWORK_KEY")
+        env.setdefault("OBSLAB_DEEPSEEK_API_KEY", "AUTHORIZED_FIXTURE_NO_NETWORK_KEY")
+    return LiveProvider(auth_path, layout.usage_file(), transport=transport, env=env)
+
+
+def execute_authorized_route(
+    *,
+    run_id: str,
+    auth_path: Path,
+    transport_fixture: bool,
+) -> dict[str, Any]:
+    """Полный авторизованный маршрут после успешного authorize_live."""
+    head = git_head()
+    auth = load_auth(auth_path)
+    authorize_live(auth, run_id=run_id, actual_head=head)
+
+    if transport_fixture:
+        # Не пишем fixture-evidence в дерево LIVE/; reuse/deletion LIVE запрещены отдельно.
+        layout = RunLayout.create("AUTHORIZED_FIXTURE", run_id, clean=True)
+        plan = build_call_plan()
+        scripts = {
+            pc.call_index: scripted_reply(
+                phase=pc.phase, config=pc.config, seq_id=pc.sequence_id, call_index=pc.call_index
+            )
+            for pc in plan
+        }
+        transport, sent = make_fake_transport(scripts)
+        provider = build_authorized_live_provider(
+            auth_path=auth_path, layout=layout, transport=transport
+        )
+        return run_execution_suite(
+            layout=layout,
+            provider=provider,
+            mode="LIVE",
+            run_id=run_id,
+            transport_sent=sent,
+            external_api_calls=0,
+            network=False,
+            used_live_authorization=True,
+            used_simulation_only_auth=False,
+            transport_fixture=True,
+            auth_meta={
+                "auth_path": str(auth_path),
+                "live_authorization": auth.get("live_authorization"),
+                "expected_commit": auth.get("expected_commit"),
+                "budget_usd_max": auth.get("budget_usd_max"),
+                "max_total_tokens": auth.get("max_total_tokens"),
+            },
+        )
+
+    # Real LIVE: layout без wipe существующего evidence.
+    layout = RunLayout.create("LIVE", run_id, clean=False, forbid_existing_evidence=True)
+    provider = build_authorized_live_provider(auth_path=auth_path, layout=layout, transport=None)
+    return run_execution_suite(
+        layout=layout,
+        provider=provider,
+        mode="LIVE",
+        run_id=run_id,
+        transport_sent=None,
+        external_api_calls=PLANNED_CALLS,  # реальный LIVE ходил бы во внешний API
+        network=True,
+        used_live_authorization=True,
+        used_simulation_only_auth=False,
+        transport_fixture=False,
+        auth_meta={
+            "auth_path": str(auth_path),
+            "live_authorization": auth.get("live_authorization"),
+            "expected_commit": auth.get("expected_commit"),
+        },
+    )
 
 
 # совместимость имени
@@ -1149,43 +1289,78 @@ def verify_sha256sums_readonly(sums_path: Path, root: Path) -> dict[str, Any]:
 
 
 def cmd_live(argv: list[str]) -> int:
-    """Полноценная CLI-команда LIVE. Требует Owner GO; запрещает simulation_only."""
+    """Полноценная CLI LIVE: авторизация → тот же 204-оркестратор, что и fixture.
+
+    Без Owner GO / без явного allowed status — отказ.
+    `--transport-fixture` исполняет полный маршрут с injected transport (external API=0).
+    Без флага — real LiveProvider (сеть); production auth в этом задании остаётся CLOSED.
+    """
     import argparse
 
     ap = argparse.ArgumentParser(prog="pilot04_runner.py live")
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--auth", type=Path, default=AUTH_PROD)
-    ap.add_argument("--transport-fixture", action="store_true", help="только для OFFLINE regression; всё равно требует Owner GO auth без simulation_only")
+    ap.add_argument(
+        "--transport-fixture",
+        action="store_true",
+        help="OFFLINE: полный authorized execution через injected transport (без внешнего API)",
+    )
     args = ap.parse_args(argv)
 
     head = git_head()
-    auth = load_auth(args.auth)
     try:
+        validate_safe_run_id(args.run_id)
+        auth = load_auth(args.auth)
         authorize_live(auth, run_id=args.run_id, actual_head=head)
+        # Защита LIVE evidence до старта исполнения.
+        live_root = RESULTS / "runs" / "LIVE" / args.run_id
+        if (not args.transport_fixture) and layout_has_evidence(live_root):
+            raise AuthError(
+                f"LIVE refused: existing LIVE evidence under run_id={args.run_id}; "
+                "reuse or deletion forbidden"
+            )
+        summary = execute_authorized_route(
+            run_id=args.run_id,
+            auth_path=args.auth,
+            transport_fixture=bool(args.transport_fixture),
+        )
     except AuthError as exc:
-        print(json.dumps({"ok": False, "refused": str(exc), "head": head, "live_authorization": "CLOSED_OR_REFUSED"}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "refused": str(exc),
+                    "head": head,
+                    "live_authorization": "CLOSED_OR_REFUSED",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 2
+    except LiveRefused as exc:
+        print(
+            json.dumps(
+                {"ok": False, "refused": str(exc), "head": head, "live_authorization": "REFUSED"},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 2
 
-    # Owner GO path: clean LIVE layout
-    layout = RunLayout.create("LIVE", args.run_id, clean=True)
-    print(
-        json.dumps(
-            {
-                "ok": True,
-                "mode": "LIVE",
-                "run_id": args.run_id,
-                "head": head,
-                "layout": str(layout.root),
-                "note": "Authorization accepted. Execution would proceed here under Owner GO.",
-                "external_api": "enabled_only_without_fixture",
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
-    # Without Owner GO this never runs. With GO, real LiveProvider would be used.
-    # This CLOUD task keeps LIVE_AUTHORIZATION CLOSED — command stops after auth gate proof when refused.
-    return 0
+    out = {
+        "ok": bool(summary.get("pass")),
+        "head": head,
+        "summary": summary,
+        "allowed_auth_statuses": sorted(ALLOWED_LIVE_AUTH_STATUS),
+        "note": (
+            "Authorized execution completed via injected transport; external API=0"
+            if args.transport_fixture
+            else "Authorized LIVE execution completed"
+        ),
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if summary.get("pass") else 1
 
 
 if __name__ == "__main__":
@@ -1195,7 +1370,7 @@ if __name__ == "__main__":
     if cmd == "prod-auth-check":
         a = ensure_prod_auth_closed()
         try:
-            fail_closed_authorize(a, expected_commit=git_head(), run_id="x", require_open=True)
+            fail_closed_authorize(a, expected_commit=git_head(), run_id="LP04-PROD-CHECK", require_open=True)
             print(json.dumps({"pass": False, "error": "should have refused"}, indent=2))
             sys.exit(1)
         except (LiveRefused, AuthError) as exc:
@@ -1205,3 +1380,4 @@ if __name__ == "__main__":
     else:
         print("usage: pilot04_runner.py [live|prod-auth-check|exec204]", file=sys.stderr)
         sys.exit(2)
+

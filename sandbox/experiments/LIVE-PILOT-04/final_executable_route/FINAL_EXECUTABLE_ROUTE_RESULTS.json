@@ -1,0 +1,204 @@
+{
+  "pilot": "LIVE-PILOT-04",
+  "task": "FINAL_EXECUTABLE_ROUTE",
+  "base_commit": "6f070ddc76c9c1f33518b47dfebd658da3abdbc4",
+  "head": "6f070ddc76c9c1f33518b47dfebd658da3abdbc4",
+  "mode": "BOUNDED_IMPLEMENTATION_OFFLINE_ONLY",
+  "independent_acceptance": "HOLD",
+  "live_api_calls": 0,
+  "live_authorization": "CLOSED",
+  "owner_go": false,
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "id": "01_cmd_live_refuse_closed_and_simulation_only",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "closed_rc": 2,
+        "sim_rc": 2,
+        "allowed_statuses": [
+          "AUTHORIZED",
+          "OPEN"
+        ]
+      }
+    },
+    {
+      "id": "02_auth_strict_budget_tokens_head_run_id",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "cases": [
+          {
+            "case": "budget_zero",
+            "ok": true
+          },
+          {
+            "case": "token_ceiling",
+            "ok": true
+          },
+          {
+            "case": "head",
+            "ok": true
+          },
+          {
+            "case": "run_id",
+            "ok": true
+          },
+          {
+            "case": "status",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "03_no_reuse_or_delete_live_evidence",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rc": 2,
+        "evidence_preserved": true,
+        "out": "{\n  \"ok\": false,\n  \"refused\": \"LIVE refused: existing LIVE evidence under run_id=LP04-LIVE-EVIDENCE-GUARD; reuse or deletion forbidden\",\n  \"head\": \"6f070ddc76c9c1f33518b47dfebd658da3abdbc4\",\n  \"live_authorization\": \"CLOSED_OR_REFUSED\"\n}\n"
+      }
+    },
+    {
+      "id": "04_retention_all_journal_fields",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "leaked": false,
+        "redacted_sample": {
+          "proposal": {
+            "lesson": "ok",
+            "secret": "<<REDACTED_SECRET>>"
+          },
+          "revision": {
+            "grounds": [
+              "<<REDACTED_SECRET>>"
+            ]
+          },
+          "admission": {
+            "message": "<<REDACTED_SECRET>>"
+          },
+          "operations_performed": [
+            {
+              "note": "<<REDACTED_SECRET>>"
+            }
+          ],
+          "nested": [
+            {
+              "a": "<<REDACTED_SECRET>>"
+            },
+            "plain"
+          ]
+        },
+        "find_forbidden": []
+      }
+    },
+    {
+      "id": "05_blind_mapping_sealed_outside_public",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "public_keys": [
+          "items",
+          "key_not_in_model_input",
+          "key_sealed_separately",
+          "mapping_included_in_pack",
+          "n_items",
+          "purpose",
+          "scoring"
+        ],
+        "sealed_key": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/LIVE-PILOT-04/final_executable_route/sealed/BLIND_EVAL_KEY.json"
+      }
+    },
+    {
+      "id": "06_authorized_cli_fixture_204",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rc": 0,
+        "transport_sends": 204,
+        "external_api_calls": 0,
+        "m_ok": true,
+        "m_checks": [
+          {
+            "sequence_id": "M01",
+            "config": "A",
+            "envelopes": 3,
+            "ok": true
+          },
+          {
+            "sequence_id": "M01",
+            "config": "C",
+            "beliefs": 1,
+            "evidence_against_n": 1,
+            "subprocess_probe": {
+              "ok": true,
+              "belief_id": "ea2-m01-proposal",
+              "status": "hypothesis",
+              "evidence_against_n": 1,
+              "pid": 13940,
+              "all_ok": true
+            },
+            "ok": true
+          },
+          {
+            "sequence_id": "M02",
+            "config": "A",
+            "envelopes": 3,
+            "ok": true
+          },
+          {
+            "sequence_id": "M02",
+            "config": "C",
+            "beliefs": 1,
+            "evidence_against_n": 1,
+            "subprocess_probe": {
+              "ok": true,
+              "belief_id": "ea2-m02-proposal",
+              "status": "hypothesis",
+              "evidence_against_n": 1,
+              "pid": 13945,
+              "all_ok": true
+            },
+            "ok": true
+          }
+        ],
+        "journals_ok": true,
+        "production_live_authorization": "CLOSED",
+        "layout_root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/AUTHORIZED_FIXTURE/LP04-FINAL-ROUTE-204",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "07_orchestrator_parity_fixture_suite",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "transport_sends": 204,
+        "mode": "FIXTURE_TRANSPORT"
+      }
+    },
+    {
+      "id": "08_corpus_readonly_prod_closed",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "sha": {
+          "pass": true,
+          "checked": 20,
+          "mismatches": [],
+          "missing": [],
+          "rewritten": false,
+          "sums_path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/LIVE-PILOT-04/corpus_dev/SHA256SUMS"
+        },
+        "prod_owner_go": false,
+        "prod_status": "CLOSED"
+      }
+    }
+  ],
+  "at": "2026-12-01T18:29:03Z"
+}

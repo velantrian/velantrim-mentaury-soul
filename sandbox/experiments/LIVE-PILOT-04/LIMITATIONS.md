@@ -14,3 +14,11 @@
 
 Restore выполняет wipe+copy on-disk state. Runner process сам по себе не перезапускается. Фактическая граница процесса проверяется `subprocess_state_probe` (новый PID открывает sqlite).
 Не заявлять OS process restart runner-а.
+
+## FINAL EXECUTABLE ROUTE
+
+- `cmd_live` после успешной авторизации вызывает тот же `run_execution_suite` (204), что и fixture.
+- `--transport-fixture`: `LiveProvider` + injected transport; external API = 0; layout в `AUTHORIZED_FIXTURE/`.
+- Без `--transport-fixture`: real network LIVE; существующий LIVE evidence по `run_id` нельзя reuse/delete.
+- Production `LIVE_AUTHORIZATION` остаётся CLOSED до отдельного Owner GO.
+- Blind mapping хранится только в sealed key, не в публичном pack.

@@ -7,7 +7,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
+import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -35,6 +38,9 @@ HARD_MAX_USD = 10.0
 RETRIES = 0
 LIVE_SCOPE = "OBSERVATION_LAB_01_SYNTHETIC_ONLY"
 LIVE_ENDPOINT = "https://api.deepseek.com/chat/completions"
+# Явный allow-list статусов авторизации (не «всё кроме CLOSED»).
+ALLOWED_LIVE_AUTH_STATUS = frozenset({"OPEN", "AUTHORIZED"})
+SAFE_RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
@@ -51,6 +57,37 @@ def git_head(repo: Path = REPO) -> str:
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(repo), text=True).strip()
 
 
+def validate_safe_run_id(run_id: str) -> None:
+    if not isinstance(run_id, str) or not SAFE_RUN_ID_RE.fullmatch(run_id):
+        raise AuthError(
+            "LIVE refused: run_id must match "
+            r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        )
+
+
+def layout_has_evidence(root: Path) -> bool:
+    """Есть ли уже исполнительные артефакты под run layout."""
+    if not root.exists():
+        return False
+    journals = root / "journals"
+    if journals.is_dir():
+        for p in journals.glob("*.jsonl"):
+            if p.stat().st_size > 0:
+                return True
+    state = root / "state"
+    if state.is_dir() and any(state.rglob("*")):
+        return True
+    usage = root / "budget" / "usage.json"
+    if usage.is_file():
+        try:
+            u = json.loads(usage.read_text(encoding="utf-8"))
+            if int(u.get("calls") or 0) > 0:
+                return True
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            return True
+    return False
+
+
 @dataclass
 class RunLayout:
     """Изоляция state/snapshots/journals/usage по mode/run_id."""
@@ -60,11 +97,30 @@ class RunLayout:
     root: Path
 
     @classmethod
-    def create(cls, mode: str, run_id: str, *, clean: bool = False) -> "RunLayout":
+    def create(
+        cls,
+        mode: str,
+        run_id: str,
+        *,
+        clean: bool = False,
+        forbid_existing_evidence: bool = False,
+    ) -> "RunLayout":
+        validate_safe_run_id(run_id)
         root = RESULTS_ROOT / "runs" / mode / run_id
+        if forbid_existing_evidence and root.exists():
+            # Для LIVE: запрет reuse и accidental deletion существующего evidence.
+            raise AuthError(
+                f"LIVE refused: run_id layout already exists under {mode}/{run_id}; "
+                "reuse or deletion of existing LIVE evidence is forbidden"
+            )
         if clean and root.exists():
-            import shutil
-
+            if mode == "LIVE":
+                raise AuthError(
+                    "LIVE refused: clean wipe of LIVE evidence is forbidden; "
+                    "choose a new run_id"
+                )
+            if layout_has_evidence(root) and mode.startswith("LIVE"):
+                raise AuthError("LIVE refused: refusing to delete existing LIVE evidence")
             shutil.rmtree(root)
         for sub in ("state", "snapshots", "journals", "budget"):
             (root / sub).mkdir(parents=True, exist_ok=True)
@@ -105,11 +161,35 @@ def save_usage(layout: RunLayout, u: dict[str, Any]) -> None:
     layout.usage_file().write_text(json.dumps(u, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def redact_for_retention(text: str | None) -> str | None:
+    if text is None:
+        return None
+    from experience_adapter_02 import find_forbidden, redact_forbidden
+
+    if find_forbidden(text):
+        return redact_forbidden(text)
+    return text
+
+
+def redact_tree(obj: Any) -> Any:
+    """Retention redact по всем вложенным строковым полям журнала."""
+    if isinstance(obj, str):
+        return redact_for_retention(obj)
+    if isinstance(obj, dict):
+        return {k: redact_tree(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [redact_tree(x) for x in obj]
+    if isinstance(obj, tuple):
+        return [redact_tree(x) for x in obj]
+    return obj
+
+
 def append_journal(layout: RunLayout, name: str, row: dict[str, Any]) -> None:
     path = layout.journal(name)
     path.parent.mkdir(parents=True, exist_ok=True)
+    safe = redact_tree(row)
     with path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        fh.write(json.dumps(safe, ensure_ascii=False, sort_keys=True) + "\n")
 
 
 def load_auth(path: Path) -> dict[str, Any]:
@@ -131,8 +211,12 @@ def authorize_live(
         raise AuthError("LIVE refused: non-production authorization cannot open LIVE")
     if auth.get("owner_go") is not True:
         raise AuthError("LIVE refused: owner_go is not true")
-    if auth.get("live_authorization") == "CLOSED":
-        raise AuthError("LIVE refused: live_authorization=CLOSED")
+    status = auth.get("live_authorization")
+    if status not in ALLOWED_LIVE_AUTH_STATUS:
+        raise AuthError(
+            "LIVE refused: live_authorization must be explicit allowed status "
+            f"in {sorted(ALLOWED_LIVE_AUTH_STATUS)} (got {status!r})"
+        )
     if auth.get("scope") != LIVE_SCOPE:
         raise AuthError(f"LIVE refused: scope must be {LIVE_SCOPE}")
     if auth.get("synthetic_data_only") is not True:
@@ -143,24 +227,46 @@ def authorize_live(
         raise AuthError("LIVE refused: retries must be 0")
     if int(auth.get("max_calls", -1)) != HARD_MAX_CALLS:
         raise AuthError(f"LIVE refused: max_calls must be {HARD_MAX_CALLS}")
-    if float(auth.get("budget_usd_max", -1)) > HARD_MAX_USD:
+
+    # Конечный положительный денежный бюджет ≤ hard max.
+    try:
+        budget = float(auth.get("budget_usd_max"))
+    except (TypeError, ValueError) as exc:
+        raise AuthError("LIVE refused: budget_usd_max must be a finite positive number") from exc
+    if not math.isfinite(budget) or budget <= 0:
+        raise AuthError("LIVE refused: budget_usd_max must be a finite positive number")
+    if budget > HARD_MAX_USD:
         raise AuthError("LIVE refused: budget_usd_max exceeds hard max")
-    for key in ("max_total_tokens", "max_completion_tokens_per_call", "max_prompt_chars_per_call"):
-        if not isinstance(auth.get(key), int) or auth[key] <= 0:
+
+    # Жёсткие потолки токенов.
+    for key, hard in (
+        ("max_total_tokens", HARD_MAX_TOKENS),
+        ("max_completion_tokens_per_call", 131072),
+        ("max_prompt_chars_per_call", 100000),
+    ):
+        val = auth.get(key)
+        if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
             raise AuthError(f"LIVE refused: {key} must be positive int")
+        if val > hard:
+            raise AuthError(f"LIVE refused: {key} exceeds hard ceiling {hard}")
+
     exp = auth.get("expected_commit")
     if not exp:
         raise AuthError("LIVE refused: expected_commit required")
     if exp != actual_head:
         raise AuthError(f"LIVE refused: expected_commit {exp} != actual HEAD {actual_head}")
+
+    validate_safe_run_id(run_id)
     rid = auth.get("run_id")
     if not rid:
         raise AuthError("LIVE refused: run_id required in authorization")
+    validate_safe_run_id(str(rid))
     if rid != run_id:
         raise AuthError(f"LIVE refused: run_id mismatch auth={rid} cli={run_id}")
+
     if auth.get("crystal", "DISABLED") != "DISABLED" or auth.get("titan", "DISABLED") != "DISABLED":
         raise AuthError("LIVE refused: Crystal/Titan must remain DISABLED")
-    # expires
+
     try:
         expires = datetime.strptime(str(auth.get("expires_at")), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except Exception as exc:  # noqa: BLE001
@@ -269,13 +375,3 @@ finally:
     if proc.returncode != 0:
         return {"ok": False, "error": proc.stderr[-2000:], "returncode": proc.returncode}
     return json.loads(proc.stdout.strip().splitlines()[-1])
-
-
-def redact_for_retention(text: str | None) -> str | None:
-    if text is None:
-        return None
-    from experience_adapter_02 import find_forbidden, redact_forbidden
-
-    if find_forbidden(text):
-        return redact_forbidden(text)
-    return text
