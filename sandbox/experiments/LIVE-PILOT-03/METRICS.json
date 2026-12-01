@@ -1,9 +1,32 @@
 {
   "pilot_id": "LIVE-PILOT-03",
-  "phase": "PREP_OFFLINE",
-  "api_requests_used": 0,
-  "tokens_used": 0,
-  "estimated_cost_usd_peak": 0.0,
-  "offline_adapter_check": "PASS",
-  "planned_calls": 169
+  "status": "COMPLETE",
+  "api_requests_used": 168,
+  "api_request_limit": 169,
+  "tokens": {
+    "total": 274153,
+    "prompt": 85317,
+    "completion": 188836,
+    "reasoning_tokens_reported": 108541,
+    "limit_total": 5000000
+  },
+  "estimated_cost_usd_peak": 0.252198,
+  "budget_usd_max": 10.0,
+  "live_errors": 0,
+  "observation_rows": 168,
+  "families_completed": 12,
+  "configs": [
+    "P03-A",
+    "P03-B",
+    "P03-C",
+    "CTRL-NEG"
+  ],
+  "t2_admission_codes": {
+    "P03-A|NOTES_LESSON_ACCEPTED": 11,
+    "P03-B|NO_PARSED_PROPOSAL": 12,
+    "P03-C|SOUL_CLAIM_CANDIDATE": 11,
+    "P03-C|NO_PARSED_PROPOSAL": 1,
+    "P03-A|MODEL_DECLINED_SAVE": 1
+  },
+  "model": "deepseek-flash"
 }

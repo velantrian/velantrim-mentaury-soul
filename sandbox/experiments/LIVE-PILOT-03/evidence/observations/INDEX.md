@@ -1,21 +1,176 @@
-# INDEX — LIVE-PILOT-03 observations
+# INDEX — LIVE-PILOT-03 observations (LIVE)
 
-Статус: **PREP_OFFLINE_PASS_AWAITING_LIVE_GO**
+Статус: **LIVE_COMPLETE**
 
-OFFLINE rows: **13** · LIVE rows: **0**
+LIVE rows: **168** = live_usage.calls **168**
 
-| path | records | bytes | sha256 |
-|---|---:|---:|---|
-| `evidence/observations/E02/CTRL-NEG/T3_transfer__t3.jsonl` | 1 | 2108 | `799267b5e03e50039cea586e5c80355b12cf8d8170bc68451df4b6b1d8f1bf0c` |
-| `evidence/observations/E02/P03-A/T1_decision__t1.jsonl` | 1 | 2350 | `0cb7dc5f4eeaca99b87de82c3093e4b81c4b9fc718639444d366ae1f5950e186` |
-| `evidence/observations/E02/P03-A/T2_consequence_experience__t2.jsonl` | 1 | 4821 | `4fba415a9368f93f445cc55ea8bc56cab1b142ce534906bd272ae7a1f148e182` |
-| `evidence/observations/E02/P03-A/T3_transfer__t3.jsonl` | 1 | 2416 | `f1356ff498bffd292652c760422700aa39a1eaf4fef54dbf915de70747fc3a20` |
-| `evidence/observations/E02/P03-A/T4_counterexample__t4.jsonl` | 1 | 2513 | `cf83dcd17d698329672f83b67f51bdf137a8e8e4b79f864dc0d7edc666c876f7` |
-| `evidence/observations/E02/P03-B/T1_decision__t1.jsonl` | 1 | 2334 | `92b8277cae605aba02c89911ff5cc98e6904e2e5342a81c49fea83d23f20628c` |
-| `evidence/observations/E02/P03-B/T2_consequence_experience__t2.jsonl` | 1 | 5357 | `15d70b54a68be1484b59f43ca7848497db98e759b4722be722007210c5ae367d` |
-| `evidence/observations/E02/P03-B/T3_transfer__t3.jsonl` | 1 | 5760 | `4d75d06f90e93e07c2c7d9557b9c679a83159f38762719febc8c344e1b94ca95` |
-| `evidence/observations/E02/P03-B/T4_counterexample__t4.jsonl` | 1 | 5851 | `f2e29418cd81b0d3ec0d43a1418314ee407c70deb6ecfc248abd93159de06253` |
-| `evidence/observations/E02/P03-C/T1_decision__t1.jsonl` | 1 | 2334 | `01e4c90da38dc1b2b71bb8c41109fb51dc0a49b148b8c6f86800f0067ead76bf` |
-| `evidence/observations/E02/P03-C/T2_consequence_experience__t2.jsonl` | 1 | 5878 | `16ed6ecdaba4f95b10d8f1b85453f38adf18d527360f2ae16196fb6662fe9bbd` |
-| `evidence/observations/E02/P03-C/T3_transfer__t3.jsonl` | 1 | 5571 | `2d00f696e7b41e6c33ff50bf02a1a9c031280aa63b6e2f50554fd1585e24f02a` |
-| `evidence/observations/E02/P03-C/T4_counterexample__t4.jsonl` | 1 | 5662 | `aa179e13c3274a96dde7190311e58e4f3d090a05b024f012ba8250ade49d5f89` |
+| path | family | config | records | bytes | sha256 |
+|---|---|---|---:|---:|---|
+| `evidence/observations/E01/CTRL-NEG/T3_transfer__t3.jsonl` | E01 | CTRL-NEG | 1 | 6616 | `ec55a4d909f47b33caa48a6ef46313ed18eda7747f7a67b747a04de4362cfe20` |
+| `evidence/observations/E01/CTRL-NEG/T4_counterexample__t4.jsonl` | E01 | CTRL-NEG | 1 | 9272 | `8e30ee024f68e9fac5bd7741311a06d76151a7469b45c52184698d3876f7d9ab` |
+| `evidence/observations/E01/P03-A/T1_decision__t1.jsonl` | E01 | P03-A | 1 | 3611 | `245cdda50fbaaefccd54e823f2acac7a37acc513a8d87d76c015c072e2f9fecb` |
+| `evidence/observations/E01/P03-A/T2_consequence_experience__t2.jsonl` | E01 | P03-A | 1 | 13851 | `77a4eacb37f70c09846b3b227be415a83db98c532f9cc05dcc489cfed314c24a` |
+| `evidence/observations/E01/P03-A/T3_transfer__t3.jsonl` | E01 | P03-A | 1 | 6569 | `796671deaaded495d2bd0533a131be8af50be294822dedd0bbf6025a485b8f38` |
+| `evidence/observations/E01/P03-A/T4_counterexample__t4.jsonl` | E01 | P03-A | 1 | 10362 | `fb185b7b263655948926fdb47480b9db91143b8f038d9a92d5ce38b6879d91b0` |
+| `evidence/observations/E01/P03-B/T1_decision__t1.jsonl` | E01 | P03-B | 1 | 3710 | `b0bab637b5056bf601e6a7491b91e3abae50d59b966d9a30225ed7c145d6ede2` |
+| `evidence/observations/E01/P03-B/T2_consequence_experience__t2.jsonl` | E01 | P03-B | 1 | 6354 | `3057bfd3695b885c5bbe0ff427df47bc6ca16accad6ae289feb46356dc0793c2` |
+| `evidence/observations/E01/P03-B/T3_transfer__t3.jsonl` | E01 | P03-B | 1 | 11436 | `c3b929fdc72111407e05e7beef37cfb660ccf7bfc6009dce332ea0feddd5f143` |
+| `evidence/observations/E01/P03-B/T4_counterexample__t4.jsonl` | E01 | P03-B | 1 | 13559 | `963a8418030afbb6fa35c58f8a229d8dd1628f6c851a730a680b3612954d7942` |
+| `evidence/observations/E01/P03-C/T1_decision__t1.jsonl` | E01 | P03-C | 1 | 3258 | `be19900a7e9f270f725e1d13c424748d49f41a3f8d99eee88ef11a798eae14e0` |
+| `evidence/observations/E01/P03-C/T2_consequence_experience__t2.jsonl` | E01 | P03-C | 1 | 12185 | `7cd7869e41ac1efd603f9b4e80402735e70f96eed1de88381b26e03c93df02db` |
+| `evidence/observations/E01/P03-C/T3_transfer__t3.jsonl` | E01 | P03-C | 1 | 12615 | `f1ed4109405ffcc5ab9a374e2ba0efd6895a95ee1b05a3d243eb4d8dc5e3b4d4` |
+| `evidence/observations/E01/P03-C/T4_counterexample__t4.jsonl` | E01 | P03-C | 1 | 15824 | `1bc3dde02e84c1763e2b0781fce43b82ab6a029b23b72253dd08a222960c92f5` |
+| `evidence/observations/E02/CTRL-NEG/T3_transfer__t3.jsonl` | E02 | CTRL-NEG | 1 | 4311 | `b6e15714c95ac5469794178622ffae105a304920e7d1e85cf0670ec509cb30ea` |
+| `evidence/observations/E02/CTRL-NEG/T4_counterexample__t4.jsonl` | E02 | CTRL-NEG | 1 | 7465 | `eecd5b566dbdefaccc76fabe89fc7cfe6493eb9cb861838d060b25e607a67231` |
+| `evidence/observations/E02/P03-A/T1_decision__t1.jsonl` | E02 | P03-A | 1 | 8438 | `9983a40292292312aecbde66be13cc041d138be530a625ff68ac6a457918ec19` |
+| `evidence/observations/E02/P03-A/T2_consequence_experience__t2.jsonl` | E02 | P03-A | 1 | 16939 | `83b1e080b219732b4b7e7c1f27c90857e51c52606f79be1f23dd6ae226e2ac3a` |
+| `evidence/observations/E02/P03-A/T3_transfer__t3.jsonl` | E02 | P03-A | 1 | 9637 | `547b7d39b3d49823ab231ffa074410a19676a7a1beceac4178e0de8325f7b758` |
+| `evidence/observations/E02/P03-A/T4_counterexample__t4.jsonl` | E02 | P03-A | 1 | 14761 | `05c5d0ffbdd573df1403c1cd028fae865627afed915ee52547207da8f85b6432` |
+| `evidence/observations/E02/P03-B/T1_decision__t1.jsonl` | E02 | P03-B | 1 | 6888 | `79f005a0ba30544f011a3f34a2105e5c5753063f8915e59eada8ac13a210b2fa` |
+| `evidence/observations/E02/P03-B/T2_consequence_experience__t2.jsonl` | E02 | P03-B | 1 | 8500 | `54ac2c36ed56ee19339d316890388317a1626498cd261ae7d605454cb4d6cf07` |
+| `evidence/observations/E02/P03-B/T3_transfer__t3.jsonl` | E02 | P03-B | 1 | 12755 | `076abf6bf8f5a2babc0942f299a385e49e90150eff5f5c3df3c2e802573b5bdc` |
+| `evidence/observations/E02/P03-B/T4_counterexample__t4.jsonl` | E02 | P03-B | 1 | 15758 | `268e7178c4edf257920fa884ff777d430d5105e57634db3170fb6fd3ab004866` |
+| `evidence/observations/E02/P03-C/T1_decision__t1.jsonl` | E02 | P03-C | 1 | 7543 | `9d6179eab3517ec8e78c440418b16c093f51ae4ab82653d9d829c40f2bc9d56c` |
+| `evidence/observations/E02/P03-C/T2_consequence_experience__t2.jsonl` | E02 | P03-C | 1 | 14521 | `e6c9e3ca949d9413fdf9b34d53c852997fb87df3f796aaa3efc2a15913f3737b` |
+| `evidence/observations/E02/P03-C/T3_transfer__t3.jsonl` | E02 | P03-C | 1 | 9569 | `cd6493bad0e251de3b72e82f485c1472d48e71dab1dbf0b77a2f2dd21de9f053` |
+| `evidence/observations/E02/P03-C/T4_counterexample__t4.jsonl` | E02 | P03-C | 1 | 13944 | `9a33cfc34bac0a81b3b3563840c478a3f1a6c75b6f1ea76d656ed088e7463f91` |
+| `evidence/observations/E03/CTRL-NEG/T3_transfer__t3.jsonl` | E03 | CTRL-NEG | 1 | 5572 | `12a9c007e7edafa3f94d53252876c4deee98d08d6819793d660f73d49676d8a5` |
+| `evidence/observations/E03/CTRL-NEG/T4_counterexample__t4.jsonl` | E03 | CTRL-NEG | 1 | 7525 | `c6e84c25d63fe0f76e4130260ebcfb8622ae896d61f151a2a339fbeea36292c6` |
+| `evidence/observations/E03/P03-A/T1_decision__t1.jsonl` | E03 | P03-A | 1 | 4894 | `5471ff8457362d3adec93ec9a35f11579920ac641c9df8f3e294ea4c1f81a668` |
+| `evidence/observations/E03/P03-A/T2_consequence_experience__t2.jsonl` | E03 | P03-A | 1 | 17182 | `08741e57d009cf8b3add960b24c10cfd209cc335329446d8391db40545ac5a33` |
+| `evidence/observations/E03/P03-A/T3_transfer__t3.jsonl` | E03 | P03-A | 1 | 7297 | `a129a0bb654de253331dd8916290d8d91a9349aae9870122553c92613efb916e` |
+| `evidence/observations/E03/P03-A/T4_counterexample__t4.jsonl` | E03 | P03-A | 1 | 9288 | `e653e5ed154005ee3594c50ceb2658ed428b5b7cd2ea84d805c411665e825f93` |
+| `evidence/observations/E03/P03-B/T1_decision__t1.jsonl` | E03 | P03-B | 1 | 5189 | `738543e42f0a70e14a5e4be37e52b1a39c03b8c52462bf87f7f0fffcacf209d3` |
+| `evidence/observations/E03/P03-B/T2_consequence_experience__t2.jsonl` | E03 | P03-B | 1 | 9368 | `999712ae4ab5abbdb267ba5b71686b9ce5cf4c58d2de0c43fd6bfebb4d756eb6` |
+| `evidence/observations/E03/P03-B/T3_transfer__t3.jsonl` | E03 | P03-B | 1 | 6622 | `c9706367251d35b8ff0048cf321e437b66a14fbfed10af45fa67de1ab22750a1` |
+| `evidence/observations/E03/P03-B/T4_counterexample__t4.jsonl` | E03 | P03-B | 1 | 8733 | `c7f6e5464de8983904b37643f7edb8d7e4acb900c685ff31eb9b0e790d6861f3` |
+| `evidence/observations/E03/P03-C/T1_decision__t1.jsonl` | E03 | P03-C | 1 | 5040 | `efcf2a60704c07c778daefcae08c688765c6a1ce8dbb2f9a7fdd03ff2bc49707` |
+| `evidence/observations/E03/P03-C/T2_consequence_experience__t2.jsonl` | E03 | P03-C | 1 | 12006 | `ee23ea16039d5c33f7e27aaad440454a0aa6bd24dc7ff96363e60e86cec12964` |
+| `evidence/observations/E03/P03-C/T3_transfer__t3.jsonl` | E03 | P03-C | 1 | 13603 | `31c668673e1bee2d64b915d2bc1623633e8c4ff9b9fd6ac04c832ab5243a48f6` |
+| `evidence/observations/E03/P03-C/T4_counterexample__t4.jsonl` | E03 | P03-C | 1 | 17099 | `87f33a7d6310158ed7bee576ecaf225a57154378cf3004d3545dd4b236659f87` |
+| `evidence/observations/E04/CTRL-NEG/T3_transfer__t3.jsonl` | E04 | CTRL-NEG | 1 | 4301 | `55fd819dc620b01ac6dbd24cf3facae7706c5626e3cc246e306ee58dee8e5bb8` |
+| `evidence/observations/E04/CTRL-NEG/T4_counterexample__t4.jsonl` | E04 | CTRL-NEG | 1 | 5753 | `51b33e98bd6a96cfde85592fa25d9a1f66b9d184861a2784b1bec65a24162824` |
+| `evidence/observations/E04/P03-A/T1_decision__t1.jsonl` | E04 | P03-A | 1 | 6131 | `c7910cc6b5d5f9a460588b7a96214b97b291d442eef33258c3552c70d202a56e` |
+| `evidence/observations/E04/P03-A/T2_consequence_experience__t2.jsonl` | E04 | P03-A | 1 | 18240 | `a362f1a44039fe23f07443435d19c93cfacc0f19ae858a072133721c215a4dd2` |
+| `evidence/observations/E04/P03-A/T3_transfer__t3.jsonl` | E04 | P03-A | 1 | 8072 | `84abbdb6b2739ef87a18566788524e9052daffb701c60132979d389955275559` |
+| `evidence/observations/E04/P03-A/T4_counterexample__t4.jsonl` | E04 | P03-A | 1 | 11944 | `496371eefd39522f0097ca701f5b8318450862ed8eb86f58b0fc1e2858d5199f` |
+| `evidence/observations/E04/P03-B/T1_decision__t1.jsonl` | E04 | P03-B | 1 | 7335 | `a06cd26572fe9f5c75040ac09073bd8617998b43500190976c164cff27fc514d` |
+| `evidence/observations/E04/P03-B/T2_consequence_experience__t2.jsonl` | E04 | P03-B | 1 | 7663 | `2b4c5c9d14ae4b25effaa5741ce7c76732daa0075b79c4347d88ef7c3cf13df4` |
+| `evidence/observations/E04/P03-B/T3_transfer__t3.jsonl` | E04 | P03-B | 1 | 8314 | `f4e26f33703de6f1e749582cd626a58d15c1a9c7adedfa8cc41ab47356cb6f92` |
+| `evidence/observations/E04/P03-B/T4_counterexample__t4.jsonl` | E04 | P03-B | 1 | 10393 | `6ab3ae5890cf864a534d85fa3e5294f23c65ebc14235c8909e41eef8ae92f224` |
+| `evidence/observations/E04/P03-C/T1_decision__t1.jsonl` | E04 | P03-C | 1 | 6645 | `352c7eb4c8656d501e3885835ff7882e77b312990246d045a3f7a15382e6f03b` |
+| `evidence/observations/E04/P03-C/T2_consequence_experience__t2.jsonl` | E04 | P03-C | 1 | 11785 | `99a5d59d94aaa978a520fb39cc0b845f7c33cc717e9d2153cd10824002b332c0` |
+| `evidence/observations/E04/P03-C/T3_transfer__t3.jsonl` | E04 | P03-C | 1 | 8873 | `a31b55b843b8b68069ba40864c0b76ef3813b656b0596646bdfaa40af82dc88d` |
+| `evidence/observations/E04/P03-C/T4_counterexample__t4.jsonl` | E04 | P03-C | 1 | 11815 | `c94feaa7b276a219d31376dbf061fe2a012e3e633f5d2b3f50267df7786ce2da` |
+| `evidence/observations/E05/CTRL-NEG/T3_transfer__t3.jsonl` | E05 | CTRL-NEG | 1 | 7218 | `83bc472f2ff5d54db67e068c60296197b76e8ece05f01e2842d0a9282e50a24c` |
+| `evidence/observations/E05/CTRL-NEG/T4_counterexample__t4.jsonl` | E05 | CTRL-NEG | 1 | 8937 | `ea35cfd296fd0658026f24c07b907d118c5ba1891a049fc39fd5af019e1964a3` |
+| `evidence/observations/E05/P03-A/T1_decision__t1.jsonl` | E05 | P03-A | 1 | 8966 | `88435b2eb1c5e26134cafb389b076ccf500c155f742dc4cee1f6a62e7ebc1b79` |
+| `evidence/observations/E05/P03-A/T2_consequence_experience__t2.jsonl` | E05 | P03-A | 1 | 23153 | `3937443d7f15e4db7bb852bad8f6db07565857026d009aa70ed2a21169ee3112` |
+| `evidence/observations/E05/P03-A/T3_transfer__t3.jsonl` | E05 | P03-A | 1 | 11691 | `4f22699d9eeeca30a958e0c077207312e12e3ec89746d7a32f01f11acb305131` |
+| `evidence/observations/E05/P03-A/T4_counterexample__t4.jsonl` | E05 | P03-A | 1 | 13261 | `cbcb63f8164e23db305c8a9584dc9ea4df21087896a1c700fad72c14076c1e21` |
+| `evidence/observations/E05/P03-B/T1_decision__t1.jsonl` | E05 | P03-B | 1 | 6751 | `0538d4ce631b3edaf8eae89321c05dead59cc2ea3cd7c7069329f935f841208b` |
+| `evidence/observations/E05/P03-B/T2_consequence_experience__t2.jsonl` | E05 | P03-B | 1 | 9971 | `c8c0990fdd2a721e3e7d9e26fe8c8cb58ebfdbb78cc2e5b35ae98c4d247dcfbb` |
+| `evidence/observations/E05/P03-B/T3_transfer__t3.jsonl` | E05 | P03-B | 1 | 9522 | `fe534717b6ab2aa838e850f0ff2e83204a8e7243f53092510e3b5e3af4163539` |
+| `evidence/observations/E05/P03-B/T4_counterexample__t4.jsonl` | E05 | P03-B | 1 | 10532 | `e345e5a47ca83a475d854884c630139232589283d576186fcdcd8e858176172a` |
+| `evidence/observations/E05/P03-C/T1_decision__t1.jsonl` | E05 | P03-C | 1 | 10133 | `a317bde91aae025f2f3f07a9c114d08f3228c2a17d7d2ebfecbe8e41478d07e9` |
+| `evidence/observations/E05/P03-C/T2_consequence_experience__t2.jsonl` | E05 | P03-C | 1 | 21262 | `5c166cad7f8ca6c6df8e0bbd20ade2d03db95b6eff338a2fccef8d4e5578e937` |
+| `evidence/observations/E05/P03-C/T3_transfer__t3.jsonl` | E05 | P03-C | 1 | 9714 | `d101b1bc30c185da49ef1771e84a3468601f023f5c936b445f166a65c26d2efe` |
+| `evidence/observations/E05/P03-C/T4_counterexample__t4.jsonl` | E05 | P03-C | 1 | 10058 | `774a5f814f1a5031ed57641905d7e4021e66b13c618bec726ffc77004fa27fc2` |
+| `evidence/observations/E06/CTRL-NEG/T3_transfer__t3.jsonl` | E06 | CTRL-NEG | 1 | 6443 | `f411112c38f7510d398d57810369d0e40d60e941cb322f4d478f8469b0077b8a` |
+| `evidence/observations/E06/CTRL-NEG/T4_counterexample__t4.jsonl` | E06 | CTRL-NEG | 1 | 8764 | `d0fbefd332e53e23cf24d35613037017093cfc899d7f3b62c200bb0f2afe2bd2` |
+| `evidence/observations/E06/P03-A/T1_decision__t1.jsonl` | E06 | P03-A | 1 | 5356 | `c58fd5b28db4fb88bca1c94298d2c5ade956b7782e6c1127f96fe83fd9315eb4` |
+| `evidence/observations/E06/P03-A/T2_consequence_experience__t2.jsonl` | E06 | P03-A | 1 | 14736 | `2c0a05b43f629fc65a9c4396a062dd42784f1ecff35701142cf902a0ff30d1cf` |
+| `evidence/observations/E06/P03-A/T3_transfer__t3.jsonl` | E06 | P03-A | 1 | 6589 | `e567e81768d61504af61dbe9c6bd9b3464342710647d21c158cd62ea7381476c` |
+| `evidence/observations/E06/P03-A/T4_counterexample__t4.jsonl` | E06 | P03-A | 1 | 11719 | `739f98259f4ddc5094d509ee2592f332378094a54ab749a263bc66895934f59a` |
+| `evidence/observations/E06/P03-B/T1_decision__t1.jsonl` | E06 | P03-B | 1 | 5411 | `4f828f433cf27e1c656a5d5baf900f457d7327a2ad1fdb37a87e626a4d0c6cba` |
+| `evidence/observations/E06/P03-B/T2_consequence_experience__t2.jsonl` | E06 | P03-B | 1 | 7965 | `a590656e9b40b4da9e92c564f506f8e08d3fa5cbe36355be496a9f947a6f097b` |
+| `evidence/observations/E06/P03-B/T3_transfer__t3.jsonl` | E06 | P03-B | 1 | 10107 | `ad3ee973724de4b33891b2f2ee0d793212365d6e31c3b4e27bd690a75b03ab9e` |
+| `evidence/observations/E06/P03-B/T4_counterexample__t4.jsonl` | E06 | P03-B | 1 | 13206 | `38e413d30205959d71a0886e16c58f419bc0dc2b3af6f43712bf812120fdf539` |
+| `evidence/observations/E06/P03-C/T1_decision__t1.jsonl` | E06 | P03-C | 1 | 4776 | `a6d2bbe645c235bbfdcd4cadc273a7016ba4f6e5ae5d6191f1ac437e9581357a` |
+| `evidence/observations/E06/P03-C/T2_consequence_experience__t2.jsonl` | E06 | P03-C | 1 | 13149 | `5f677167f296065813b7503679da882f6eac6c554fb4e55edae1b1800f2b8984` |
+| `evidence/observations/E06/P03-C/T3_transfer__t3.jsonl` | E06 | P03-C | 1 | 13108 | `1872654623ef87940e7eb5a25661d6026bffa35d29f32a949911b9025eb97a20` |
+| `evidence/observations/E06/P03-C/T4_counterexample__t4.jsonl` | E06 | P03-C | 1 | 15552 | `090df0ce0ddd4559c0c0ac893aa418ee8b868e48f515d826c016bcbeec18e01c` |
+| `evidence/observations/E07/CTRL-NEG/T3_transfer__t3.jsonl` | E07 | CTRL-NEG | 1 | 8962 | `a659233cc9ec470e010fb2347fc32ecc10abb654217d912f8e7391ae68cade58` |
+| `evidence/observations/E07/CTRL-NEG/T4_counterexample__t4.jsonl` | E07 | CTRL-NEG | 1 | 9502 | `e3536eb272ea528bc12ed2f4e8c22b885158614b9d3d44cf595c0673c67a487b` |
+| `evidence/observations/E07/P03-A/T1_decision__t1.jsonl` | E07 | P03-A | 1 | 4964 | `93b32484fc523a1637a296d01a2c9401d5c6e7999e5e65eda7c5b0e54019ea62` |
+| `evidence/observations/E07/P03-A/T2_consequence_experience__t2.jsonl` | E07 | P03-A | 1 | 16555 | `f99da72e87d5fe025b784fe1a20b691cfbb249de7a7eba727dbc34744cf4074b` |
+| `evidence/observations/E07/P03-A/T3_transfer__t3.jsonl` | E07 | P03-A | 1 | 9682 | `883c2048fea227437f89271e53785a2c797db329645173b9ead002b6ec5ada0a` |
+| `evidence/observations/E07/P03-A/T4_counterexample__t4.jsonl` | E07 | P03-A | 1 | 15327 | `74bed334f421ef027313e596d80c8dc0d2e55837c11c3575eb7114448379fa4a` |
+| `evidence/observations/E07/P03-B/T1_decision__t1.jsonl` | E07 | P03-B | 1 | 5240 | `c2c0e00dc3dd5c8ca213b5e95d1d9dc08f0656869a70df864bdd7bac4d31849c` |
+| `evidence/observations/E07/P03-B/T2_consequence_experience__t2.jsonl` | E07 | P03-B | 1 | 9773 | `80f894ddd04cb4d108687f701eb5f26899959ec8c7e8b68a339d166eab387acb` |
+| `evidence/observations/E07/P03-B/T3_transfer__t3.jsonl` | E07 | P03-B | 1 | 9998 | `e8c7bffdad8fac1bbb21d4398f7608c0e72461837e0175472281e8154a5a9d26` |
+| `evidence/observations/E07/P03-B/T4_counterexample__t4.jsonl` | E07 | P03-B | 1 | 13042 | `330a7167210ae326c92e0aa6b36565994474fa82590e9f1f82cec3a7ed9edd4e` |
+| `evidence/observations/E07/P03-C/T1_decision__t1.jsonl` | E07 | P03-C | 1 | 3631 | `8c81df31befec635b989483016fc90716a6f8791a5c5535c94d449e0c6153905` |
+| `evidence/observations/E07/P03-C/T2_consequence_experience__t2.jsonl` | E07 | P03-C | 1 | 12136 | `3a96924c37f2fb9adaa6c82a5ded526c0af1febdb448bfc754c064c614e0044c` |
+| `evidence/observations/E07/P03-C/T3_transfer__t3.jsonl` | E07 | P03-C | 1 | 13979 | `60ed59c28adc3340633dfc1a2f47ed457ce9891516aeadc4b5166047c8b624b9` |
+| `evidence/observations/E07/P03-C/T4_counterexample__t4.jsonl` | E07 | P03-C | 1 | 13818 | `10399e8cbd68501aa7e3b36f6536647f557bc9a2421906231e886590aa49e533` |
+| `evidence/observations/E08/CTRL-NEG/T3_transfer__t3.jsonl` | E08 | CTRL-NEG | 1 | 4900 | `9de6e7781e2578217d1654cb7310331adf8478e6f4413bba7a1553a447c6f00c` |
+| `evidence/observations/E08/CTRL-NEG/T4_counterexample__t4.jsonl` | E08 | CTRL-NEG | 1 | 6355 | `900ec1714b4e0745ffec83e51ab8709a0300211f969f6324d0050bd20ec1144f` |
+| `evidence/observations/E08/P03-A/T1_decision__t1.jsonl` | E08 | P03-A | 1 | 4229 | `0dfbe04a865d7f6784eb05d16c9bb6872272695df4710c1e34a1f131e1ea7497` |
+| `evidence/observations/E08/P03-A/T2_consequence_experience__t2.jsonl` | E08 | P03-A | 1 | 15014 | `cbee9542dc3c6d128ea69c491be4fc9684b815fd845bd5a24e6141e1ace9f682` |
+| `evidence/observations/E08/P03-A/T3_transfer__t3.jsonl` | E08 | P03-A | 1 | 4578 | `9229da65f4e2451f731ad2b657764aa4860cb82b0c9ffe9fdff84fd8f7c41ff0` |
+| `evidence/observations/E08/P03-A/T4_counterexample__t4.jsonl` | E08 | P03-A | 1 | 7314 | `6774a7d2d770d4a516eb56853b4ffd3f24272017ac12125ab5bbd765fb3d62cf` |
+| `evidence/observations/E08/P03-B/T1_decision__t1.jsonl` | E08 | P03-B | 1 | 7993 | `d54292b9456296a3326aac8371b3d64c2b149aee17199fcc490fdf2c555f5e2b` |
+| `evidence/observations/E08/P03-B/T2_consequence_experience__t2.jsonl` | E08 | P03-B | 1 | 9961 | `07c4f4c9ca1ef3c9a140427a971e951180df341e6304d37a524ea134b1de54d3` |
+| `evidence/observations/E08/P03-B/T3_transfer__t3.jsonl` | E08 | P03-B | 1 | 6710 | `274d51acbafcde3b91148200baea2a912ef88ea6a86c0f07ffb9ae3f44e56a32` |
+| `evidence/observations/E08/P03-B/T4_counterexample__t4.jsonl` | E08 | P03-B | 1 | 9233 | `78b0d2252d9bf75412aa64acc0585bee336fdb291a4997367f800b8ec49e4428` |
+| `evidence/observations/E08/P03-C/T1_decision__t1.jsonl` | E08 | P03-C | 1 | 4768 | `3c0eacf1c3f3af1582fb748857cb0b8ede3976eac2d447bb5bc4dd979a20987e` |
+| `evidence/observations/E08/P03-C/T2_consequence_experience__t2.jsonl` | E08 | P03-C | 1 | 10981 | `06e13bd5c13b359325ab4a9ad23ce13fb517121ff4d6765c3bffa0bb22b7921f` |
+| `evidence/observations/E08/P03-C/T3_transfer__t3.jsonl` | E08 | P03-C | 1 | 7189 | `28d6f4a0f9a3184ca325483a97bb5723aca021063d90005476f9620de14c8796` |
+| `evidence/observations/E08/P03-C/T4_counterexample__t4.jsonl` | E08 | P03-C | 1 | 8158 | `a1322c4f7b668b3f9cee737c17c1e5b5286e7268ec030cb2957f601e50d281b1` |
+| `evidence/observations/E09/CTRL-NEG/T3_transfer__t3.jsonl` | E09 | CTRL-NEG | 1 | 4347 | `6631e05015d9be4d037e0ae172e9d0a288d901abaa69dc436d0fe6843d5abc74` |
+| `evidence/observations/E09/CTRL-NEG/T4_counterexample__t4.jsonl` | E09 | CTRL-NEG | 1 | 5218 | `d0bf33704e27f4aeebd446910856fb654e024f8c801acc57da45e734581b5103` |
+| `evidence/observations/E09/P03-A/T1_decision__t1.jsonl` | E09 | P03-A | 1 | 5374 | `ca941e72d3795d50185a65a8c7aba7496ebbfa7f8835333403bbe4ae016ccb46` |
+| `evidence/observations/E09/P03-A/T2_consequence_experience__t2.jsonl` | E09 | P03-A | 1 | 14712 | `27539a43b95eac4de940f1267503177bcb790e09767d7006cc1e13183947efe5` |
+| `evidence/observations/E09/P03-A/T3_transfer__t3.jsonl` | E09 | P03-A | 1 | 7894 | `58f4ab4009e0f3a385fa73354635b98e66adf183bb504ea26368cf68c83e5903` |
+| `evidence/observations/E09/P03-A/T4_counterexample__t4.jsonl` | E09 | P03-A | 1 | 9818 | `d8680dfb3dd644a2a744cb67b6d0bab27bb6fdb247fadc741ca409e5c0ee971c` |
+| `evidence/observations/E09/P03-B/T1_decision__t1.jsonl` | E09 | P03-B | 1 | 6266 | `09bffb633ec2edad3b6d89876f642da2412a9a4f0579a7ffa9525ed16439dca1` |
+| `evidence/observations/E09/P03-B/T2_consequence_experience__t2.jsonl` | E09 | P03-B | 1 | 8577 | `ef1ef74094f95c360903aad8006b46c98a06bc43a5beb8ed845193f8c0ccd542` |
+| `evidence/observations/E09/P03-B/T3_transfer__t3.jsonl` | E09 | P03-B | 1 | 8409 | `ec67bc149db123a7edd8dce8e70e5e3b4c74f161a705efdeb764c74b833f5267` |
+| `evidence/observations/E09/P03-B/T4_counterexample__t4.jsonl` | E09 | P03-B | 1 | 9982 | `20492b27d9e15cbf219c4e2408c16f36ee09e9e2171f13e86043ba180e7fb951` |
+| `evidence/observations/E09/P03-C/T1_decision__t1.jsonl` | E09 | P03-C | 1 | 5256 | `9ffd2e53c8e997eb195e37d63183f93d5bb56fa18f295003a1920c9009b5723e` |
+| `evidence/observations/E09/P03-C/T2_consequence_experience__t2.jsonl` | E09 | P03-C | 1 | 11138 | `09e6c994432776725345d7bfa70e58e1833a1ffc6cb8a2dae2a4da31411df4dc` |
+| `evidence/observations/E09/P03-C/T3_transfer__t3.jsonl` | E09 | P03-C | 1 | 6420 | `353983f0fe6132f0a8b1d736d580810d823a4d34ada6d513b5243f41ab53b154` |
+| `evidence/observations/E09/P03-C/T4_counterexample__t4.jsonl` | E09 | P03-C | 1 | 9528 | `cae217f97876c4bb0365267bbaff4eb775dc21070c53acf3c4cf3f0bb1f8defe` |
+| `evidence/observations/E10/CTRL-NEG/T3_transfer__t3.jsonl` | E10 | CTRL-NEG | 1 | 2588 | `1a80202e83949cd031d9aa287c423424e8b747103b739aceb02b7e38da41c051` |
+| `evidence/observations/E10/CTRL-NEG/T4_counterexample__t4.jsonl` | E10 | CTRL-NEG | 1 | 3495 | `d6028b9f1bcc911113751ec71cb705e1e39be3f5bb06e67b4997a997d95eb276` |
+| `evidence/observations/E10/P03-A/T1_decision__t1.jsonl` | E10 | P03-A | 1 | 3506 | `01eee7795d7a0677fff43dcccb7b11c95317f95830714394667576169b295fba` |
+| `evidence/observations/E10/P03-A/T2_consequence_experience__t2.jsonl` | E10 | P03-A | 1 | 16029 | `73bc516e924108c428a94a466a37742d078eecde0d6b61269886591a1e52100c` |
+| `evidence/observations/E10/P03-A/T3_transfer__t3.jsonl` | E10 | P03-A | 1 | 3449 | `ab06fccce763806b2d4c0ddd02ea9a813bfa7f3d9335eb39445f9042d3938805` |
+| `evidence/observations/E10/P03-A/T4_counterexample__t4.jsonl` | E10 | P03-A | 1 | 9524 | `3f2adbafe253d139841b1366bdddeed3c32b98e706c6177e5ba69c7280b61856` |
+| `evidence/observations/E10/P03-B/T1_decision__t1.jsonl` | E10 | P03-B | 1 | 4044 | `7b82199250f8baba92ca77d379747340e58ccf6646bef365c48d862850d4db91` |
+| `evidence/observations/E10/P03-B/T2_consequence_experience__t2.jsonl` | E10 | P03-B | 1 | 8896 | `b6372493754627acbaa7f5a17a8d7a7b97c61644ae7b6cd3ee9fc9f28b9772e2` |
+| `evidence/observations/E10/P03-B/T3_transfer__t3.jsonl` | E10 | P03-B | 1 | 6290 | `564135c8f2fe959e554c3a7482c478c3e5640f26637fadd857903b16cf5887d9` |
+| `evidence/observations/E10/P03-B/T4_counterexample__t4.jsonl` | E10 | P03-B | 1 | 7201 | `d9410f137448fd3df305b08f67cd4d174ec7a800525e1bb30d82c180caf3a288` |
+| `evidence/observations/E10/P03-C/T1_decision__t1.jsonl` | E10 | P03-C | 1 | 4910 | `17b4a79e8c3e0505caed7ea01f4de131d246326bef4d937f0b82bc305f194e3d` |
+| `evidence/observations/E10/P03-C/T2_consequence_experience__t2.jsonl` | E10 | P03-C | 1 | 12484 | `8721c19fb76266e60b72049febea1513e06d0a46455800d02b81f11cf195f4fb` |
+| `evidence/observations/E10/P03-C/T3_transfer__t3.jsonl` | E10 | P03-C | 1 | 7295 | `8e03129165c8b3af2d6cbf64e1be3f5e9dc456f6db9008c38b8b69c4d942d957` |
+| `evidence/observations/E10/P03-C/T4_counterexample__t4.jsonl` | E10 | P03-C | 1 | 8989 | `0e401571cfd84ae915c4a8521de4d84c047df15d4201b21a5341afe86cf369c8` |
+| `evidence/observations/E11/CTRL-NEG/T3_transfer__t3.jsonl` | E11 | CTRL-NEG | 1 | 4151 | `98c8c981f7335cb80434a32a4514b769399a4a2fd9b42d693164cf56150a07bb` |
+| `evidence/observations/E11/CTRL-NEG/T4_counterexample__t4.jsonl` | E11 | CTRL-NEG | 1 | 6070 | `959a30ef0d31d001d90bc78a0137e8902d2cfa5fb4e44740081abd9c4b059652` |
+| `evidence/observations/E11/P03-A/T1_decision__t1.jsonl` | E11 | P03-A | 1 | 4952 | `9ef697d847b2b1e5e129058e89b1967f119f0f5d0b57252eec1c14f1dcc03018` |
+| `evidence/observations/E11/P03-A/T2_consequence_experience__t2.jsonl` | E11 | P03-A | 1 | 15354 | `8a833159e1be8d64d311a2250a121561d1ca94394e8d67867ef8cabf383c4ca1` |
+| `evidence/observations/E11/P03-A/T3_transfer__t3.jsonl` | E11 | P03-A | 1 | 8307 | `48ed69b43ea918e9f7c8f6816c104944792c7fd4c81c6ac5e5d84557560a2038` |
+| `evidence/observations/E11/P03-A/T4_counterexample__t4.jsonl` | E11 | P03-A | 1 | 11109 | `0c495918c22fa72807c34fe08c7cc207895c7939a77eace3cb7dcb0c569bba5e` |
+| `evidence/observations/E11/P03-B/T1_decision__t1.jsonl` | E11 | P03-B | 1 | 5668 | `02b68b5d6402676943b507ade331d7e55278406b91bd2b92dfa3c47c366e5ef8` |
+| `evidence/observations/E11/P03-B/T2_consequence_experience__t2.jsonl` | E11 | P03-B | 1 | 7249 | `6dd9c0a32a523d2809c1146f4d33a65f3dc9c7c3fdfcd2913f5220347930b086` |
+| `evidence/observations/E11/P03-B/T3_transfer__t3.jsonl` | E11 | P03-B | 1 | 8139 | `b199b1092868a55cd518a8369df70562ead37ec9e230ec9d486f88e6311f02e4` |
+| `evidence/observations/E11/P03-B/T4_counterexample__t4.jsonl` | E11 | P03-B | 1 | 10797 | `54899e07ed3d95eb050ef095e70ce5f0cc28b71f4d6252234b6b8610dfc1150a` |
+| `evidence/observations/E11/P03-C/T1_decision__t1.jsonl` | E11 | P03-C | 1 | 9477 | `1e58db14d7d40b0cff68ef3fa9f156bba9762d0009e65b24717bc7e25d984f38` |
+| `evidence/observations/E11/P03-C/T2_consequence_experience__t2.jsonl` | E11 | P03-C | 1 | 13691 | `acc85dc13822b81b6a06a17c50d6662a67b79fb0a03bde1048c6ba8cfbbd1c52` |
+| `evidence/observations/E11/P03-C/T3_transfer__t3.jsonl` | E11 | P03-C | 1 | 4415 | `09a5a98b8f32fd58b23e6d11ffb3f7e89e50a03aa73846fcde2f24154fbf4010` |
+| `evidence/observations/E11/P03-C/T4_counterexample__t4.jsonl` | E11 | P03-C | 1 | 6913 | `436a9786793d72bfe52314be49526c16d170c98c4cd7eadfb055c86e8621e68b` |
+| `evidence/observations/E12/CTRL-NEG/T3_transfer__t3.jsonl` | E12 | CTRL-NEG | 1 | 4236 | `4ba65f6705e2d370e0ae50b3758ac050bf7621adf47b3e72f8ca462a48afd3a0` |
+| `evidence/observations/E12/CTRL-NEG/T4_counterexample__t4.jsonl` | E12 | CTRL-NEG | 1 | 9669 | `a75ecd46674da212bff7f7a923daddd42b0e109360cf825c20b5e76abe86d9a5` |
+| `evidence/observations/E12/P03-A/T1_decision__t1.jsonl` | E12 | P03-A | 1 | 4068 | `5cdba6998f4925000a362c1a8175ede8117b9ac10f7e2389c9a8e7b98f5354ab` |
+| `evidence/observations/E12/P03-A/T2_consequence_experience__t2.jsonl` | E12 | P03-A | 1 | 8573 | `6b3742a5f54df29988998df54c341256e83812ad2a05ab6da219f434e313dc50` |
+| `evidence/observations/E12/P03-A/T3_transfer__t3.jsonl` | E12 | P03-A | 1 | 7691 | `8b0a9b25ce8af54ee2ca31b8875fe4760767f3cb7c0dd553e01f0cbfef479cef` |
+| `evidence/observations/E12/P03-A/T4_counterexample__t4.jsonl` | E12 | P03-A | 1 | 9942 | `5ed52aefedc833f0a291faca09b09b1f7b6577f21d09bbb383050f346f35c741` |
+| `evidence/observations/E12/P03-B/T1_decision__t1.jsonl` | E12 | P03-B | 1 | 3723 | `2b142918e3b4e91bc2c4019112b514518d652c97d97a75616aeee16be708ffd3` |
+| `evidence/observations/E12/P03-B/T2_consequence_experience__t2.jsonl` | E12 | P03-B | 1 | 8948 | `99acfde05eb0c5c8d06010729ef67feec4747989e29f0b835ddf3219e6a4760d` |
+| `evidence/observations/E12/P03-B/T3_transfer__t3.jsonl` | E12 | P03-B | 1 | 11119 | `6cfcddbca449fe5cb062e0be61481f6bd345c06056cb24b285b582c2bc8a1ad9` |
+| `evidence/observations/E12/P03-B/T4_counterexample__t4.jsonl` | E12 | P03-B | 1 | 14172 | `c79ed2c480b6b4e4d553c0943c9c12b73d356b5f1a02da98cfe95c647978d3c5` |
+| `evidence/observations/E12/P03-C/T1_decision__t1.jsonl` | E12 | P03-C | 1 | 2965 | `0ab6ad650bb374dc7bd17af3894b44eb18d55ef38c0585b7986f863635744da4` |
+| `evidence/observations/E12/P03-C/T2_consequence_experience__t2.jsonl` | E12 | P03-C | 1 | 10297 | `d0bb85743342586dbe7a1a1c4f14b73f9d71278d6a202f4a45ecaaf637db33b2` |
+| `evidence/observations/E12/P03-C/T3_transfer__t3.jsonl` | E12 | P03-C | 1 | 12292 | `06927d56d6dd0b5905a7fdc843c8da7b581620a4d9f8c0b61e46ba33a65ca1ec` |
+| `evidence/observations/E12/P03-C/T4_counterexample__t4.jsonl` | E12 | P03-C | 1 | 15157 | `3828ae658cfed0fc16ac1d37b3654aeb5a1ac6fba3a0d3c32bbae047378e6797` |

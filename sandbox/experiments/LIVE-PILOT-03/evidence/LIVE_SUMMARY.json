@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE",
+  "finished_utc": "2026-12-01T16:20:03Z",
+  "usage": {
+    "calls": 168,
+    "total_tokens": 274153,
+    "prompt_tokens": 85317,
+    "completion_tokens": 188836,
+    "reasoning_tokens": 108541
+  },
+  "est_cost_usd_peak": 0.252198,
+  "planned_calls": 168,
+  "limits": {
+    "calls": 169,
+    "tokens": 5000000,
+    "usd": 10.0
+  }
+}

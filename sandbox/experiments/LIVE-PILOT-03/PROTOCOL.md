@@ -7,7 +7,7 @@ Baseline: `a8c41f83697fb281c051012260319b921cf2bde8`
 
 ## Статус
 
-**PREP + OFFLINE PASS · LIVE LOCKED** до отдельного утверждения владельцем запуска и бюджета.
+**LIVE COMPLETE** (owner GO 2026-12-01). OFFLINE был PASS на prep commit `75478d8…`.
 
 ## Цель
 
@@ -27,7 +27,7 @@ Baseline: `a8c41f83697fb281c051012260319b921cf2bde8`
 
 ≤300 calls · ≤5 000 000 tokens · ≤$10 · retries=0 · model `deepseek-flash` thinking/max · adaptive max_tokens.
 
-План вызовов: **169** (см. `BUDGET_PLAN.json`). LIVE не стартовал.
+Выполнено: **168/169** calls (L0 connectivity не отделялся). См. `METRICS.json`.
 
 ## Жёсткие ограничения
 

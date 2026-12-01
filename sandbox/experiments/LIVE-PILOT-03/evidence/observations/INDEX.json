@@ -1,100 +1,1527 @@
 {
   "pilot_id": "LIVE-PILOT-03",
-  "status": "PREP_OFFLINE_PASS_AWAITING_LIVE_GO",
-  "observations_live_rows": 0,
-  "observations_offline_rows": 13,
+  "status": "LIVE_COMPLETE",
+  "source": "LIVE execute_live.py",
+  "observations_live_rows": 168,
+  "api_calls_live_usage": 168,
+  "reconciliation": {
+    "observation_files_rows": 168,
+    "live_usage_calls": 168,
+    "match": true,
+    "formula": "1 observation row per LIVE API call = 168"
+  },
   "files": [
     {
-      "path": "evidence/observations/E02/CTRL-NEG/T3_transfer__t3.jsonl",
+      "path": "evidence/observations/E01/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E01",
+      "config": "CTRL-NEG",
       "records": 1,
-      "bytes": 2108,
-      "sha256": "799267b5e03e50039cea586e5c80355b12cf8d8170bc68451df4b6b1d8f1bf0c",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 6616,
+      "sha256": "ec55a4d909f47b33caa48a6ef46313ed18eda7747f7a67b747a04de4362cfe20",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E01",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 9272,
+      "sha256": "8e30ee024f68e9fac5bd7741311a06d76151a7469b45c52184698d3876f7d9ab",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E01",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 3611,
+      "sha256": "245cdda50fbaaefccd54e823f2acac7a37acc513a8d87d76c015c072e2f9fecb",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E01",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 13851,
+      "sha256": "77a4eacb37f70c09846b3b227be415a83db98c532f9cc05dcc489cfed314c24a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E01",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 6569,
+      "sha256": "796671deaaded495d2bd0533a131be8af50be294822dedd0bbf6025a485b8f38",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E01",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 10362,
+      "sha256": "fb185b7b263655948926fdb47480b9db91143b8f038d9a92d5ce38b6879d91b0",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E01",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 3710,
+      "sha256": "b0bab637b5056bf601e6a7491b91e3abae50d59b966d9a30225ed7c145d6ede2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E01",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6354,
+      "sha256": "3057bfd3695b885c5bbe0ff427df47bc6ca16accad6ae289feb46356dc0793c2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E01",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 11436,
+      "sha256": "c3b929fdc72111407e05e7beef37cfb660ccf7bfc6009dce332ea0feddd5f143",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E01",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 13559,
+      "sha256": "963a8418030afbb6fa35c58f8a229d8dd1628f6c851a730a680b3612954d7942",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E01",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 3258,
+      "sha256": "be19900a7e9f270f725e1d13c424748d49f41a3f8d99eee88ef11a798eae14e0",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E01",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12185,
+      "sha256": "7cd7869e41ac1efd603f9b4e80402735e70f96eed1de88381b26e03c93df02db",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E01",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12615,
+      "sha256": "f1ed4109405ffcc5ab9a374e2ba0efd6895a95ee1b05a3d243eb4d8dc5e3b4d4",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E01/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E01",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 15824,
+      "sha256": "1bc3dde02e84c1763e2b0781fce43b82ab6a029b23b72253dd08a222960c92f5",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E02/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E02",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4311,
+      "sha256": "b6e15714c95ac5469794178622ffae105a304920e7d1e85cf0670ec509cb30ea",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E02/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E02",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 7465,
+      "sha256": "eecd5b566dbdefaccc76fabe89fc7cfe6493eb9cb861838d060b25e607a67231",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E02",
+      "config": "P03-A",
       "records": 1,
-      "bytes": 2350,
-      "sha256": "0cb7dc5f4eeaca99b87de82c3093e4b81c4b9fc718639444d366ae1f5950e186",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 8438,
+      "sha256": "9983a40292292312aecbde66be13cc041d138be530a625ff68ac6a457918ec19",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E02",
+      "config": "P03-A",
       "records": 1,
-      "bytes": 4821,
-      "sha256": "4fba415a9368f93f445cc55ea8bc56cab1b142ce534906bd272ae7a1f148e182",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 16939,
+      "sha256": "83b1e080b219732b4b7e7c1f27c90857e51c52606f79be1f23dd6ae226e2ac3a",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E02",
+      "config": "P03-A",
       "records": 1,
-      "bytes": 2416,
-      "sha256": "f1356ff498bffd292652c760422700aa39a1eaf4fef54dbf915de70747fc3a20",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 9637,
+      "sha256": "547b7d39b3d49823ab231ffa074410a19676a7a1beceac4178e0de8325f7b758",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E02",
+      "config": "P03-A",
       "records": 1,
-      "bytes": 2513,
-      "sha256": "cf83dcd17d698329672f83b67f51bdf137a8e8e4b79f864dc0d7edc666c876f7",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 14761,
+      "sha256": "05c5d0ffbdd573df1403c1cd028fae865627afed915ee52547207da8f85b6432",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E02",
+      "config": "P03-B",
       "records": 1,
-      "bytes": 2334,
-      "sha256": "92b8277cae605aba02c89911ff5cc98e6904e2e5342a81c49fea83d23f20628c",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 6888,
+      "sha256": "79f005a0ba30544f011a3f34a2105e5c5753063f8915e59eada8ac13a210b2fa",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E02",
+      "config": "P03-B",
       "records": 1,
-      "bytes": 5357,
-      "sha256": "15d70b54a68be1484b59f43ca7848497db98e759b4722be722007210c5ae367d",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 8500,
+      "sha256": "54ac2c36ed56ee19339d316890388317a1626498cd261ae7d605454cb4d6cf07",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E02",
+      "config": "P03-B",
       "records": 1,
-      "bytes": 5760,
-      "sha256": "4d75d06f90e93e07c2c7d9557b9c679a83159f38762719febc8c344e1b94ca95",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 12755,
+      "sha256": "076abf6bf8f5a2babc0942f299a385e49e90150eff5f5c3df3c2e802573b5bdc",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E02",
+      "config": "P03-B",
       "records": 1,
-      "bytes": 5851,
-      "sha256": "f2e29418cd81b0d3ec0d43a1418314ee407c70deb6ecfc248abd93159de06253",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 15758,
+      "sha256": "268e7178c4edf257920fa884ff777d430d5105e57634db3170fb6fd3ab004866",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E02",
+      "config": "P03-C",
       "records": 1,
-      "bytes": 2334,
-      "sha256": "01e4c90da38dc1b2b71bb8c41109fb51dc0a49b148b8c6f86800f0067ead76bf",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 7543,
+      "sha256": "9d6179eab3517ec8e78c440418b16c093f51ae4ab82653d9d829c40f2bc9d56c",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E02",
+      "config": "P03-C",
       "records": 1,
-      "bytes": 5878,
-      "sha256": "16ed6ecdaba4f95b10d8f1b85453f38adf18d527360f2ae16196fb6662fe9bbd",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 14521,
+      "sha256": "e6c9e3ca949d9413fdf9b34d53c852997fb87df3f796aaa3efc2a15913f3737b",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E02",
+      "config": "P03-C",
       "records": 1,
-      "bytes": 5571,
-      "sha256": "2d00f696e7b41e6c33ff50bf02a1a9c031280aa63b6e2f50554fd1585e24f02a",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 9569,
+      "sha256": "cd6493bad0e251de3b72e82f485c1472d48e71dab1dbf0b77a2f2dd21de9f053",
+      "bucket": "LIVE"
     },
     {
       "path": "evidence/observations/E02/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E02",
+      "config": "P03-C",
       "records": 1,
-      "bytes": 5662,
-      "sha256": "aa179e13c3274a96dde7190311e58e4f3d090a05b024f012ba8250ade49d5f89",
-      "bucket": "OFFLINE_PREP"
+      "bytes": 13944,
+      "sha256": "9a33cfc34bac0a81b3b3563840c478a3f1a6c75b6f1ea76d656ed088e7463f91",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E03",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 5572,
+      "sha256": "12a9c007e7edafa3f94d53252876c4deee98d08d6819793d660f73d49676d8a5",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E03",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 7525,
+      "sha256": "c6e84c25d63fe0f76e4130260ebcfb8622ae896d61f151a2a339fbeea36292c6",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E03",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4894,
+      "sha256": "5471ff8457362d3adec93ec9a35f11579920ac641c9df8f3e294ea4c1f81a668",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E03",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 17182,
+      "sha256": "08741e57d009cf8b3add960b24c10cfd209cc335329446d8391db40545ac5a33",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E03",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 7297,
+      "sha256": "a129a0bb654de253331dd8916290d8d91a9349aae9870122553c92613efb916e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E03",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 9288,
+      "sha256": "e653e5ed154005ee3594c50ceb2658ed428b5b7cd2ea84d805c411665e825f93",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E03",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 5189,
+      "sha256": "738543e42f0a70e14a5e4be37e52b1a39c03b8c52462bf87f7f0fffcacf209d3",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E03",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9368,
+      "sha256": "999712ae4ab5abbdb267ba5b71686b9ce5cf4c58d2de0c43fd6bfebb4d756eb6",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E03",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6622,
+      "sha256": "c9706367251d35b8ff0048cf321e437b66a14fbfed10af45fa67de1ab22750a1",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E03",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8733,
+      "sha256": "c7f6e5464de8983904b37643f7edb8d7e4acb900c685ff31eb9b0e790d6861f3",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E03",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 5040,
+      "sha256": "efcf2a60704c07c778daefcae08c688765c6a1ce8dbb2f9a7fdd03ff2bc49707",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E03",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12006,
+      "sha256": "ee23ea16039d5c33f7e27aaad440454a0aa6bd24dc7ff96363e60e86cec12964",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E03",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13603,
+      "sha256": "31c668673e1bee2d64b915d2bc1623633e8c4ff9b9fd6ac04c832ab5243a48f6",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E03/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E03",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 17099,
+      "sha256": "87f33a7d6310158ed7bee576ecaf225a57154378cf3004d3545dd4b236659f87",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E04",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4301,
+      "sha256": "55fd819dc620b01ac6dbd24cf3facae7706c5626e3cc246e306ee58dee8e5bb8",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E04",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 5753,
+      "sha256": "51b33e98bd6a96cfde85592fa25d9a1f66b9d184861a2784b1bec65a24162824",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E04",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 6131,
+      "sha256": "c7910cc6b5d5f9a460588b7a96214b97b291d442eef33258c3552c70d202a56e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E04",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 18240,
+      "sha256": "a362f1a44039fe23f07443435d19c93cfacc0f19ae858a072133721c215a4dd2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E04",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 8072,
+      "sha256": "84abbdb6b2739ef87a18566788524e9052daffb701c60132979d389955275559",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E04",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 11944,
+      "sha256": "496371eefd39522f0097ca701f5b8318450862ed8eb86f58b0fc1e2858d5199f",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E04",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7335,
+      "sha256": "a06cd26572fe9f5c75040ac09073bd8617998b43500190976c164cff27fc514d",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E04",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7663,
+      "sha256": "2b4c5c9d14ae4b25effaa5741ce7c76732daa0075b79c4347d88ef7c3cf13df4",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E04",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8314,
+      "sha256": "f4e26f33703de6f1e749582cd626a58d15c1a9c7adedfa8cc41ab47356cb6f92",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E04",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 10393,
+      "sha256": "6ab3ae5890cf864a534d85fa3e5294f23c65ebc14235c8909e41eef8ae92f224",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E04",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 6645,
+      "sha256": "352c7eb4c8656d501e3885835ff7882e77b312990246d045a3f7a15382e6f03b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E04",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 11785,
+      "sha256": "99a5d59d94aaa978a520fb39cc0b845f7c33cc717e9d2153cd10824002b332c0",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E04",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 8873,
+      "sha256": "a31b55b843b8b68069ba40864c0b76ef3813b656b0596646bdfaa40af82dc88d",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E04/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E04",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 11815,
+      "sha256": "c94feaa7b276a219d31376dbf061fe2a012e3e633f5d2b3f50267df7786ce2da",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E05",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 7218,
+      "sha256": "83bc472f2ff5d54db67e068c60296197b76e8ece05f01e2842d0a9282e50a24c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E05",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 8937,
+      "sha256": "ea35cfd296fd0658026f24c07b907d118c5ba1891a049fc39fd5af019e1964a3",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E05",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 8966,
+      "sha256": "88435b2eb1c5e26134cafb389b076ccf500c155f742dc4cee1f6a62e7ebc1b79",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E05",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 23153,
+      "sha256": "3937443d7f15e4db7bb852bad8f6db07565857026d009aa70ed2a21169ee3112",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E05",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 11691,
+      "sha256": "4f22699d9eeeca30a958e0c077207312e12e3ec89746d7a32f01f11acb305131",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E05",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 13261,
+      "sha256": "cbcb63f8164e23db305c8a9584dc9ea4df21087896a1c700fad72c14076c1e21",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E05",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6751,
+      "sha256": "0538d4ce631b3edaf8eae89321c05dead59cc2ea3cd7c7069329f935f841208b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E05",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9971,
+      "sha256": "c8c0990fdd2a721e3e7d9e26fe8c8cb58ebfdbb78cc2e5b35ae98c4d247dcfbb",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E05",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9522,
+      "sha256": "fe534717b6ab2aa838e850f0ff2e83204a8e7243f53092510e3b5e3af4163539",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E05",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 10532,
+      "sha256": "e345e5a47ca83a475d854884c630139232589283d576186fcdcd8e858176172a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E05",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 10133,
+      "sha256": "a317bde91aae025f2f3f07a9c114d08f3228c2a17d7d2ebfecbe8e41478d07e9",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E05",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 21262,
+      "sha256": "5c166cad7f8ca6c6df8e0bbd20ade2d03db95b6eff338a2fccef8d4e5578e937",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E05",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 9714,
+      "sha256": "d101b1bc30c185da49ef1771e84a3468601f023f5c936b445f166a65c26d2efe",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E05/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E05",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 10058,
+      "sha256": "774a5f814f1a5031ed57641905d7e4021e66b13c618bec726ffc77004fa27fc2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E06",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 6443,
+      "sha256": "f411112c38f7510d398d57810369d0e40d60e941cb322f4d478f8469b0077b8a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E06",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 8764,
+      "sha256": "d0fbefd332e53e23cf24d35613037017093cfc899d7f3b62c200bb0f2afe2bd2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E06",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 5356,
+      "sha256": "c58fd5b28db4fb88bca1c94298d2c5ade956b7782e6c1127f96fe83fd9315eb4",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E06",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 14736,
+      "sha256": "2c0a05b43f629fc65a9c4396a062dd42784f1ecff35701142cf902a0ff30d1cf",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E06",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 6589,
+      "sha256": "e567e81768d61504af61dbe9c6bd9b3464342710647d21c158cd62ea7381476c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E06",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 11719,
+      "sha256": "739f98259f4ddc5094d509ee2592f332378094a54ab749a263bc66895934f59a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E06",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 5411,
+      "sha256": "4f828f433cf27e1c656a5d5baf900f457d7327a2ad1fdb37a87e626a4d0c6cba",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E06",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7965,
+      "sha256": "a590656e9b40b4da9e92c564f506f8e08d3fa5cbe36355be496a9f947a6f097b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E06",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 10107,
+      "sha256": "ad3ee973724de4b33891b2f2ee0d793212365d6e31c3b4e27bd690a75b03ab9e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E06",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 13206,
+      "sha256": "38e413d30205959d71a0886e16c58f419bc0dc2b3af6f43712bf812120fdf539",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E06",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 4776,
+      "sha256": "a6d2bbe645c235bbfdcd4cadc273a7016ba4f6e5ae5d6191f1ac437e9581357a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E06",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13149,
+      "sha256": "5f677167f296065813b7503679da882f6eac6c554fb4e55edae1b1800f2b8984",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E06",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13108,
+      "sha256": "1872654623ef87940e7eb5a25661d6026bffa35d29f32a949911b9025eb97a20",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E06/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E06",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 15552,
+      "sha256": "090df0ce0ddd4559c0c0ac893aa418ee8b868e48f515d826c016bcbeec18e01c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E07",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 8962,
+      "sha256": "a659233cc9ec470e010fb2347fc32ecc10abb654217d912f8e7391ae68cade58",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E07",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 9502,
+      "sha256": "e3536eb272ea528bc12ed2f4e8c22b885158614b9d3d44cf595c0673c67a487b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E07",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4964,
+      "sha256": "93b32484fc523a1637a296d01a2c9401d5c6e7999e5e65eda7c5b0e54019ea62",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E07",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 16555,
+      "sha256": "f99da72e87d5fe025b784fe1a20b691cfbb249de7a7eba727dbc34744cf4074b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E07",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 9682,
+      "sha256": "883c2048fea227437f89271e53785a2c797db329645173b9ead002b6ec5ada0a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E07",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 15327,
+      "sha256": "74bed334f421ef027313e596d80c8dc0d2e55837c11c3575eb7114448379fa4a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E07",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 5240,
+      "sha256": "c2c0e00dc3dd5c8ca213b5e95d1d9dc08f0656869a70df864bdd7bac4d31849c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E07",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9773,
+      "sha256": "80f894ddd04cb4d108687f701eb5f26899959ec8c7e8b68a339d166eab387acb",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E07",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9998,
+      "sha256": "e8c7bffdad8fac1bbb21d4398f7608c0e72461837e0175472281e8154a5a9d26",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E07",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 13042,
+      "sha256": "330a7167210ae326c92e0aa6b36565994474fa82590e9f1f82cec3a7ed9edd4e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E07",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 3631,
+      "sha256": "8c81df31befec635b989483016fc90716a6f8791a5c5535c94d449e0c6153905",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E07",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12136,
+      "sha256": "3a96924c37f2fb9adaa6c82a5ded526c0af1febdb448bfc754c064c614e0044c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E07",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13979,
+      "sha256": "60ed59c28adc3340633dfc1a2f47ed457ce9891516aeadc4b5166047c8b624b9",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E07/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E07",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13818,
+      "sha256": "10399e8cbd68501aa7e3b36f6536647f557bc9a2421906231e886590aa49e533",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E08",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4900,
+      "sha256": "9de6e7781e2578217d1654cb7310331adf8478e6f4413bba7a1553a447c6f00c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E08",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 6355,
+      "sha256": "900ec1714b4e0745ffec83e51ab8709a0300211f969f6324d0050bd20ec1144f",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E08",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4229,
+      "sha256": "0dfbe04a865d7f6784eb05d16c9bb6872272695df4710c1e34a1f131e1ea7497",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E08",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 15014,
+      "sha256": "cbee9542dc3c6d128ea69c491be4fc9684b815fd845bd5a24e6141e1ace9f682",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E08",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4578,
+      "sha256": "9229da65f4e2451f731ad2b657764aa4860cb82b0c9ffe9fdff84fd8f7c41ff0",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E08",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 7314,
+      "sha256": "6774a7d2d770d4a516eb56853b4ffd3f24272017ac12125ab5bbd765fb3d62cf",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E08",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7993,
+      "sha256": "d54292b9456296a3326aac8371b3d64c2b149aee17199fcc490fdf2c555f5e2b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E08",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9961,
+      "sha256": "07c4f4c9ca1ef3c9a140427a971e951180df341e6304d37a524ea134b1de54d3",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E08",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6710,
+      "sha256": "274d51acbafcde3b91148200baea2a912ef88ea6a86c0f07ffb9ae3f44e56a32",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E08",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9233,
+      "sha256": "78b0d2252d9bf75412aa64acc0585bee336fdb291a4997367f800b8ec49e4428",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E08",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 4768,
+      "sha256": "3c0eacf1c3f3af1582fb748857cb0b8ede3976eac2d447bb5bc4dd979a20987e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E08",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 10981,
+      "sha256": "06e13bd5c13b359325ab4a9ad23ce13fb517121ff4d6765c3bffa0bb22b7921f",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E08",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 7189,
+      "sha256": "28d6f4a0f9a3184ca325483a97bb5723aca021063d90005476f9620de14c8796",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E08/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E08",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 8158,
+      "sha256": "a1322c4f7b668b3f9cee737c17c1e5b5286e7268ec030cb2957f601e50d281b1",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E09",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4347,
+      "sha256": "6631e05015d9be4d037e0ae172e9d0a288d901abaa69dc436d0fe6843d5abc74",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E09",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 5218,
+      "sha256": "d0bf33704e27f4aeebd446910856fb654e024f8c801acc57da45e734581b5103",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E09",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 5374,
+      "sha256": "ca941e72d3795d50185a65a8c7aba7496ebbfa7f8835333403bbe4ae016ccb46",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E09",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 14712,
+      "sha256": "27539a43b95eac4de940f1267503177bcb790e09767d7006cc1e13183947efe5",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E09",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 7894,
+      "sha256": "58f4ab4009e0f3a385fa73354635b98e66adf183bb504ea26368cf68c83e5903",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E09",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 9818,
+      "sha256": "d8680dfb3dd644a2a744cb67b6d0bab27bb6fdb247fadc741ca409e5c0ee971c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E09",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6266,
+      "sha256": "09bffb633ec2edad3b6d89876f642da2412a9a4f0579a7ffa9525ed16439dca1",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E09",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8577,
+      "sha256": "ef1ef74094f95c360903aad8006b46c98a06bc43a5beb8ed845193f8c0ccd542",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E09",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8409,
+      "sha256": "ec67bc149db123a7edd8dce8e70e5e3b4c74f161a705efdeb764c74b833f5267",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E09",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 9982,
+      "sha256": "20492b27d9e15cbf219c4e2408c16f36ee09e9e2171f13e86043ba180e7fb951",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E09",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 5256,
+      "sha256": "9ffd2e53c8e997eb195e37d63183f93d5bb56fa18f295003a1920c9009b5723e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E09",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 11138,
+      "sha256": "09e6c994432776725345d7bfa70e58e1833a1ffc6cb8a2dae2a4da31411df4dc",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E09",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 6420,
+      "sha256": "353983f0fe6132f0a8b1d736d580810d823a4d34ada6d513b5243f41ab53b154",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E09/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E09",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 9528,
+      "sha256": "cae217f97876c4bb0365267bbaff4eb775dc21070c53acf3c4cf3f0bb1f8defe",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E10",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 2588,
+      "sha256": "1a80202e83949cd031d9aa287c423424e8b747103b739aceb02b7e38da41c051",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E10",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 3495,
+      "sha256": "d6028b9f1bcc911113751ec71cb705e1e39be3f5bb06e67b4997a997d95eb276",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E10",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 3506,
+      "sha256": "01eee7795d7a0677fff43dcccb7b11c95317f95830714394667576169b295fba",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E10",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 16029,
+      "sha256": "73bc516e924108c428a94a466a37742d078eecde0d6b61269886591a1e52100c",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E10",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 3449,
+      "sha256": "ab06fccce763806b2d4c0ddd02ea9a813bfa7f3d9335eb39445f9042d3938805",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E10",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 9524,
+      "sha256": "3f2adbafe253d139841b1366bdddeed3c32b98e706c6177e5ba69c7280b61856",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E10",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 4044,
+      "sha256": "7b82199250f8baba92ca77d379747340e58ccf6646bef365c48d862850d4db91",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E10",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8896,
+      "sha256": "b6372493754627acbaa7f5a17a8d7a7b97c61644ae7b6cd3ee9fc9f28b9772e2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E10",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 6290,
+      "sha256": "564135c8f2fe959e554c3a7482c478c3e5640f26637fadd857903b16cf5887d9",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E10",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7201,
+      "sha256": "d9410f137448fd3df305b08f67cd4d174ec7a800525e1bb30d82c180caf3a288",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E10",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 4910,
+      "sha256": "17b4a79e8c3e0505caed7ea01f4de131d246326bef4d937f0b82bc305f194e3d",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E10",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12484,
+      "sha256": "8721c19fb76266e60b72049febea1513e06d0a46455800d02b81f11cf195f4fb",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E10",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 7295,
+      "sha256": "8e03129165c8b3af2d6cbf64e1be3f5e9dc456f6db9008c38b8b69c4d942d957",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E10/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E10",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 8989,
+      "sha256": "0e401571cfd84ae915c4a8521de4d84c047df15d4201b21a5341afe86cf369c8",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E11",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4151,
+      "sha256": "98c8c981f7335cb80434a32a4514b769399a4a2fd9b42d693164cf56150a07bb",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E11",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 6070,
+      "sha256": "959a30ef0d31d001d90bc78a0137e8902d2cfa5fb4e44740081abd9c4b059652",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E11",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4952,
+      "sha256": "9ef697d847b2b1e5e129058e89b1967f119f0f5d0b57252eec1c14f1dcc03018",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E11",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 15354,
+      "sha256": "8a833159e1be8d64d311a2250a121561d1ca94394e8d67867ef8cabf383c4ca1",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E11",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 8307,
+      "sha256": "48ed69b43ea918e9f7c8f6816c104944792c7fd4c81c6ac5e5d84557560a2038",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E11",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 11109,
+      "sha256": "0c495918c22fa72807c34fe08c7cc207895c7939a77eace3cb7dcb0c569bba5e",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E11",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 5668,
+      "sha256": "02b68b5d6402676943b507ade331d7e55278406b91bd2b92dfa3c47c366e5ef8",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E11",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 7249,
+      "sha256": "6dd9c0a32a523d2809c1146f4d33a65f3dc9c7c3fdfcd2913f5220347930b086",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E11",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8139,
+      "sha256": "b199b1092868a55cd518a8369df70562ead37ec9e230ec9d486f88e6311f02e4",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E11",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 10797,
+      "sha256": "54899e07ed3d95eb050ef095e70ce5f0cc28b71f4d6252234b6b8610dfc1150a",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E11",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 9477,
+      "sha256": "1e58db14d7d40b0cff68ef3fa9f156bba9762d0009e65b24717bc7e25d984f38",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E11",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 13691,
+      "sha256": "acc85dc13822b81b6a06a17c50d6662a67b79fb0a03bde1048c6ba8cfbbd1c52",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E11",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 4415,
+      "sha256": "09a5a98b8f32fd58b23e6d11ffb3f7e89e50a03aa73846fcde2f24154fbf4010",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E11/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E11",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 6913,
+      "sha256": "436a9786793d72bfe52314be49526c16d170c98c4cd7eadfb055c86e8621e68b",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/CTRL-NEG/T3_transfer__t3.jsonl",
+      "family_id": "E12",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 4236,
+      "sha256": "4ba65f6705e2d370e0ae50b3758ac050bf7621adf47b3e72f8ca462a48afd3a0",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/CTRL-NEG/T4_counterexample__t4.jsonl",
+      "family_id": "E12",
+      "config": "CTRL-NEG",
+      "records": 1,
+      "bytes": 9669,
+      "sha256": "a75ecd46674da212bff7f7a923daddd42b0e109360cf825c20b5e76abe86d9a5",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-A/T1_decision__t1.jsonl",
+      "family_id": "E12",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 4068,
+      "sha256": "5cdba6998f4925000a362c1a8175ede8117b9ac10f7e2389c9a8e7b98f5354ab",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-A/T2_consequence_experience__t2.jsonl",
+      "family_id": "E12",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 8573,
+      "sha256": "6b3742a5f54df29988998df54c341256e83812ad2a05ab6da219f434e313dc50",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-A/T3_transfer__t3.jsonl",
+      "family_id": "E12",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 7691,
+      "sha256": "8b0a9b25ce8af54ee2ca31b8875fe4760767f3cb7c0dd553e01f0cbfef479cef",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-A/T4_counterexample__t4.jsonl",
+      "family_id": "E12",
+      "config": "P03-A",
+      "records": 1,
+      "bytes": 9942,
+      "sha256": "5ed52aefedc833f0a291faca09b09b1f7b6577f21d09bbb383050f346f35c741",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-B/T1_decision__t1.jsonl",
+      "family_id": "E12",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 3723,
+      "sha256": "2b142918e3b4e91bc2c4019112b514518d652c97d97a75616aeee16be708ffd3",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-B/T2_consequence_experience__t2.jsonl",
+      "family_id": "E12",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 8948,
+      "sha256": "99acfde05eb0c5c8d06010729ef67feec4747989e29f0b835ddf3219e6a4760d",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-B/T3_transfer__t3.jsonl",
+      "family_id": "E12",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 11119,
+      "sha256": "6cfcddbca449fe5cb062e0be61481f6bd345c06056cb24b285b582c2bc8a1ad9",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-B/T4_counterexample__t4.jsonl",
+      "family_id": "E12",
+      "config": "P03-B",
+      "records": 1,
+      "bytes": 14172,
+      "sha256": "c79ed2c480b6b4e4d553c0943c9c12b73d356b5f1a02da98cfe95c647978d3c5",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-C/T1_decision__t1.jsonl",
+      "family_id": "E12",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 2965,
+      "sha256": "0ab6ad650bb374dc7bd17af3894b44eb18d55ef38c0585b7986f863635744da4",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-C/T2_consequence_experience__t2.jsonl",
+      "family_id": "E12",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 10297,
+      "sha256": "d0bb85743342586dbe7a1a1c4f14b73f9d71278d6a202f4a45ecaaf637db33b2",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-C/T3_transfer__t3.jsonl",
+      "family_id": "E12",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 12292,
+      "sha256": "06927d56d6dd0b5905a7fdc843c8da7b581620a4d9f8c0b61e46ba33a65ca1ec",
+      "bucket": "LIVE"
+    },
+    {
+      "path": "evidence/observations/E12/P03-C/T4_counterexample__t4.jsonl",
+      "family_id": "E12",
+      "config": "P03-C",
+      "records": 1,
+      "bytes": 15157,
+      "sha256": "3828ae658cfed0fc16ac1d37b3654aeb5a1ac6fba3a0d3c32bbae047378e6797",
+      "bucket": "LIVE"
     }
-  ],
-  "note": "LIVE observations will be appended as small per-family/per-config files after owner GO."
+  ]
 }

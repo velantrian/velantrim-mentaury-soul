@@ -1,9 +1,10 @@
 # LIMITATIONS — LIVE-PILOT-03
 
-1. LIVE ещё не выполнялся — выводы о переносе опыта отсутствуют.
-2. NL→claim в приложении NOT_IMPLEMENTED; P03-C использует структурный claim из парсера лаборатории, не «понимание» Soul.
-3. Proposal ≠ truth; terminal reconsideration по-прежнему NOT_IMPLEMENTED.
-4. P03-A lessons — текстовые notes, не Soul.
-5. Сценарии — SYNTHETIC ADAPTATION, не реальные персональные данные.
-6. Скрытые проблемы LP02 не «чинятся» подгонкой ответов.
-7. Crystal/Titan/C0–C6/merge вне scope.
+1. N=12 семейства × exploratory; не статистический вывод.
+2. P03-C claim остаётся hypothesis без независимого evidence/gate.
+3. CTRL-NEG имеет общие знания модели — не идеальный «нулевой» контроль интеллекта.
+4. Один T2 у P03-C без parsed proposal; один P03-A save=false.
+5. Cost — peak estimate (cache hits снижают факт).
+6. reasoning_content не публикуется (только метаданные наличия/длины).
+7. Soul core / Crystal / Titan / C0–C6 / merge вне scope.
+8. Не доказано преимущество Soul над текстовой памятью.

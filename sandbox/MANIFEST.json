@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_03_PREP_LIVE_LOCKED",
+  "status": "LIVE_PILOT_03_COMPLETE",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -114,10 +114,11 @@
   },
   "live_pilot_03": {
     "path": "sandbox/experiments/LIVE-PILOT-03",
-    "status": "PREP_OFFLINE_PASS_LIVE_LOCKED",
-    "offline": "PASS",
-    "planned_calls": 169,
-    "live_calls": 0,
-    "owner_go": false
+    "status": "COMPLETE",
+    "prep_commit": "75478d87690e97e7ecf0873ec881eeef3000bc3e",
+    "api_requests": "168/169",
+    "tokens": 274153,
+    "estimated_cost_usd_peak": 0.252198,
+    "live_errors": 0
   }
 }

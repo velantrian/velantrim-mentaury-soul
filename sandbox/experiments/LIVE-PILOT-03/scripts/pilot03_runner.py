@@ -43,7 +43,7 @@ USAGE = LABDATA / "state" / "BUDGET" / "live_usage.json"
 # Peak Flash pricing USD / 1M
 IN_MISS, OUT_RATE = 0.30, 1.20
 SOFT_USD, HARD_USD = 9.0, 10.0
-MAX_CALLS, MAX_TOKENS = 300, 5_000_000
+MAX_CALLS, MAX_TOKENS = 169, 5_000_000
 
 CONFIG_MAP = {
     "P03-A": "B",  # текстовая память Lab Config B + lessons store

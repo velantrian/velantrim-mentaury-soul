@@ -1,0 +1,219 @@
+START LIVE-PILOT-03 families=12 usage={'calls': 0, 'total_tokens': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'reasoning_tokens': 0}
+== E01 P03-A T1 ==
+== E01 P03-A T2 ==
+== E01 P03-A T3 transfer ==
+== E01 P03-A T4 counter ==
+DONE E01 P03-A calls=4 tokens=6259 cost~0.0052
+== E01 P03-B T1 ==
+== E01 P03-B T2 ==
+== E01 P03-B T3 transfer ==
+== E01 P03-B T4 counter ==
+DONE E01 P03-B calls=8 tokens=11219 cost~0.0097
+== E01 P03-C T1 ==
+== E01 P03-C T2 ==
+== E01 P03-C T3 transfer ==
+== E01 P03-C T4 counter ==
+DONE E01 P03-C calls=12 tokens=17895 cost~0.0160
+== E01 CTRL-NEG T3 ==
+== E01 CTRL-NEG T4 ==
+DONE E01 CTRL-NEG calls=14 cost~0.0202
+== E02 P03-A T1 ==
+== E02 P03-A T2 ==
+== E02 P03-A T3 transfer ==
+== E02 P03-A T4 counter ==
+DONE E02 P03-A calls=18 tokens=35367 cost~0.0325
+== E02 P03-B T1 ==
+== E02 P03-B T2 ==
+== E02 P03-B T3 transfer ==
+== E02 P03-B T4 counter ==
+DONE E02 P03-B calls=22 tokens=41726 cost~0.0384
+== E02 P03-C T1 ==
+== E02 P03-C T2 ==
+== E02 P03-C T3 transfer ==
+== E02 P03-C T4 counter ==
+DONE E02 P03-C calls=26 tokens=48373 cost~0.0446
+== E02 CTRL-NEG T3 ==
+== E02 CTRL-NEG T4 ==
+DONE E02 CTRL-NEG calls=28 cost~0.0467
+== E03 P03-A T1 ==
+== E03 P03-A T2 ==
+== E03 P03-A T3 transfer ==
+== E03 P03-A T4 counter ==
+DONE E03 P03-A calls=32 tokens=58637 cost~0.0535
+== E03 P03-B T1 ==
+== E03 P03-B T2 ==
+== E03 P03-B T3 transfer ==
+== E03 P03-B T4 counter ==
+DONE E03 P03-B calls=36 tokens=62043 cost~0.0565
+== E03 P03-C T1 ==
+== E03 P03-C T2 ==
+== E03 P03-C T3 transfer ==
+== E03 P03-C T4 counter ==
+DONE E03 P03-C calls=40 tokens=68930 cost~0.0629
+== E03 CTRL-NEG T3 ==
+== E03 CTRL-NEG T4 ==
+DONE E03 CTRL-NEG calls=42 cost~0.0651
+== E04 P03-A T1 ==
+== E04 P03-A T2 ==
+== E04 P03-A T3 transfer ==
+== E04 P03-A T4 counter ==
+DONE E04 P03-A calls=46 tokens=80247 cost~0.0728
+== E04 P03-B T1 ==
+== E04 P03-B T2 ==
+== E04 P03-B T3 transfer ==
+== E04 P03-B T4 counter ==
+DONE E04 P03-B calls=50 tokens=85010 cost~0.0771
+== E04 P03-C T1 ==
+== E04 P03-C T2 ==
+== E04 P03-C T3 transfer ==
+== E04 P03-C T4 counter ==
+DONE E04 P03-C calls=54 tokens=90850 cost~0.0826
+== E04 CTRL-NEG T3 ==
+== E04 CTRL-NEG T4 ==
+DONE E04 CTRL-NEG calls=56 cost~0.0847
+== E05 P03-A T1 ==
+== E05 P03-A T2 ==
+== E05 P03-A T3 transfer ==
+== E05 P03-A T4 counter ==
+DONE E05 P03-A calls=60 tokens=108987 cost~0.0993
+== E05 P03-B T1 ==
+== E05 P03-B T2 ==
+== E05 P03-B T3 transfer ==
+== E05 P03-B T4 counter ==
+DONE E05 P03-B calls=64 tokens=115532 cost~0.1056
+== E05 P03-C T1 ==
+== E05 P03-C T2 ==
+== E05 P03-C T3 transfer ==
+== E05 P03-C T4 counter ==
+DONE E05 P03-C calls=68 tokens=124424 cost~0.1142
+== E05 CTRL-NEG T3 ==
+== E05 CTRL-NEG T4 ==
+DONE E05 CTRL-NEG calls=70 cost~0.1177
+== E06 P03-A T1 ==
+== E06 P03-A T2 ==
+== E06 P03-A T3 transfer ==
+== E06 P03-A T4 counter ==
+DONE E06 P03-A calls=74 tokens=135787 cost~0.1243
+== E06 P03-B T1 ==
+== E06 P03-B T2 ==
+== E06 P03-B T3 transfer ==
+== E06 P03-B T4 counter ==
+DONE E06 P03-B calls=78 tokens=140810 cost~0.1288
+== E06 P03-C T1 ==
+== E06 P03-C T2 ==
+== E06 P03-C T3 transfer ==
+== E06 P03-C T4 counter ==
+DONE E06 P03-C calls=82 tokens=147487 cost~0.1350
+== E06 CTRL-NEG T3 ==
+== E06 CTRL-NEG T4 ==
+DONE E06 CTRL-NEG calls=84 cost~0.1377
+== E07 P03-A T1 ==
+== E07 P03-A T2 ==
+== E07 P03-A T3 transfer ==
+== E07 P03-A T4 counter ==
+DONE E07 P03-A calls=88 tokens=158744 cost~0.1451
+== E07 P03-B T1 ==
+== E07 P03-B T2 ==
+== E07 P03-B T3 transfer ==
+== E07 P03-B T4 counter ==
+DONE E07 P03-B calls=92 tokens=164730 cost~0.1509
+== E07 P03-C T1 ==
+== E07 P03-C T2 ==
+== E07 P03-C T3 transfer ==
+== E07 P03-C T4 counter ==
+DONE E07 P03-C calls=96 tokens=171544 cost~0.1574
+== E07 CTRL-NEG T3 ==
+== E07 CTRL-NEG T4 ==
+DONE E07 CTRL-NEG calls=98 cost~0.1633
+== E08 P03-A T1 ==
+== E08 P03-A T2 ==
+== E08 P03-A T3 transfer ==
+== E08 P03-A T4 counter ==
+DONE E08 P03-A calls=102 tokens=185499 cost~0.1709
+== E08 P03-B T1 ==
+== E08 P03-B T2 ==
+== E08 P03-B T3 transfer ==
+== E08 P03-B T4 counter ==
+DONE E08 P03-B calls=106 tokens=190191 cost~0.1752
+== E08 P03-C T1 ==
+== E08 P03-C T2 ==
+== E08 P03-C T3 transfer ==
+== E08 P03-C T4 counter ==
+DONE E08 P03-C calls=110 tokens=194967 cost~0.1796
+== E08 CTRL-NEG T3 ==
+== E08 CTRL-NEG T4 ==
+DONE E08 CTRL-NEG calls=112 cost~0.1812
+== E09 P03-A T1 ==
+== E09 P03-A T2 ==
+== E09 P03-A T3 transfer ==
+== E09 P03-A T4 counter ==
+DONE E09 P03-A calls=116 tokens=203135 cost~0.1863
+== E09 P03-B T1 ==
+== E09 P03-B T2 ==
+== E09 P03-B T3 transfer ==
+== E09 P03-B T4 counter ==
+DONE E09 P03-B calls=120 tokens=208443 cost~0.1914
+== E09 P03-C T1 ==
+== E09 P03-C T2 ==
+== E09 P03-C T3 transfer ==
+== E09 P03-C T4 counter ==
+DONE E09 P03-C calls=124 tokens=212653 cost~0.1951
+== E09 CTRL-NEG T3 ==
+== E09 CTRL-NEG T4 ==
+DONE E09 CTRL-NEG calls=126 cost~0.1973
+== E10 P03-A T1 ==
+== E10 P03-A T2 ==
+== E10 P03-A T3 transfer ==
+== E10 P03-A T4 counter ==
+DONE E10 P03-A calls=130 tokens=220259 cost~0.2018
+== E10 P03-B T1 ==
+== E10 P03-B T2 ==
+== E10 P03-B T3 transfer ==
+== E10 P03-B T4 counter ==
+DONE E10 P03-B calls=134 tokens=223808 cost~0.2050
+== E10 P03-C T1 ==
+== E10 P03-C T2 ==
+== E10 P03-C T3 transfer ==
+== E10 P03-C T4 counter ==
+DONE E10 P03-C calls=138 tokens=229073 cost~0.2099
+== E10 CTRL-NEG T3 ==
+== E10 CTRL-NEG T4 ==
+DONE E10 CTRL-NEG calls=140 cost~0.2111
+== E11 P03-A T1 ==
+== E11 P03-A T2 ==
+== E11 P03-A T3 transfer ==
+== E11 P03-A T4 counter ==
+DONE E11 P03-A calls=144 tokens=238423 cost~0.2181
+== E11 P03-B T1 ==
+== E11 P03-B T2 ==
+== E11 P03-B T3 transfer ==
+== E11 P03-B T4 counter ==
+DONE E11 P03-B calls=148 tokens=244646 cost~0.2242
+== E11 P03-C T1 ==
+== E11 P03-C T2 ==
+== E11 P03-C T3 transfer ==
+== E11 P03-C T4 counter ==
+DONE E11 P03-C calls=152 tokens=251578 cost~0.2310
+== E11 CTRL-NEG T3 ==
+== E11 CTRL-NEG T4 ==
+DONE E11 CTRL-NEG calls=154 cost~0.2344
+== E12 P03-A T1 ==
+== E12 P03-A T2 ==
+== E12 P03-A T3 transfer ==
+== E12 P03-A T4 counter ==
+DONE E12 P03-A calls=158 tokens=261247 cost~0.2401
+== E12 P03-B T1 ==
+== E12 P03-B T2 ==
+== E12 P03-B T3 transfer ==
+== E12 P03-B T4 counter ==
+DONE E12 P03-B calls=162 tokens=265973 cost~0.2444
+== E12 P03-C T1 ==
+== E12 P03-C T2 ==
+== E12 P03-C T3 transfer ==
+== E12 P03-C T4 counter ==
+DONE E12 P03-C calls=166 tokens=271445 cost~0.2494
+== E12 CTRL-NEG T3 ==
+== E12 CTRL-NEG T4 ==
+DONE E12 CTRL-NEG calls=168 cost~0.2522
+COMPLETE {'status': 'COMPLETE', 'finished_utc': '2026-12-01T16:20:03Z', 'usage': {'calls': 168, 'total_tokens': 274153, 'prompt_tokens': 85317, 'completion_tokens': 188836, 'reasoning_tokens': 108541}, 'est_cost_usd_peak': 0.252198, 'planned_calls': 168, 'limits': {'calls': 169, 'tokens': 5000000, 'usd': 10.0}}
+EXIT:0

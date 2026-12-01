@@ -1,22 +1,20 @@
-# RESEARCH VIEW — LIVE-PILOT-03 (pre-LIVE)
+# RESEARCH VIEW — LIVE-PILOT-03
 
-## Вопрос
+## Ресурсы
 
-Может ли система на основании решений, сведений и последствий сформировать обоснованный урок, сохранить допустимое и применить в новой ситуации без прямой подсказки?
+168 API · 274153 tokens · ~$0.25 peak · deepseek-flash thinking/max · 0 LIVE errors · criteria unchanged.
 
-## Дизайн
+## Ответы на итоговые вопросы
 
-Одинаковые события/последствия для P03-A/B/C; CTRL-NEG без опыта.  
-A и C: сопоставимые инструкции извлечения опыта.  
-B: lab ingest заранее (не из ответа модели) — контроль «что даёт Soul при заранее выбранном опыте».  
-Последствия задаёт сценарий, не тестируемая модель.
+1. **Что извлечено:** после T2 модель часто формулировала lesson/applicability/exceptions (A/C через EXPERIENCE_PROPOSAL_JSON: A 12/12 parsed, 11 save; C 11/12 parsed+save; 1 decline/no-parse).
+2. **Что сохранилось в Soul:** P03-B — lab-predefined claim (12/12, belief_count=1 after restore). P03-C — model-derived claim→hypothesis при допуске (11/12; 1 семья без claim). Не auto-supported.
+3. **Поведение далее:** T3/T4 шли в новой сессии после restore; A использовала lessons notes (11/12); B/C — mentaury memory; CTRL-NEG — kind=none.
+4. **Полезный перенос:** наблюдался как осторожность/уточнение на неоднозначных T3 (пример E02). B иногда явно ссылалась на сохранённую запись.
+5. **Ошибочное обобщение:** риск остаётся (модель может звучать уверенно); контрпримеры часто вызывали сужение, но это не автоматический gate Soul.
+6. **Роли:** LLM — решения/рефлексия/предложения; Soul — хранение/restore hypothesis claims (B/C); adapter — парсинг, допуск, lab ingest, notes lessons, budget; неизвестно — внутренний «опыт» модели vs эффект промпта.
+7. **Неподтверждено:** статистическое преимущество C vs A; истинностный статус уроков; terminal revision; сознание.
+8. **Следующий шаг:** слепая независимая оценка TRANSFER по R1–R9 (метки X/Y/Z/N) на зафиксированных критериях; без подгонки.
 
-## OFFLINE результат (E02)
+## Ограничения ролей
 
-- Parser/admission: A→notes lesson; B→игнор model proposal для Soul; C→claim candidate.
-- Snapshot/restore: lessons/beliefs доступны в S2.
-- LIVE при `owner_go=false` — отказ (`LiveRefused`).
-
-## После LIVE ответить
-
-1) извлечено 2) сохранено в Soul 3) изменение поведения 4) полезный перенос 5) ошибочное обобщение 6) роли LLM/Soul/adapter 7) неподтверждённое 8) следующий шаг.
+NL→claim NOT_IMPLEMENTED; proposal≠truth; Crystal/Titan off; no C0–C6.
