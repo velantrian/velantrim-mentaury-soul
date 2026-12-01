@@ -1,0 +1,2 @@
+# J-004 — independent restore checkpoint
+Cue reported 7/7 runbook steps, 29/29 smoke tests, R0/R1 all_ok, R01 crash/recovery both fixture branches. No LIVE, 6x2 pilot or independent snapshot restore. Drive upload unavailable. Cursor reported DeepSeek connectivity HTTP 200 on one request. Next: restore package in Cursor environment; seek separate authorization for live observation. These are reported results, not a new independent execution.
