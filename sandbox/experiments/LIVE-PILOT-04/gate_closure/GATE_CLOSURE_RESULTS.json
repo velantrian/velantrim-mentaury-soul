@@ -2,7 +2,7 @@
   "pilot": "LIVE-PILOT-04",
   "task": "FINAL_GATE_CLOSURE",
   "base_commit": "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e",
-  "head": "c4ebffd1077f9d699da0ae99dd5dddf662c8b53e",
+  "head": "01ab65fb603d94eb8abc432a10da81203b1d3686",
   "independent_acceptance": "HOLD",
   "live_api_calls": 0,
   "live_authorization": "CLOSED",
@@ -76,5 +76,6 @@
       }
     }
   ],
-  "at": "2026-12-01T18:46:54Z"
+  "at": "2026-12-01T18:46:54Z",
+  "commit_sha": "01ab65fb603d94eb8abc432a10da81203b1d3686"
 }
