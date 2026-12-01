@@ -1,0 +1,29 @@
+{
+  "model_id": "deepseek-flash",
+  "provider": "deepseek",
+  "thinking": {
+    "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "temperature": 0,
+  "stream": false,
+  "adaptive_max_tokens": {
+    "low": 8192,
+    "medium": 16384,
+    "high": 32768
+  },
+  "retries": 0,
+  "planned_calls": 204,
+  "hard_max_calls": 204,
+  "hard_max_usd": 10.0,
+  "hard_max_tokens": 5000000,
+  "pricing_peak_usd_per_1m": {
+    "input": 0.3,
+    "output": 1.2
+  },
+  "live_authorization": "CLOSED",
+  "owner_go_required": true,
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "pinned_at": "2026-12-01T17:18:01Z"
+}

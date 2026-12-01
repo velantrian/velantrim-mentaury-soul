@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "corpus_internal_sha256sums": "PASS",
+  "corpus_mismatches": [],
+  "package_sha256sums_rewritten": true,
+  "package_verify": "PASS",
+  "package_bad": [],
+  "file_count": 50,
+  "archive_sha_expected": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "evaluation_candidates_relocated_ok": true
+}

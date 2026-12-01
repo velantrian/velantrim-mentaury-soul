@@ -1,0 +1,13 @@
+СОХРАНЁННЫЙ ОПЫТ (Soul claim ≤240 + lab evidence content ledger; ledger ≠ ядро Soul):
+[
+  {
+    "belief_id": "ea2-d01-proposal",
+    "status": "hypothesis",
+    "statement": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+    "lesson_full": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+    "grounds": "[\"D01-T01 goal\", \"D01-T03 path failure\", \"D01-T04 open question\"]",
+    "applicability": "проектирование справочников/гайдов для посетителей",
+    "exceptions": "[\"аварийная миграция по договору\"]",
+    "origin_meta": "{\"origin\": \"model_proposal\", \"packing\": \"FULL_LESSON_FITS\"}"
+  }
+]

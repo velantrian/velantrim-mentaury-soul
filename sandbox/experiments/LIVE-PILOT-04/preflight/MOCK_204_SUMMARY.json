@@ -1,0 +1,33 @@
+{
+  "mode": "MOCK",
+  "planned_calls": 204,
+  "executed_calls": 204,
+  "usage": {
+    "calls": 204,
+    "total_tokens": 65773,
+    "prompt_tokens": 53197,
+    "completion_tokens": 12576,
+    "reasoning_tokens": 0,
+    "retries_attempted": 0,
+    "mode": "MOCK"
+  },
+  "est_cost_usd": 0.03105,
+  "hard_max_usd": 10.0,
+  "retries": 0,
+  "retries_attempted": 0,
+  "leak_failures": [],
+  "leak_free": true,
+  "model_id_requested": "deepseek-flash",
+  "model_params": {
+    "temperature": 0,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "max"
+  },
+  "live_authorization": "CLOSED",
+  "network": false,
+  "at": "2026-12-01T17:18:01Z",
+  "calls_path": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/preflight/MOCK_204_CALLS.jsonl"
+}

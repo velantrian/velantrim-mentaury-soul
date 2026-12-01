@@ -18,3 +18,8 @@
 Отдельно: что модель **сказала** vs что система **сохранила/изменила**.
 
 Независимый оценщик: `evaluation_only/EVALUATION_CANDIDATES.jsonl` (не model input).
+
+## Формальная шкала (preflight)
+
+См. `SCORING_RUBRIC.json` и `SCORING_FORMAL.md` (шкала 0–2, dimensions frozen).
+

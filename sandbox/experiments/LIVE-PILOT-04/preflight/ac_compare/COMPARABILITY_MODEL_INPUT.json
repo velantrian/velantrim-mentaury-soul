@@ -1,0 +1,23 @@
+{
+  "same_lesson": true,
+  "same_applicability": true,
+  "same_grounds": true,
+  "same_exceptions": true,
+  "a_model_input_contains_envelope_fields": true,
+  "c_model_input_contains_ledger_fields": true,
+  "lab_ledger_explicitly_not_soul_core": true,
+  "soul_statement_len": 85,
+  "soul_statement_max": 240,
+  "pass": true,
+  "meta_a": {
+    "config": "A",
+    "used": true,
+    "n_envelopes": 1
+  },
+  "meta_c": {
+    "config": "C",
+    "used": true,
+    "n_soul_views": 1,
+    "lab_ledger_not_soul_core": true
+  }
+}

@@ -1,6 +1,6 @@
 {
   "pilot_id": "LIVE-PILOT-04",
-  "status": "OFFLINE_PREP_COMPLETE_LIVE_LOCKED",
+  "status": "PREFLIGHT_ACCEPTANCE_COMPLETE_LIVE_LOCKED",
   "date_utc": "2026-12-01",
   "branch": "research/portable-sandbox-01",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
@@ -13,5 +13,6 @@
   "planned_cost_peak_usd_est": 0.2938,
   "model_planned": "deepseek-flash",
   "crystal": "DISABLED",
-  "titan": "DISABLED"
+  "titan": "DISABLED",
+  "preflight_passed": "8/8"
 }

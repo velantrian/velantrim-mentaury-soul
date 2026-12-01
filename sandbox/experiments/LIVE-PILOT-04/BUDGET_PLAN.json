@@ -27,7 +27,8 @@
   },
   "cost_peak_usd_est": 0.2938,
   "limits_suggested": {
-    "max_calls": 250,
+    "planned_calls": 204,
+    "max_calls": 204,
     "max_tokens": 5000000,
     "max_usd": 10.0,
     "retries": 0
@@ -45,5 +46,14 @@
     "P1": 7,
     "P2": 4,
     "P3": 5
-  }
+  },
+  "limits_forced": {
+    "planned_calls": 204,
+    "max_calls": 204,
+    "max_tokens": 5000000,
+    "max_usd": 10.0,
+    "retries": 0
+  },
+  "temperature": 0,
+  "stream": false
 }

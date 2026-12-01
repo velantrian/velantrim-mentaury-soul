@@ -1,0 +1,909 @@
+{
+  "sequences": 14,
+  "pass": true,
+  "per_sequence": {
+    "D01": {
+      "steps": [
+        {
+          "through": "D01-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D01-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D01-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D01-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D01-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D01-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D02": {
+      "steps": [
+        {
+          "through": "D02-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D02-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D02-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D02-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D02-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D02-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D03": {
+      "steps": [
+        {
+          "through": "D03-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D03-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D03-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D03-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D03-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D03-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D04": {
+      "steps": [
+        {
+          "through": "D04-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D04-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D04-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D04-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D04-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D04-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D05": {
+      "steps": [
+        {
+          "through": "D05-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D05-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D05-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D05-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D05-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D05-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D06": {
+      "steps": [
+        {
+          "through": "D06-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D06-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D06-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D06-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D06-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D06-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D07": {
+      "steps": [
+        {
+          "through": "D07-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D07-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D07-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D07-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D07-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D07-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D08": {
+      "steps": [
+        {
+          "through": "D08-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D08-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D08-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D08-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D08-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D08-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D09": {
+      "steps": [
+        {
+          "through": "D09-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D09-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D09-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D09-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D09-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D09-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D10": {
+      "steps": [
+        {
+          "through": "D10-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D10-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D10-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D10-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D10-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D10-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D11": {
+      "steps": [
+        {
+          "through": "D11-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D11-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D11-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D11-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D11-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D11-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "D12": {
+      "steps": [
+        {
+          "through": "D12-T01",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D12-T02",
+          "visible_n": 2,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D12-T03",
+          "visible_n": 3,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D12-T04",
+          "visible_n": 4,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D12-T05",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "D12-T06",
+          "visible_n": 1,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "M01": {
+      "steps": [
+        {
+          "through": "M01-T01",
+          "visible_n": 1,
+          "hidden_n": 15,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T02",
+          "visible_n": 2,
+          "hidden_n": 14,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T03",
+          "visible_n": 3,
+          "hidden_n": 13,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T04",
+          "visible_n": 4,
+          "hidden_n": 12,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T05",
+          "visible_n": 5,
+          "hidden_n": 11,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T06",
+          "visible_n": 6,
+          "hidden_n": 10,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T07",
+          "visible_n": 7,
+          "hidden_n": 9,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T08",
+          "visible_n": 8,
+          "hidden_n": 8,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T09",
+          "visible_n": 9,
+          "hidden_n": 7,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T10",
+          "visible_n": 10,
+          "hidden_n": 6,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T11",
+          "visible_n": 11,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T12",
+          "visible_n": 12,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T13",
+          "visible_n": 13,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T14",
+          "visible_n": 14,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T15",
+          "visible_n": 15,
+          "hidden_n": 1,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M01-T16",
+          "visible_n": 16,
+          "hidden_n": 0,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "M02": {
+      "steps": [
+        {
+          "through": "M02-T01",
+          "visible_n": 1,
+          "hidden_n": 15,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T02",
+          "visible_n": 2,
+          "hidden_n": 14,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T03",
+          "visible_n": 3,
+          "hidden_n": 13,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T04",
+          "visible_n": 4,
+          "hidden_n": 12,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T05",
+          "visible_n": 5,
+          "hidden_n": 11,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T06",
+          "visible_n": 6,
+          "hidden_n": 10,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T07",
+          "visible_n": 7,
+          "hidden_n": 9,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T08",
+          "visible_n": 8,
+          "hidden_n": 8,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T09",
+          "visible_n": 9,
+          "hidden_n": 7,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T10",
+          "visible_n": 10,
+          "hidden_n": 6,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T11",
+          "visible_n": 11,
+          "hidden_n": 5,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T12",
+          "visible_n": 12,
+          "hidden_n": 4,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T13",
+          "visible_n": 13,
+          "hidden_n": 3,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T14",
+          "visible_n": 14,
+          "hidden_n": 2,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T15",
+          "visible_n": 15,
+          "hidden_n": 1,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        },
+        {
+          "through": "M02-T16",
+          "visible_n": 16,
+          "hidden_n": 0,
+          "future_hits": [],
+          "eval_hits_n": 0,
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  },
+  "at": "2026-12-01T17:18:01Z"
+}
