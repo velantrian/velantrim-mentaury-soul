@@ -2,17 +2,18 @@
 
 Research only. Public temporary workspace, not Canon or production runtime. Application baseline: `a8c41f83697fb281c051012260319b921cf2bde8`. Keep main unchanged. No credentials or personal data in Git.
 
-## Current checkpoint (2026-12-01 · LIVE-PILOT-04 POST-RUN RCA · J-022)
+## Current checkpoint (2026-12-01 · EXPERIENCE-INTERFACE-01 · J-023)
 
-- Evidence HEAD: `a1adbfbb28b86aff29237248416d65e709f12ce2` · run `LP04-LIVE-20261201A`.
-- Post-run RCA (READ-ONLY): **204/204** responses scanned; durable admissions **0**.
-- Confirmed: free-text/near-JSON experience present; parser/marker/contract mismatch; E/F not reached; METRICS 27 REV markers ≠ parsed/admitted.
-- Package: `experiments/LIVE-PILOT-04/post_run_analysis/` · journal `journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md`.
-- Prior execution: J-021 · API 204/204 · LIVE_AUTHORIZATION **CLOSED** · Owner GO **CONSUMED**.
+- Base RCA HEAD: `3ed17b957ca6c52c72b99836930b5c377352b227` · evidence `a1adbfbb28b86aff29237248416d65e709f12ce2`.
+- Model-neutral experience contract + prompt repair (offline). Historical LIVE unchanged.
+- Reparse 204/204 · AC near-JSON 24/24 (R2 diagnostic schema) · REV markers 27 / parsed 0.
+- Conformance fixtures **19/19 PASS** · `EXPERIMENT_STATUS=NOT_RUN` · API **0**.
+- Package: `experiments/EXPERIENCE-INTERFACE-01/` · journal `journal/J-023_EXPERIENCE_INTERFACE_01.md`.
+- LIVE_AUTHORIZATION **CLOSED** · Owner GO **CONSUMED**.
 - Crystal/Titan **OFF** · C0–C6 **NOT_TESTED** · merge **forbidden**.
 
 ## Next
 
-1. Independent blind evaluation of `live_execution/BLIND_EVAL_PACK.json` under frozen rubrics.
-2. Optional offline follow-ups from RCA (tolerant reparse counters / prompt-contract drill) — separate auth; no second LIVE under consumed GO.
-3. Unblind only after scoring; no core / corpus / scoring / Crystal / Titan / C0–C6 / merge without new authorization.
+1. Independent blind evaluation of LIVE-PILOT-04 `BLIND_EVAL_PACK.json`.
+2. Any LIVE multi-model comparison only under new Owner GO (`NEXT_LIVE_EXPERIMENT_PROPOSAL.md`).
+3. No core / corpus / scoring / Crystal / Titan / C0–C6 / merge without new authorization.

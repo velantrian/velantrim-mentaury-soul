@@ -1,0 +1,170 @@
+[
+  {
+    "config": "N",
+    "phase": "proposal_after_T01_T04",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "T06_revision",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "continuous_M01-T06",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "continuous_M01-T13",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "continuous_M01-T16",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "continuous_M02-T13",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "continuous_M02-T16",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "N",
+    "phase": "T05_transfer",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "A",
+    "phase": "proposal_after_T01_T04",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "T06_revision",
+    "has_proposal_contract": false,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "continuous_M01-T06",
+    "has_proposal_contract": false,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "continuous_M01-T13",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "continuous_M01-T16",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "continuous_M02-T13",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "continuous_M02-T16",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "A",
+    "phase": "T05_transfer",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  },
+  {
+    "config": "C",
+    "phase": "proposal_after_T01_T04",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "T06_revision",
+    "has_proposal_contract": false,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "continuous_M01-T06",
+    "has_proposal_contract": false,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "continuous_M01-T13",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "continuous_M01-T16",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "continuous_M02-T13",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "continuous_M02-T16",
+    "has_proposal_contract": true,
+    "has_revision_contract": true,
+    "has_canonical_example": true
+  },
+  {
+    "config": "C",
+    "phase": "T05_transfer",
+    "has_proposal_contract": false,
+    "has_revision_contract": false,
+    "has_canonical_example": false
+  }
+]

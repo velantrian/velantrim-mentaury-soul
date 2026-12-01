@@ -1,0 +1,19 @@
+{
+  "package": "EXPERIENCE-INTERFACE-01",
+  "date": "2026-12-01",
+  "mode": "BOUNDED_OFFLINE",
+  "experiment_status": "NOT_RUN",
+  "live_authorization": "CLOSED",
+  "owner_go": "CONSUMED",
+  "base_rca_head": "3ed17b957ca6c52c72b99836930b5c377352b227",
+  "evidence_commit": "a1adbfbb28b86aff29237248416d65e709f12ce2",
+  "execution_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
+  "historical_calls_analyzed": "204/204",
+  "ac_proposal_recoverable_r1": "24/24",
+  "ac_revision_markers": "27/27",
+  "conformance": "19/19 PASS",
+  "soul_core_changed": false,
+  "admission_policy_weakened": false,
+  "api_calls": 0
+}

@@ -1,8 +1,9 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_04_POST_RUN_RCA_COMPLETE_AUTH_CLOSED",
+  "status": "EXPERIENCE_INTERFACE_01_OFFLINE_COMPLETE_AUTH_CLOSED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "checkpoint_journal": "sandbox/journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md",
+  "checkpoint_journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
+  "rca_journal": "sandbox/journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md",
   "execution_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
   "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
   "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
@@ -176,6 +177,17 @@
     "estimated_cost_usd": 0.52175,
     "owner_go": "CONSUMED",
     "blind_pack": "sandbox/experiments/LIVE-PILOT-04/live_execution/BLIND_EVAL_PACK.json"
+  },
+  "experience_interface_01": {
+    "path": "sandbox/experiments/EXPERIENCE-INTERFACE-01",
+    "status": "OFFLINE_COMPLETE_EXPERIMENT_NOT_RUN",
+    "journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
+    "base_rca_head": "3ed17b957ca6c52c72b99836930b5c377352b227",
+    "evidence_commit": "a1adbfbb28b86aff29237248416d65e709f12ce2",
+    "conformance": "19/19",
+    "api_calls": 0,
+    "live_authorization": "CLOSED",
+    "experiment_status": "NOT_RUN"
   },
   "owner_go": "CONSUMED"
 }
