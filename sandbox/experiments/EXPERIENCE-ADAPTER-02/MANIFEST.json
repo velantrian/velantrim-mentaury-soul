@@ -1,0 +1,23 @@
+{
+  "experiment_id": "EXPERIENCE-ADAPTER-02",
+  "purpose": "Prep lab adapter for LIVE-PILOT-04",
+  "checkpoint_base": "043d2036613449c4480da7b908dca2695b9f321d",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "mode": "OFFLINE",
+  "live_authorization": "CLOSED",
+  "live_api_calls": 0,
+  "offline_passed": 13,
+  "offline_total": 13,
+  "statuses": {
+    "ADAPTER_STATUS": "READY_OFFLINE",
+    "EXPERIENCE_FIDELITY_STATUS": "IMPROVED_WITH_CONTRACT_LIMIT_240",
+    "REVISION_STATUS": "SUPPORTED_NON_TERMINAL_ONLY",
+    "PRIVACY_STATUS": "GUARDS_IN_PLACE_SYNTHETIC_MARKERS",
+    "COMPARABILITY_STATUS": "FRAMEWORK_READY",
+    "PILOT_04_READINESS": "READY_FOR_CORPUS_THEN_OWNER_GO",
+    "LIVE_AUTHORIZATION": "CLOSED"
+  },
+  "crystal": "DISABLED",
+  "titan": "DISABLED",
+  "soul_core_changed": false
+}

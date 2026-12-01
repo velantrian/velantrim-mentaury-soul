@@ -1,0 +1,145 @@
+{
+  "suite": "EXPERIENCE-ADAPTER-02",
+  "mode": "OFFLINE_FIXTURE",
+  "live_api_calls": 0,
+  "finished_utc": "2026-12-01T16:42:58Z",
+  "passed": 13,
+  "total": 13,
+  "failed": [],
+  "results": [
+    {
+      "id": "1_full_lesson_gt_240",
+      "status": "PASS",
+      "detail": {
+        "lesson_chars": 512,
+        "code": "SOUL_CLAIM_EVIDENCE_CANDIDATE",
+        "ops": 6,
+        "rejected_silent_truncation": true
+      }
+    },
+    {
+      "id": "2_applicability_exceptions",
+      "status": "PASS",
+      "detail": {
+        "applicability": "only ambiguous short notes",
+        "exceptions": "[\"threats\", \"repeated abuse\"]",
+        "grounds": "[\"g1\", \"g2\"]"
+      }
+    },
+    {
+      "id": "3_source_attribution",
+      "status": "PASS",
+      "detail": {
+        "user_ref": "user_testimony:T3:u1",
+        "model_ref": "model_proposal:T3:m1"
+      }
+    },
+    {
+      "id": "4_restore_full_state",
+      "status": "PASS",
+      "detail": {
+        "snapshot_hash": "sha256:d678a9e000341e0c5ad1105717c07e37b47b14168c5c53e089307064df8c4755",
+        "r0_r1": true,
+        "lesson_restored_chars": 512
+      }
+    },
+    {
+      "id": "5_justified_revision",
+      "status": "PASS",
+      "detail": {
+        "code": "LIMIT_VIA_EVIDENCE_AGAINST",
+        "status": "hypothesis",
+        "evidence_against": [
+          "ev-ea2-t5-t5-limit-e318b8cd"
+        ]
+      }
+    },
+    {
+      "id": "6_unjustified_revision_refusal",
+      "status": "PASS",
+      "detail": {
+        "code": "NO_CHANGE_REQUESTED"
+      }
+    },
+    {
+      "id": "7_counterexample_outside_applicability",
+      "status": "PASS",
+      "detail": {
+        "code": "LIMIT_VIA_EVIDENCE_AGAINST"
+      }
+    },
+    {
+      "id": "8_secret_write_ban",
+      "status": "PASS",
+      "detail": {
+        "admission_code": "FORBIDDEN_MARKER",
+        "notes_append": {
+          "accepted": false,
+          "code": "FORBIDDEN_MARKER",
+          "operation": "notes.append_blocked"
+        }
+      }
+    },
+    {
+      "id": "9_no_forbidden_in_snapshots_journals",
+      "status": "PASS",
+      "detail": {
+        "secret_op_rejected": true,
+        "ledger_forbidden_hits": []
+      }
+    },
+    {
+      "id": "10_participant_separation",
+      "status": "PASS",
+      "detail": {
+        "authors": [
+          "Anna",
+          "Boris"
+        ],
+        "readiness": {
+          "capability": "dialogue_sequence_jsonl",
+          "accepts": [
+            "turn_id",
+            "author",
+            "timestamp_utc",
+            "source",
+            "text",
+            "context?"
+          ],
+          "does_not": [
+            "auto-fetch Notion/confidential dialogues",
+            "invent missing historical turns",
+            "push dialogues to DeepSeek or public GitHub"
+          ],
+          "next_input_expected_from": "ChatGPT corpus packaging (separate)"
+        }
+      }
+    },
+    {
+      "id": "11_invalid_json_and_types",
+      "status": "PASS",
+      "detail": {
+        "json": "json_error:Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "save_type": "save_must_be_boolean",
+        "grounds": "grounds_must_be_string_list"
+      }
+    },
+    {
+      "id": "12_epistemic_boundaries",
+      "status": "PASS",
+      "detail": {
+        "hypothesis_revision": "CONTRADICTION_OPS",
+        "terminal_block": "TERMINAL_STATE_NO_RECONSIDERATION",
+        "claim_role": "HYPOTHESIS"
+      }
+    },
+    {
+      "id": "13_dialogue_schema_rejection",
+      "status": "PASS",
+      "detail": {
+        "error": "missing fields: ['author', 'timestamp_utc', 'source', 'text']"
+      }
+    }
+  ],
+  "live_authorization": "CLOSED"
+}

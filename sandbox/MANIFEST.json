@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_03_COMPLETE",
+  "status": "EXPERIENCE_ADAPTER_02_READY_OFFLINE",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -120,5 +120,11 @@
     "tokens": 274153,
     "estimated_cost_usd_peak": 0.252198,
     "live_errors": 0
+  },
+  "experience_adapter_02": {
+    "path": "sandbox/experiments/EXPERIENCE-ADAPTER-02",
+    "offline_passed": "13/13",
+    "live_authorization": "CLOSED",
+    "pilot_04_readiness": "READY_FOR_CORPUS_THEN_OWNER_GO"
   }
 }
