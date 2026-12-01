@@ -1,0 +1,83 @@
+{
+  "mode": "LIVE",
+  "run_id": "LP04-LIVE-20261201A",
+  "layout_root": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A",
+  "planned_calls": 204,
+  "executed_rows": 204,
+  "transport_sends": 204,
+  "blocked_before_transport": 0,
+  "usage": {
+    "calls": 204,
+    "total_tokens": 714987
+  },
+  "retries": 0,
+  "used_simulation_only_auth": false,
+  "used_live_authorization": true,
+  "transport_fixture": false,
+  "production_auth_closed": true,
+  "production_live_authorization": "CLOSED",
+  "external_api_calls": 204,
+  "network": true,
+  "live_usage_untouched": true,
+  "m_experience_revision_checks": [
+    {
+      "sequence_id": "M01",
+      "config": "A",
+      "envelopes": 0,
+      "ok": false
+    },
+    {
+      "sequence_id": "M01",
+      "config": "C",
+      "beliefs": 0,
+      "evidence_against_n": 0,
+      "subprocess_probe": {
+        "ok": false,
+        "belief_id": null,
+        "status": null,
+        "evidence_against_n": 0,
+        "pid": 16643,
+        "all_ok": true
+      },
+      "ok": false
+    },
+    {
+      "sequence_id": "M02",
+      "config": "A",
+      "envelopes": 0,
+      "ok": false
+    },
+    {
+      "sequence_id": "M02",
+      "config": "C",
+      "beliefs": 0,
+      "evidence_against_n": 0,
+      "subprocess_probe": {
+        "ok": false,
+        "belief_id": null,
+        "status": null,
+        "evidence_against_n": 0,
+        "pid": 16648,
+        "all_ok": true
+      },
+      "ok": false
+    }
+  ],
+  "m_ok": false,
+  "journals": {
+    "calls": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A/journals/CALLS.jsonl",
+    "proposals": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A/journals/PROPOSALS.jsonl",
+    "admissions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A/journals/ADMISSIONS.jsonl",
+    "state_transitions": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/runs/LIVE/LP04-LIVE-20261201A/journals/STATE_TRANSITIONS.jsonl"
+  },
+  "blind_mapping_in_public_evidence": false,
+  "auth_meta": {
+    "auth_path": "/home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE_AUTHORIZATION_LIVE-PILOT-04_REAL_LIVE_TEMPLATE.json",
+    "authorization_class": "REAL_LIVE",
+    "live_authorization": "AUTHORIZED",
+    "expected_commit": "43c1d03d21f104edec52aefcda3c9bc3b931110f"
+  },
+  "boundary_limitation_documented": true,
+  "at": "2026-12-01T20:52:32Z",
+  "pass": false
+}

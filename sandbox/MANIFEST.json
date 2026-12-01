@@ -1,17 +1,24 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_04_FINAL_LAUNCH_PREPARATION_READY_FOR_OWNER_GO",
+  "status": "LIVE_PILOT_04_EXECUTION_COMPLETE_AUTH_CLOSED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "checkpoint_journal": "sandbox/journal/J-020_LIVE_PILOT_04_FINAL_LAUNCH_PREPARATION.md",
+  "checkpoint_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
   "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
   "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
   "live_authorization": "CLOSED",
-  "launch_readiness": "READY_FOR_OWNER_GO",
+  "launch_readiness": "EXECUTED_OWNER_GO_CONSUMED",
   "independent_acceptance": "HOLD",
-  "crystal": "DISABLED",
-  "titan": "DISABLED",
+  "crystal": {
+    "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
+    "status": "DISABLED_FOR_LIVE_PILOT",
+    "remote_verified": true
+  },
+  "titan": {
+    "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
+    "status": "DISABLED_FOR_LIVE_PILOT",
+    "remote_verified": true
+  },
   "c0_c6": "NOT_TESTED",
-
   "lab_version": "1.1.0",
   "environment_prep": {
     "python": "3.13.18",
@@ -98,16 +105,6 @@
       "secret_scan": "fake_credentials_only"
     }
   ],
-  "crystal": {
-    "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
-    "status": "DISABLED_FOR_LIVE_PILOT",
-    "remote_verified": true
-  },
-  "titan": {
-    "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
-    "status": "DISABLED_FOR_LIVE_PILOT",
-    "remote_verified": true
-  },
   "deepseek": {
     "connection": "VERIFIED",
     "integration": "LIVE_PILOT_02_OBSERVED",
@@ -139,8 +136,8 @@
   },
   "live_pilot_04": {
     "path": "sandbox/experiments/LIVE-PILOT-04",
-    "status": "FINAL_LAUNCH_PREPARATION_READY_FOR_OWNER_GO",
-    "journal": "sandbox/journal/J-020_LIVE_PILOT_04_FINAL_LAUNCH_PREPARATION.md",
+    "status": "EXECUTION_COMPLETE_AUTH_CLOSED",
+    "journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
     "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
     "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
     "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
@@ -156,14 +153,24 @@
     "final_executable_route": "8/8",
     "gate_closure": "5/5",
     "final_launch_preparation": "7/7",
-    "authorization_classes": ["FIXTURE", "REAL_LIVE"],
+    "authorization_classes": [
+      "FIXTURE",
+      "REAL_LIVE"
+    ],
     "future_live_blind_mapping": "random_generated_offline_sealed",
     "blind_live_pointer": "sandbox/experiments/LIVE-PILOT-04/BLIND_LIVE_KEY_OFFLINE.json",
     "real_live_auth_template_pointer": "sandbox/experiments/LIVE-PILOT-04/REAL_LIVE_AUTH_TEMPLATE_POINTER.json",
     "evidence": [
-      "sandbox/experiments/LIVE-PILOT-04/FINAL_LAUNCH_READINESS.md",
-      "sandbox/experiments/LIVE-PILOT-04/FINAL_EXECUTABLE_ROUTE.md",
-      "sandbox/experiments/LIVE-PILOT-04/GATE_CLOSURE.md"
-    ]
-  }
+      "sandbox/experiments/LIVE-PILOT-04/LIVE_EXECUTION_REPORT.md",
+      "sandbox/experiments/LIVE-PILOT-04/live_execution/"
+    ],
+    "run_id": "LP04-LIVE-20261201A",
+    "execution_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+    "api_calls": "204/204",
+    "tokens": 714987,
+    "estimated_cost_usd": 0.52175,
+    "owner_go": "CONSUMED",
+    "blind_pack": "sandbox/experiments/LIVE-PILOT-04/live_execution/BLIND_EVAL_PACK.json"
+  },
+  "owner_go": "CONSUMED"
 }

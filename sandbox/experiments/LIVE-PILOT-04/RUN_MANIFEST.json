@@ -1,13 +1,13 @@
 {
   "pilot_id": "LIVE-PILOT-04",
-  "status": "FINAL_LAUNCH_PREPARATION_READY_FOR_OWNER_GO",
+  "status": "EXECUTION_COMPLETE_AUTH_CLOSED",
   "date_utc": "2026-12-01",
   "branch": "research/portable-sandbox-01",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "experience_adapter_02": "211e9882496f5e5b929deb710d076071f6b89d47",
   "corpus_archive_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
   "offline_passed": "10/10",
-  "live_api_calls": 0,
+  "live_api_calls": 204,
   "live_authorization": "CLOSED",
   "planned_live_calls": 204,
   "planned_cost_peak_usd_est": 0.2938,
@@ -28,5 +28,15 @@
   "launch_readiness": "READY_FOR_OWNER_GO",
   "readiness_percent": 100,
   "final_launch_prep_passed": "7/7",
-  "planned_live_run_id": "LP04-LIVE-20261201A"
+  "planned_live_run_id": "LP04-LIVE-20261201A",
+  "run_id": "LP04-LIVE-20261201A",
+  "execution_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "api_calls": "204/204",
+  "tokens": 714987,
+  "estimated_cost_usd_peak": 0.52175,
+  "owner_go": "CONSUMED",
+  "m_persistence_ok": false,
+  "experience_proposal_json_emissions_AC": 0,
+  "admissions_accepted": 0,
+  "blind_evaluation": "PACK_READY_UNBLIND_NOT_DONE"
 }

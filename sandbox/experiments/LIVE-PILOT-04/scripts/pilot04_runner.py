@@ -1179,7 +1179,11 @@ def build_authorized_live_provider(
         # Offline authorized path: ключ-заглушка, сеть не используется.
         env.setdefault("DEEPSEEK_API_KEY", "AUTHORIZED_FIXTURE_NO_NETWORK_KEY")
         env.setdefault("OBSLAB_DEEPSEEK_API_KEY", "AUTHORIZED_FIXTURE_NO_NETWORK_KEY")
-    return LiveProvider(auth_path, layout.usage_file(), transport=transport, env=env)
+        timeout = 60.0
+    else:
+        # REAL LIVE + thinking/max: длинные ответы; без автоповторов.
+        timeout = float(os.environ.get("LP04_LIVE_TIMEOUT_SEC", "600"))
+    return LiveProvider(auth_path, layout.usage_file(), transport=transport, env=env, timeout=timeout)
 
 
 def execute_authorized_route(

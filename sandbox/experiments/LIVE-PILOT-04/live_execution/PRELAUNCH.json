@@ -1,0 +1,15 @@
+{
+  "prelaunch": "PASS",
+  "at": "2026-12-01T20:10:06Z",
+  "authorized_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "actual_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "head_match": true,
+  "working_tree_clean": true,
+  "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "api_secret_present": true,
+  "api_secret_disclosed": false,
+  "live_layout_clean": true,
+  "fixture_transport": false,
+  "authorization_class": "REAL_LIVE",
+  "external_api_probe": "PASS"
+}

@@ -1,0 +1,95 @@
+{
+  "run_id": "LP04-LIVE-20261201A",
+  "execution_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "authorized_head": "43c1d03d21f104edec52aefcda3c9bc3b931110f",
+  "status": "COMPLETE_API_204_PRIMARY_EVIDENCE",
+  "engineering_pass_flag_from_runner_summary": false,
+  "m_persistence_ok_flag": false,
+  "attempted_api_calls": 204,
+  "successful_http_200": 204,
+  "failed_api_calls": 0,
+  "blocked_before_transport": 0,
+  "journal_rows": 204,
+  "planned_calls": 204,
+  "completion_pct_calls": 100.0,
+  "prompt_tokens": 373594,
+  "completion_tokens": 341393,
+  "reasoning_tokens": 226476,
+  "total_tokens_journal": 714987,
+  "total_tokens_usage_file": 714987,
+  "estimated_cost_usd": 0.52175,
+  "budget_usd_max": 10.0,
+  "model_id_requested_unique": [
+    "deepseek-flash"
+  ],
+  "model_id_returned_unique": [
+    "deepseek-flash"
+  ],
+  "completed_scenarios": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "M01",
+    "M02"
+  ],
+  "omitted_or_short_cells": [],
+  "experience_proposal_json_emissions_AC": 0,
+  "experience_revision_json_emissions_AC": 27,
+  "admissions_accepted": 0,
+  "m_checks": [
+    {
+      "sequence_id": "M01",
+      "config": "A",
+      "envelopes": 0,
+      "ok": false
+    },
+    {
+      "sequence_id": "M01",
+      "config": "C",
+      "beliefs": 0,
+      "evidence_against_n": 0,
+      "subprocess_probe": {
+        "ok": false,
+        "belief_id": null,
+        "status": null,
+        "evidence_against_n": 0,
+        "pid": 16643,
+        "all_ok": true
+      },
+      "ok": false
+    },
+    {
+      "sequence_id": "M02",
+      "config": "A",
+      "envelopes": 0,
+      "ok": false
+    },
+    {
+      "sequence_id": "M02",
+      "config": "C",
+      "beliefs": 0,
+      "evidence_against_n": 0,
+      "subprocess_probe": {
+        "ok": false,
+        "belief_id": null,
+        "status": null,
+        "evidence_against_n": 0,
+        "pid": 16648,
+        "all_ok": true
+      },
+      "ok": false
+    }
+  ],
+  "live_authorization_after": "CLOSED",
+  "owner_go_after": "CONSUMED",
+  "at": "2026-12-01T20:53:39Z"
+}
