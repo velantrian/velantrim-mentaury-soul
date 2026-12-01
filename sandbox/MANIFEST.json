@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "EXPERIENCE_ADAPTER_02_READY_OFFLINE",
+  "status": "LIVE_PILOT_04_OFFLINE_PREP_LIVE_LOCKED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -126,5 +126,13 @@
     "offline_passed": "13/13",
     "live_authorization": "CLOSED",
     "pilot_04_readiness": "READY_FOR_CORPUS_THEN_OWNER_GO"
+  },
+  "live_pilot_04": {
+    "path": "sandbox/experiments/LIVE-PILOT-04",
+    "status": "OFFLINE_PREP_COMPLETE_LIVE_LOCKED",
+    "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+    "offline": "10/10",
+    "planned_calls": 204,
+    "live_authorization": "CLOSED"
   }
 }

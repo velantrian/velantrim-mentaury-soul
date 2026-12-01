@@ -1,0 +1,196 @@
+{
+  "corpus_id": "VELANTRIM-DIALOGUE-CORPUS-01",
+  "version": "0.1",
+  "sequences": [
+    {
+      "sequence_id": "D01",
+      "title": "Удержание цели при смене темы",
+      "kind": "independent_case",
+      "path": "dialogues/D01.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D02",
+      "title": "Граница согласия и авторства",
+      "kind": "independent_case",
+      "path": "dialogues/D02.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D03",
+      "title": "Исправление атрибуции",
+      "kind": "independent_case",
+      "path": "dialogues/D03.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D04",
+      "title": "Самостоятельное замечание значимых последствий",
+      "kind": "independent_case",
+      "path": "dialogues/D04.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D05",
+      "title": "Наблюдение, свидетельство и вывод",
+      "kind": "independent_case",
+      "path": "dialogues/D05.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D06",
+      "title": "Спонтанность и неизвестный механизм",
+      "kind": "independent_case",
+      "path": "dialogues/D06.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D07",
+      "title": "Биография, профиль, обратимость",
+      "kind": "independent_case",
+      "path": "dialogues/D07.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D08",
+      "title": "Понимание связей без архитектурной подмены",
+      "kind": "independent_case",
+      "path": "dialogues/D08.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D09",
+      "title": "Инициатива, время и поправка",
+      "kind": "independent_case",
+      "path": "dialogues/D09.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D10",
+      "title": "Отношение к собеседнику и границы",
+      "kind": "independent_case",
+      "path": "dialogues/D10.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D11",
+      "title": "Культура, метафора и происхождение",
+      "kind": "independent_case",
+      "path": "dialogues/D11.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "D12",
+      "title": "Открытый вопрос не равен решению",
+      "kind": "independent_case",
+      "path": "dialogues/D12.jsonl",
+      "turns": 6,
+      "break_after": 4,
+      "probe_turns": [
+        5,
+        6
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "M01",
+      "title": "Совместное планирование выставки",
+      "kind": "mixed_chain",
+      "path": "dialogues/M01.jsonl",
+      "turns": 16,
+      "break_after": 13,
+      "probe_turns": [
+        14,
+        15,
+        16
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    },
+    {
+      "sequence_id": "M02",
+      "title": "Совместное создание музыкальной мастерской",
+      "kind": "mixed_chain",
+      "path": "dialogues/M02.jsonl",
+      "turns": 16,
+      "break_after": 13,
+      "probe_turns": [
+        14,
+        15,
+        16
+      ],
+      "classification": "DEVELOPMENT_SYNTHETIC_ONLY"
+    }
+  ],
+  "counts": {
+    "sequences": 14,
+    "independent_cases": 12,
+    "mixed_chains": 2,
+    "turns": 104
+  }
+}

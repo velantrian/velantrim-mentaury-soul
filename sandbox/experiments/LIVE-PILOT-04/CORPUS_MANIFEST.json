@@ -1,0 +1,30 @@
+{
+  "corpus_id": "VELANTRIM-DIALOGUE-CORPUS-01",
+  "version": "0.1",
+  "classification": "DEVELOPMENT",
+  "archive_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "archive_sha_match": true,
+  "internal_sha256sums": "PASS",
+  "sequences": 14,
+  "turns": 104,
+  "dialogue_files": [
+    "D01.jsonl",
+    "D02.jsonl",
+    "D03.jsonl",
+    "D04.jsonl",
+    "D05.jsonl",
+    "D06.jsonl",
+    "D07.jsonl",
+    "D08.jsonl",
+    "D09.jsonl",
+    "D10.jsonl",
+    "D11.jsonl",
+    "D12.jsonl",
+    "M01.jsonl",
+    "M02.jsonl"
+  ],
+  "intake_via_dialogue_sequence": "PASS",
+  "evaluation_candidates_location": "evaluation_only/EVALUATION_CANDIDATES.jsonl",
+  "evaluation_not_model_input": true,
+  "source_note": "DEVELOPMENT synthetic adaptation from Notion-related materials; not original transcripts; not HOLDOUT"
+}

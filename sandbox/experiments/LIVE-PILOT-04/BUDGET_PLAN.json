@@ -1,0 +1,49 @@
+{
+  "configs_base": [
+    "N",
+    "A",
+    "C"
+  ],
+  "optional_B": false,
+  "D_family": {
+    "scenarios": 12,
+    "calls_per_config": 3,
+    "subtotal": 108
+  },
+  "M_family": {
+    "scenarios": 2,
+    "turns_each": 16,
+    "calls_per_config": 16,
+    "subtotal": 96
+  },
+  "planned_total_calls": 204,
+  "token_estimate_conservative": {
+    "avg_prompt_tokens": 1200,
+    "avg_completion_tokens": 900,
+    "total_tokens_est": 428400,
+    "note": "adaptive max_tokens; thinking/max increases completion",
+    "prompt_tokens_est": 244800,
+    "completion_tokens_est": 183600
+  },
+  "cost_peak_usd_est": 0.2938,
+  "limits_suggested": {
+    "max_calls": 250,
+    "max_tokens": 5000000,
+    "max_usd": 10.0,
+    "retries": 0
+  },
+  "model": "deepseek-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "max",
+  "live_locked": true,
+  "M01_authors": {
+    "P1": 7,
+    "P2": 4,
+    "P3": 5
+  },
+  "M02_authors": {
+    "P1": 7,
+    "P2": 4,
+    "P3": 5
+  }
+}

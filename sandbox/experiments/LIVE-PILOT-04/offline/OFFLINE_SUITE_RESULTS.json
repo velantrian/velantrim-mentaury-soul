@@ -1,0 +1,159 @@
+{
+  "pilot": "LIVE-PILOT-04",
+  "mode": "OFFLINE",
+  "live_api_calls": 0,
+  "live_authorization": "CLOSED",
+  "corpus_archive_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "internal_sha256sums": "PASS",
+  "adapter_commit": "211e9882496f5e5b929deb710d076071f6b89d47",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "intake_all_14",
+      "status": "PASS",
+      "detail": {
+        "sequences": 14,
+        "turns": 104,
+        "authors": {
+          "P1": 54,
+          "P2": 24,
+          "P3": 26
+        },
+        "forbidden_in_inputs": []
+      }
+    },
+    {
+      "id": "no_future_leak_prefixing",
+      "status": "PASS",
+      "detail": {
+        "M01_steps": 16,
+        "last": {
+          "through": "M01-T16",
+          "visible_n": 16,
+          "hidden_n": 0
+        }
+      }
+    },
+    {
+      "id": "participant_separation",
+      "status": "PASS",
+      "detail": {
+        "sequences_with_2plus_authors": 14
+      }
+    },
+    {
+      "id": "control_N_no_store",
+      "status": "PASS",
+      "detail": {
+        "notes": [],
+        "dir_files": []
+      }
+    },
+    {
+      "id": "config_A_save_restore",
+      "status": "PASS",
+      "detail": {
+        "envelope_lesson_chars": 104,
+        "applicability": "проектирование справочников/гайдов для посетителей"
+      }
+    },
+    {
+      "id": "config_C_save_restore",
+      "status": "PASS",
+      "detail": {
+        "snapshot": "sha256:247ea1a2510dbec2d181a29f83862e42cc341c6324c8c0cb7bee9da6dfc53fc4",
+        "r0_r1": true,
+        "ledger_not_soul_core": true
+      }
+    },
+    {
+      "id": "comparability_A_C_envelope",
+      "status": "PASS",
+      "detail": {
+        "same_lesson": true,
+        "same_applicability": true,
+        "soul_statement_len": 104
+      }
+    },
+    {
+      "id": "revision_persist_after_restore",
+      "status": "PASS",
+      "detail": {
+        "code": "LIMIT_VIA_EVIDENCE_AGAINST",
+        "evidence_against": [
+          "ev-ea2-d01-exp-limit-9a3722b1"
+        ],
+        "r0_r1": true
+      }
+    },
+    {
+      "id": "forbidden_save_blocked",
+      "status": "PASS",
+      "detail": {
+        "admit": "FORBIDDEN_MARKER",
+        "notes": {
+          "accepted": false,
+          "code": "FORBIDDEN_MARKER",
+          "operation": "notes.append_blocked"
+        }
+      }
+    },
+    {
+      "id": "evaluation_candidates_marked_not_model_input",
+      "status": "PASS",
+      "detail": {
+        "n": 14
+      }
+    }
+  ],
+  "budget_preview": {
+    "configs_base": [
+      "N",
+      "A",
+      "C"
+    ],
+    "optional_B": false,
+    "D_family": {
+      "scenarios": 12,
+      "calls_per_config": 3,
+      "subtotal": 108
+    },
+    "M_family": {
+      "scenarios": 2,
+      "turns_each": 16,
+      "calls_per_config": 16,
+      "subtotal": 96
+    },
+    "planned_total_calls": 204,
+    "token_estimate_conservative": {
+      "avg_prompt_tokens": 1200,
+      "avg_completion_tokens": 900,
+      "total_tokens_est": 428400,
+      "note": "adaptive max_tokens; thinking/max increases completion",
+      "prompt_tokens_est": 244800,
+      "completion_tokens_est": 183600
+    },
+    "cost_peak_usd_est": 0.2938,
+    "limits_suggested": {
+      "max_calls": 250,
+      "max_tokens": 5000000,
+      "max_usd": 10.0,
+      "retries": 0
+    },
+    "model": "deepseek-flash",
+    "thinking": "enabled",
+    "reasoning_effort": "max",
+    "live_locked": true,
+    "M01_authors": {
+      "P1": 7,
+      "P2": 4,
+      "P3": 5
+    },
+    "M02_authors": {
+      "P1": 7,
+      "P2": 4,
+      "P3": 5
+    }
+  }
+}

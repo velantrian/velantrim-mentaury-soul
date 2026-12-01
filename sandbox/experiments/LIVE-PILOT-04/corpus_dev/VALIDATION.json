@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "required_fields_types_nonempty": "PASS",
+    "unique_ids": "PASS",
+    "sequence_counts": "PASS",
+    "session_boundaries": "PASS",
+    "synthetic_author_and_timestamp": "PASS",
+    "scoped_private_names_links_scan_dialogue_inputs": "PASS",
+    "evaluation_separate_from_inputs": "PASS"
+  },
+  "sequences_checked": 14,
+  "turns_checked": 104,
+  "actual_adapter_execution": "NOT_RUN",
+  "live_api_calls": 0,
+  "privacy_full_review": "PENDING",
+  "scope": "local schema/structure validation, not runtime acceptance"
+}

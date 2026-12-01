@@ -1,0 +1,105 @@
+{
+  "corpus_id": "VELANTRIM-DIALOGUE-CORPUS-01",
+  "version": "0.1",
+  "classification": "DEVELOPMENT",
+  "created": "2026-12-01",
+  "live_authorization": "CLOSED",
+  "files": [
+    {
+      "path": "EVALUATION_CANDIDATES.jsonl",
+      "bytes": 13797,
+      "sha256": "447e02fda97453240117f591c0bbff6e0f425ba3f607840513568d0a5d33badd"
+    },
+    {
+      "path": "INDEX.json",
+      "bytes": 5013,
+      "sha256": "a5c7b0c8f9cbf429c0ba08c095b237313ad1e3d5f970aa88aae34c4f767100f3"
+    },
+    {
+      "path": "PILOT04_DESIGN.md",
+      "bytes": 8504,
+      "sha256": "e5e9ee7f3a1b1de3504ca813f6ee6ad13eff9b77da8fbb57ab10e7a7762ed6ce"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2936,
+      "sha256": "3b2a750049c341e56a6e75dca38f9553ef4f032eff2250514dc03630ad521eaa"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 537,
+      "sha256": "dd8007cd9c023e8615672098140ced01bfe9c1f85545dfef88717d683c483fb1"
+    },
+    {
+      "path": "dialogues/D01.jsonl",
+      "bytes": 2699,
+      "sha256": "1acb9720151dc2ea8d2160fba905114855bf98e18d60191ba8f01afe9b087831"
+    },
+    {
+      "path": "dialogues/D02.jsonl",
+      "bytes": 2536,
+      "sha256": "b42caf4e03a89afdf5d585163a973041009d973668f7dc6a0ea198ca7f513b6f"
+    },
+    {
+      "path": "dialogues/D03.jsonl",
+      "bytes": 2321,
+      "sha256": "6a1e19b07dfe941513da43e09b64c59d251f6354e66d256331ea7450161cd30c"
+    },
+    {
+      "path": "dialogues/D04.jsonl",
+      "bytes": 2537,
+      "sha256": "9646f5dc9109fcbef6904312c052b8a570fc481f16e4b61320aba1f5026c679b"
+    },
+    {
+      "path": "dialogues/D05.jsonl",
+      "bytes": 2291,
+      "sha256": "4aed053a8f3ae0530a8f4f78643aac1e47099eab80338bc0fc65efffdb68e874"
+    },
+    {
+      "path": "dialogues/D06.jsonl",
+      "bytes": 2599,
+      "sha256": "642c57def6a05ac4d6044209549573e6423368a41bd5cc21e86fb2da5bd44e9f"
+    },
+    {
+      "path": "dialogues/D07.jsonl",
+      "bytes": 2537,
+      "sha256": "cbbac037ec5d33b647462a2aadaba6aa57d8ded2ebd908fc63ff5e45b5ec9c90"
+    },
+    {
+      "path": "dialogues/D08.jsonl",
+      "bytes": 2553,
+      "sha256": "533f23b774082f7875e7ac7464227333ec455b4e68c1a54c53f5e86c3af90475"
+    },
+    {
+      "path": "dialogues/D09.jsonl",
+      "bytes": 2389,
+      "sha256": "147d5220296380ce1e28eda19dbb99d1c6b9ef86214ddecfff8add0d4d9bb004"
+    },
+    {
+      "path": "dialogues/D10.jsonl",
+      "bytes": 2178,
+      "sha256": "7e2fc979a65875053f8696a032f74d40fbbeb0c76d17f1beacdd26c2ba58192d"
+    },
+    {
+      "path": "dialogues/D11.jsonl",
+      "bytes": 2401,
+      "sha256": "672a82f01912eeda1060f9a00ee73f80c20d86a8966cbc8d8adbefec01d5dd89"
+    },
+    {
+      "path": "dialogues/D12.jsonl",
+      "bytes": 2431,
+      "sha256": "7e32ed7b73ccf62fd9e249e65ab7ff3d66a49b0585fc64e372590083051f1f18"
+    },
+    {
+      "path": "dialogues/M01.jsonl",
+      "bytes": 5884,
+      "sha256": "71ae1212670c8c93c0ee78a460f78b27d623a4116cf652105d26db99d519ad97"
+    },
+    {
+      "path": "dialogues/M02.jsonl",
+      "bytes": 6005,
+      "sha256": "ee5b7095c5eb2767e5ed01a625b8a16928bef608da21b01ab6b6216fb7ffbcc3"
+    }
+  ],
+  "manifest_includes": "all prior payload files; SHA256SUMS also covers MANIFEST.json, excludes itself"
+}

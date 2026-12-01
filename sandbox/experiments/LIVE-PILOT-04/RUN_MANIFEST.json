@@ -1,0 +1,17 @@
+{
+  "pilot_id": "LIVE-PILOT-04",
+  "status": "OFFLINE_PREP_COMPLETE_LIVE_LOCKED",
+  "date_utc": "2026-12-01",
+  "branch": "research/portable-sandbox-01",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "experience_adapter_02": "211e9882496f5e5b929deb710d076071f6b89d47",
+  "corpus_archive_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "offline_passed": "10/10",
+  "live_api_calls": 0,
+  "live_authorization": "CLOSED",
+  "planned_live_calls": 204,
+  "planned_cost_peak_usd_est": 0.2938,
+  "model_planned": "deepseek-flash",
+  "crystal": "DISABLED",
+  "titan": "DISABLED"
+}
