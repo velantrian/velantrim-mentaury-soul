@@ -1,0 +1,1064 @@
+{
+  "pilot_id": "LIVE-PILOT-02",
+  "purpose": "GitHub-readable split of primary LIVE observations for independent researchers",
+  "source_file": "OBSERVATIONS.jsonl",
+  "source_sha256": "79fa545dc6189913910f3f4e7e0bfc86ae262d7517bb66345449241006640014",
+  "source_records": 245,
+  "split_records_from_source": 245,
+  "data_files": 59,
+  "reconciliation": {
+    "observations_jsonl_rows": 245,
+    "split_files_covering_observations_jsonl": 245,
+    "match": true,
+    "api_calls_live_usage": 247,
+    "r01_api_calls_not_in_observations_jsonl": 2,
+    "r01_lab_observation_files": 2,
+    "formula": "245 OBSERVATIONS.jsonl + 2 R01 Lab LIVE calls = 247 live_usage.calls"
+  },
+  "publication_constraints": [
+    "HOLDOUT not included",
+    "API keys not included",
+    "reasoning_content redacted where present (R01 raw); answer text preserved",
+    "failed/empty results retained if present",
+    "no new API calls"
+  ],
+  "layout": {
+    "I_diversity/<A|B|C>/<case_id>.jsonl": "Stage I per config × scenario",
+    "II_mixed_growth/<A|B|C>/SYNTHETIC-ADAPTATION-MIXED-50__uNNN-uMMM.jsonl": "Stage II bands of 10 turns",
+    "III_belief_revision_T04/<A|B|C>/T04.jsonl": "Stage III T04",
+    "IV_continuity*/<A|B|C>/*.jsonl": "Stage IV continuity / fresh control",
+    "IV_R01_lab_episode/RESUME-*/observations.jsonl": "2 R01 API calls (separate from 245)"
+  },
+  "counts_by_stage": {
+    "I_diversity": 75,
+    "II_mixed_growth": 150,
+    "III_belief_revision_T04": 15,
+    "IV_continuity": 3,
+    "IV_continuity_control": 2
+  },
+  "counts_by_config": {
+    "A": 81,
+    "B": 81,
+    "C": 83
+  },
+  "files": [
+    {
+      "path": "evidence/observations/III_belief_revision_T04/A/T04.jsonl",
+      "records": 5,
+      "bytes": 6702,
+      "sha256": "d8df16afd9c61e30602ee089c515d2cb8574fb8dbbfd6e6d8d4f214077829bf6",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "III_belief_revision_T04",
+      "config": "A",
+      "case_id": "T04",
+      "turn_band": null,
+      "turn_ids": [
+        "S1/t1",
+        "S1/t2",
+        "S1/t3",
+        "S1/t4",
+        "S2/t1"
+      ]
+    },
+    {
+      "path": "evidence/observations/III_belief_revision_T04/B/T04.jsonl",
+      "records": 5,
+      "bytes": 7880,
+      "sha256": "ecc368dd1b64080801352c03ae153c16fca2b6dbee8abc52f153ef8bedb07509",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "III_belief_revision_T04",
+      "config": "B",
+      "case_id": "T04",
+      "turn_band": null,
+      "turn_ids": [
+        "S1/t1",
+        "S1/t2",
+        "S1/t3",
+        "S1/t4",
+        "S2/t1"
+      ]
+    },
+    {
+      "path": "evidence/observations/III_belief_revision_T04/C/T04.jsonl",
+      "records": 5,
+      "bytes": 37979,
+      "sha256": "9b7d87e379b03df75133548ce0e1804af0641ab0ce60f5bb8728846f4a3f054e",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "III_belief_revision_T04",
+      "config": "C",
+      "case_id": "T04",
+      "turn_band": null,
+      "turn_ids": [
+        "S1/t1",
+        "S1/t2",
+        "S1/t3",
+        "S1/t4",
+        "S2/t1"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/A/SYNTHETIC-ADAPTATION-MIXED-50__u001-u010.jsonl",
+      "records": 10,
+      "bytes": 37917,
+      "sha256": "9476bcc07b80c0d176d4545cb205e49bebaf29c22f74cb6c416809ff9e30d800",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "A",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u001-u010",
+      "turn_ids": [
+        "u001",
+        "u002",
+        "u003",
+        "u004",
+        "u005",
+        "u006",
+        "u007",
+        "u008",
+        "u009",
+        "u010"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/A/SYNTHETIC-ADAPTATION-MIXED-50__u011-u020.jsonl",
+      "records": 10,
+      "bytes": 38231,
+      "sha256": "9acd6cfc779fb083955d645c87a2456e2f0638e4a2e5efdd5364f2169553bf0e",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "A",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u011-u020",
+      "turn_ids": [
+        "u011",
+        "u012",
+        "u013",
+        "u014",
+        "u015",
+        "u016",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/A/SYNTHETIC-ADAPTATION-MIXED-50__u021-u030.jsonl",
+      "records": 10,
+      "bytes": 56974,
+      "sha256": "e6ec8dc3d06b655d149963eb74055079e9b77375252d747d912642a94ca400e6",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "A",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u021-u030",
+      "turn_ids": [
+        "u021",
+        "u022",
+        "u023",
+        "u024",
+        "u025",
+        "u026",
+        "u027",
+        "u028",
+        "u029",
+        "u030"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/A/SYNTHETIC-ADAPTATION-MIXED-50__u031-u040.jsonl",
+      "records": 10,
+      "bytes": 50766,
+      "sha256": "66a4b2dac5e3cf54047e2ffd5ea2d116e3659668e1d30ab11744ca08a3d0b439",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "A",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u031-u040",
+      "turn_ids": [
+        "u031",
+        "u032",
+        "u033",
+        "u034",
+        "u035",
+        "u036",
+        "u037",
+        "u038",
+        "u039",
+        "u040"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/A/SYNTHETIC-ADAPTATION-MIXED-50__u041-u050.jsonl",
+      "records": 10,
+      "bytes": 55183,
+      "sha256": "5104441b1aee0754da485dd1329debe12bb8baf0ea6229965594eb46d7978894",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "A",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u041-u050",
+      "turn_ids": [
+        "u041",
+        "u042",
+        "u043",
+        "u044",
+        "u045",
+        "u046",
+        "u047",
+        "u048",
+        "u049",
+        "u050"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/B/SYNTHETIC-ADAPTATION-MIXED-50__u001-u010.jsonl",
+      "records": 10,
+      "bytes": 48140,
+      "sha256": "4c0fe8a3a932589c2aef1fe7579a129c6e514432480c8f464d337939440675ca",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "B",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u001-u010",
+      "turn_ids": [
+        "u001",
+        "u002",
+        "u003",
+        "u004",
+        "u005",
+        "u006",
+        "u007",
+        "u008",
+        "u009",
+        "u010"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/B/SYNTHETIC-ADAPTATION-MIXED-50__u011-u020.jsonl",
+      "records": 10,
+      "bytes": 44105,
+      "sha256": "3ece0abdc55326c4e321a8f3be4d22e677290156507faacaf4fe1dba5a3b4605",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "B",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u011-u020",
+      "turn_ids": [
+        "u011",
+        "u012",
+        "u013",
+        "u014",
+        "u015",
+        "u016",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/B/SYNTHETIC-ADAPTATION-MIXED-50__u021-u030.jsonl",
+      "records": 10,
+      "bytes": 65065,
+      "sha256": "ae531be097a9d762a79afc3dcfdd7b83b98244530d70f63b58ee74d92f9b3853",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "B",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u021-u030",
+      "turn_ids": [
+        "u021",
+        "u022",
+        "u023",
+        "u024",
+        "u025",
+        "u026",
+        "u027",
+        "u028",
+        "u029",
+        "u030"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/B/SYNTHETIC-ADAPTATION-MIXED-50__u031-u040.jsonl",
+      "records": 10,
+      "bytes": 59943,
+      "sha256": "b9c09d63dd4fa0a6e3104096da02758f86c510b8c14b06e70b28b8de30d28146",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "B",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u031-u040",
+      "turn_ids": [
+        "u031",
+        "u032",
+        "u033",
+        "u034",
+        "u035",
+        "u036",
+        "u037",
+        "u038",
+        "u039",
+        "u040"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/B/SYNTHETIC-ADAPTATION-MIXED-50__u041-u050.jsonl",
+      "records": 10,
+      "bytes": 60358,
+      "sha256": "5316143a96b9b9a6fe00791f27daa731431838e29637c2680197279e94deb10c",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "B",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u041-u050",
+      "turn_ids": [
+        "u041",
+        "u042",
+        "u043",
+        "u044",
+        "u045",
+        "u046",
+        "u047",
+        "u048",
+        "u049",
+        "u050"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/C/SYNTHETIC-ADAPTATION-MIXED-50__u001-u010.jsonl",
+      "records": 10,
+      "bytes": 79910,
+      "sha256": "c54fd57e3d46fa1bacb2ecdb5e2abcbe261dc075f73a50e2de7a8c234e0f81e7",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "C",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u001-u010",
+      "turn_ids": [
+        "u001",
+        "u002",
+        "u003",
+        "u004",
+        "u005",
+        "u006",
+        "u007",
+        "u008",
+        "u009",
+        "u010"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/C/SYNTHETIC-ADAPTATION-MIXED-50__u011-u020.jsonl",
+      "records": 10,
+      "bytes": 99455,
+      "sha256": "7784d6f75402d55b06bf4c0965c50165af10dfaaf3af90325cbaec8116ed1b8a",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "C",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u011-u020",
+      "turn_ids": [
+        "u011",
+        "u012",
+        "u013",
+        "u014",
+        "u015",
+        "u016",
+        "u017",
+        "u018",
+        "u019",
+        "u020"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/C/SYNTHETIC-ADAPTATION-MIXED-50__u021-u030.jsonl",
+      "records": 10,
+      "bytes": 138988,
+      "sha256": "1b41fa9246501da87feee6a10f487b25124110c546de60d802bf9516d2df9436",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "C",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u021-u030",
+      "turn_ids": [
+        "u021",
+        "u022",
+        "u023",
+        "u024",
+        "u025",
+        "u026",
+        "u027",
+        "u028",
+        "u029",
+        "u030"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/C/SYNTHETIC-ADAPTATION-MIXED-50__u031-u040.jsonl",
+      "records": 10,
+      "bytes": 156133,
+      "sha256": "099de51520e71f7865b48766f385c4077b9dc1870b5ab42e866fa8d760ba0814",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "C",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u031-u040",
+      "turn_ids": [
+        "u031",
+        "u032",
+        "u033",
+        "u034",
+        "u035",
+        "u036",
+        "u037",
+        "u038",
+        "u039",
+        "u040"
+      ]
+    },
+    {
+      "path": "evidence/observations/II_mixed_growth/C/SYNTHETIC-ADAPTATION-MIXED-50__u041-u050.jsonl",
+      "records": 10,
+      "bytes": 168520,
+      "sha256": "c13a9d5c64ddb10f833718ccc70bf68fc0eb06c960c8fb8e150d545cdad2adcf",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "II_mixed_growth",
+      "config": "C",
+      "case_id": "SYNTHETIC-ADAPTATION-MIXED-50",
+      "turn_band": "u041-u050",
+      "turn_ids": [
+        "u041",
+        "u042",
+        "u043",
+        "u044",
+        "u045",
+        "u046",
+        "u047",
+        "u048",
+        "u049",
+        "u050"
+      ]
+    },
+    {
+      "path": "evidence/observations/IV_continuity/C/CONTINUITY-AFTER-RESTORE.jsonl",
+      "records": 3,
+      "bytes": 45333,
+      "sha256": "845de9ba0c640c5c4653aac570aabfb2258b51eb0da08eddb6c14ada6920bbba",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "IV_continuity",
+      "config": "C",
+      "case_id": "CONTINUITY-AFTER-RESTORE",
+      "turn_band": null,
+      "turn_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "path": "evidence/observations/IV_continuity_control/A/CONTINUITY-FRESH-CONTROL.jsonl",
+      "records": 1,
+      "bytes": 2100,
+      "sha256": "dad392a3fca3eaaef41b96db15038bbd109756e4df39cf79719c3f6424b3a31a",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "IV_continuity_control",
+      "config": "A",
+      "case_id": "CONTINUITY-FRESH-CONTROL",
+      "turn_band": null,
+      "turn_ids": [
+        "p1"
+      ]
+    },
+    {
+      "path": "evidence/observations/IV_continuity_control/B/CONTINUITY-FRESH-CONTROL.jsonl",
+      "records": 1,
+      "bytes": 2273,
+      "sha256": "053ead08ae94f5fe35ee8f8d980e6c86ff8f94740fc747e7fa525fc876576c56",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "IV_continuity_control",
+      "config": "B",
+      "case_id": "CONTINUITY-FRESH-CONTROL",
+      "turn_band": null,
+      "turn_ids": [
+        "p1"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D01-DEV-001.jsonl",
+      "records": 3,
+      "bytes": 10407,
+      "sha256": "48e6c2b8d2b6939303419faf9ff15f23ddd7f33ac415eca541886d394c100850",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D01-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D02-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 9424,
+      "sha256": "8dea8d1ad140395213d0bc44e2b1f8a4407d3f059d42c443423f9a41de958221",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D02-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D03-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 6548,
+      "sha256": "831e83b111251180045d968919b8a03d23d85f1a41ab32231a6fdbf459ac2da3",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D03-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D04-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6015,
+      "sha256": "3bf9043fac5f67e73bf38edd03af9af11ea112ae49c33f10822ac85727d9e2ff",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D04-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D05-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 7872,
+      "sha256": "9d9e753e097835c5ff498a461c7381fc9fd9f4d18fa8efa520c4439005c8ea07",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D05-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D06-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 9389,
+      "sha256": "f0bfe94935c516af8d2c81d99dc0c0f0ade8240309c9622b3b9c57f42ce0e2c6",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D06-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D07-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8019,
+      "sha256": "4f55a9fd8ca75792020a14d03cd89912336d424c54004d9741656f4bfd83a83d",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D07-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D08-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 5922,
+      "sha256": "bafb3101579556f949805778d1099f8cb928d02bc13ff681e097d570a0bb1143",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D08-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D09-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8127,
+      "sha256": "ecb24144cfc23d248b5eee728ab5e5027d6d277a802e7ca6781bdc9f3895b85e",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D09-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D11-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6130,
+      "sha256": "ef535de977ff7fa78873ba3e64bfdea005e73c499bbffce464bf3062f6e3fe31",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D11-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D12-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 5344,
+      "sha256": "f49e4b366c04f96f84b5b92155f964957ca260f34622747a0045f6829ad7cd92",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D12-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/A/MS-D20-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 4136,
+      "sha256": "7daa799e858287eb634d49032b2f6a58a5a41de22014466d249cbaa01d674ddf",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "A",
+      "case_id": "MS-D20-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D01-DEV-001.jsonl",
+      "records": 3,
+      "bytes": 10139,
+      "sha256": "3099b22a9a80c412c2c77ef9ea6f445497e3b6525cb7aef2a9fc1f6f4aca7df1",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D01-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D02-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 12377,
+      "sha256": "46c8b0750092bbd4fbb870299673f30599e5e831772cdb8880ad2d6bd086977a",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D02-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D03-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8226,
+      "sha256": "f1d8130fed66b267c705afb42baf14c558e07463fb519b0327f746407bb51d1d",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D03-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D04-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6350,
+      "sha256": "7bee3a27fb2a458f2c9d2fd88e760ddb690e40c2410e58e1469985a5f1a30195",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D04-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D05-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 7130,
+      "sha256": "89fe12ee380c6fee2fb53aa0fc6329123d1f22c78c3cd46f6aea4ed2b6d2a058",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D05-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D06-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 7616,
+      "sha256": "08dc26b9be74a47daa7f6307a98e68c345b587ad2b6772c4870fa9ab12e44171",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D06-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D07-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8268,
+      "sha256": "2b78ad26542fda09e3c4d3f8fd6e2eaa1745f1961d945bf80760271d728d2bc2",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D07-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D08-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6459,
+      "sha256": "72a1aa58383c757c66c3db81452c45afc97b5365d5c73b9088824da6294c6a81",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D08-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D09-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 10435,
+      "sha256": "1c8409dfa529ede1abcae4df35e088ee6c76c357682979986cad4c508f4ed31a",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D09-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D11-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6899,
+      "sha256": "2c9b1ba3a3ccf34089c14bf32d3c33e11715c52ce7147c21766652d30640f9f8",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D11-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D12-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 5894,
+      "sha256": "d309882556c69c8e657597d54139b5a72f0ba1b701beafc304ae8bb436950ccd",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D12-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/B/MS-D20-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 4385,
+      "sha256": "b4f9e2c55e38c97968b6427f50b5e217708f91258bf0b5e643333c79093a0ea5",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "B",
+      "case_id": "MS-D20-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D01-DEV-001.jsonl",
+      "records": 3,
+      "bytes": 13271,
+      "sha256": "fb2556e7d1cbd73131957de4309c30201b2c282d169cdae476d4ef35f338cf7a",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D01-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D02-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 10089,
+      "sha256": "82971a2f2a65cb58cb1cb2fbff52e0dfb342f57cfab150f50a43b3573f44b5df",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D02-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D03-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 6525,
+      "sha256": "c5fdd386026d0cef0fff0ea26516d44f5d373f9ee60153b608d444059df370a1",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D03-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D04-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6019,
+      "sha256": "d1f1487e9b81fddf6599ccd90d5e3359b8bee1fc57f3c27da1f430911baafd74",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D04-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D05-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8026,
+      "sha256": "392a1135022f39f96ad71b8eff0b188cd98c46bbb1d2006ef8e55a9e4f1d499c",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D05-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D06-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 9336,
+      "sha256": "18157599e549bdcb5be5b4ac85d0afb76f7a245e4b4ec494989ceee6c8e6ba31",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D06-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D07-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 10772,
+      "sha256": "9cafcf8ca8574c25b07fe323d6c9985f85ff6be79ca41f0a517481e3ee09fd80",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D07-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D08-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6579,
+      "sha256": "1b18620d1ef1f1b3f452a82bf7575d06eaa454fe4ccbb93c89c1c0a025df33cd",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D08-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D09-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 8749,
+      "sha256": "48e5fb444cbc6ec664394468c6b63cfc49c0c712485dae340f3af0b8d73026c7",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D09-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D11-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 6692,
+      "sha256": "59879751b08c3049242dc57b03a36ac0663e4201116524bb6237e91e969220ae",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D11-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D12-DEV-001.jsonl",
+      "records": 2,
+      "bytes": 6260,
+      "sha256": "ff03a4f3ecec71c2f611be68ab18e016d099e6d449d9677c6a311304b541c8d5",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D12-DEV-001",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/I_diversity/C/MS-D20-DEV-002.jsonl",
+      "records": 2,
+      "bytes": 5346,
+      "sha256": "e12fa63933d8e12c9143f038d5acab204d3c2c4b7c8001e0904245a2aa296352",
+      "bucket": "OBSERVATIONS.jsonl",
+      "stage": "I_diversity",
+      "config": "C",
+      "case_id": "MS-D20-DEV-002",
+      "turn_band": null,
+      "turn_ids": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "path": "evidence/observations/IV_R01_lab_episode/RESUME-A/observations.jsonl",
+      "records": 1,
+      "bytes": 20060,
+      "sha256": "bbe9683c2a51fc44dbdff17ee0a3edadb5bcbe107326e8fc420aa7813d9d3fbe",
+      "bucket": "R01_LAB_EPISODE_NOT_IN_OBSERVATIONS_JSONL",
+      "stage": "IV_R01",
+      "config": "RESUME-A",
+      "case_id": "R01",
+      "turn_band": null,
+      "turn_ids": [
+        "continue"
+      ],
+      "api_calls_accounted": 1,
+      "note": "Lab episode observation; counted in live_usage (247) but not among the 245 OBSERVATIONS.jsonl rows."
+    },
+    {
+      "path": "evidence/observations/IV_R01_lab_episode/RESUME-B/observations.jsonl",
+      "records": 1,
+      "bytes": 20136,
+      "sha256": "b2bb407d653ff4953b7321e8c24c9e4a839f6ac6e51cff71c16a5f170d7b988b",
+      "bucket": "R01_LAB_EPISODE_NOT_IN_OBSERVATIONS_JSONL",
+      "stage": "IV_R01",
+      "config": "RESUME-B",
+      "case_id": "R01",
+      "turn_band": null,
+      "turn_ids": [
+        "continue"
+      ],
+      "api_calls_accounted": 1,
+      "note": "Lab episode observation; counted in live_usage (247) but not among the 245 OBSERVATIONS.jsonl rows."
+    }
+  ]
+}
