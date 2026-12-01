@@ -7,7 +7,7 @@ Adapter: EXPERIENCE-ADAPTER-02 @ `211e9882496f5e5b929deb710d076071f6b89d47`
 
 ## Статус
 
-**PREFLIGHT ACCEPTANCE COMPLETE (8/8) · LIVE LOCKED** (`LIVE_AUTHORIZATION = CLOSED`).  
+**INTEGRATION REPAIR COMPLETE (11/11) · LIVE LOCKED** (`LIVE_AUTHORIZATION = CLOSED`).  
 LIVE API calls: **0**. Owner GO не получен.
 
 ## Корпус
@@ -33,3 +33,8 @@ Internal SHA256SUMS: PASS · 14 sequences · 104 turns · DEVELOPMENT / SYNTHETI
 ## Жёсткие ограничения
 
 Soul core unchanged · Crystal/Titan DISABLED · no merge · no C0–C6 · no private Notion dumps · criteria frozen before LIVE
+
+
+## Integration repair
+
+See `INTEGRATION_REPAIR_ACCEPTANCE.md`. LiveProvider transport verified with injected fake transport; real Soul bridge; kill/restore for D/M; prod auth CLOSED.

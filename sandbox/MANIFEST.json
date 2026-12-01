@@ -129,11 +129,12 @@
   },
   "live_pilot_04": {
     "path": "sandbox/experiments/LIVE-PILOT-04",
-    "status": "PREFLIGHT_ACCEPTANCE_COMPLETE_LIVE_LOCKED",
+    "status": "INTEGRATION_REPAIR_COMPLETE_LIVE_LOCKED",
     "corpus_sha": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
     "offline": "10/10",
     "planned_calls": 204,
     "live_authorization": "CLOSED",
-    "preflight": "8/8"
+    "preflight": "8/8",
+    "integration_repair": "11/11"
   }
 }

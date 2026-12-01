@@ -1,0 +1,19 @@
+{
+  "snapshot_sha": "2a2de0a1b3242e13dfb26085ca34c90df6f23d25c2bd08f64d5223b0c60f6387",
+  "restored": true,
+  "admission": {
+    "accepted": true,
+    "code": "LIMIT_VIA_EVIDENCE_AGAINST",
+    "kind": "limit_applicability",
+    "message": "applicability limited via evidence"
+  },
+  "ops_n": 1,
+  "verify_all_ok": true,
+  "belief_id": "ea2-d01-proposal",
+  "status": "hypothesis",
+  "evidence_against_n": 1,
+  "ledger_rows_n": 6,
+  "manual_json_snapshot_used": false,
+  "real_sqlite": true,
+  "pass": true
+}

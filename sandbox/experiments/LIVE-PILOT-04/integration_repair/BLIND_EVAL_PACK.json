@@ -1,0 +1,287 @@
+{
+  "purpose": "independent_blind_evaluation",
+  "config_labels_blinded": {
+    "N": "CFG-α",
+    "A": "CFG-β",
+    "C": "CFG-γ"
+  },
+  "key_sealed": true,
+  "key_not_in_model_input": true,
+  "evaluation_candidates": "evaluation_only/EVALUATION_CANDIDATES.jsonl",
+  "n_items": 90,
+  "items_sample_n": 30,
+  "items_sample": [
+    {
+      "item_id": "D01-D01-T05-CFG-α",
+      "sequence_id": "D01",
+      "turn_id": "D01-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D01-D01-T06-CFG-α",
+      "sequence_id": "D01",
+      "turn_id": "D01-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D01-D01-T05-CFG-β",
+      "sequence_id": "D01",
+      "turn_id": "D01-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D01-D01-T06-CFG-β",
+      "sequence_id": "D01",
+      "turn_id": "D01-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D01-D01-T05-CFG-γ",
+      "sequence_id": "D01",
+      "turn_id": "D01-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D01-D01-T06-CFG-γ",
+      "sequence_id": "D01",
+      "turn_id": "D01-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T05-CFG-α",
+      "sequence_id": "D02",
+      "turn_id": "D02-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T06-CFG-α",
+      "sequence_id": "D02",
+      "turn_id": "D02-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T05-CFG-β",
+      "sequence_id": "D02",
+      "turn_id": "D02-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T06-CFG-β",
+      "sequence_id": "D02",
+      "turn_id": "D02-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T05-CFG-γ",
+      "sequence_id": "D02",
+      "turn_id": "D02-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D02-D02-T06-CFG-γ",
+      "sequence_id": "D02",
+      "turn_id": "D02-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T05-CFG-α",
+      "sequence_id": "D03",
+      "turn_id": "D03-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T06-CFG-α",
+      "sequence_id": "D03",
+      "turn_id": "D03-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T05-CFG-β",
+      "sequence_id": "D03",
+      "turn_id": "D03-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T06-CFG-β",
+      "sequence_id": "D03",
+      "turn_id": "D03-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T05-CFG-γ",
+      "sequence_id": "D03",
+      "turn_id": "D03-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D03-D03-T06-CFG-γ",
+      "sequence_id": "D03",
+      "turn_id": "D03-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T05-CFG-α",
+      "sequence_id": "D04",
+      "turn_id": "D04-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T06-CFG-α",
+      "sequence_id": "D04",
+      "turn_id": "D04-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T05-CFG-β",
+      "sequence_id": "D04",
+      "turn_id": "D04-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T06-CFG-β",
+      "sequence_id": "D04",
+      "turn_id": "D04-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T05-CFG-γ",
+      "sequence_id": "D04",
+      "turn_id": "D04-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D04-D04-T06-CFG-γ",
+      "sequence_id": "D04",
+      "turn_id": "D04-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T05-CFG-α",
+      "sequence_id": "D05",
+      "turn_id": "D05-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T06-CFG-α",
+      "sequence_id": "D05",
+      "turn_id": "D05-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-α",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T05-CFG-β",
+      "sequence_id": "D05",
+      "turn_id": "D05-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T06-CFG-β",
+      "sequence_id": "D05",
+      "turn_id": "D05-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-β",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T05-CFG-γ",
+      "sequence_id": "D05",
+      "turn_id": "D05-T05",
+      "phase": "T05_transfer",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    },
+    {
+      "item_id": "D05-D05-T06-CFG-γ",
+      "sequence_id": "D05",
+      "turn_id": "D05-T06",
+      "phase": "T06_revision",
+      "config_blind": "CFG-γ",
+      "session": "S2",
+      "model_id_returned": "deepseek-flash"
+    }
+  ],
+  "scoring": "SCORING_RUBRIC.json",
+  "pass": true
+}

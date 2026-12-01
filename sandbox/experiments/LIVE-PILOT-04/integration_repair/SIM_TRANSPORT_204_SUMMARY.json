@@ -1,0 +1,26 @@
+{
+  "mode": "SIMULATED_LIVE",
+  "run_id": "LP04-SIM-TRANSPORT-204",
+  "expected_commit": "4059575a99c95964694e5730853cc48b04bda0dc",
+  "planned_calls": 204,
+  "executed_rows": 204,
+  "transport_sends": 204,
+  "blocked_before_transport": 0,
+  "usage": {
+    "calls": 204,
+    "total_tokens": 314261
+  },
+  "est_cost_usd": 0.0,
+  "retries": 0,
+  "production_auth_closed": true,
+  "external_api_calls": 0,
+  "network": false,
+  "transport_endpoint_fixed": "https://api.deepseek.com/chat/completions",
+  "all_transport_models": [
+    "deepseek-flash"
+  ],
+  "tools_present_any": false,
+  "at": "2026-12-01T17:31:43Z",
+  "calls_path": "/home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-04/preflight/SIM_TRANSPORT_204_CALLS.jsonl",
+  "pass": true
+}

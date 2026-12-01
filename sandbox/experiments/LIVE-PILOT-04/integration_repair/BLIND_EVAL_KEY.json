@@ -1,0 +1,13 @@
+{
+  "mapping": {
+    "N": "CFG-α",
+    "A": "CFG-β",
+    "C": "CFG-γ"
+  },
+  "inverse": {
+    "CFG-α": "N",
+    "CFG-β": "A",
+    "CFG-γ": "C"
+  },
+  "sealed": true
+}
