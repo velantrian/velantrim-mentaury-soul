@@ -3,34 +3,49 @@
   "status": "PARTIAL_TRANSFER",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
+  "environment_prep": {
+    "python": "3.13.18",
+    "bootstrap": "sandbox/bootstrap_env.sh",
+    "workroot_default": "~/mentaury-portable-sandbox-01",
+    "status": "PARTIAL_READY"
+  },
   "archives": [
     {
       "name": "OBSERVATION-LAB-01-HANDOFF.zip",
       "sha256": "24c7c028d3f7b6d4e1bb25885d4fdaa63a351046e84c83df16619feca90bb323",
-      "status": "PENDING_BINARY_TRANSFER"
+      "status": "MISSING_DRIVE_DECLINED"
     },
     {
       "name": "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
       "sha256": "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678",
-      "status": "PENDING_BINARY_TRANSFER"
+      "status": "MISSING_DRIVE_DECLINED"
     },
     {
       "name": "EXP-MENTAURY-CONTINUITY-01-PREFLIGHT-v0.4.4.tar.gz",
       "sha256": "2a46cfb2d862974cc3b7c741aecfe4d4f1a58cdb554503014a28d6b452593cb6",
-      "status": "PENDING_BINARY_TRANSFER"
+      "status": "MISSING_DRIVE_DECLINED"
     },
     {
       "name": "MENTAURY-CURSOR-RUNNER-LAB-01.zip",
       "sha256": "28e8eb7b44083c1800f6c06594b3be4c1671dc8df0e9bd14dcd5e9ca63fcbac6",
-      "status": "NOT_RECEIVED"
+      "status": "VERIFIED_IN_SANDBOX",
+      "path": "sandbox/runner-lab/MENTAURY-CURSOR-RUNNER-LAB-01.zip",
+      "secret_scan": "fake_credentials_only"
     }
   ],
   "crystal": {
     "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
-    "status": "NOT_CONNECTED"
+    "status": "NOT_CONNECTED",
+    "remote_verified": true
   },
   "titan": {
     "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
-    "status": "NOT_CONNECTED"
+    "status": "NOT_CONNECTED",
+    "remote_verified": true
+  },
+  "deepseek": {
+    "connection": "VERIFIED",
+    "integration": "PREPARED_NOT_INTEGRATED",
+    "live_calls_this_session": 0
   }
 }

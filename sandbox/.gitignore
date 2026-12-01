@@ -1,0 +1,24 @@
+# Runtime / локальные артефакты — не коммитить
+lab_data/
+**/lab_data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.venv/
+venvs/
+tmp/
+tmp-db/
+logs/
+results/
+restores/
+snapshots/
+secrets-never-commit/
+.env
+.env.*
+*.MISSING.txt
+OBSERVATION-LAB-01/
+work/

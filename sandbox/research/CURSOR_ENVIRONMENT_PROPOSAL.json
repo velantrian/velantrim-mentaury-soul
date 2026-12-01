@@ -1,0 +1,6 @@
+{
+  "note": "Черновик для будущего Cursor Environment, привязанного к velantrim-mentaury-soul. Текущий Cloud run был на временном проекте; это не активированный environment.json.",
+  "snapshot": "POPULATED_FROM_SETTINGS",
+  "install": "export PATH=\"$HOME/.local/bin:$PATH\"; command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh; uv python install 3.13.18; ln -sf \"$(uv python find 3.13.18)\" \"$HOME/.local/bin/python3.13\" 2>/dev/null || true; bash sandbox/bootstrap_env.sh",
+  "start": "echo 'Portable Sandbox 01: no persistent services; use FIXTURE/offline labs only'"
+}

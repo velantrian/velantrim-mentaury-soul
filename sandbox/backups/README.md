@@ -1,2 +1,4 @@
-# Backups
-Original Drive copies retained. Binary transfer pending. Never overwrite historical artifacts.
+# backups/
+
+Неизменяемые снимки состояния (после появления Observation Lab).
+Активную БД сюда не класть. Перед коммитом — только метаданные/SHA256SUMS без секретов.
