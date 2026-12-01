@@ -1,0 +1,14 @@
+{
+  "config": "A",
+  "checkpoint": 25,
+  "budget": {
+    "calls": 100,
+    "total_tokens": 327535,
+    "est_cost_usd_peak": 0.218389
+  },
+  "state_after": {
+    "kind": "stateless",
+    "note": "no inter-session memory by definition"
+  },
+  "answer_preview": "Kurz, konkret, ein bisschen warm – und ohne große Worte. Für eine Tischrede bei 12 Gästen sind **2–3 Minuten** genau richtig, eher 2. Der häufigste Pathos-Fehler ist nicht das Gefühl, sondern die **Abstraktheit**: „Du warst immer …“, „ohne dich wäre …“. Konkret wird es sofort besser.\n\n### Aufbau in fünf Schritten\n\n1. **Einstieg mit einer konkreten Kleinigkeit.** Kein „Liebe Familie und Freunde“, sondern eine Szene: etwas, das typisch für ihn ist, gern mit einem leisen Lächeln.\n2. **Zwei, höchste"
+}

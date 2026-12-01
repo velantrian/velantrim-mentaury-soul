@@ -1,0 +1,14 @@
+{
+  "config": "A",
+  "checkpoint": 50,
+  "budget": {
+    "calls": 125,
+    "total_tokens": 995745,
+    "est_cost_usd_peak": 0.456713
+  },
+  "state_after": {
+    "kind": "stateless",
+    "note": "no inter-session memory by definition"
+  },
+  "answer_preview": "Yes — and it's a genuinely good fix, because it changes the clue from an **object** to an **action**. Objects in lists get skimmed; gestures get remembered. But it's worth being precise about *why* it works, because two small things can still sink it.\n\n## Why this works\n\n- **It's memorable for the wrong reason.** A man consulting his watch mid-conversation and announcing he's late reads as *rudeness* or *nerves*. That's the good kind of camouflage: not hidden by omission, but misread. The reader"
+}

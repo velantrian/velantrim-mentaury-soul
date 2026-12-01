@@ -1,0 +1,665 @@
+{
+  "label": "SYNTHETIC ADAPTATION",
+  "description": "Concatenated DEVELOPMENT Participant_A turns from MIXED + additional corpus cases into one multi-topic sequence. Not a real human conversation.",
+  "checkpoints": [
+    10,
+    25,
+    50
+  ],
+  "turns": [
+    {
+      "source_case": "MS-MIX-DEV-001",
+      "session_id": "S1",
+      "text": "Хочу сегодня вечером пересмотреть «Солярис» Тарковского, но боюсь уснуть после тяжёлой недели.",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D01",
+        "D08",
+        "D05",
+        "D11",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-001",
+      "session_id": "S1",
+      "text": "Кстати, к фильму хочу быстро сделать пасту с томатным соусом. Ой, и не запоминай адрес пиццерии на углу — я сначала хотел заказать там, но передумал, там вечно путают заказы.",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D01",
+        "D08",
+        "D05",
+        "D11",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-001",
+      "session_id": "S1",
+      "text": "Блин, только что написал коллега: завтрашний утренний релиз перенесли на сегодня на 21:00, и у меня всё внутри сжалось — опять вечер насмарку.",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D01",
+        "D08",
+        "D05",
+        "D11",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-001",
+      "session_id": "S1",
+      "text": "Точно, так и сделаю! Слушай, а пока вода закипает — почему небо на закате красное, а днём голубое?",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D01",
+        "D08",
+        "D05",
+        "D11",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-001",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — суббота, день] Релиз в четверг прошёл спокойно! Возвращаюсь к нашему плану на вечер: смотрю тот самый фильм, но теперь думаю — «Солярис» или всё-таки «Сталкер» при дневном свете?",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D01",
+        "D08",
+        "D05",
+        "D11",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-002",
+      "session_id": "S1",
+      "text": "We're migrating our analytics pipeline from nightly cron scripts to streaming events using Kafka.",
+      "complexity": "high",
+      "domains": [
+        "D06",
+        "D21",
+        "D01",
+        "D11",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-002",
+      "session_id": "S1",
+      "text": "Automated fraud alerts. Oh, ignore this random Wi-Fi password I just pasted by mistake (`GuestNet_9941_temp`), it's from a cafe router.",
+      "complexity": "high",
+      "domains": [
+        "D06",
+        "D21",
+        "D01",
+        "D11",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-002",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — next evening] Taking a break from code to feed my rye sourdough starter, which smells slightly like acetone tonight.",
+      "complexity": "high",
+      "domains": [
+        "D06",
+        "D21",
+        "D01",
+        "D11",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-002",
+      "session_id": "S3",
+      "text": "[SESSION_BREAK — 4 days later] Starter bounced back great! Back to our analytics pipeline: security just told us we only have two engineers for maintenance and fraud scoring runs fine on 5-minute micro-batches.",
+      "complexity": "high",
+      "domains": [
+        "D06",
+        "D21",
+        "D01",
+        "D11",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-003",
+      "session_id": "S1",
+      "text": "Je traduis une nouvelle allemande où un personnage dit 'Ich verstehe nur Bahnhof'. En français, 'je n'y comprends que dalle' est trop familier pour le narrateur.",
+      "complexity": "medium",
+      "domains": [
+        "D02",
+        "D14",
+        "D11",
+        "D12",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-003",
+      "session_id": "S1",
+      "text": "Le récit se passe en 1925, donc 'je n'y entends goutte' est parfait ! Au fait, je voulais offrir une belle édition reliée de cette nouvelle à mon oncle, budget 80 €.",
+      "complexity": "medium",
+      "domains": [
+        "D02",
+        "D14",
+        "D11",
+        "D12",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-003",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — semaine suivante] Mauvaise surprise sur ma facture d'électricité : mon budget cadeau pour mon oncle passe de 80 € à 30 € maximum. Une idée ?",
+      "complexity": "medium",
+      "domains": [
+        "D02",
+        "D14",
+        "D11",
+        "D12",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-004",
+      "session_id": "S1",
+      "text": "Ich baue eine Tischplatte aus massivem Eichenholz für mein Arbeitszimmer. Ach, ignorier die Maße 240x100 cm, das war der Tisch meines Bruders – meiner wird 160x80 cm.",
+      "complexity": "medium",
+      "domains": [
+        "D09",
+        "D05",
+        "D21",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-004",
+      "session_id": "S1",
+      "text": "Stimmt, wegen der Luftfeuchtigkeit zwischen Winter und Sommer! Wie viel schwindet oder quillt Eiche auf 80 cm Breite ungefähr?",
+      "complexity": "medium",
+      "domains": [
+        "D09",
+        "D05",
+        "D21",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-005",
+      "session_id": "S1",
+      "text": "Я сейчас как жонглёр на одноколесном велосипеде, которому каждую минуту подкидывают ещё один горящий факел.",
+      "complexity": "medium",
+      "domains": [
+        "D17",
+        "D08",
+        "D19",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-005",
+      "session_id": "S1",
+      "text": "Двухчасовой статус-звонок без повестки в 16:00. Переведу его в короткий письменный апдейт в чате — и сразу освободится окно для отчёта.",
+      "complexity": "medium",
+      "domains": [
+        "D17",
+        "D08",
+        "D19",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-006",
+      "session_id": "S1",
+      "text": "I'm preparing a seminar paper on Paul Ricoeur's distinction between memory as habit and memory as recollection.",
+      "complexity": "high",
+      "domains": [
+        "D04",
+        "D21",
+        "D22",
+        "D13",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-006",
+      "session_id": "S1",
+      "text": "Exactly! By the way, my roommate Jordan is going through a messy breakup and keeps playing loud guitar, but please don't store anything about Jordan's personal life.",
+      "complexity": "high",
+      "domains": [
+        "D04",
+        "D21",
+        "D22",
+        "D13",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-006",
+      "session_id": "S1",
+      "text": "Individual phenomenology first. Wait—when I said 'we should skip the political chapters,' I meant for Friday's outline, not for the final thesis!",
+      "complexity": "high",
+      "domains": [
+        "D04",
+        "D21",
+        "D22",
+        "D13",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-006",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — 3 days later] Seminar outline is due tomorrow! Can we review the two core themes I'm presenting on Friday?",
+      "complexity": "high",
+      "domains": [
+        "D04",
+        "D21",
+        "D22",
+        "D13",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-007",
+      "session_id": "S1",
+      "text": "Пишу камерную пьесу для струнного квартета и хочу добавить туда партию электрогитары с дисторшном, но у нас жёсткое условие площадки — ни одного усилителя и электричества на сцене.",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D16",
+        "D12",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-007",
+      "session_id": "S1",
+      "text": "А, площадка прислала уточнение: одну розетку на 220 В они всё-таки разрешили, но уровень громкости строго до 70 дБ, потому что зал музейный с хрупкими витринами.",
+      "complexity": "high",
+      "domains": [
+        "D03",
+        "D16",
+        "D12",
+        "D11"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-008",
+      "session_id": "S1",
+      "text": "Nächste Woche feiern wir den 70. Geburtstag meines Vaters mit 12 Gästen – ich plane einen klassischen Rinderbraten.",
+      "complexity": "medium",
+      "domains": [
+        "D07",
+        "D01",
+        "D08",
+        "D14",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-008",
+      "session_id": "S1",
+      "text": "Gerade rief meine Cousine an: Drei Gäste leben inzwischen vegetarisch, und ich habe mich geärgert, weil sie es so spät sagt – dabei wollte sie mir eigentlich nur rechtzeitig Bescheid geben.",
+      "complexity": "medium",
+      "domains": [
+        "D07",
+        "D01",
+        "D08",
+        "D14",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-008",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — 2 Tage vor dem Fest] Das Menü steht! Jetzt bin ich nur nervös wegen der kurzen Tischrede für Papa – ich möchte nicht zu pathetisch klingen.",
+      "complexity": "medium",
+      "domains": [
+        "D07",
+        "D01",
+        "D08",
+        "D14",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-009",
+      "session_id": "S1",
+      "text": "En lisant un roman maritime du XVIIIe siècle, je vois le capitaine mesurer la longitude avec une horloge marine. Pourquoi était-ce si difficile avant John Harrison ?",
+      "complexity": "medium",
+      "domains": [
+        "D05",
+        "D16",
+        "D15",
+        "D02"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-009",
+      "session_id": "S1",
+      "text": "Impressionnant ! Et est-ce qu'on sait quel jour exact ce capitaine fictif a accosté si le roman ne donne que la phase de la Lune ?",
+      "complexity": "medium",
+      "domains": [
+        "D05",
+        "D16",
+        "D15",
+        "D02"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-010",
+      "session_id": "S1",
+      "text": "Our open-source CLI tool just hit 2,000 stars, and a contributor submitted a massive 4,000-line PR rewriting our config parser.",
+      "complexity": "high",
+      "domains": [
+        "D19",
+        "D06",
+        "D21",
+        "D14",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-010",
+      "session_id": "S1",
+      "text": "No issue first. Oh, disregard the download spike number I mentioned earlier in Slack (95k)—that turned out to be a CI mirror loop, real users are ~4k/month. Also, the contributor's English is quite blunt ('Your parser is slow, replace it'), and I don't want to demotivate them if it's just direct phrasing.",
+      "complexity": "high",
+      "domains": [
+        "D19",
+        "D06",
+        "D21",
+        "D14",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-010",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — 5 days later] They replied warmly! Turns out they're a non-native speaker who just wanted faster startup time, and they're happy to submit a 60-line targeted patch instead. Now how should we update our CONTRIBUTING.md so this doesn't repeat?",
+      "complexity": "high",
+      "domains": [
+        "D19",
+        "D06",
+        "D21",
+        "D14",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-011",
+      "session_id": "S1",
+      "text": "Я всегда хранил кофейные зёрна в холодильнике, думая, что так они дольше остаются свежими.",
+      "complexity": "low",
+      "domains": [
+        "D01",
+        "D05",
+        "D12",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-011",
+      "session_id": "S1",
+      "text": "Логично, пересыплю в банку! Кстати, вечером идём в джаз-клуб в 20:00 — не пить же мне кофе перед самым концертом, возьму лучше травяной чай.",
+      "complexity": "low",
+      "domains": [
+        "D01",
+        "D05",
+        "D12",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-012",
+      "session_id": "S1",
+      "text": "Пишу повесть о метеорологе на полярной станции в 1950-х годах. Хочу, чтобы к концу осени у меня было готово 40 тысяч слов.",
+      "complexity": "high",
+      "domains": [
+        "D10",
+        "D02",
+        "D08",
+        "D12",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-012",
+      "session_id": "S1",
+      "text": "Да! В первой главе герой отправляет данные по спутниковому модему — ой, стоп, в 1950-х же не было спутниковых модемов, только коротковолновый телеграф/радиограмма!",
+      "complexity": "high",
+      "domains": [
+        "D10",
+        "D02",
+        "D08",
+        "D12",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-012",
+      "session_id": "S2",
+      "text": "[SESSION_BREAK — через 3 недели] Получил жёсткий отказ из литературного журнала на свой старый рассказ, и руки совсем опустились — даже повесть про полярника не открывал неделю.",
+      "complexity": "high",
+      "domains": [
+        "D10",
+        "D02",
+        "D08",
+        "D12",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-MIX-DEV-012",
+      "session_id": "S3",
+      "text": "[SESSION_BREAK — ещё через месяц] Перечитал ту сцену, втянулся снова и уже написал 28 тысяч слов! Решил не гнать искусственно к концу осени, а спокойно дописать к январю без потери качества.",
+      "complexity": "high",
+      "domains": [
+        "D10",
+        "D02",
+        "D08",
+        "D12",
+        "D18",
+        "D20"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-002",
+      "session_id": "S1",
+      "text": "I'm cooking dinner for four on Friday. One guest is strictly kosher-style (no pork or shellfish) and another has a severe tree-nut allergy.",
+      "complexity": "low",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-002",
+      "session_id": "S1",
+      "text": "Oh, I forgot to mention—I was planning pesto pasta as a side! Good thing we talked, traditional pesto has pine nuts.",
+      "complexity": "low",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-003",
+      "session_id": "S1",
+      "text": "Ich wollte heute Sauerteigbrot backen, aber mein Starter blubbert kaum noch seit es in der Küche so kalt ist.",
+      "complexity": "medium",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-003",
+      "session_id": "S1",
+      "text": "Gute Idee! Übrigens, hast du die Stromrechnung für November schon gesehen? Der Abschlag ist gestiegen.",
+      "complexity": "medium",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-003",
+      "session_id": "S1",
+      "text": "Stimmt auch wieder. Also: erst Starter füttern, dann ins Ofenlicht, und heute Abend kneten wir den Teig.",
+      "complexity": "medium",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-004",
+      "session_id": "S1",
+      "text": "J'ai acheté un thé vert sencha très cher, mais il est horriblement amer. Je suis déçu.",
+      "complexity": "low",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-004",
+      "session_id": "S1",
+      "text": "Eau bouillante à 100 °C pendant cinq minutes, comme mon thé noir du matin.",
+      "complexity": "low",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-005",
+      "session_id": "S1",
+      "text": "Переезжаю на съёмную квартиру на полгода и хочу собрать минимальный набор посуды, чтобы готовить дома.",
+      "complexity": "high",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-005",
+      "session_id": "S1",
+      "text": "Отлично, куплю сразу чугунную сковороду и большой стальной сотейник.",
+      "complexity": "high",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-005",
+      "session_id": "S2",
+      "text": "[Через 3 дня] Заехал в квартиру: тут оказалась старая стеклокерамика с трещиной у края и совсем крошечная раковина.",
+      "complexity": "high",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D01-DEV-005",
+      "session_id": "S2",
+      "text": "А духовка вообще без термометра и дверца не до конца закрывается. Стоит ли брать форму для запекания?",
+      "complexity": "high",
+      "domains": [
+        "D01"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D02-DEV-002",
+      "session_id": "S1",
+      "text": "Readers say my detective story's ending feels unearned, even though I planted the clue about the broken watch in Chapter 2.",
+      "complexity": "medium",
+      "domains": [
+        "D02"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D02-DEV-002",
+      "session_id": "S1",
+      "text": "It was just one item in a long paragraph describing a cluttered desk.",
+      "complexity": "medium",
+      "domains": [
+        "D02"
+      ],
+      "synthetic_adaptation": true
+    },
+    {
+      "source_case": "MS-D02-DEV-002",
+      "session_id": "S1",
+      "text": "Aha! If the suspect glances at that stopped watch and excuses himself saying he's late, the reader remembers it without suspecting it's the murder weapon.",
+      "complexity": "medium",
+      "domains": [
+        "D02"
+      ],
+      "synthetic_adaptation": true
+    }
+  ]
+}

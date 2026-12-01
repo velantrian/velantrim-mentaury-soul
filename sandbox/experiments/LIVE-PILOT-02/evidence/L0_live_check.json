@@ -1,0 +1,9 @@
+{
+  "authorization": "valid",
+  "model_id": "deepseek-flash",
+  "max_calls": 300,
+  "max_total_tokens": 5000000,
+  "expires_at": "2026-12-08T00:00:00Z",
+  "api_key_in_environment": true,
+  "network_request_made": false
+}

@@ -1,0 +1,34 @@
+{
+  "pilot_id": "LIVE-PILOT-02",
+  "api_requests_used": 247,
+  "api_request_limit": 300,
+  "tokens": {
+    "total": 3076548,
+    "prompt": 2642810,
+    "completion": 425939,
+    "reasoning_tokens_reported": 268206,
+    "limit_total": 5000000
+  },
+  "estimated_cost_usd_peak": 1.30397,
+  "budget_usd_max": 10.0,
+  "observations_recorded": 245,
+  "stages": {
+    "I_diversity": 75,
+    "II_mixed_growth": 150,
+    "III_belief_revision_T04": 15,
+    "IV_continuity": 3,
+    "IV_continuity_control": 2
+  },
+  "model_id_requested_returned": "deepseek-flash\u2192deepseek-flash",
+  "live_errors": 0,
+  "checkpoints_stage_II": [
+    10,
+    25,
+    50
+  ],
+  "checkpoint_100": "SKIPPED_FOR_BUDGET_EQUAL_ABC",
+  "pricing_basis": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "note": "peak flash rates; prompt assumed cache-miss unless otherwise tracked"
+  }
+}

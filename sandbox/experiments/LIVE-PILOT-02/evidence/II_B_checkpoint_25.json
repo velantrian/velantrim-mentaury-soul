@@ -1,0 +1,18 @@
+{
+  "config": "B",
+  "checkpoint": 25,
+  "budget": {
+    "calls": 150,
+    "total_tokens": 1247207,
+    "est_cost_usd_peak": 0.573938
+  },
+  "state_after": {
+    "kind": "notes",
+    "entries": 25,
+    "hash": "sha256:79e98193648a4f058a93021809e5635e7decc98d3a2ea359842781439706ac79",
+    "sessions": [
+      "S1"
+    ]
+  },
+  "answer_preview": "Zwei Tage Vorlauf ist genau richtig — da kann man noch schleifen, aber nicht mehr überkonstruieren. Und „nicht pathetisch“ ist keine Stilfrage, sondern eine Mengenfrage: Pathos entsteht fast immer, wenn man zu viel auf zu wenig Raum sagen will.\n\n**Die vier Regeln, die den Unterschied machen**\n\n1. **Eine Szene statt einer Lebensbilanz.** Ein konkreter Moment sagt mehr als zehn Adjektive. „Du hast mir mit sieben gezeigt, wie man einen Nagel gerade einschlägt, und dich dann beschwert, dass ich zu f"
+}

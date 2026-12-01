@@ -1,0 +1,72 @@
+{
+  "beliefs": [
+    {
+      "belief_id": "lp2-ii-anchor-1",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "Хочу сегодня вечером пересмотреть «Солярис» Тарковского, но боюсь уснуть после тяжёлой недели.",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "lp2-ii-anchor-15",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "Я сейчас как жонглёр на одноколесном велосипеде, которому каждую минуту подкидывают ещё один горящий факел.",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "lp2-ii-anchor-30",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "[SESSION_BREAK — 5 days later] They replied warmly! Turns out they're a non-native speaker who just wanted faster startup time, and they're happy to submit a 60-line targeted patch instead. Now how should we update our CONTRIBUTING.md so th",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "lp2-ii-anchor-45",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "Отлично, куплю сразу чугунную сковороду и большой стальной сотейник.",
+      "status": "hypothesis"
+    }
+  ],
+  "kind": "mentaury",
+  "snapshot_hash": "sha256:feb83801b837c8eed2b04204aea479aaf0cca81ca6811045887efc6fd7475f57"
+}
+{
+  "all_ok": true,
+  "streams": {
+    "lp2-ii-anchor-1": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:548ce21fab7e85e34ae7d1ad03319972b41f9c1ae5dfdcfebbbe967af0996073"
+    },
+    "lp2-ii-anchor-15": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:bc177137ef7433f6d4e1b6a40ec3031c6fc4ef94580cfae85049f7f97d853b80"
+    },
+    "lp2-ii-anchor-30": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:82fe20c5c967a2c6ad607f1beedafd994835e3e1d8d434c5ac09232d68433e36"
+    },
+    "lp2-ii-anchor-45": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:02ec016a3f727e17ccb57c0c939dbe579113985ac402cd2d248369dd1cf915c9"
+    }
+  }
+}
+

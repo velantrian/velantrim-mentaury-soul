@@ -1,0 +1,18 @@
+{
+  "pilot_id": "LIVE-PILOT-02",
+  "date_utc": "2026-12-01",
+  "branch": "research/portable-sandbox-01",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "max",
+  "max_tokens_policy": "adaptive_up_to_131072_auth_ceiling",
+  "api_requests_used": 247,
+  "tokens_used": 3076548,
+  "estimated_cost_usd_peak": 1.30397,
+  "stages_completed": ["I", "II", "III_T04", "IV"],
+  "holdout_used": false,
+  "crystal": "DISABLED",
+  "titan": "DISABLED"
+}

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "LIVE_PILOT_01_COMPLETE_LIMITED",
+  "status": "LIVE_PILOT_02_COMPLETE",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
   "lab_version": "1.1.0",
   "environment_prep": {
@@ -27,8 +27,16 @@
     "api_requests": "27/30",
     "tokens": "10905/500000",
     "estimated_cost_usd_peak": 0.007037,
-    "scenarios": ["T03", "T01", "T02", "T05", "R01"],
-    "skipped": ["T04"],
+    "scenarios": [
+      "T03",
+      "T01",
+      "T02",
+      "T05",
+      "R01"
+    ],
+    "skipped": [
+      "T04"
+    ],
     "t03_c_snapshot_hash": "sha256:e8fbb2a92d9aede40b6de6166a4e258d17faff35fcd62201b55c0b7d37351f3a"
   },
   "archives": [
@@ -58,7 +66,11 @@
       "sha256": "9626b287d29a86d640ac203e857d9f1787faa489a8aae493eaca54ba7f402d02",
       "status": "VERIFIED_INTERNAL_SHA256SUMS",
       "path": "sandbox/runner-lab/Preflight v0.4.4.zip",
-      "contains": ["OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip", "HANDOFF_RUNBOOK.md", "tools/snapshot_state.py"],
+      "contains": [
+        "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
+        "HANDOFF_RUNBOOK.md",
+        "tools/snapshot_state.py"
+      ],
       "secret_scan": "PASS"
     },
     {
@@ -88,7 +100,16 @@
   },
   "deepseek": {
     "connection": "VERIFIED",
-    "integration": "LIVE_PILOT_01_OBSERVED",
-    "live_calls_pilot": 27
+    "integration": "LIVE_PILOT_02_OBSERVED",
+    "live_calls_pilot_02": 247
+  },
+  "live_pilot_02": {
+    "path": "sandbox/experiments/LIVE-PILOT-02",
+    "status": "COMPLETE",
+    "api_requests": "247/300",
+    "tokens": "3076548/5000000",
+    "estimated_cost_usd_peak": 1.30397,
+    "model": "deepseek-flash",
+    "holdout_published": false
   }
 }

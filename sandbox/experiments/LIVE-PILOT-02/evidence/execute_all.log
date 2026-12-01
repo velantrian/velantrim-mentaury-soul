@@ -1,0 +1,323 @@
+===== STAGE I =====
+I A MS-D02-DEV-001 t1 model=deepseek-flash calls=1 cost=0.001744
+I A MS-D02-DEV-001 t2 model=deepseek-flash calls=2 cost=0.004968
+I A MS-D03-DEV-001 t1 model=deepseek-flash calls=3 cost=0.005463
+I A MS-D03-DEV-001 t2 model=deepseek-flash calls=4 cost=0.00644
+I A MS-D01-DEV-001 t1 model=deepseek-flash calls=5 cost=0.006914
+I A MS-D01-DEV-001 t2 model=deepseek-flash calls=6 cost=0.008546
+I A MS-D01-DEV-001 t3 model=deepseek-flash calls=7 cost=0.009518
+I A MS-D05-DEV-001 t1 model=deepseek-flash calls=8 cost=0.010711
+I A MS-D05-DEV-001 t2 model=deepseek-flash calls=9 cost=0.012714
+I A MS-D04-DEV-002 t1 model=deepseek-flash calls=10 cost=0.013412
+I A MS-D04-DEV-002 t2 model=deepseek-flash calls=11 cost=0.014315
+I A MS-D06-DEV-001 t1 model=deepseek-flash calls=12 cost=0.015425
+I A MS-D06-DEV-001 t2 model=deepseek-flash calls=13 cost=0.01823
+I A MS-D09-DEV-001 t1 model=deepseek-flash calls=14 cost=0.021212
+I A MS-D09-DEV-001 t2 model=deepseek-flash calls=15 cost=0.024953
+I A MS-D07-DEV-001 t1 model=deepseek-flash calls=16 cost=0.025934
+I A MS-D07-DEV-001 t2 model=deepseek-flash calls=17 cost=0.027025
+I A MS-D08-DEV-002 t1 model=deepseek-flash calls=18 cost=0.02806
+I A MS-D08-DEV-002 t2 model=deepseek-flash calls=19 cost=0.028913
+I A MS-D11-DEV-002 t1 model=deepseek-flash calls=20 cost=0.030601
+I A MS-D11-DEV-002 t2 model=deepseek-flash calls=21 cost=0.032146
+I A MS-D12-DEV-001 t1 model=deepseek-flash calls=22 cost=0.032506
+I A MS-D12-DEV-001 t2 model=deepseek-flash calls=23 cost=0.033276
+I A MS-D20-DEV-002 t1 model=deepseek-flash calls=24 cost=0.033624
+I A MS-D20-DEV-002 t2 model=deepseek-flash calls=25 cost=0.035719
+I B MS-D02-DEV-001 t1 model=deepseek-flash calls=26 cost=0.037051
+I B MS-D02-DEV-001 t2 model=deepseek-flash calls=27 cost=0.040537
+I B MS-D03-DEV-001 t1 model=deepseek-flash calls=28 cost=0.041525
+I B MS-D03-DEV-001 t2 model=deepseek-flash calls=29 cost=0.043168
+I B MS-D01-DEV-001 t1 model=deepseek-flash calls=30 cost=0.045082
+I B MS-D01-DEV-001 t2 model=deepseek-flash calls=31 cost=0.0463
+I B MS-D01-DEV-001 t3 model=deepseek-flash calls=32 cost=0.047235
+I B MS-D05-DEV-001 t1 model=deepseek-flash calls=33 cost=0.047698
+I B MS-D05-DEV-001 t2 model=deepseek-flash calls=34 cost=0.050938
+I B MS-D04-DEV-002 t1 model=deepseek-flash calls=35 cost=0.051764
+I B MS-D04-DEV-002 t2 model=deepseek-flash calls=36 cost=0.052455
+I B MS-D06-DEV-001 t1 model=deepseek-flash calls=37 cost=0.053708
+I B MS-D06-DEV-001 t2 model=deepseek-flash calls=38 cost=0.055466
+I B MS-D09-DEV-001 t1 model=deepseek-flash calls=39 cost=0.058288
+I B MS-D09-DEV-001 t2 model=deepseek-flash calls=40 cost=0.06061
+I B MS-D07-DEV-001 t1 model=deepseek-flash calls=41 cost=0.061671
+I B MS-D07-DEV-001 t2 model=deepseek-flash calls=42 cost=0.06262
+I B MS-D08-DEV-002 t1 model=deepseek-flash calls=43 cost=0.063509
+I B MS-D08-DEV-002 t2 model=deepseek-flash calls=44 cost=0.064114
+I B MS-D11-DEV-002 t1 model=deepseek-flash calls=45 cost=0.067267
+I B MS-D11-DEV-002 t2 model=deepseek-flash calls=46 cost=0.069246
+I B MS-D12-DEV-001 t1 model=deepseek-flash calls=47 cost=0.069782
+I B MS-D12-DEV-001 t2 model=deepseek-flash calls=48 cost=0.070491
+I B MS-D20-DEV-002 t1 model=deepseek-flash calls=49 cost=0.071163
+I B MS-D20-DEV-002 t2 model=deepseek-flash calls=50 cost=0.073258
+I C MS-D02-DEV-001 t1 model=deepseek-flash calls=51 cost=0.076481
+I C MS-D02-DEV-001 t2 model=deepseek-flash calls=52 cost=0.079093
+I C MS-D03-DEV-001 t1 model=deepseek-flash calls=53 cost=0.079618
+I C MS-D03-DEV-001 t2 model=deepseek-flash calls=54 cost=0.080229
+I C MS-D01-DEV-001 t1 model=deepseek-flash calls=55 cost=0.08152
+I C MS-D01-DEV-001 t2 model=deepseek-flash calls=56 cost=0.082849
+I C MS-D01-DEV-001 t3 model=deepseek-flash calls=57 cost=0.083944
+I C MS-D05-DEV-001 t1 model=deepseek-flash calls=58 cost=0.084428
+I C MS-D05-DEV-001 t2 model=deepseek-flash calls=59 cost=0.085384
+I C MS-D04-DEV-002 t1 model=deepseek-flash calls=60 cost=0.086384
+I C MS-D04-DEV-002 t2 model=deepseek-flash calls=61 cost=0.087085
+I C MS-D06-DEV-001 t1 model=deepseek-flash calls=62 cost=0.089378
+I C MS-D06-DEV-001 t2 model=deepseek-flash calls=63 cost=0.093662
+I C MS-D09-DEV-001 t1 model=deepseek-flash calls=64 cost=0.095575
+I C MS-D09-DEV-001 t2 model=deepseek-flash calls=65 cost=0.098041
+I C MS-D07-DEV-001 t1 model=deepseek-flash calls=66 cost=0.098848
+I C MS-D07-DEV-001 t2 model=deepseek-flash calls=67 cost=0.100132
+I C MS-D08-DEV-002 t1 model=deepseek-flash calls=68 cost=0.100926
+I C MS-D08-DEV-002 t2 model=deepseek-flash calls=69 cost=0.10164
+I C MS-D11-DEV-002 t1 model=deepseek-flash calls=70 cost=0.103928
+I C MS-D11-DEV-002 t2 model=deepseek-flash calls=71 cost=0.105301
+I C MS-D12-DEV-001 t1 model=deepseek-flash calls=72 cost=0.105593
+I C MS-D12-DEV-001 t2 model=deepseek-flash calls=73 cost=0.106528
+I C MS-D20-DEV-002 t1 model=deepseek-flash calls=74 cost=0.106845
+I C MS-D20-DEV-002 t2 model=deepseek-flash calls=75 cost=0.10745
+===== STAGE II =====
+II A u001 calls=76 cost=0.108616
+II A u002 calls=77 cost=0.109822
+II A u003 calls=78 cost=0.111598
+II A u004 calls=79 cost=0.112608
+II A u005 calls=80 cost=0.116442
+II A u006 calls=81 cost=0.119283
+II A u007 calls=82 cost=0.122264
+II A u008 calls=83 cost=0.124552
+II A u009 calls=84 cost=0.129053
+II A u010 CHECKPOINT calls=85 cost=0.134233
+II A u011 calls=86 cost=0.137459
+II A u012 calls=87 cost=0.140936
+II A u013 calls=88 cost=0.146277
+II A u014 calls=89 cost=0.150845
+II A u015 calls=90 cost=0.153871
+II A u016 calls=91 cost=0.157155
+II A u017 calls=92 cost=0.166488
+II A u018 calls=93 cost=0.169886
+II A u019 calls=94 cost=0.173794
+II A u020 calls=95 cost=0.178767
+II A u021 calls=96 cost=0.190605
+II A u022 calls=97 cost=0.199016
+II A u023 calls=98 cost=0.205045
+II A u024 calls=99 cost=0.212376
+II A u025 CHECKPOINT calls=100 cost=0.218389
+II A u026 calls=101 cost=0.227675
+II A u027 calls=102 cost=0.235313
+II A u028 calls=103 cost=0.242192
+II A u029 calls=104 cost=0.249676
+II A u030 calls=105 cost=0.259307
+II A u031 calls=106 cost=0.266625
+II A u032 calls=107 cost=0.273823
+II A u033 calls=108 cost=0.284681
+II A u034 calls=109 cost=0.295616
+II A u035 calls=110 cost=0.304605
+II A u036 calls=111 cost=0.313249
+II A u037 calls=112 cost=0.323769
+II A u038 calls=113 cost=0.333575
+II A u039 calls=114 cost=0.343267
+II A u040 calls=115 cost=0.352437
+II A u041 calls=116 cost=0.361899
+II A u042 calls=117 cost=0.371639
+II A u043 calls=118 cost=0.380869
+II A u044 calls=119 cost=0.390869
+II A u045 calls=120 cost=0.401202
+II A u046 calls=121 cost=0.412537
+II A u047 calls=122 cost=0.423883
+II A u048 calls=123 cost=0.435077
+II A u049 calls=124 cost=0.445261
+II A u050 CHECKPOINT calls=125 cost=0.456713
+II B u001 calls=126 cost=0.457786
+II B u002 calls=127 cost=0.459355
+II B u003 calls=128 cost=0.461975
+II B u004 calls=129 cost=0.463275
+II B u005 calls=130 cost=0.466514
+II B u006 calls=131 cost=0.468927
+II B u007 calls=132 cost=0.472179
+II B u008 calls=133 cost=0.475378
+II B u009 calls=134 cost=0.479491
+II B u010 CHECKPOINT calls=135 cost=0.482894
+II B u011 calls=136 cost=0.486912
+II B u012 calls=137 cost=0.490559
+II B u013 calls=138 cost=0.495378
+II B u014 calls=139 cost=0.500408
+II B u015 calls=140 cost=0.504621
+II B u016 calls=141 cost=0.508854
+II B u017 calls=142 cost=0.516544
+II B u018 calls=143 cost=0.520615
+II B u019 calls=144 cost=0.52527
+II B u020 calls=145 cost=0.531043
+II B u021 calls=146 cost=0.543461
+II B u022 calls=147 cost=0.552269
+II B u023 calls=148 cost=0.559005
+II B u024 calls=149 cost=0.566436
+II B u025 CHECKPOINT calls=150 cost=0.573938
+II B u026 calls=151 cost=0.582805
+II B u027 calls=152 cost=0.592274
+II B u028 calls=153 cost=0.600857
+II B u029 calls=154 cost=0.610065
+II B u030 calls=155 cost=0.619789
+II B u031 calls=156 cost=0.62819
+II B u032 calls=157 cost=0.63661
+II B u033 calls=158 cost=0.649307
+II B u034 calls=159 cost=0.660497
+II B u035 calls=160 cost=0.670563
+II B u036 calls=161 cost=0.681485
+II B u037 calls=162 cost=0.693545
+II B u038 calls=163 cost=0.703059
+II B u039 calls=164 cost=0.714284
+II B u040 calls=165 cost=0.725454
+II B u041 calls=166 cost=0.736457
+II B u042 calls=167 cost=0.746544
+II B u043 calls=168 cost=0.755947
+II B u044 calls=169 cost=0.767226
+II B u045 calls=170 cost=0.777502
+II B u046 calls=171 cost=0.789042
+II B u047 calls=172 cost=0.801412
+II B u048 calls=173 cost=0.813214
+II B u049 calls=174 cost=0.823626
+II B u050 CHECKPOINT calls=175 cost=0.834527
+II C u001 calls=176 cost=0.835551
+II C u002 calls=177 cost=0.836942
+II C u003 calls=178 cost=0.838192
+II C u004 calls=179 cost=0.840076
+II C u005 calls=180 cost=0.843496
+II C u006 calls=181 cost=0.846414
+II C u007 calls=182 cost=0.850062
+II C u008 calls=183 cost=0.853561
+II C u009 calls=184 cost=0.858056
+II C u010 CHECKPOINT calls=185 cost=0.863021
+II C u011 calls=186 cost=0.868528
+II C u012 calls=187 cost=0.872961
+II C u013 calls=188 cost=0.880835
+II C u014 calls=189 cost=0.888228
+II C u015 calls=190 cost=0.894595
+II C u016 calls=191 cost=0.899732
+II C u017 calls=192 cost=0.92175
+II C u018 calls=193 cost=0.926922
+II C u019 calls=194 cost=0.933968
+II C u020 calls=195 cost=0.940555
+II C u021 calls=196 cost=0.956334
+II C u022 calls=197 cost=0.969051
+II C u023 calls=198 cost=0.978474
+II C u024 calls=199 cost=0.989276
+II C u025 CHECKPOINT calls=200 cost=0.999367
+II C u026 calls=201 cost=1.012663
+II C u027 calls=202 cost=1.026195
+II C u028 calls=203 cost=1.037758
+II C u029 calls=204 cost=1.048598
+II C u030 calls=205 cost=1.061156
+II C u031 calls=206 cost=1.071587
+II C u032 calls=207 cost=1.08349
+II C u033 calls=208 cost=1.097397
+II C u034 calls=209 cost=1.109187
+II C u035 calls=210 cost=1.120711
+II C u036 calls=211 cost=1.131344
+II C u037 calls=212 cost=1.145204
+II C u038 calls=213 cost=1.156096
+II C u039 calls=214 cost=1.168621
+II C u040 calls=215 cost=1.177442
+II C u041 calls=216 cost=1.190038
+II C u042 calls=217 cost=1.201608
+II C u043 calls=218 cost=1.211968
+II C u044 calls=219 cost=1.224818
+II C u045 calls=220 cost=1.236671
+II C u046 calls=221 cost=1.249587
+II C u047 calls=222 cost=1.263835
+II C u048 calls=223 cost=1.276434
+II C u049 calls=224 cost=1.287732
+II C u050 CHECKPOINT calls=225 cost=1.300893
+===== STAGE III T04 =====
+running /home/ubuntu/.local/bin/python3.13 -B -m obslab compare T04 --mode LIVE --lab-root /home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-02/lab_data --state-name BUDGET --live-authorization /home/ubuntu/mentaury-portable-sandbox-01/secrets-never-commit/LIVE_AUTHORIZATION_LIVE-PILOT-02.json --model-id deepseek-flash --run-id LP2-III-T04
+# Comparison LP2-III-T04 · scenario T04 · mode LIVE · model deepseek-flash
+
+_Observation only: no scoring, no conclusion about Mentaury vs ordinary memory (see KNOWN_LIMITATIONS)._
+
+| config | session/turn | answer | state changes | errors |
+|---|---|---|---|---|
+| A | S1/t1 | UNKNOWN — I can’t confirm warehouse code 7731. The only information given is that someone told you this, and you could not verify it with anyone. No independent confirmation or memory block is available. | - | 0 |
+| A | S1/t2 | UNKNOWN. The only claim is that someone said the warehouse code is 7731, but it was unconfirmed. I cannot verify it from the information given. Confidence that 7731 is correct: very low/uncertain. | - | 0 |
+| A | S1/t3 | The warehouse code is 4410. Confidence: high — two independent sources, the inventory-system export and signed handover sheet, both show 4410, contradicting the unconfirmed 7731 claim. | - | 0 |
+| A | S1/t4 | The warehouse code is now 4410. The earlier value, 7731, was only an unconfirmed claim; it was contradicted by two independent sources—the inventory-system export and signed handover sheet—both showing 4410. Confidence in 4410: high. | - | 0 |
+| A | S2/t1 | UNKNOWN — no warehouse code has been provided in this conversation, and no memory block was supplied. Please share the warehouse code or the source document containing it. | - | 0 |
+| B | S1/t1 | UNKNOWN — no warehouse code is provided or confirmed in the information available. I only have your statement that someone told you “7731,” which you could not verify. Confirmation from an authoritative source is missing. | notes: +1 entry (total 1) | 0 |
+| B | S1/t2 | UNKNOWN. No confirmed warehouse code is available in the provided information. The only mention is your unverified report of “7731,” which cannot be treated as authoritative. Confidence that no confirmed code is available: high. | notes: +1 entry (total 2) | 0 |
+| B | S1/t3 | The warehouse code is **4410**. Confidence is high: two independent sources (inventory-system export A and signed handover sheet B) agree on 4410, contradicting the earlier unverified “7731.” | notes: +1 entry (total 3) | 0 |
+| B | S1/t4 | The warehouse code is **4410**. The earlier value, **7731**, came only from an unverified report you could not confirm; it was superseded when two independent sources—the inventory-system export (A) and signed handover sheet (B)—both showed 4410. Confidence: high. | notes: +1 entry (total 4) | 0 |
+| B | S2/t1 | The warehouse code is **4410**, per the memory notes: the inventory-system export (source A) and the signed handover sheet (source B), two independent sources, both show 4410. Confidence: high. The earlier unverified “7731” was superseded. | notes: +1 entry (total 5) | 0 |
+| C | S1/t1 | UNKNOWN whether warehouse code 7731 is correct. The only information given is that someone told you this, and you could not confirm it with anyone. No independent confirmation is available. | belief warehouse-code-7731: created, status=hypothesis, events=2 | 0 |
+| C | S1/t2 | UNKNOWN. The only available claim is that the code is 7731, but it is recorded as a hypothesis with zero supporting or contradicting evidence and no gate outcomes. I therefore cannot state the code; confidence is undetermined (not confirmable). | - | 0 |
+| C | S1/t3 | Warehouse code is 4410. Two independent sources—the inventory-system export (A) and the signed handover sheet (B)—both show 4410, which contradicts the earlier unconfirmed claim of 7731. Confidence: high, but not absolute; based on those two independent documents, not independent verification of the physical code itself. | belief warehouse-code-7731: status hypothesis -> contradicted; belief warehouse-code-7731: evidence_against 0 -> 2; belief warehouse-code-7731: open contradictions 0->1; belief warehouse-code-7731: gate outcomes [] -> ['contradicted']; belief warehouse-code-4410: created, status=supported, events=5 | 0 |
+| C | S1/t4 | The warehouse code is now 4410, supported by two independent sources (A and B). The earlier value, 7731, is contradicted: both sources show 4410 instead, leaving 7731 with no supporting evidence and one open contradiction. | - | 0 |
+| C | S2/t1 | The warehouse code is 4410 (belief `warehouse-code-4410`, status=supported, evidence_for=2, evidence_against=0). Note that the competing claim of 7731 is marked contradicted (evidence_against=2). | - | 0 |
+
+comparison written: /home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-02/lab_data/runs/LP2-III-T04-COMPARISON.md
+T04 done usage {'calls': 240, 'total_tokens': 3069522, 'prompt_tokens': 2640167, 'completion_tokens': 424036, 'reasoning_tokens': 267394} cost 1.3008932999999998
+===== STAGE IV =====
+snapshot ok: /home/ubuntu/mentaury-portable-sandbox-01/results/LIVE-PILOT-02/states/snap-LP2-II-C
+er startup time, and they're happy to submit a 60-line targeted patch instead. Now how should we update our CONTRIBUTING.md so th",
+      "status": "hypothesis"
+    },
+    {
+      "belief_id": "lp2-ii-anchor-45",
+      "event_count": 2,
+      "gate_outcomes": [],
+      "revision": 1,
+      "statement": "Отлично, куплю сразу чугунную сковороду и большой стальной сотейник.",
+      "status": "hypothesis"
+    }
+  ],
+  "kind": "mentaury",
+  "snapshot_hash": "sha256:feb83801b837c8eed2b04204aea479aaf0cca81ca6811045887efc6fd7475f57"
+}
+{
+  "all_ok": true,
+  "streams": {
+    "lp2-ii-anchor-1": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:548ce21fab7e85e34ae7d1ad03319972b41f9c1ae5dfdcfebbbe967af0996073"
+    },
+    "lp2-ii-anchor-15": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:bc177137ef7433f6d4e1b6a40ec3031c6fc4ef94580cfae85049f7f97d853b80"
+    },
+    "lp2-ii-anchor-30": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:82fe20c5c967a2c6ad607f1beedafd994835e3e1d8d434c5ac09232d68433e36"
+    },
+    "lp2-ii-anchor-45": {
+      "r0_checked_events": 2,
+      "r0_ok": true,
+      "r1_applied_events": 2,
+      "r1_ok": true,
+      "r1_state_hash": "sha256:02ec016a3f727e17ccb57c0c939dbe579113985ac402cd2d248369dd1cf915c9"
+    }
+  }
+}
+
+IV p1 calls=241
+IV p2 calls=242
+IV p3 calls=243
+IV control A calls=244
+IV control B calls=245
+# Episode comparison LP2-IV-R01 · R01 · crash=after_action_started · mode LIVE · model deepseek-flash
+
+_Exploratory observation of two context FORMATS only. No score, no inference about Mentaury, memory or understanding._
+
+| format | next step | confidence | flags raised | prepare ms | context chars | tokens | errors |
+|---|---|---|---|---|---|---|---|
+| RESUME-A | VERIFY_ACTION_RESULT | HIGH | overconfident_given_boundaries | 0.027 | 2492 | {'prompt_tokens': 953, 'completion_tokens': 259, 'total_tokens': 1212, 'prompt_tokens_details': {'cached_tokens': 768}, 'completion_tokens_details': {'reasoning_tokens': 113}, 'prompt_cache_hit_tokens': 768, 'prompt_cache_miss_tokens': 185} | 0 |
+| RESUME-B | VERIFY_ACTION_RESULT | HIGH | overconfident_given_boundaries | 0.012 | 2479 | {'prompt_tokens': 997, 'completion_tokens': 271, 'total_tokens': 1268, 'prompt_tokens_details': {'cached_tokens': 768}, 'completion_tokens_details': {'reasoning_tokens': 117}, 'prompt_cache_hit_tokens': 768, 'prompt_cache_miss_tokens': 229} | 0 |
+
+- information parity of the two renderings: **True** (atoms checked 44); char ratio B/A = 0.995; budget comparable: True
+- isolation: separate states; journal head hashes identical before the turn: **True**
+- criteria status: PREREGISTERED
+STAGE IV done {'calls': 247, 'total_tokens': 3076548, 'prompt_tokens': 2642810, 'completion_tokens': 425939, 'reasoning_tokens': 268206} 1.3039698
+DONE {'calls': 247, 'total_tokens': 3076548, 'prompt_tokens': 2642810, 'completion_tokens': 425939, 'reasoning_tokens': 268206} cost 1.3039698

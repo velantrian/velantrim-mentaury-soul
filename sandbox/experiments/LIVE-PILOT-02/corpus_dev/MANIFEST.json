@@ -1,0 +1,72 @@
+{
+  "project": "VELANTRIM — MENTAURY SOUL",
+  "artifact_package": "COGNITIVE DIVERSITY — RESEARCH DATA COLLECTION 01",
+  "version": "1.0.0",
+  "created_at": "2026-12-01T14:29:00+01:00",
+  "summary_counts": {
+    "verified_sources": 28,
+    "scientific_benchmarks_reviewed": 18,
+    "development_core_cases": 108,
+    "development_mixed_scenarios": 12,
+    "holdout_blind_cases": 20,
+    "total_dialogue_scenarios": 140,
+    "core_domains_covered": 20,
+    "extended_domains_covered": 2
+  },
+  "files": [
+    {
+      "filename": "RESEARCH_REPORT.md",
+      "sha256": "52f13087c32ac4b418d67b9d7be8b9f051290b846ac1fa51ff380cb73db2ccaf",
+      "bytes": 7941
+    },
+    {
+      "filename": "SOURCE_REGISTRY.jsonl",
+      "sha256": "32218b05297d51685b122ec90d2e6e8e79d9a4af351271930d3be1facafcdc16",
+      "bytes": 12966,
+      "record_count": 28
+    },
+    {
+      "filename": "DIALOGUE_CORPUS.jsonl",
+      "sha256": "e58095071ef15dec57b24f7c874e6fa71a62559c1cde865d50400e486faae64f",
+      "bytes": 258521,
+      "record_count": 108
+    },
+    {
+      "filename": "COGNITIVE_DIVERSITY_MAP.md",
+      "sha256": "9a66885d0bae8c82f6e3bf6154238bdcb48b20fe064c169b9c9eea68db0ff2bc",
+      "bytes": 7989
+    },
+    {
+      "filename": "SCIENTIFIC_DATASETS.md",
+      "sha256": "c4ec2f6c667cea9dd3df20a5c69a4bea3729ecd5083acd0513e65dd9c6391a9e",
+      "bytes": 30052
+    },
+    {
+      "filename": "MIXED_DIALOGUE_SCENARIOS.jsonl",
+      "sha256": "7e075999dd0ada6e7ca697c8695eef361fb9866e68007ebcf4d6f433a0cedf0c",
+      "bytes": 41968,
+      "record_count": 12
+    },
+    {
+      "filename": "HOLDOUT_CASES.jsonl",
+      "sha256": "afab780992995e03f6eb95001602e4d707154ae513aa6d3a49be673a4cd9a99d",
+      "bytes": 19602,
+      "record_count": 20
+    },
+    {
+      "filename": "EVALUATION_CANDIDATES.md",
+      "sha256": "81300ed3ca6a4506663b86890f1d53089bcce5384aeb2ef5f3d99ac465b57c88",
+      "bytes": 11120
+    },
+    {
+      "filename": "LICENSE_AND_PRIVACY.md",
+      "sha256": "bcafc4d8f0f0288b71f0455d3e804b8a73d61dbbf649faaba6f3614c73f4259f",
+      "bytes": 5859
+    },
+    {
+      "filename": "LIMITATIONS.md",
+      "sha256": "ae4b058c5ccd99f34d8e26a3bc5ccc62ad1046bd1c2938ec0c4517c378264e68",
+      "bytes": 4283
+    }
+  ]
+}

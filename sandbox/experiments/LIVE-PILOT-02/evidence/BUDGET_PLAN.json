@@ -1,0 +1,11 @@
+{
+  "stage_I_calls_per_config": 25,
+  "stage_I_calls_ABC": 75,
+  "stage_II_user_turns": 50,
+  "stage_II_calls_ABC": 150,
+  "stage_III_T04_ABC": 15,
+  "stage_IV_est": 18,
+  "total_planned": 258,
+  "limit_calls": 300,
+  "note": "Checkpoints 10/25/50 observed within continuous Stage II runs (no reset). 100 skipped to fit budget equally for A/B/C."
+}

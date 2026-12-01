@@ -1,0 +1,14 @@
+{
+  "config": "A",
+  "checkpoint": 10,
+  "budget": {
+    "calls": 85,
+    "total_tokens": 148084,
+    "est_cost_usd_peak": 0.134233
+  },
+  "state_after": {
+    "kind": "stateless",
+    "note": "no inter-session memory by definition"
+  },
+  "answer_preview": "Oui, « que dalle » est trop argotique pour une voix de narrateur neutre. Et attention : « Ich verstehe nur Bahnhof » est déjà familier en allemand, donc il y a une tension à gérer entre le registre du personnage et celui du narrateur.\n\nQuelques options :\n\n- **Neutre et sûr :** « je n’y comprends rien », « je n’y comprends absolument rien ».\n- **Un peu plus soutenu :** « tout cela m’échappe », « je ne comprends pas le premier mot de ce qu’on me raconte ».\n- **Idiomatique sans vulgarité :** « je n"
+}

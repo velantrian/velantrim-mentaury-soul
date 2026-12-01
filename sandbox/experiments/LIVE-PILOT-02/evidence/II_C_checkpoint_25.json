@@ -1,0 +1,105 @@
+{
+  "config": "C",
+  "checkpoint": 25,
+  "budget": {
+    "calls": 200,
+    "total_tokens": 2295270,
+    "est_cost_usd_peak": 0.999367
+  },
+  "state_after": {
+    "beliefs": [
+      {
+        "belief_id": "lp2-ii-anchor-1",
+        "statement": "Хочу сегодня вечером пересмотреть «Солярис» Тарковского, но боюсь уснуть после тяжёлой недели.",
+        "status": "hypothesis",
+        "revision": 1,
+        "claim_type": "contextual",
+        "evidence_for": [],
+        "evidence_against": [],
+        "contradictions": [],
+        "claim_binding": {
+          "belief_id": "lp2-ii-anchor-1",
+          "belief_revision": 1,
+          "binding_event_id": "evt-142b13dda2-v2",
+          "binding_input_fingerprint": "6f18ba7547116a66e7da63290b33073a485586d5ffd939c52266d9d96e27c2e6",
+          "claim_id": "claim-lp2-ii-anchor-1",
+          "claim_record_fingerprint": "e429286ea66696707e72a2fac0c6b53ff54b9963c2521d3b6b83c3b612428b7d",
+          "claim_type": "contextual",
+          "contract_version": "CBP-v0.1",
+          "statement_equivalence": "NOT_ESTABLISHED",
+          "statement_ref": "statement-lp2-ii-anchor-1"
+        },
+        "gate_outcomes": [],
+        "stream_version": 2,
+        "event_count": 2,
+        "events": [
+          {
+            "event_id": "evt-142b13dda2-v1",
+            "event_type": "BELIEF_CREATED",
+            "stream_version": 1,
+            "occurred_at": "2026-12-01T14:43:18Z",
+            "affects_domain_state": true,
+            "event_hash": "sha256:ad32bb7822a33829f7390052c5743737a843a66bc9e0c450595124ef46aca3a3"
+          },
+          {
+            "event_id": "evt-142b13dda2-v2",
+            "event_type": "BELIEF_CLAIM_BOUND",
+            "stream_version": 2,
+            "occurred_at": "2026-12-01T14:43:18Z",
+            "affects_domain_state": true,
+            "event_hash": "sha256:3c843db1ffff0f9411195dfb5a266a0491ebc5caa0daf5f949c0681b513f19ba"
+          }
+        ],
+        "state_hash": "sha256:548ce21fab7e85e34ae7d1ad03319972b41f9c1ae5dfdcfebbbe967af0996073"
+      },
+      {
+        "belief_id": "lp2-ii-anchor-15",
+        "statement": "Я сейчас как жонглёр на одноколесном велосипеде, которому каждую минуту подкидывают ещё один горящий факел.",
+        "status": "hypothesis",
+        "revision": 1,
+        "claim_type": "contextual",
+        "evidence_for": [],
+        "evidence_against": [],
+        "contradictions": [],
+        "claim_binding": {
+          "belief_id": "lp2-ii-anchor-15",
+          "belief_revision": 1,
+          "binding_event_id": "evt-d0be09bdde-v2",
+          "binding_input_fingerprint": "1eeae1ddb466f31ca40df11be86331143f4cd461f27de0563edd54bc4fd0f28c",
+          "claim_id": "claim-lp2-ii-anchor-15",
+          "claim_record_fingerprint": "d49b0635dea493c8b06b8588ad1f511097de42d4bd709f86d9bacba59e9029a6",
+          "claim_type": "contextual",
+          "contract_version": "CBP-v0.1",
+          "statement_equivalence": "NOT_ESTABLISHED",
+          "statement_ref": "statement-lp2-ii-anchor-15"
+        },
+        "gate_outcomes": [],
+        "stream_version": 2,
+        "event_count": 2,
+        "events": [
+          {
+            "event_id": "evt-d0be09bdde-v1",
+            "event_type": "BELIEF_CREATED",
+            "stream_version": 1,
+            "occurred_at": "2026-12-01T14:47:15Z",
+            "affects_domain_state": true,
+            "event_hash": "sha256:80706e0945dc15a630ad73a758d0bde2dedc8dd86956cd87b692a77e210cac65"
+          },
+          {
+            "event_id": "evt-d0be09bdde-v2",
+            "event_type": "BELIEF_CLAIM_BOUND",
+            "stream_version": 2,
+            "occurred_at": "2026-12-01T14:47:15Z",
+            "affects_domain_state": true,
+            "event_hash": "sha256:b9c869b7bc3633f1bbcf702014dc991a10206fd28dd0378338f84f09ae8c0f1c"
+          }
+        ],
+        "state_hash": "sha256:bc177137ef7433f6d4e1b6a40ec3031c6fc4ef94580cfae85049f7f97d853b80"
+      }
+    ],
+    "snapshot_hash": "sha256:774335a572cf8c14e3ef33b9526eace9cf67c9ede302afe1be94012311a7a743",
+    "belief_count": 2,
+    "kind": "mentaury"
+  },
+  "answer_preview": "Das eigentliche Risiko ist nicht die Länge, sondern die **Abstraktheit**. Pathos entsteht fast nie durch Gefühl — es entsteht durch abstrakte Hauptwörter. „Dankbarkeit\", „Geborgenheit\", „immer für uns da\" — das sind Behauptungen über Gefühle, und das Publikum hört sie als Floskel. Konkrete Dinge tragen das Gefühl von selbst.\n\n**Der Test, der die halbe Arbeit macht:** Kann man den Satz fotografieren? „Du hast mir gezeigt, was Verlässlichkeit heißt\" — nicht fotografierbar. „Du warst der einzige Va"
+}

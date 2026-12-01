@@ -1,0 +1,8 @@
+{
+  "name": "snap-LP2-II-C",
+  "files": [
+    "SHA256SUMS",
+    "mentaury_state.sqlite3"
+  ],
+  "sha256sums": "c5e384c7b7c5950ca5738b0d56ca7fa553b4fb7a58f308485ca6a3d84ea25ad6  mentaury_state.sqlite3\n"
+}

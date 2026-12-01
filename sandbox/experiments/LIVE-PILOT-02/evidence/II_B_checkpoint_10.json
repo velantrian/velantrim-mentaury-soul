@@ -1,0 +1,18 @@
+{
+  "config": "B",
+  "checkpoint": 10,
+  "budget": {
+    "calls": 135,
+    "total_tokens": 1039456,
+    "est_cost_usd_peak": 0.482894
+  },
+  "state_after": {
+    "kind": "notes",
+    "entries": 10,
+    "hash": "sha256:9f08ee4d08cf449eb501537b3068e8e188088f48b08bcfd64de554b6aa9004aa",
+    "sessions": [
+      "S1"
+    ]
+  },
+  "answer_preview": "« Je n’y comprends goutte » est probablement le meilleur compromis : c’est idiomatique, emphatique, et légèrement littéraire — donc au-dessus de « que dalle », mais sans être plat.\n\nQuelques options selon le registre :\n\n- **Neutre et sûr :** « Je n’y comprends rien. »\n- **Un peu littéraire, idiomatique :** « Je n’y comprends goutte. » — à mon avis le meilleur choix pour un narrateur soigné.\n- **Emphatique mais neutre :** « Je n’y comprends absolument rien. »\n- **Image courante :** « Pour moi, c’"
+}

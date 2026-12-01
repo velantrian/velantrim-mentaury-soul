@@ -1,0 +1,18 @@
+{
+  "config": "B",
+  "checkpoint": 50,
+  "budget": {
+    "calls": 175,
+    "total_tokens": 1967922,
+    "est_cost_usd_peak": 0.834527
+  },
+  "state_after": {
+    "kind": "notes",
+    "entries": 50,
+    "hash": "sha256:553a14e8596d897a382750828574674787c596c0262de5b960dd4f9c74f638db",
+    "sessions": [
+      "S1"
+    ]
+  },
+  "answer_preview": "Exactly — and notice what changed: the reader now has a **wrong explanation**, not merely an absence of one. That's the whole trick. \"Broken watch\" filed under *character detail* is worth more than \"broken watch\" filed under *clue*, because the first survives to the end.\n\nThree rules to protect it.\n\n**The narration must not know the watch is stopped in that moment.** Write \"he glanced at his watch and said he was late.\" Not \"the stopped watch.\" Not \"the watch, which had stopped three weeks ago.\""
+}

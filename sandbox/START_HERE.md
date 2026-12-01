@@ -2,15 +2,15 @@
 
 Research only. Public temporary workspace, not Canon or production runtime. Application baseline: `a8c41f83697fb281c051012260319b921cf2bde8`. Keep main unchanged. No credentials or personal data in Git.
 
-## Current checkpoint (2026-12-01 · LIVE-PILOT-01)
+## Current checkpoint (2026-12-01 · LIVE-PILOT-02)
 
-- Environment: READY (Python 3.13.18, pin Soul, bootstrap).
-- **LIVE-PILOT-01 COMPLETE (limited):** DeepSeek `deepseek-flash` thinking/max; **27/30** calls; **10905** tokens; est. peak **~$0.007**.
-- Scenarios LIVE A/B/C: T03, T01, T02, T05; R01 crash+«Продолжай»; **T04 skipped** (budget).
-- Model requested=returned `deepseek-flash`. Soul integration via Lab config C observed; Crystal/Titan DISABLED.
-- Evidence: `experiments/LIVE-PILOT-01/` · journal `journal/J-009_LIVE_PILOT_01.md`.
+- **LIVE-PILOT-02 COMPLETE:** Cognitive Diversity & Continuity with DeepSeek `deepseek-flash` thinking/max.
+- Resources: **247/300** calls · **3.08M/5M** tokens · est. peak **~$1.30/$10**.
+- Stages: I diversity (12 domains×A/B/C) · II SYNTHETIC ADAPTATION 50×A/B/C (cp 10/25/50) · III T04 · IV restore+«Продолжай»+R01.
+- HOLDOUT not used / not published. Crystal/Titan DISABLED.
+- Evidence: `experiments/LIVE-PILOT-02/` · prior: `experiments/LIVE-PILOT-01/` · journal `journal/J-010_LIVE_PILOT_02.md`.
 
 ## Next
 
-1. Optional: T04 LIVE under a new owner authorization/budget.
-2. No C0–C6, Crystal/Titan attach, or merge into main without separate authorization.
+1. Optional HOLDOUT evaluation by a separate blinded reviewer (do not feed keys to the model).
+2. No C0–C6 / Crystal / Titan / merge without separate authorization.
