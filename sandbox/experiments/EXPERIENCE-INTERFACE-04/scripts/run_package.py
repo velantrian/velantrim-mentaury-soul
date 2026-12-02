@@ -55,7 +55,7 @@ def changed_files(base: str) -> list[str]:
 def main() -> int:
     pkg = pkg_root()
     offline = offline_dir()
-    base = "8ad90e9109086e175adce72c2787db2c10c8b030"
+    base = "baa1000350d9887ee10f5ac1b751f9f2cc5979bd"
 
     acc = subprocess.run([sys.executable, str(pkg / "scripts" / "acceptance_suite.py")], cwd=str(pkg / "scripts"))
     acceptance = json.loads((pkg / "ACCEPTANCE_RESULTS.json").read_text()) if (pkg / "ACCEPTANCE_RESULTS.json").exists() else {
@@ -70,7 +70,15 @@ def main() -> int:
     passed = int(acceptance.get("passed") or 0)
     failed = int(acceptance.get("failed") or 0)
     total = int(acceptance.get("total") or 22)
-    verdict = "READY_FOR_INDEPENDENT_ACCEPTANCE" if failed == 0 and passed == total else "HOLD"
+    gate02 = acceptance.get("gate02") or {}
+    regs = acceptance.get("p0_regressions") or {}
+    gate_ok = int(gate02.get("failed") or 0) == 0 and int(gate02.get("passed") or 0) == int(gate02.get("total") or 0)
+    reg_ok = int(regs.get("failed") or 0) == 0 and int(regs.get("passed") or 0) == int(regs.get("total") or 0)
+    verdict = (
+        "READY_FOR_INDEPENDENT_ACCEPTANCE"
+        if failed == 0 and passed == total and gate_ok and reg_ok
+        else "HOLD"
+    )
 
     durable = {}
     for cell in matrix.get("metrics_by_cell") or []:
@@ -83,7 +91,7 @@ def main() -> int:
 
     run_meta = {
         "package": "EXPERIENCE-INTERFACE-04",
-        "title": "FINAL EXECUTION PATH CLOSURE",
+        "title": "FINAL CORRECTION — LIVE-PILOT-05 route closure",
         "base": base,
         "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
         "head_at_package_build": git_head(),
@@ -92,7 +100,13 @@ def main() -> int:
         "external_api_calls": 0,
         "captured_transport_requests": matrix.get("captured_transport_requests"),
         "durable_persistence_counts": durable,
-        "acceptance": {"passed": passed, "failed": failed, "total": total},
+        "acceptance": {
+            "passed": passed,
+            "failed": failed,
+            "total": total,
+            "gate02": gate02,
+            "p0_regressions": regs,
+        },
         "live_authorization": "CLOSED",
         "previous_owner_go": "CONSUMED",
         "experiment_status": "NOT_RUN",
@@ -100,7 +114,7 @@ def main() -> int:
         "engineering_readiness": f"{passed}/{total}",
         "scientific_validation": "NOT_TESTED",
         "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
+        "journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md",
     }
     (pkg / "RUN_META.json").write_text(json.dumps(run_meta, ensure_ascii=False, indent=2) + "\n")
     (offline / "RUN_META.json").write_text(json.dumps(run_meta, ensure_ascii=False, indent=2) + "\n")
@@ -118,8 +132,13 @@ def main() -> int:
         "scripts/acceptance_suite.py",
         "scripts/prompt_build.py",
         "scripts/revision_verify.py",
+        "scripts/budget.py",
+        "scripts/run_lock.py",
+        "scripts/corpus_verify.py",
+        "scripts/evidence.py",
         "blind/BLIND_EVAL_PACK.json",
         "auth_templates/LIVE_AUTHORIZATION_CLOSED.json",
+        "offline/CORPUS_CONTENT_PIN.json",
     ]:
         p = pkg / rel
         if p.exists():

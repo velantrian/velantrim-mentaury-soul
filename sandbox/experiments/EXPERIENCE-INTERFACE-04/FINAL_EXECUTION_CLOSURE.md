@@ -1,12 +1,12 @@
-# EXPERIENCE-INTERFACE-04 — Final Execution Path Closure
+# EXPERIENCE-INTERFACE-04 — FINAL CORRECTION (LIVE-PILOT-05 route)
 
-Режим: **BOUNDED OFFLINE**. External API = **0**.
+Режим: **BOUNDED OFFLINE**. External API = **0**. Новый исследовательский этап **не** создавался.
 
 ## Вердикт
 
 **READY_FOR_INDEPENDENT_ACCEPTANCE**
 
-- Engineering readiness: **22/22**
+- Engineering readiness: **22/22** + Gate-02 **7/7** + P0 regressions **7/7**
 - Fixture matrix: **408/408**
 - Scientific validation: **NOT_TESTED**
 - LIVE_AUTHORIZATION = **CLOSED**
@@ -17,25 +17,29 @@
 
 | Поле | Значение |
 |------|----------|
-| BASE | `8ad90e9109086e175adce72c2787db2c10c8b030` |
-| Application baseline | `a8c41f83697fb281c051012260319b921cf2bde8` (checkout verified) |
-| Previous | EXPERIENCE-INTERFACE-03 |
+| BASE (correction) | `baa1000350d9887ee10f5ac1b751f9f2cc5979bd` |
+| Application baseline | `a8c41f83697fb281c051012260319b921cf2bde8` |
+| Branch | `cursor/experience-interface-04-2584` |
+| Journal | `J-027` |
 
-## Findings → resolved
+## P0 corrections closed
 
-| ID | До | После |
-|----|----|-------|
-| P0 transport | `lp05_entry` code 3 после REAL_LIVE; `scripted_reply` вне transport | Shared `orchestrator` + `InjectedTransport` / blocked `NetworkLiveTransport`; LIVE entry `--transport injected_authorized` |
-| P0 model input | reply до построения input; memory flag ≠ payload | `prompt_build.build_messages` → auth/budget → transport → parse; dialogue ≠ model output |
-| P1 S2 continuity | memory только на restore boundary | memory на D T05/T06 и M T14–T16 |
-| P0 auth retries | `int(retries or -1)` отвергает 0 | explicit int validation; missing/nonzero/bool/NaN rejected |
-| P0 budget | не связано с transport | pre-call gate calls/tokens/USD |
-| P1 revision | find belief ≠ semantic verify | before/after `revision_verify`; A rejects UNKNOWN |
+| ID | Исправление |
+|----|-------------|
+| P0-01 | `NetworkLiveTransport` = LP04/obslab Chat Completions shape + pluggable `http_transport`; без безусловного `NETWORK_BLOCKED`; реальная сеть только `allow_network` |
+| P0-02 | Append-only `EVIDENCE.jsonl`: messages, raw, output, model IDs, usage, HTTP, timestamps, admission |
+| P0-03 | `reserve_run_dir` atomic; no `rmtree` existing run_id; Owner GO single-use registry |
+| P0-04 | `budget.conservative_next_call_reserve` от запроса+max_tokens+тарифов; pre-call; retries=0 |
+| P0-05 | Target eligibility до мутации; `STATEMENT_PRESERVED_OPS_OK` ≠ verified; Soul/ledger readback |
+| P0-06 | `corpus_verify` content hash + pin; LIVE требует clean application checkout |
+| P0-07 | Fixture pass требует `external_api==0`; LIVE pass — по completed; no fixture markers in LIVE body |
 
 ## Entry
 
 ```bash
 python3 scripts/lp05_entry.py --transport injected_authorized --run-id LP05-…
 python3 scripts/lp05_entry.py --transport fixture
-python3 scripts/lp05_entry.py --transport real_live   # network blocked offline
+python3 scripts/lp05_entry.py --transport real_live   # offline: network refused without Owner GO
 ```
+
+Offline Gate-02 ≠ scientific / real-model validation.

@@ -2,3 +2,4 @@ offline/matrix_runs/
 scripts/__pycache__/
 **/__pycache__/
 *.pyc
+offline/OWNER_GO_REGISTRY*.json

@@ -86,11 +86,11 @@
       "revision_verified": 0
     },
     "revision": {
-      "marker_detected": 14,
-      "json_extracted": 12,
-      "schema_valid": 10,
-      "parsed": 10,
-      "admission_attempted": 10,
+      "marker_detected": 6,
+      "json_extracted": 4,
+      "schema_valid": 4,
+      "parsed": 4,
+      "admission_attempted": 12,
       "admission_accepted": 3,
       "operations_generated": 3,
       "operations_executed": 3,
@@ -188,11 +188,11 @@
       "revision_verified": 0
     },
     "revision": {
-      "marker_detected": 14,
-      "json_extracted": 13,
-      "schema_valid": 11,
-      "parsed": 11,
-      "admission_attempted": 11,
+      "marker_detected": 8,
+      "json_extracted": 7,
+      "schema_valid": 6,
+      "parsed": 6,
+      "admission_attempted": 12,
       "admission_accepted": 5,
       "operations_generated": 5,
       "operations_executed": 5,

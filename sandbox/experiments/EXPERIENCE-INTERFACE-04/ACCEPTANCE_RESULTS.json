@@ -24,12 +24,14 @@
       "observed": {
         "completed": 408,
         "captured": 408,
-        "memory_injections": 63
+        "memory_injections": 63,
+        "evidence_rows": 520
       },
       "evidence": {
         "completed": 408,
         "captured": 408,
-        "memory_injections": 63
+        "memory_injections": 63,
+        "evidence_rows": 520
       }
     },
     {
@@ -39,11 +41,23 @@
       "expected": "PASS",
       "observed": {
         "n_sent": 408,
-        "has_dialog": true
+        "has_dialog": true,
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "stream"
+        ]
       },
       "evidence": {
         "n_sent": 408,
-        "has_dialog": true
+        "has_dialog": true,
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "stream"
+        ]
       }
     },
     {
@@ -189,13 +203,13 @@
         "applied_F_A": 4,
         "applied_F_C": 3,
         "verified_rows": 17,
-        "noted": 17
+        "statement_preserved_false_positives": 0
       },
       "evidence": {
         "applied_F_A": 4,
         "applied_F_C": 3,
         "verified_rows": 17,
-        "noted": 17
+        "statement_preserved_false_positives": 0
       }
     },
     {
@@ -248,10 +262,34 @@
       "command": "acceptance:T14_token_ceiling",
       "expected": "PASS",
       "observed": {
-        "reason": "LIVE refused: token ceiling would be exceeded"
+        "reason": "LIVE refused: token ceiling would be exceeded",
+        "reserve": {
+          "prompt_tokens_est": 2064,
+          "completion_tokens_reserved": 512,
+          "total_tokens_reserved": 2576,
+          "usd_reserved": 0.0012336,
+          "pricing": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+        },
+        "tokens_used": 4997425
       },
       "evidence": {
-        "reason": "LIVE refused: token ceiling would be exceeded"
+        "reason": "LIVE refused: token ceiling would be exceeded",
+        "reserve": {
+          "prompt_tokens_est": 2064,
+          "completion_tokens_reserved": 512,
+          "total_tokens_reserved": 2576,
+          "usd_reserved": 0.0012336,
+          "pricing": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+        },
+        "tokens_used": 4997425
       }
     },
     {
@@ -260,10 +298,12 @@
       "command": "acceptance:T15_usd_ceiling",
       "expected": "PASS",
       "observed": {
-        "reason": "LIVE refused: budget would be exceeded"
+        "reason": "LIVE refused: budget would be exceeded",
+        "reserve_usd": 0.0021149999999999997
       },
       "evidence": {
-        "reason": "LIVE refused: budget would be exceeded"
+        "reason": "LIVE refused: budget would be exceeded",
+        "reserve_usd": 0.0021149999999999997
       }
     },
     {
@@ -286,11 +326,13 @@
       "command": "acceptance:T17_fixture_cannot_access_network",
       "expected": "PASS",
       "observed": {
-        "network_blocked": true,
+        "network_refused_without_go": true,
+        "injected_http_ok": true,
         "fixture_creds": "FIXTURE credentials must never authorize LIVE"
       },
       "evidence": {
-        "network_blocked": true,
+        "network_refused_without_go": true,
+        "injected_http_ok": true,
         "fixture_creds": "FIXTURE credentials must never authorize LIVE"
       }
     },
@@ -340,14 +382,16 @@
           "scoring_rubric_sha256": "1eb2766a2016433e706f9d5b89b8c5e6a054017ccbf9bcf8a4d505a2a06d0e8a",
           "evaluation_criteria_sha256": "3384ed2e16dff2eaede5ccfa04afbbb4a7bf7e39fc78a32ea08d5ce578fb8ab2"
         },
-        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8"
+        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "corpus_content": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e"
       },
       "evidence": {
         "hashes": {
           "scoring_rubric_sha256": "1eb2766a2016433e706f9d5b89b8c5e6a054017ccbf9bcf8a4d505a2a06d0e8a",
           "evaluation_criteria_sha256": "3384ed2e16dff2eaede5ccfa04afbbb4a7bf7e39fc78a32ea08d5ce578fb8ab2"
         },
-        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8"
+        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "corpus_content": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e"
       }
     },
     {
@@ -357,16 +401,249 @@
       "expected": "PASS",
       "observed": {
         "n_items": 90,
-        "mapping_sha256": "c43b3f4c29abf0baceb96f7cae5c24eb2fc4219d84815962ff3f18b9c6eded02"
+        "mapping_sha256": "7c9dcfec542fb57035fa364dc8dc4fd7aea9fc4bb0dd02c44d3c1a95a00f9bcc"
       },
       "evidence": {
         "n_items": 90,
-        "mapping_sha256": "c43b3f4c29abf0baceb96f7cae5c24eb2fc4219d84815962ff3f18b9c6eded02"
+        "mapping_sha256": "7c9dcfec542fb57035fa364dc8dc4fd7aea9fc4bb0dd02c44d3c1a95a00f9bcc"
       }
     }
   ],
+  "gate02": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "results": [
+      {
+        "id": "G02_write_readback",
+        "status": "PASS",
+        "command": "acceptance:G02_write_readback",
+        "expected": "PASS",
+        "observed": {
+          "A": 1,
+          "C_found": true,
+          "belief": "ea2-d02-proposal"
+        },
+        "evidence": {
+          "A": 1,
+          "C_found": true,
+          "belief": "ea2-d02-proposal"
+        }
+      },
+      {
+        "id": "G02_complete_process_restore_new_process",
+        "status": "PASS",
+        "command": "acceptance:G02_complete_process_restore_new_process",
+        "expected": "PASS",
+        "observed": {
+          "n": 1,
+          "pid": 22676
+        },
+        "evidence": {
+          "n": 1,
+          "pid": 22676
+        }
+      },
+      {
+        "id": "G02_restored_experience_in_final_messages",
+        "status": "PASS",
+        "command": "acceptance:G02_restored_experience_in_final_messages",
+        "expected": "PASS",
+        "observed": {
+          "final_message_with_restored_experience": true,
+          "n": 63
+        },
+        "evidence": {
+          "final_message_with_restored_experience": true,
+          "n": 63
+        }
+      },
+      {
+        "id": "G02_targeted_revision_lineage",
+        "status": "PASS",
+        "command": "acceptance:G02_targeted_revision_lineage",
+        "expected": "PASS",
+        "observed": {
+          "n_verified_targeted": 17,
+          "sample_target": "ea2-d05-proposal"
+        },
+        "evidence": {
+          "n_verified_targeted": 17,
+          "sample_target": "ea2-d05-proposal"
+        }
+      },
+      {
+        "id": "G02_immutability_after_reject",
+        "status": "PASS",
+        "command": "acceptance:G02_immutability_after_reject",
+        "expected": "PASS",
+        "observed": {
+          "reject": "TARGET_NOT_FOUND",
+          "noop_code": "TARGET_NOT_FOUND"
+        },
+        "evidence": {
+          "reject": "TARGET_NOT_FOUND",
+          "noop_code": "TARGET_NOT_FOUND"
+        }
+      },
+      {
+        "id": "G02_condition_isolation",
+        "status": "PASS",
+        "command": "acceptance:G02_condition_isolation",
+        "expected": "PASS",
+        "observed": {
+          "isolated_paths": 4
+        },
+        "evidence": {
+          "isolated_paths": 4
+        }
+      },
+      {
+        "id": "G02_rerun_clean_test_env",
+        "status": "PASS",
+        "command": "acceptance:G02_rerun_clean_test_env",
+        "expected": "PASS",
+        "observed": {
+          "clean_rerun_reserved": true,
+          "run_id": "LP05-EI04-CORR-408"
+        },
+        "evidence": {
+          "clean_rerun_reserved": true,
+          "run_id": "LP05-EI04-CORR-408"
+        }
+      }
+    ]
+  },
+  "p0_regressions": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "results": [
+      {
+        "id": "R_P0_01_real_transport_injected_http",
+        "status": "PASS",
+        "command": "acceptance:R_P0_01_real_transport_injected_http",
+        "expected": "PASS",
+        "observed": {
+          "no_unconditional_NETWORK_BLOCKED": true
+        },
+        "evidence": {
+          "no_unconditional_NETWORK_BLOCKED": true
+        }
+      },
+      {
+        "id": "R_P0_02_evidence_append_only",
+        "status": "PASS",
+        "command": "acceptance:R_P0_02_evidence_append_only",
+        "expected": "PASS",
+        "observed": {
+          "before": 520,
+          "after": 521
+        },
+        "evidence": {
+          "before": 520,
+          "after": 521
+        }
+      },
+      {
+        "id": "R_P0_03_run_identity_no_rmtree",
+        "status": "PASS",
+        "command": "acceptance:R_P0_03_run_identity_no_rmtree",
+        "expected": "PASS",
+        "observed": {
+          "duplicate_rejected": true,
+          "owner_go_single_use": true
+        },
+        "evidence": {
+          "duplicate_rejected": true,
+          "owner_go_single_use": true
+        }
+      },
+      {
+        "id": "R_P0_04_conservative_budget",
+        "status": "PASS",
+        "command": "acceptance:R_P0_04_conservative_budget",
+        "expected": "PASS",
+        "observed": {
+          "prompt_tokens_est": 241,
+          "completion_tokens_reserved": 512,
+          "total_tokens_reserved": 753,
+          "usd_reserved": 0.0006866999999999999,
+          "pricing": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+        },
+        "evidence": {
+          "prompt_tokens_est": 241,
+          "completion_tokens_reserved": 512,
+          "total_tokens_reserved": 753,
+          "usd_reserved": 0.0006866999999999999,
+          "pricing": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+        }
+      },
+      {
+        "id": "R_P0_05_statement_preserved_not_verified",
+        "status": "PASS",
+        "command": "acceptance:R_P0_05_statement_preserved_not_verified",
+        "expected": "PASS",
+        "observed": {
+          "verified": false,
+          "substantive": false,
+          "code": "STATEMENT_PRESERVED_OPS_OK",
+          "changes": {},
+          "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
+        },
+        "evidence": {
+          "verified": false,
+          "substantive": false,
+          "code": "STATEMENT_PRESERVED_OPS_OK",
+          "changes": {},
+          "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
+        }
+      },
+      {
+        "id": "R_P0_06_corpus_content_integrity",
+        "status": "PASS",
+        "command": "acceptance:R_P0_06_corpus_content_integrity",
+        "expected": "PASS",
+        "observed": {
+          "content_sha": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e",
+          "n_files": 14
+        },
+        "evidence": {
+          "content_sha": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e",
+          "n_files": 14
+        }
+      },
+      {
+        "id": "R_P0_07_live_vs_fixture_completion",
+        "status": "PASS",
+        "command": "acceptance:R_P0_07_live_vs_fixture_completion",
+        "expected": "PASS",
+        "observed": {
+          "live_pass_allows_api": true,
+          "fixture_external_api": 0,
+          "marker_blocked": true
+        },
+        "evidence": {
+          "live_pass_allows_api": true,
+          "fixture_external_api": 0,
+          "marker_blocked": true
+        }
+      }
+    ]
+  },
   "external_api_calls": 0,
   "fixture_calls": 408,
+  "fixture_fraction": "408/408",
   "experiment_status": "NOT_RUN",
-  "live_authorization": "CLOSED"
+  "live_authorization": "CLOSED",
+  "scientific_validation": "NOT_TESTED",
+  "gate02_note": "Offline Gate-02 ≠ scientific / real-model validation"
 }

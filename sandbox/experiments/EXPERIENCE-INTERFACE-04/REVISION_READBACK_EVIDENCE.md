@@ -1,30 +1,16 @@
-# REVISION_READBACK_EVIDENCE
+# Revision readback evidence
 
-## Method
+## Rule
 
-1. Snapshot belief/envelopes **before** revision  
-2. Execute authorized ops  
-3. Snapshot **after**  
-4. `revision_verify.verify_c_revision` / `verify_a_revision`  
-5. `revision_applied` only with verification (or explicit NOT_SUPPORTED note)
+`STATEMENT_PRESERVED_OPS_OK` **не** является содержательным пересмотром (`verified=False`, `substantive=False`).
 
-## Config A
+## Independent readback
 
-- Exact stored target required  
-- `UNKNOWN` / `no_change` → no `revision_applied`  
-- New `notes-revision-v1` record must appear  
+- **A:** рост `notes-revision-v1` записей с matching `target_belief_id` / `kind`.
+- **C:** рост lab ledger и/или Soul `evidence_against`/`evidence_for` с revision semantics.
 
-## Config C
+## Reject / no_change
 
-- Resolve durable belief  
-- Ops + reopen  
-- Evidence growth / statement-preserved+ops_ok semantics  
+Канон неизменен (Gate-02 `G02_immutability_after_reject`).
 
-## Matrix counts (ACCEPT-408)
-
-| Cell | revision_applied | revision_verified |
-|------|-----------------:|------------------:|
-| F-A | 4 | 4 |
-| F-C | 3 | 3 |
-| P-A | 5 | 5 |
-| P-C | 5 | 5 |
+Target eligibility проверяется **до** мутации (`TARGET_NOT_FOUND_BEFORE` / adapter `TARGET_NOT_FOUND`).

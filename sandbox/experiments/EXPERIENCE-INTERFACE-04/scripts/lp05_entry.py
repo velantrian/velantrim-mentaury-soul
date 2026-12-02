@@ -114,42 +114,32 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"ok": False, "stage": "authorization", "error": str(exc)}, ensure_ascii=False, indent=2))
         return 2
 
-    if args.transport == "real_live":
-        # After successful auth shape, still block network in this offline stage unless explicitly allowed
-        # (acceptance never sets --allow-network).
-        try:
-            summary = run_matrix(
-                run_id=args.run_id,
-                transport=transport,
-                auth=auth,
-                actual_head=head,
-                transport_fixture=False,
-                allow_network=allow_network,
-            )
-        except Exception as exc:  # noqa: BLE001
-            print(
-                json.dumps(
-                    {
-                        "ok": False,
-                        "stage": "transport",
-                        "authorization_class": auth_class,
-                        "error": str(exc),
-                        "external_api_calls": 0,
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                )
-            )
-            return 3
-    else:
+    try:
         summary = run_matrix(
             run_id=args.run_id,
             transport=transport,
             auth=auth,
             actual_head=head,
-            transport_fixture=True,
-            allow_network=False,
+            transport_fixture=transport_fixture,
+            allow_network=allow_network,
+            live_mode=(args.transport == "real_live"),
+            clean_tree_required=(args.transport == "real_live"),
         )
+    except Exception as exc:  # noqa: BLE001
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "stage": "run_matrix",
+                    "authorization_class": auth_class,
+                    "error": str(exc),
+                    "external_api_calls": 0,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 3 if args.transport == "real_live" else 1
 
     out = {
         "ok": bool(summary.get("pass")),

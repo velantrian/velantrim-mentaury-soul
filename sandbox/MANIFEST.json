@@ -1,9 +1,10 @@
 {
   "date": "2026-12-02",
-  "status": "EXPERIENCE_INTERFACE_04_FINAL_EXECUTION_CLOSURE_AUTH_CLOSED",
+  "status": "EXPERIENCE_INTERFACE_04_FINAL_CORRECTION_AUTH_CLOSED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "checkpoint_journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
-  "interface_04_journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
+  "checkpoint_journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md",
+  "interface_04_journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md",
+  "interface_04_prior_journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
   "interface_03_journal": "sandbox/journal/J-025_EXPERIENCE_INTERFACE_03.md",
   "interface_02_journal": "sandbox/journal/J-024_EXPERIENCE_INTERFACE_02.md",
   "interface_01_journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
@@ -13,7 +14,7 @@
   "executable_route_journal": "sandbox/journal/J-018_LIVE_PILOT_04_FINAL_EXECUTABLE_ROUTE.md",
   "live_authorization": "CLOSED",
   "launch_readiness": "EXECUTED_OWNER_GO_CONSUMED",
-  "independent_acceptance": "HOLD",
+  "independent_acceptance": "READY_FOR_INDEPENDENT_ACCEPTANCE",
   "crystal": {
     "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
     "status": "DISABLED_FOR_LIVE_PILOT",

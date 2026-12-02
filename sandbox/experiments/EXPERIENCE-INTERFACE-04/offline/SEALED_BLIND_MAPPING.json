@@ -1,6 +1,6 @@
 {
-  "run_id": "LP05-EI04-ACCEPT-408",
-  "execution_head": "8ad90e9109086e175adce72c2787db2c10c8b030",
+  "run_id": "LP05-EI04-CORR-408",
+  "execution_head": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
   "config_map": {
     "N": "Z",
     "A": "Y",
@@ -11,6 +11,6 @@
     "P": "M2"
   },
   "seed": 20261202,
-  "created_at": "2026-12-02T07:04:51Z",
+  "created_at": "2026-12-02T07:38:59Z",
   "location": "OUTSIDE_GITHUB"
 }

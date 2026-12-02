@@ -106,7 +106,9 @@ def build_messages(
         parts.append(memory)
     parts.append("ДИАЛОГ:\n" + hist)
     parts.append(task)
-    parts.append(f"SIM_CALL_INDEX={call_index}")
+    # Fixture/injected routing marker only — LIVE path передаёт call_index=0 и не ставит маркер.
+    if call_index > 0:
+        parts.append(f"SIM_CALL_INDEX={call_index}")
     user_text = "\n\n".join(parts)
 
     system = system_prompt_repaired(config, phase)

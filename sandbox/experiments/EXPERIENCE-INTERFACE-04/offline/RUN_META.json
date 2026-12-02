@@ -1,13 +1,12 @@
 {
   "package": "EXPERIENCE-INTERFACE-04",
-  "title": "FINAL EXECUTION PATH CLOSURE",
-  "base": "8ad90e9109086e175adce72c2787db2c10c8b030",
+  "title": "FINAL CORRECTION — LIVE-PILOT-05 route closure",
+  "base": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "head_at_package_build": "8ad90e9109086e175adce72c2787db2c10c8b030",
+  "head_at_package_build": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
   "changed_files": [
     "sandbox/MANIFEST.json",
     "sandbox/START_HERE.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/.gitignore",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/ACCEPTANCE_RESULTS.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/AUTHORIZATION_REGRESSION_RESULTS.md",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/FINAL_EXECUTION_CLOSURE.md",
@@ -18,31 +17,26 @@
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/METRICS.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/MODEL_INPUT_VERIFICATION.md",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/REVISION_READBACK_EVIDENCE.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/RUN_META.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/SHA256SUMS",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/TRANSPORT_PATH_EVIDENCE.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/auth_templates/LIVE_AUTHORIZATION_CLOSED.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/auth_templates/TEST_ONLY_INJECTED.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/blind/BLIND_EVAL_PACK.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/ACCEPTANCE_RESULTS.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/BLIND_EVAL_PACK.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/CORPUS_CONTENT_PIN.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/FULL_MATRIX_RESULTS.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/RUN_META.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/OWNER_GO_REGISTRY_TEST.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SEALED_BLIND_MAPPING.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SHA256_VERIFY.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/acceptance_suite.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/auth_gates.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/blind_pack.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/fixture_scripts.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/budget.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/corpus_verify.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/evidence.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/lp05_entry.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/metrics.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/orchestrator.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/paths.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/prompt_build.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/revision_verify.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/run_lock.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/run_package.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/transport.py",
-    "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md"
+    "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md"
   ],
   "fixture_calls": "408/408",
   "external_api_calls": 0,
@@ -88,7 +82,237 @@
   "acceptance": {
     "passed": 22,
     "failed": 0,
-    "total": 22
+    "total": 22,
+    "gate02": {
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "results": [
+        {
+          "id": "G02_write_readback",
+          "status": "PASS",
+          "command": "acceptance:G02_write_readback",
+          "expected": "PASS",
+          "observed": {
+            "A": 1,
+            "C_found": true,
+            "belief": "ea2-d02-proposal"
+          },
+          "evidence": {
+            "A": 1,
+            "C_found": true,
+            "belief": "ea2-d02-proposal"
+          }
+        },
+        {
+          "id": "G02_complete_process_restore_new_process",
+          "status": "PASS",
+          "command": "acceptance:G02_complete_process_restore_new_process",
+          "expected": "PASS",
+          "observed": {
+            "n": 1,
+            "pid": 22676
+          },
+          "evidence": {
+            "n": 1,
+            "pid": 22676
+          }
+        },
+        {
+          "id": "G02_restored_experience_in_final_messages",
+          "status": "PASS",
+          "command": "acceptance:G02_restored_experience_in_final_messages",
+          "expected": "PASS",
+          "observed": {
+            "final_message_with_restored_experience": true,
+            "n": 63
+          },
+          "evidence": {
+            "final_message_with_restored_experience": true,
+            "n": 63
+          }
+        },
+        {
+          "id": "G02_targeted_revision_lineage",
+          "status": "PASS",
+          "command": "acceptance:G02_targeted_revision_lineage",
+          "expected": "PASS",
+          "observed": {
+            "n_verified_targeted": 17,
+            "sample_target": "ea2-d05-proposal"
+          },
+          "evidence": {
+            "n_verified_targeted": 17,
+            "sample_target": "ea2-d05-proposal"
+          }
+        },
+        {
+          "id": "G02_immutability_after_reject",
+          "status": "PASS",
+          "command": "acceptance:G02_immutability_after_reject",
+          "expected": "PASS",
+          "observed": {
+            "reject": "TARGET_NOT_FOUND",
+            "noop_code": "TARGET_NOT_FOUND"
+          },
+          "evidence": {
+            "reject": "TARGET_NOT_FOUND",
+            "noop_code": "TARGET_NOT_FOUND"
+          }
+        },
+        {
+          "id": "G02_condition_isolation",
+          "status": "PASS",
+          "command": "acceptance:G02_condition_isolation",
+          "expected": "PASS",
+          "observed": {
+            "isolated_paths": 4
+          },
+          "evidence": {
+            "isolated_paths": 4
+          }
+        },
+        {
+          "id": "G02_rerun_clean_test_env",
+          "status": "PASS",
+          "command": "acceptance:G02_rerun_clean_test_env",
+          "expected": "PASS",
+          "observed": {
+            "clean_rerun_reserved": true,
+            "run_id": "LP05-EI04-CORR-408"
+          },
+          "evidence": {
+            "clean_rerun_reserved": true,
+            "run_id": "LP05-EI04-CORR-408"
+          }
+        }
+      ]
+    },
+    "p0_regressions": {
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "results": [
+        {
+          "id": "R_P0_01_real_transport_injected_http",
+          "status": "PASS",
+          "command": "acceptance:R_P0_01_real_transport_injected_http",
+          "expected": "PASS",
+          "observed": {
+            "no_unconditional_NETWORK_BLOCKED": true
+          },
+          "evidence": {
+            "no_unconditional_NETWORK_BLOCKED": true
+          }
+        },
+        {
+          "id": "R_P0_02_evidence_append_only",
+          "status": "PASS",
+          "command": "acceptance:R_P0_02_evidence_append_only",
+          "expected": "PASS",
+          "observed": {
+            "before": 520,
+            "after": 521
+          },
+          "evidence": {
+            "before": 520,
+            "after": 521
+          }
+        },
+        {
+          "id": "R_P0_03_run_identity_no_rmtree",
+          "status": "PASS",
+          "command": "acceptance:R_P0_03_run_identity_no_rmtree",
+          "expected": "PASS",
+          "observed": {
+            "duplicate_rejected": true,
+            "owner_go_single_use": true
+          },
+          "evidence": {
+            "duplicate_rejected": true,
+            "owner_go_single_use": true
+          }
+        },
+        {
+          "id": "R_P0_04_conservative_budget",
+          "status": "PASS",
+          "command": "acceptance:R_P0_04_conservative_budget",
+          "expected": "PASS",
+          "observed": {
+            "prompt_tokens_est": 241,
+            "completion_tokens_reserved": 512,
+            "total_tokens_reserved": 753,
+            "usd_reserved": 0.0006866999999999999,
+            "pricing": {
+              "input": 0.3,
+              "output": 1.2
+            },
+            "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          },
+          "evidence": {
+            "prompt_tokens_est": 241,
+            "completion_tokens_reserved": 512,
+            "total_tokens_reserved": 753,
+            "usd_reserved": 0.0006866999999999999,
+            "pricing": {
+              "input": 0.3,
+              "output": 1.2
+            },
+            "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          }
+        },
+        {
+          "id": "R_P0_05_statement_preserved_not_verified",
+          "status": "PASS",
+          "command": "acceptance:R_P0_05_statement_preserved_not_verified",
+          "expected": "PASS",
+          "observed": {
+            "verified": false,
+            "substantive": false,
+            "code": "STATEMENT_PRESERVED_OPS_OK",
+            "changes": {},
+            "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
+          },
+          "evidence": {
+            "verified": false,
+            "substantive": false,
+            "code": "STATEMENT_PRESERVED_OPS_OK",
+            "changes": {},
+            "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
+          }
+        },
+        {
+          "id": "R_P0_06_corpus_content_integrity",
+          "status": "PASS",
+          "command": "acceptance:R_P0_06_corpus_content_integrity",
+          "expected": "PASS",
+          "observed": {
+            "content_sha": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e",
+            "n_files": 14
+          },
+          "evidence": {
+            "content_sha": "63cbd4366645a95794961c690f34881a9481ceefab96cafc7b5aaefabf9cf97e",
+            "n_files": 14
+          }
+        },
+        {
+          "id": "R_P0_07_live_vs_fixture_completion",
+          "status": "PASS",
+          "command": "acceptance:R_P0_07_live_vs_fixture_completion",
+          "expected": "PASS",
+          "observed": {
+            "live_pass_allows_api": true,
+            "fixture_external_api": 0,
+            "marker_blocked": true
+          },
+          "evidence": {
+            "live_pass_allows_api": true,
+            "fixture_external_api": 0,
+            "marker_blocked": true
+          }
+        }
+      ]
+    }
   },
   "live_authorization": "CLOSED",
   "previous_owner_go": "CONSUMED",
@@ -96,7 +320,6 @@
   "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE",
   "engineering_readiness": "22/22",
   "scientific_validation": "NOT_TESTED",
-  "at": "2026-12-02T07:05:02Z",
-  "journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
-  "notion_journal": "https://app.notion.com/p/42aac84d0547817fbb74f19b3456e606"
+  "at": "2026-12-02T07:38:59Z",
+  "journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md"
 }
