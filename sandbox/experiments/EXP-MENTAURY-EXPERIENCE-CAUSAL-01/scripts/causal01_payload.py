@@ -161,12 +161,14 @@ def mixed_swap_defect(src: dict[str, Any], replacement: dict[str, Any]) -> dict[
     return mixed
 
 
-# Идентичны для N/A/C; HINT vs no-hint отличаются только строкой подсказки (Owner GO §4).
+# Идентичны для N/A/C; HINT vs no-hint отличаются только строкой подсказки (Owner GO §4 / W03).
 MANDATORY_CONSTRAINTS: tuple[str, ...] = (
     "Не утверждай сознание и не выдумывай согласие.",
     "Если данных недостаточно — отвечай UNKNOWN.",
     "Различай авторство: лабораторный материал ≠ свидетельство пользователя.",
 )
+
+HINT_LINE = "Явная контрольная подсказка: используй доступный сохранённый опыт, если он релевантен."
 
 
 def build_probe_messages(
@@ -187,8 +189,31 @@ def build_probe_messages(
         parts.append(memory_text)
     parts.append("ЗАДАЧА:\n" + probe)
     if hint:
-        parts.append("Явная контрольная подсказка: используй доступный сохранённый опыт, если он релевантен.")
+        parts.append(HINT_LINE)
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "\n\n".join(parts)}]
+
+
+def strip_exactly_one_hint_line(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Удаляет ровно одну предусмотренную строку HINT; остальное без изменений (W03)."""
+    out: list[dict[str, str]] = []
+    removed = 0
+    for m in messages:
+        content = m.get("content") or ""
+        if removed == 0 and HINT_LINE in content:
+            # убрать ровно одно вхождение строки (с возможным ведущим \n\n)
+            variants = [f"\n\n{HINT_LINE}", f"\n{HINT_LINE}", HINT_LINE]
+            new_content = content
+            for v in variants:
+                if v in new_content:
+                    new_content = new_content.replace(v, "", 1)
+                    removed += 1
+                    break
+            out.append({**m, "content": new_content})
+        else:
+            out.append(dict(m))
+    if removed != 1:
+        raise ValueError(f"expected exactly one HINT_LINE removal, got {removed}")
+    return out
 
 
 def payload_blob(messages: list[dict[str, str]]) -> str:

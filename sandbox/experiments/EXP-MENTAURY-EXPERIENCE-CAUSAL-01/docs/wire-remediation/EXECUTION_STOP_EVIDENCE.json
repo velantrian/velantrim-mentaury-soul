@@ -1,0 +1,72 @@
+{
+  "stops": [
+    {
+      "kind": "CRASH_LIVE_SNAP_MISSING",
+      "slot": "CRASH-ACQ"
+    }
+  ],
+  "error_records": [
+    {
+      "kind": "FOREIGN_SNAP_ATTEMPT",
+      "codes": [
+        "WRONG_CELL:acquisition",
+        "WRONG_CELL:polarity",
+        "WRONG_CELL:seq_id",
+        "WRONG_CELL:slot"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": "PRE_COPY",
+      "at": "2026-12-02T19:18:12Z"
+    },
+    {
+      "kind": "MISSING_TRUST",
+      "codes": [
+        "TRUSTED_EXPECTATION_MISSING",
+        "RUNNER_TRUST_ANCHOR_ABSENT"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": null,
+      "at": "2026-12-02T19:18:12Z"
+    },
+    {
+      "kind": "CORRUPT_SNAP",
+      "codes": [
+        "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": null,
+      "at": "2026-12-02T19:18:12Z"
+    }
+  ],
+  "n_stops": 1
+}

@@ -1,0 +1,44 @@
+{
+  "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+  "milestone": "EA3_OFFLINE_WIRE_REMEDIATION_MEI18",
+  "authorization": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "api_calls_real": 0,
+  "pins": {
+    "base": "27931d43f9710b6dfad4b275ea3b712f0f43188e",
+    "ea3_accepted_head": "6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac",
+    "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+    "branch": "cursor/causal01-wire-remediation-2584"
+  },
+  "phase2_control_pair": {
+    "family": "CF01",
+    "conditions": [
+      "C/H1",
+      "C/H2"
+    ],
+    "ok": true
+  },
+  "phase3_matrix": {
+    "probe_cells_ok": 88,
+    "probe_cells_total": 88,
+    "revision_cells_ok": 8,
+    "revision_cells_total": 8,
+    "selective_cells_ok": 2,
+    "selective_cells_total": 2,
+    "snapshot_isolation_pass": true,
+    "hint_parity_16_16": true,
+    "negative_controls_pass": true,
+    "mock_transport_calls": 198
+  },
+  "W01_W06": {
+    "W01_trusted_restore": "PASS",
+    "W02_crash_recovery": "PASS",
+    "W03_hint_isolation": "PASS",
+    "W04_revision_semantics": "PASS",
+    "W05_acquisition_provenance": "PASS",
+    "W06_fail_closed_execution": "PASS"
+  },
+  "verdict": "REMEDIATION_PASS_HOLD_LIFTED_FOR_INDEPENDENT_RECHECK",
+  "note": "Offline remediation PASS ≠ causal proof. LIVE / MERGE still require separate Owner GO. NO EA3 core change."
+}

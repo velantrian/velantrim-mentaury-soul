@@ -169,6 +169,20 @@ def write_checkpoint(state: Path, snap: Path, cell: dict[str, str], config: str,
     return {"ok": True, "codes": [], "trusted": trusted, "manifest": mf}
 
 
+def validate_trusted_anchors(trusted: dict[str, Any] | None) -> list[str]:
+    """W01: оба якоря обязательны и хранятся вне снимка."""
+    if not trusted:
+        return ["TRUSTED_EXPECTATION_MISSING", "RUNNER_TRUST_ANCHOR_ABSENT"]
+    codes: list[str] = []
+    head = trusted.get("expected_journal_head")
+    mhash = trusted.get("expected_manifest_hash")
+    if not head:
+        codes.append("TRUSTED_JOURNAL_HEAD_MISSING")
+    if not mhash:
+        codes.append("TRUSTED_MANIFEST_HASH_MISSING")
+    return codes
+
+
 def restore_verified(
     state: Path,
     snap: Path,
@@ -176,14 +190,16 @@ def restore_verified(
     config: str,
     trusted: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Восстановление только с внешними якорями. Нет якорей / mismatch → отказ (C01)."""
-    if not trusted:
+    """Восстановление только с ОБОИМИ внешними якорями. Нет якорей / mismatch → отказ (W01)."""
+    missing = validate_trusted_anchors(trusted)
+    if missing:
         return {
             "ok": False,
-            "codes": ["TRUSTED_EXPECTATION_MISSING", "RUNNER_TRUST_ANCHOR_ABSENT"],
+            "codes": missing,
             "stage": "PRE_COPY",
             "previous_state_preserved": True,
         }
+    assert trusted is not None
     head = trusted.get("expected_journal_head")
     mhash = trusted.get("expected_manifest_hash")
     return ea3_delivery.restore_verified(state, snap, cell, config, head, mhash)
@@ -193,16 +209,14 @@ def render_memory(
     state: Path,
     config: str,
     *,
-    hint: bool,
+    hint: bool = False,
     constraints: tuple[str, ...] | None = None,
 ) -> tuple[str, dict[str, Any]]:
-    """Neutral для no-hint; annotated допускается только для HINT. extra_candidates=None."""
-    profile = "annotated" if hint else "neutral"
+    """W03: всегда neutral для содержимого опыта. HINT отличается только строкой в CAUSAL builder."""
+    del hint  # профиль не зависит от hint
+    profile = "neutral"
     ctx = ContextFacts(mandatory_constraints=constraints or ())
-    # Ограничения вставляются в build_probe_messages CAUSAL — здесь не дублируем в block,
-    # чтобы N/A/C имели один и тот же constraint prefix вне memory.
     mc = ea3_delivery.memory_context(state, config, ctx, extra_candidates=None, profile=profile)
-    # block без constraints (constraints → CAUSAL builder)
     text = ea3_delivery.block_text(mc["items"], mc["withheld"], ContextFacts(), profile=profile)
     meta = {
         "used": bool(mc["items"]),
@@ -217,22 +231,81 @@ def render_memory(
     return text, meta
 
 
+def semantic_record(state: Path, config: str, belief_id: str | None = None) -> dict[str, Any]:
+    """Смысловые поля действующей записи из проверенного состояния (W04)."""
+    view = ea3_core.inspect_state(Path(state), config)
+    beliefs = view.get("beliefs") or {}
+    if belief_id and belief_id in beliefs:
+        entry = beliefs[belief_id]
+    elif beliefs:
+        entry = next(iter(beliefs.values()))
+    else:
+        return {
+            "belief_id": None,
+            "lesson_full": None,
+            "lesson_summary": None,
+            "applicability": None,
+            "exceptions": None,
+            "status": None,
+            "version": None,
+            "empty": True,
+        }
+    cur = entry.get("current") or {}
+    soul = entry.get("soul") or {}
+    return {
+        "belief_id": entry.get("belief_id"),
+        "lesson_full": cur.get("lesson_full"),
+        "lesson_summary": cur.get("lesson_summary"),
+        "applicability": cur.get("applicability"),
+        "exceptions": list(cur.get("exceptions") or []),
+        "status": soul.get("status") or cur.get("source_class"),
+        "version": cur.get("version"),
+        "empty": False,
+    }
+
+
+def compare_semantic_records(pre: dict[str, Any], post: dict[str, Any]) -> dict[str, Any]:
+    """W04: CONTENT_CHANGED только по смысловым полям; LIMIT-MARK/счётчик сами по себе не считаются."""
+    lesson_changed = (pre.get("lesson_full") or "") != (post.get("lesson_full") or "") or (
+        (pre.get("lesson_summary") or "") != (post.get("lesson_summary") or "")
+    )
+    appl_changed = (pre.get("applicability") or "") != (post.get("applicability") or "")
+    exc_changed = list(pre.get("exceptions") or []) != list(post.get("exceptions") or [])
+    status_changed = (pre.get("status") or "") != (post.get("status") or "")
+    content_changed = bool(lesson_changed or appl_changed or exc_changed)
+    return {
+        "lesson_changed": lesson_changed,
+        "status_changed": status_changed,
+        "applicability_changed": appl_changed,
+        "exception_changed": exc_changed,
+        "content_changed": content_changed,
+        "pre": pre,
+        "post": post,
+    }
+
+
+def estimate_payload_bytes(messages: list[dict[str, str]]) -> int:
+    return len(json.dumps(messages, ensure_ascii=False).encode("utf-8"))
+
+
+PAYLOAD_BUDGET_BYTES = 50_000
+
+
 def lesson_fields_changed(text_pre: str, text_post: str, *, new_applicability: str | None = None) -> dict[str, Any]:
-    """Метрики содержания: не whole-memory hash / counters."""
+    """Совместимость: эвристика по доставленному тексту. W04 предпочитает compare_semantic_records."""
     pre = text_pre or ""
     post = text_post or ""
     appl = (new_applicability or "").strip()
     appl_delivered = bool(appl) and appl in post and appl not in pre
-    # эвристика смены урока: длина блока EXP выросла существенно или новый маркер
-    lesson_content_changed = appl_delivered or (len(post) - len(pre) >= 40 and "заменен" in post.lower()) or (
-        "REFINED-MARK" in post and "REFINED-MARK" not in pre
-    ) or ("LIMIT-MARK" in post and "LIMIT-MARK" not in pre)
+    # LIMIT-MARK сам по себе не доказательство CONTENT_CHANGED (W04)
+    lesson_content_changed = appl_delivered and not appl.startswith("LIMIT-MARK")
     return {
         "lesson_content_changed": lesson_content_changed,
-        "applicability_changed": appl_delivered,
-        "status_changed": ("HYPOTHESIS" in post) != ("HYPOTHESIS" in pre) or ("статус" in post.lower()) != ("статус" in pre.lower()),
+        "applicability_changed": appl_delivered and not appl.startswith("LIMIT-MARK"),
+        "status_changed": False,
         "delivered": bool(post),
         "appl_needle": appl[:120] if appl else None,
+        "limit_mark_alone_not_content_changed": appl.startswith("LIMIT-MARK") if appl else False,
     }
 
 

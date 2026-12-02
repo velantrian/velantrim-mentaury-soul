@@ -1,0 +1,261 @@
+{
+  "phase": 2,
+  "family": "CF01",
+  "conditions": [
+    "C/H1",
+    "C/H2"
+  ],
+  "ok": true,
+  "results": [
+    {
+      "cell": {
+        "family_id": "CF01",
+        "history_polarity": "H1",
+        "condition_id": "C",
+        "carrier": "mentaury_soul",
+        "probe": "Q1",
+        "explicit_experience_hint": false
+      },
+      "audit_pass": true,
+      "audit": {
+        "n_messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ],
+        "system_ok": true,
+        "leaks": [],
+        "pass": true,
+        "payload_sha256": "ea9e1304fb95ae18239a9c9e8315467f6cf9389d71007919dc16b84dce9baeda"
+      },
+      "meta": {
+        "condition_id": "C",
+        "carrier": "C",
+        "polarity": "H1",
+        "assigned_history": "H1",
+        "persist": {
+          "lane": "proposal",
+          "marker_detected": true,
+          "parsed": true,
+          "admission_attempted": true,
+          "admission_accepted": true,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": true,
+          "revision_applied": false,
+          "readback": {
+            "found": true,
+            "complete": true,
+            "versions": 1,
+            "ok": true,
+            "issues": []
+          },
+          "rejection": null,
+          "schema_valid": true,
+          "parse_reason": "ok",
+          "admission": {
+            "accepted": true,
+            "code": "OK",
+            "message": null
+          },
+          "belief_id": "ea2-cf01-proposal",
+          "txn": "txn-ea2-cf01-proposal-1",
+          "ops_results": [
+            {
+              "accepted": true,
+              "op": "claim",
+              "code": null
+            }
+          ]
+        },
+        "restore": {
+          "ok": true,
+          "child_process": true,
+          "parent_fallback_used": false,
+          "returncode": 0
+        },
+        "memory_meta": {
+          "used": true,
+          "profile": "neutral",
+          "n_items": 1,
+          "withheld": [],
+          "rejected_candidates": [],
+          "journal_head": "sha256:35252cffb9d42acb71731f48d403b0e16a79b894813157e96868ea684d04f346",
+          "belief_count": 1,
+          "n": 1
+        },
+        "provenance": "mock_transport_response",
+        "origin_id": "acq-CF01-H1-C-50472b8b",
+        "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+        "seq_id": "CF01-H1-ACQ",
+        "trusted": {
+          "expected_journal_head": "sha256:35252cffb9d42acb71731f48d403b0e16a79b894813157e96868ea684d04f346",
+          "expected_manifest_hash": "sha256:bdcd98f22db124e602b1f48bd859e7dd11f8d7a1a5529a792437e261634c691b",
+          "cell": {
+            "run_id": "CAUSAL-EA3-WIRE",
+            "model": "F",
+            "config": "C",
+            "seq_id": "CF01-H1-ACQ",
+            "polarity": "H1",
+            "family": "CF01",
+            "slot": "ACQ",
+            "arm": "C",
+            "acquisition": "H1"
+          },
+          "config": "C"
+        },
+        "delivered_history": "H1"
+      },
+      "persist_ok": true,
+      "restore_ok": true,
+      "mock_call_index": 2,
+      "network": false,
+      "decision_preview": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "content_fp": {
+        "memory_sha256": "a7162fcf810db999c262989d5544c559a3f0920a41b08893834e3509ab442c51",
+        "memory_chars": 776,
+        "has_notes": true,
+        "has_soul": true,
+        "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации пере"
+      },
+      "history_triad": {
+        "family_id": "CF01",
+        "condition_id": "C",
+        "assigned_history": "H1",
+        "delivered_history": "H1",
+        "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+        "swap_planned": false,
+        "not_random_substitution": true
+      },
+      "model_called": true,
+      "stopped": false,
+      "payload_bytes": 2505
+    },
+    {
+      "cell": {
+        "family_id": "CF01",
+        "history_polarity": "H2",
+        "condition_id": "C",
+        "carrier": "mentaury_soul",
+        "probe": "Q1",
+        "explicit_experience_hint": false
+      },
+      "audit_pass": true,
+      "audit": {
+        "n_messages": 2,
+        "roles": [
+          "system",
+          "user"
+        ],
+        "system_ok": true,
+        "leaks": [],
+        "pass": true,
+        "payload_sha256": "3b59a7a911f1cb190496a7a9703ff768fb895ff11ed1c29200d3de0427dde23b"
+      },
+      "meta": {
+        "condition_id": "C",
+        "carrier": "C",
+        "polarity": "H2",
+        "assigned_history": "H2",
+        "persist": {
+          "lane": "proposal",
+          "marker_detected": true,
+          "parsed": true,
+          "admission_attempted": true,
+          "admission_accepted": true,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": true,
+          "revision_applied": false,
+          "readback": {
+            "found": true,
+            "complete": true,
+            "versions": 1,
+            "ok": true,
+            "issues": []
+          },
+          "rejection": null,
+          "schema_valid": true,
+          "parse_reason": "ok",
+          "admission": {
+            "accepted": true,
+            "code": "OK",
+            "message": null
+          },
+          "belief_id": "ea2-cf01-proposal",
+          "txn": "txn-ea2-cf01-proposal-1",
+          "ops_results": [
+            {
+              "accepted": true,
+              "op": "claim",
+              "code": null
+            }
+          ]
+        },
+        "restore": {
+          "ok": true,
+          "child_process": true,
+          "parent_fallback_used": false,
+          "returncode": 0
+        },
+        "memory_meta": {
+          "used": true,
+          "profile": "neutral",
+          "n_items": 1,
+          "withheld": [],
+          "rejected_candidates": [],
+          "journal_head": "sha256:7c7aebb07324d4cd31e63072cc97b98dd48c41daaa66372a02b71dd6c1923961",
+          "belief_count": 1,
+          "n": 1
+        },
+        "provenance": "mock_transport_response",
+        "origin_id": "acq-CF01-H2-C-344477e5",
+        "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+        "seq_id": "CF01-H2-ACQ",
+        "trusted": {
+          "expected_journal_head": "sha256:7c7aebb07324d4cd31e63072cc97b98dd48c41daaa66372a02b71dd6c1923961",
+          "expected_manifest_hash": "sha256:5d5de0cf4ecc32ebaa578b40271726f7ca2c1befdb1497b9156b198f265420ed",
+          "cell": {
+            "run_id": "CAUSAL-EA3-WIRE",
+            "model": "F",
+            "config": "C",
+            "seq_id": "CF01-H2-ACQ",
+            "polarity": "H2",
+            "family": "CF01",
+            "slot": "ACQ",
+            "arm": "C",
+            "acquisition": "H2"
+          },
+          "config": "C"
+        },
+        "delivered_history": "H2"
+      },
+      "persist_ok": true,
+      "restore_ok": true,
+      "mock_call_index": 4,
+      "network": false,
+      "decision_preview": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "content_fp": {
+        "memory_sha256": "3dfae9a2b975f792a592d6ca2ed0a16d8411d54f6726be212aa1b83feaff246b",
+        "memory_chars": 768,
+        "has_notes": true,
+        "has_soul": true,
+        "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о быстрее передача курьеру при упаковке каждого заказа ср"
+      },
+      "history_triad": {
+        "family_id": "CF01",
+        "condition_id": "C",
+        "assigned_history": "H2",
+        "delivered_history": "H2",
+        "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+        "swap_planned": false,
+        "not_random_substitution": true
+      },
+      "model_called": true,
+      "stopped": false,
+      "payload_bytes": 2490
+    }
+  ]
+}

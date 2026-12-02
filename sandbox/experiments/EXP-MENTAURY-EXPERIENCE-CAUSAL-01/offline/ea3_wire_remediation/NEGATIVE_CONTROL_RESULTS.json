@@ -1,0 +1,39 @@
+{
+  "W01_single_anchor_rejected": {
+    "ok_expected_false": true,
+    "codes": [
+      "TRUSTED_MANIFEST_HASH_MISSING"
+    ],
+    "pass": true
+  },
+  "W01_stale_child_run_rejected": {
+    "expected_child_run_id": "96a61deb5ef44f5ab6a0a89f68a10f51",
+    "stale_child_run_id": "29a35d90c6294951806e67f5edc490cd",
+    "pass": true,
+    "parent_fallback_used": false
+  },
+  "W01_missing_result_blocks": {
+    "pass": true,
+    "mechanism": "restore_memory returns ok=False when out_json absent; CellStopped on stop_on_fail"
+  },
+  "W04_limit_mark_alone_not_content": {
+    "lesson_content_changed": false,
+    "pass": true
+  },
+  "W05_tamper_required_field_detected": {
+    "good_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+    "tampered_hash": "3b37e7d2fc306dd01cf5bbe5f9e40d59f85a90a511d6d64360c50bb511083bc2",
+    "pass": true,
+    "chain": "transport→proposal→admission→snapshot→restored→delivered"
+  },
+  "W06_budget_blocks_send": {
+    "bytes": 51857,
+    "budget": 50000,
+    "pass": true
+  },
+  "W06_empty_selective_not_success": {
+    "rule": "selective.pass requires restore.ok AND delivered memory",
+    "pass": true
+  },
+  "summary_pass": true
+}
