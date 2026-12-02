@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/rem2/clean/sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/tests/independent/independent_checks.py", line 93, in <module>
+    'restored_older_version': entries(R.Cell(old, stale.snap, stale.cell, stale.config, stale.seq))[R.BID]['current']['version']}
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+KeyError: 'ea2-d01-proposal'

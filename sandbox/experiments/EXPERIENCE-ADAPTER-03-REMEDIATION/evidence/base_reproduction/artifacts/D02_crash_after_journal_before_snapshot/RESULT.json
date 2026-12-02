@@ -1,0 +1,45 @@
+{
+  "test_id": "D02_crash_after_journal_before_snapshot",
+  "title": "Остановка после записи в журнал, до snapshot_cell",
+  "path": "A (fault-injected)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "os._exit(137) after journal append"
+    ]
+  },
+  "expected": "Рассогласование «журнал: persisted / снимка нет» обнаруживается.",
+  "actual": {
+    "child_rc": 137,
+    "journal_says_persisted": true,
+    "snapshot_exists": false,
+    "restore": {
+      "error": "NO_SNAPSHOT"
+    },
+    "delivered": true,
+    "bridge_verify_all_ok": true,
+    "lesson_full_null_in_lab_content": false,
+    "lab_content_present": true,
+    "soul_context_present": true,
+    "evidence_for_count_line": "evidence_for=5 evidence_against=0"
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Журнал EVIDENCE фиксирует persisted=true, снимка нет; чтение не сверяет журнал со снимком: NO_SNAPSHOT лишь записывается в restore_meta, затем используется живое (здесь полное) состояние. Данные не теряются, но граница DURABLE_STATE_BOUNDARY фактически не соблюдается и не проверяется.",
+  "code_refs": [
+    "EI-04 orchestrator.py:504-517 (journal append, then snapshot_cell)",
+    "EI-04 orchestrator.py:218-224"
+  ],
+  "trace": [
+    "persist_proposal → journal append → exit 137 → restore? → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D02_crash_after_journal_before_snapshot/"
+}

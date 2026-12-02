@@ -1,0 +1,10 @@
+{"mutant": "I01_ignore_expected_journal_head", "independent_witness_detected": true, "witness_fires_on_baseline": false, "predicate_failures": ["A02"], "harness_errors": [], "total_regressions": 58, "other_labels": {"A02": "REPRODUCED"}}
+{"mutant": "I02_ignore_manifest_config", "independent_witness_detected": true, "witness_fires_on_baseline": false, "predicate_failures": ["A02"], "harness_errors": [], "total_regressions": 58, "other_labels": {"A02": "REPRODUCED"}}
+{"mutant": "I03_ignore_policy_output_reserve", "independent_witness_detected": true, "witness_fires_on_baseline": false, "predicate_failures": ["A08"], "harness_errors": [], "total_regressions": 58, "other_labels": {"A08": "REPRODUCED"}}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/rem2/clean/sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/tests/independent/independent_mutants.py", line 117, in <module>
+    faulty = witness()
+  File "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/rem2/clean/sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/tests/independent/independent_mutants.py", line 49, in constraint_lost
+    return 'KEEP_SECOND' not in rt.deliver(cell, dl.ContextFacts(mandatory_constraints=('KEEP_FIRST','KEEP_SECOND')))['user']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable

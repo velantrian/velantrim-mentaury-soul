@@ -1,0 +1,32 @@
+{
+  "test_id": "D06_repeated_restore",
+  "title": "Повторное восстановление",
+  "path": "A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": []
+  },
+  "expected": "Идемпотентно: одинаковый контекст.",
+  "actual": {
+    "identical": true,
+    "snapshot_meta_sha": "4790e28f2cd1f8be1ae2ddc7b8ad7a9b022e24b43535936568e6cf17b3964831"
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "Повторный restore идемпотентен (положительный контроль).",
+  "code_refs": [
+    "durable_cycle.py:restore_cell"
+  ],
+  "trace": [
+    "restore ×2"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D06_repeated_restore/"
+}

@@ -1,0 +1,118 @@
+{
+  "test_id": "R06_rejected_revisions",
+  "title": "Отклонённые ревизии не меняют состояние и доставку",
+  "path": "A (+B for terminal setup)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "terminal case: diagnostic gate op to reach supported"
+    ]
+  },
+  "expected": "Отклонённая ревизия не меняет Soul/ledger/messages.",
+  "actual": {
+    "no_change": {
+      "persist": {
+        "admission": {
+          "accepted": false,
+          "code": "NO_CHANGE_REQUESTED",
+          "kind": "no_change"
+        },
+        "rejection": "NO_CHANGE_REQUESTED",
+        "ops_results": null,
+        "operations_succeeded": 0
+      },
+      "verification_code": "SKIPPED",
+      "revision_applied_and_verified": false,
+      "snapshot_taken": false,
+      "state_unchanged": true,
+      "secret_in_messages": false
+    },
+    "too_long_contradiction": {
+      "persist": {
+        "admission": {
+          "accepted": false,
+          "code": "CONTRADICTION_STATEMENT_TOO_LONG",
+          "kind": "contradict"
+        },
+        "rejection": "CONTRADICTION_STATEMENT_TOO_LONG",
+        "ops_results": null,
+        "operations_succeeded": 0
+      },
+      "verification_code": "SKIPPED",
+      "revision_applied_and_verified": false,
+      "snapshot_taken": false,
+      "state_unchanged": true,
+      "secret_in_messages": false
+    },
+    "wrong_target": {
+      "persist": {
+        "admission": {
+          "accepted": false,
+          "code": "TARGET_NOT_FOUND"
+        },
+        "rejection": "TARGET_NOT_FOUND",
+        "ops_results": null,
+        "operations_succeeded": 0
+      },
+      "verification_code": "SKIPPED",
+      "revision_applied_and_verified": false,
+      "snapshot_taken": false,
+      "state_unchanged": true,
+      "secret_in_messages": false
+    },
+    "forbidden_marker": {
+      "persist": {
+        "admission": {
+          "accepted": false,
+          "code": "FORBIDDEN_MARKER",
+          "kind": null
+        },
+        "rejection": "FORBIDDEN_MARKER",
+        "ops_results": null,
+        "operations_succeeded": 0
+      },
+      "verification_code": "SKIPPED",
+      "revision_applied_and_verified": false,
+      "snapshot_taken": false,
+      "state_unchanged": true,
+      "secret_in_messages": false
+    },
+    "terminal_after_diagnostic_gate": {
+      "persist": {
+        "admission": {
+          "accepted": false,
+          "code": "TERMINAL_STATE_NO_RECONSIDERATION",
+          "kind": "contradict"
+        },
+        "rejection": "TERMINAL_STATE_NO_RECONSIDERATION",
+        "ops_results": null,
+        "operations_succeeded": 0
+      },
+      "verification_code": "SKIPPED",
+      "revision_applied_and_verified": false,
+      "snapshot_taken": false,
+      "gate": "supported",
+      "status_in_messages": true,
+      "contra_in_messages": false
+    }
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "Отрицательные контроли проходят: no_change, слишком длинное утверждение, чужая цель, маркер запрета — состояние не меняется, секрет не доставляется. Для терминального supported (полученного диагностическим гейтом из упаковки F01) противоречие отвергается TERMINAL_STATE_NO_RECONSIDERATION, и модель продолжает получать урок как status=supported.",
+  "code_refs": [
+    "experience_adapter_02.py:admit_revision",
+    "durable_cycle.py:persist_revision (TARGET_WRONG_CELL)"
+  ],
+  "trace": [
+    "persist_revision variants"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/R06_rejected_revisions/"
+}

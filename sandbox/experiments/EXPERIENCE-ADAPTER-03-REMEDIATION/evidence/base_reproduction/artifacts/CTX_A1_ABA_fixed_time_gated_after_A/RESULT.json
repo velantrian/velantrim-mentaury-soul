@@ -1,0 +1,130 @@
+{
+  "test_id": "CTX_A1_ABA_fixed_time_gated_after_A",
+  "title": "A→B→A, фиксированное время, гейт после A (контекст не выражен)",
+  "path": "B (diagnostic) + A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops incl. gate"
+    ]
+  },
+  "expected": "Смена контекста ≠ опровержение; система должна уметь зафиксировать, что в B урок неприменим.",
+  "actual": [
+    {
+      "step": "claim",
+      "admission": {
+        "accepted": true
+      },
+      "historical_record": {
+        "event_count": 2,
+        "evidence_for": [],
+        "evidence_against": []
+      },
+      "status": "hypothesis",
+      "gate_outcomes": [],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=hypothesis | evidence_for=0 evidence_against=0 | open_contradictions=0 | gate_outcomes=none | claim_ref=claim-x-works"
+    },
+    {
+      "step": "phase A gate",
+      "admission": {
+        "accepted": true,
+        "gate_outcome": "supported"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-works"
+    },
+    {
+      "step": "phase B evidence against",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "EVIDENCE_GATE_OWNED_BELIEF"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-works"
+    },
+    {
+      "step": "phase B contradiction",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "EVIDENCE_GATE_OWNED_BELIEF"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-works"
+    },
+    {
+      "step": "return A evidence for",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "EVIDENCE_GATE_OWNED_BELIEF"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-works"
+    }
+  ],
+  "verdict": "REPRODUCED",
+  "interpretation": "После supported любые новые свидетельства и противоречия отвергаются (EVIDENCE_GATE_OWNED_BELIEF); наблюдения из B не попадают даже в историю belief. В контекст модели урок продолжает поступать как status=supported без условий применимости. Терминальный статус не доказывает, что модель обязана урок использовать — это доставка, а не поведение (CAUSAL_EFFECT NOT_TESTED).",
+  "code_refs": [
+    "app src/mentaury/beliefs/lifecycle.py:360-399 (_require_mutable)",
+    "app src/mentaury/beliefs/evidence_gate.py:107-118"
+  ],
+  "trace": [
+    "claim → ev×2 → gate → ev(against) → contradiction → ev(for)"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/CTX_A1_ABA_fixed_time_gated_after_A/"
+}

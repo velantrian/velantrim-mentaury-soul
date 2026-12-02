@@ -1,0 +1,93 @@
+{
+  "test_id": "R05_contradiction",
+  "title": "Ревизия contradict → что доставляется модели",
+  "path": "A (normal, orchestrator semantics)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)",
+      "revision_verify.py (EI-04)",
+      "orchestrator snapshot rule (replicated)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": []
+  },
+  "expected": "Принятая ревизия видна модели; устаревшая версия не подаётся как действующая.",
+  "actual": {
+    "C": {
+      "persist": {
+        "admission": {
+          "accepted": true,
+          "code": "CONTRADICTION_OPS",
+          "kind": "contradict"
+        },
+        "rejection": null,
+        "ops_results": [
+          {
+            "accepted": true,
+            "op": "evidence"
+          },
+          {
+            "accepted": true,
+            "op": "contradiction"
+          }
+        ],
+        "operations_succeeded": 2
+      },
+      "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+      "revision_applied_and_verified": true,
+      "snapshot_taken": true,
+      "live_state_before_restore": {
+        "status": "contested",
+        "statement": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+        "evidence_for": 5,
+        "evidence_against": 1,
+        "contradictions": 1
+      },
+      "revision_text_stored_before_restore": true,
+      "revision_text_in_messages": false,
+      "original_lesson_in_messages": true,
+      "original_applicability_in_messages": true,
+      "soul_context_excerpt": "MENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-d01-proposal: \"Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.\" | status=contested | evidence_for=5 evidence_against=1 | open_contradictions=1 | gate_outcomes=none | claim_ref=claim-ea2-d01-proposal",
+      "lab_content_has_revision": false
+    },
+    "A": {
+      "persist": {
+        "admission": {
+          "accepted": true,
+          "code": "NOTES_REVISION"
+        },
+        "rejection": null,
+        "ops_results": null,
+        "operations_succeeded": 1
+      },
+      "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+      "revision_applied_and_verified": true,
+      "snapshot_taken": true,
+      "live_state_before_restore": null,
+      "revision_text_stored_before_restore": true,
+      "revision_text_in_messages": true,
+      "original_lesson_in_messages": true,
+      "original_applicability_in_messages": true,
+      "soul_context_excerpt": null,
+      "lab_content_has_revision": null
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "C: ревизия принята=True (code=EXPECTED_STATE_CHANGE_VERIFIED), текст ревизии сохранён=True, доставлен модели=False; исходный урок доставлен=True. SOUL CONTEXT показывает только счётчики evidence/contradictions и прежний statement; LAB EVIDENCE CONTENT рендерит лишь фиксированные ссылки исходного предложения, поэтому тело ревизии в C не попадает в контекст. A: текст ревизии доставлен=True — сырая строка notes-revision-v1 дописывается ПОСЛЕ исходного конверта, исходный урок тоже остаётся (True); какой из них действующий, модели не сообщается.",
+  "code_refs": [
+    "experience_adapter_02.py:render_comparable_experience (renders only fixed refs ev-{bid}-lesson_full/grounds/applicability/exceptions/origin_meta)",
+    "obslab/bridge.py:render_context (counts only)",
+    "durable_cycle.py:memory_block",
+    "EI-04 orchestrator.py:585-595 (snapshot only if revision_applied and revision_verified)"
+  ],
+  "trace": [
+    "persist_proposal → snapshot_cell → persist_revision → verify_c_revision → snapshot_cell? → restore_cell → memory_block → build_messages"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/R05_contradiction/"
+}

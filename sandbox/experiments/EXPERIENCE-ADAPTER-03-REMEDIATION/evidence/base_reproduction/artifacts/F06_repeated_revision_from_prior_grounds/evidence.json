@@ -1,0 +1,65 @@
+[
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-lesson_full",
+    "side": "for",
+    "source_group": "sg-model_proposal-lesson_full",
+    "provenance_ref": "prov:model_proposal:D01:proposal:lesson_full",
+    "reliability_milli": 800,
+    "relevance_milli": 900,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-grounds",
+    "side": "for",
+    "source_group": "sg-model_proposal-grounds",
+    "provenance_ref": "prov:model_proposal:D01:proposal:grounds",
+    "reliability_milli": 800,
+    "relevance_milli": 900,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-applicability",
+    "side": "for",
+    "source_group": "sg-model_proposal-applicability",
+    "provenance_ref": "prov:model_proposal:D01:proposal:applicability",
+    "reliability_milli": 800,
+    "relevance_milli": 900,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-exceptions",
+    "side": "for",
+    "source_group": "sg-model_proposal-exceptions",
+    "provenance_ref": "prov:model_proposal:D01:proposal:exceptions",
+    "reliability_milli": 800,
+    "relevance_milli": 900,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-origin_meta",
+    "side": "for",
+    "source_group": "sg-model_proposal-origin_meta",
+    "provenance_ref": "prov:model_proposal:D01:proposal:origin_meta",
+    "reliability_milli": 800,
+    "relevance_milli": 900,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-refine-d9a0e135",
+    "side": "for",
+    "source_group": "sg-revision-refine",
+    "provenance_ref": "provenance:sg-revision-refine",
+    "reliability_milli": 800,
+    "relevance_milli": 850,
+    "observed_at": "2026-12-02T15:39:04Z"
+  },
+  {
+    "evidence_ref": "ev-ea2-d01-proposal-refine-6f457806",
+    "side": "for",
+    "source_group": "sg-revision-refine",
+    "provenance_ref": "provenance:sg-revision-refine",
+    "reliability_milli": 800,
+    "relevance_milli": 850,
+    "observed_at": "2026-12-02T15:39:04Z"
+  }
+]

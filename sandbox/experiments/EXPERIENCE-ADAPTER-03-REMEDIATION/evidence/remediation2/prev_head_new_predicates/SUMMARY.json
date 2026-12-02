@@ -1,0 +1,80 @@
+[
+ {
+  "id": "A01",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A02",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A03",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A04",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A05",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A06",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A07",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A08",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "A09",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "I01",
+  "kind": "feature",
+  "base": null,
+  "head": "REPRODUCED"
+ },
+ {
+  "id": "N06",
+  "kind": "feature",
+  "base": null,
+  "head": "NOT_REPRODUCED"
+ },
+ {
+  "id": "Q02",
+  "kind": "feature",
+  "base": null,
+  "head": "NOT_REPRODUCED"
+ },
+ {
+  "id": "B04",
+  "kind": "feature",
+  "base": null,
+  "head": "NOT_REPRODUCED"
+ }
+]

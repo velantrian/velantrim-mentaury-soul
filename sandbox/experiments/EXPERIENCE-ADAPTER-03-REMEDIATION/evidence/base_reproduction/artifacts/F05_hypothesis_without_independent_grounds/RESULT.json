@@ -1,0 +1,50 @@
+{
+  "test_id": "F05_hypothesis_without_independent_grounds",
+  "title": "Гипотеза без независимых оснований",
+  "path": "B (diagnostic) with path-A state",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "direct gate op"
+    ]
+  },
+  "expected": "inconclusive в обоих случаях",
+  "actual": {
+    "single_record_control": {
+      "accepted": false,
+      "rejection_code": "INCONCLUSIVE",
+      "gate_outcome": "inconclusive",
+      "audit_event_committed": true,
+      "exception": null,
+      "message": "neither evidence side satisfies the approved policy"
+    },
+    "adapter_packed_hypothesis": {
+      "accepted": true,
+      "rejection_code": null,
+      "gate_outcome": "supported",
+      "audit_event_committed": false,
+      "exception": null,
+      "message": null
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Одна запись → inconclusive (контроль проходит). Та же гипотеза, упакованная адаптером, → supported: гейт видит 5 групп. Независимых оснований у гипотезы нет; есть только поля одного ответа модели.",
+  "code_refs": [
+    "experience_adapter_02.py:build_soul_experience_ops"
+  ],
+  "trace": [
+    "see F01"
+  ],
+  "controls": [
+    "single_record_control → inconclusive"
+  ],
+  "artifacts": "artifacts/F05_hypothesis_without_independent_grounds/"
+}

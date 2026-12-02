@@ -1,0 +1,2 @@
+PERSIST True
+CRASH_POINT after journal

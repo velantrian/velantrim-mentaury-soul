@@ -1,0 +1,749 @@
+{
+ "unmutated_head": {
+  "A01": "NOT_REPRODUCED",
+  "A02": "NOT_REPRODUCED",
+  "A03": "NOT_REPRODUCED",
+  "A04": "NOT_REPRODUCED",
+  "A05": "NOT_REPRODUCED",
+  "A06": "NOT_REPRODUCED",
+  "A07": "NOT_REPRODUCED",
+  "A08": "NOT_REPRODUCED",
+  "A09": "NOT_REPRODUCED",
+  "B01": "NOT_REPRODUCED",
+  "B02": "NOT_REPRODUCED",
+  "B04": "NOT_REPRODUCED",
+  "D01": "NOT_REPRODUCED",
+  "D04a": "NOT_REPRODUCED",
+  "D05": "NOT_REPRODUCED",
+  "D07": "NOT_REPRODUCED",
+  "D08C": "NOT_REPRODUCED",
+  "E01": "NOT_REPRODUCED",
+  "E02": "NOT_REPRODUCED",
+  "F01": "NOT_REPRODUCED",
+  "I01": "NOT_REPRODUCED",
+  "N01": "NOT_REPRODUCED",
+  "N03": "NOT_REPRODUCED",
+  "N04": "NOT_REPRODUCED",
+  "N05": "NOT_REPRODUCED",
+  "N06": "NOT_REPRODUCED",
+  "P01": "NOT_REPRODUCED",
+  "P02": "NOT_REPRODUCED",
+  "Q02": "NOT_REPRODUCED",
+  "R02": "NOT_REPRODUCED",
+  "R03": "NOT_REPRODUCED",
+  "U01": "NOT_REPRODUCED",
+  "V01": "NOT_REPRODUCED",
+  "V02": "NOT_REPRODUCED",
+  "X01": "NOT_REPRODUCED"
+ },
+ "mutants": [
+  {
+   "mutant": "M01_legacy_provenance_classification",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "F01": "REPRODUCED",
+    "P02": "REPRODUCED"
+   },
+   "substantive": [
+    "F01",
+    "P02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M02_render_first_version_as_current",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "R02": "REPRODUCED",
+    "R03": "REPRODUCED",
+    "V01": "REPRODUCED",
+    "V02": "REPRODUCED"
+   },
+   "substantive": [
+    "R02",
+    "R03",
+    "V01",
+    "V02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M03_no_snapshot_ownership_check",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "D07": "REPRODUCED"
+   },
+   "substantive": [
+    "D07"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M04a_no_snapshot_file_hash_layer_only",
+   "expected": "SURVIVE",
+   "status": "SURVIVED",
+   "as_declared": true,
+   "targets": {
+    "D04a": "NOT_REPRODUCED",
+    "D05": "NOT_REPRODUCED"
+   },
+   "substantive": [],
+   "errors": [],
+   "survived": [
+    "D04a",
+    "D05"
+   ],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M04b_no_hash_layers_at_all",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "D04a": "REPRODUCED",
+    "D05": "REPRODUCED"
+   },
+   "substantive": [
+    "D04a",
+    "D05"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M05_budget_not_enforced",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "B01": "REPRODUCED",
+    "B02": "REPRODUCED"
+   },
+   "substantive": [
+    "B01",
+    "B02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M06_reconcile_commits_without_verification",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "D01": "REPRODUCED"
+   },
+   "substantive": [
+    "D01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M07_receipt_always_verified",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "Q02": "REPRODUCED"
+   },
+   "substantive": [
+    "Q02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M08_explicit_exceptions_ignored",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "E01": "REPRODUCED"
+   },
+   "substantive": [
+    "E01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M09_everything_applicable",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "U01": "REPRODUCED",
+    "E02": "REPRODUCED",
+    "E01": "REPRODUCED"
+   },
+   "substantive": [
+    "U01",
+    "E02",
+    "E01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M10_mandatory_constraints_dropped",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "B04": "REPRODUCED"
+   },
+   "substantive": [
+    "B04"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M11_model_evidence_qualifies_by_policy",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "P01": "REPRODUCED"
+   },
+   "substantive": [
+    "P01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M12_no_dedup_of_duplicate_candidates",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "X01": "REPRODUCED"
+   },
+   "substantive": [
+    "X01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M13_snapshot_slot_overwritten_silently",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "D08C": "REPRODUCED"
+   },
+   "substantive": [
+    "D08C"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M14_neutral_profile_renders_verdicts",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "N01": "REPRODUCED"
+   },
+   "substantive": [
+    "N01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M15_neutral_keeps_apply_instruction",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "N03": "REPRODUCED"
+   },
+   "substantive": [
+    "N03"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M16_neutral_selection_by_context",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "N01": "REPRODUCED"
+   },
+   "substantive": [
+    "N01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M17_neutral_leak_guard_removed",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "N05": "REPRODUCED"
+   },
+   "substantive": [
+    "N05"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M18_second_constraint_dropped (indep. I04)",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "B04": "REPRODUCED",
+    "N04": "REPRODUCED",
+    "A09": "NOT_REPRODUCED"
+   },
+   "substantive": [
+    "B04",
+    "N04"
+   ],
+   "errors": [],
+   "survived": [
+    "A09"
+   ],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M19_trusted_pin_not_required",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A02": "REPRODUCED"
+   },
+   "substantive": [
+    "A02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M20_trusted_manifest_pin_ignored",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A02": "REPRODUCED"
+   },
+   "substantive": [
+    "A02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M21_trusted_head_pin_ignored",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A02": "REPRODUCED"
+   },
+   "substantive": [
+    "A02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M22_no_rollback_on_failed_publication",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A03": "REPRODUCED"
+   },
+   "substantive": [
+    "A03"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M23a_fixed_staging_names_lock_kept",
+   "expected": "SURVIVE",
+   "status": "SURVIVED",
+   "as_declared": true,
+   "targets": {
+    "A03": "NOT_REPRODUCED"
+   },
+   "substantive": [],
+   "errors": [],
+   "survived": [
+    "A03"
+   ],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M23b_fixed_staging_names_and_no_lock",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A03": "REPRODUCED"
+   },
+   "substantive": [
+    "A03"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M24_no_staged_and_final_verification",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A04": "REPRODUCED"
+   },
+   "substantive": [
+    "A04"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M24a_staged_verification_only_removed",
+   "expected": "SURVIVE",
+   "status": "SURVIVED",
+   "as_declared": true,
+   "targets": {
+    "A04": "NOT_REPRODUCED"
+   },
+   "substantive": [],
+   "errors": [],
+   "survived": [
+    "A04"
+   ],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M25_symlinks_allowed_in_snapshot",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A04": "REPRODUCED"
+   },
+   "substantive": [
+    "A04"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M26_sqlite_sidecars_allowed",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A04": "REPRODUCED"
+   },
+   "substantive": [
+    "A04"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M27_journal_transitions_unchecked",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A05": "REPRODUCED"
+   },
+   "substantive": [
+    "A05"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M28_external_candidates_trusted_as_given",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A06": "REPRODUCED"
+   },
+   "substantive": [
+    "A06"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M29_receipt_call_binding_removed",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A07": "REPRODUCED"
+   },
+   "substantive": [
+    "A07"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M30_policy_not_validated",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A08": "REPRODUCED"
+   },
+   "substantive": [
+    "A08"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M31_constraints_lost_in_arm_N (guard kept)",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A09": "REPRODUCED"
+   },
+   "substantive": [
+    "A09"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M32_constraints_lost_in_arm_N_guard_removed",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A09": "REPRODUCED"
+   },
+   "substantive": [
+    "A09"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M33_reserved_markers_admitted",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A09": "REPRODUCED"
+   },
+   "substantive": [
+    "A09"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M34_neutralisation_by_global_text_replace",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A01": "REPRODUCED"
+   },
+   "substantive": [
+    "A01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M35_lab_material_classified_as_user_testimony",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "I01": "REPRODUCED"
+   },
+   "substantive": [
+    "I01"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M36_snapshot_config_binding_ignored",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A02": "REPRODUCED"
+   },
+   "substantive": [
+    "A02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M37_generation_reserve_ignored",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "A08": "REPRODUCED"
+   },
+   "substantive": [
+    "A08"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M38_neutral_order_reversed",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "N06": "REPRODUCED"
+   },
+   "substantive": [
+    "N06"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  },
+  {
+   "mutant": "M39_transport_model_normalised_before_hash",
+   "expected": "KILL",
+   "status": "KILLED",
+   "as_declared": true,
+   "targets": {
+    "Q02": "REPRODUCED"
+   },
+   "substantive": [
+    "Q02"
+   ],
+   "errors": [],
+   "survived": [],
+   "feature_absent": [],
+   "applied": true
+  }
+ ],
+ "summary": {
+  "mutants_total": 42,
+  "kill_expected": 39,
+  "killed_substantively": 39,
+  "errors": 0,
+  "inert": 0,
+  "expected_survivors": [
+   "M04a_no_snapshot_file_hash_layer_only",
+   "M23a_fixed_staging_names_lock_kept",
+   "M24a_staged_verification_only_removed"
+  ],
+  "unexpected": []
+ }
+}

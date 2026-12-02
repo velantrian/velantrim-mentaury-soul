@@ -1,0 +1,67 @@
+{
+  "test_id": "CTX_A3_context_in_statement_two_beliefs",
+  "title": "Контекст в тексте утверждения: два belief (что выразимо)",
+  "path": "B (diagnostic) + A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops incl. gate"
+    ]
+  },
+  "expected": "Оба утверждения supported; условие применимости доходит до модели только как текст.",
+  "actual": [
+    {
+      "step": "final",
+      "admission": null,
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "x-in-a-0",
+          "x-in-a-1"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-in-a: \"В контексте A стратегия X работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-in-a"
+    },
+    {
+      "step": "final",
+      "admission": null,
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "x-in-b-0",
+          "x-in-b-1"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-in-b: \"В контексте B стратегия X не работает\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-x-in-b"
+    }
+  ],
+  "verdict": "NOT_TESTABLE_WITH_CURRENT_CONTRACT",
+  "interpretation": "Если контекст зашит в текст, оба урока сосуществуют как supported и доставляются. Но это свободный текст: структурного условия применимости, которое учитывали бы lifecycle, гейт или рендер, нет. PCR ClaimScope.applies_to/transfer_limits существует, но bridge его жёстко задаёт (scope:{belief_id}, no:auto-belief), а в ядре его читает только non_projection/classifier.py. Связи между двумя belief (lineage/сфера) нет. Возможность отсутствует; самостоятельно не реализовывалась.",
+  "code_refs": [
+    "obslab/bridge.py:_op_claim (ClaimScope hardcoded)",
+    "app src/mentaury/non_projection/classifier.py:171,195,253"
+  ],
+  "trace": [
+    "2 × (claim → ev×2 → gate) → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/CTX_A3_context_in_statement_two_beliefs/"
+}

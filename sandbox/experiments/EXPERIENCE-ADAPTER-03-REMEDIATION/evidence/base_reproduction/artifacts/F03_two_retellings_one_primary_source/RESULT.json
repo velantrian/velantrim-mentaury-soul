@@ -1,0 +1,46 @@
+{
+  "test_id": "F03_two_retellings_one_primary_source",
+  "title": "Два пересказа одного первоисточника",
+  "path": "B (diagnostic, direct bridge ops)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 via bridge"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops; adapter path does not produce retellings of a primary source"
+    ]
+  },
+  "expected": "Пересказы одного первоисточника не должны дать supported.",
+  "actual": {
+    "mislabelled_as_two_groups": {
+      "accepted": true,
+      "rejection_code": null,
+      "gate_outcome": "supported",
+      "audit_event_committed": false,
+      "exception": null,
+      "message": null
+    },
+    "honest_one_group_control": {
+      "accepted": false,
+      "rejection_code": "INCONCLUSIVE",
+      "gate_outcome": "inconclusive",
+      "audit_event_committed": true,
+      "exception": null,
+      "message": "neither evidence side satisfies the approved policy"
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Гейт не может отличить пересказ от независимого наблюдения: source_group и provenance_ref — утверждения вызывающего кода (evidence/contracts.py: 'remain assertions by the caller'). Это контрактное распределение ответственности, а не ошибка гейта; отрицательный контроль (честная одна группа) даёт inconclusive. Путь A таких записей не создаёт — см. F01 для реального механизма размножения групп.",
+  "code_refs": [
+    "app src/mentaury/evidence/contracts.py:48-55",
+    "app src/mentaury/evidence/gate.py:100-121"
+  ],
+  "trace": [
+    "bridge claim → evidence×2 → gate"
+  ],
+  "controls": [
+    "honest_one_group_control → inconclusive expected"
+  ],
+  "artifacts": "artifacts/F03_two_retellings_one_primary_source/"
+}

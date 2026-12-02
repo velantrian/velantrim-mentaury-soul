@@ -1,0 +1,33 @@
+{
+  "test_id": "F04_two_independent_observations_positive_control",
+  "title": "Два действительно независимых наблюдения (положительный контроль)",
+  "path": "B (diagnostic)",
+  "components": {
+    "real": [
+      "Soul core via bridge"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops"
+    ]
+  },
+  "expected": "supported",
+  "actual": {
+    "accepted": true,
+    "rejection_code": null,
+    "gate_outcome": "supported",
+    "audit_event_committed": false,
+    "exception": null,
+    "message": null
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "Гейт работает по контракту: две группы ≥800/800 в окне 24 ч → supported.",
+  "code_refs": [
+    "app src/mentaury/evidence/gate.py:159-167"
+  ],
+  "trace": [
+    "claim → evidence×2 → gate"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/F04_two_independent_observations_positive_control/"
+}

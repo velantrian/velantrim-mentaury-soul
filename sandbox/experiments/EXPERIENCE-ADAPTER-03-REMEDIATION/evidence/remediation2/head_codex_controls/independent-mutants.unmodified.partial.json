@@ -1,0 +1,41 @@
+[
+  {
+    "mutant": "I01_ignore_expected_journal_head",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A02"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A02": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I02_ignore_manifest_config",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A02"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A02": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I03_ignore_policy_output_reserve",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A08"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A08": "REPRODUCED"
+    }
+  }
+]
