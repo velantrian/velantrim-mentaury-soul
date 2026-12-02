@@ -227,6 +227,9 @@ def render_item(entry: dict[str, Any], ctx: ContextFacts, n: int) -> dict[str, A
              + (", ".join(cur.get("derivation_refs") or []) or "не указаны")]
     if len(entry["versions"]) > 1:
         lines.append(f"  Версии: {', '.join(versions)}; действует v{cur['version']}, предыдущие заменены и не действуют")
+    if any(v["kind"] == "limit_applicability" for v in entry["versions"]):
+        lines.append("  Примечание: уточнение области применимости/исключений записано лабораторным журналом по предложению "
+                     "модели; ядро Soul структурно не хранит и не подтверждает применимость")
     contested = list(cur.get("contested_by") or [])
     if contested or (soul and soul["status"] == "contested"):
         lines.append("  Оспаривается: " + "; ".join(contested or ["(см. статус)"]))
