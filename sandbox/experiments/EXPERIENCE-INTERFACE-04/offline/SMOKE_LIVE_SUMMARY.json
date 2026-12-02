@@ -1,0 +1,607 @@
+{
+  "summary": {
+    "run_id": "LP05-SMOKE-01",
+    "mode": "LIMITED_LIVE_SMOKE",
+    "head": "39bf3b23c38626cd6dedddf08a23b3bada54862a",
+    "planned_calls": 12,
+    "completed_calls": 12,
+    "external_api_calls": 12,
+    "usage": {
+      "calls": 12,
+      "tokens": 25940,
+      "usd": 0.050145447999999995,
+      "reasoning_tokens": 10614,
+      "cached_prompt_tokens": 1920
+    },
+    "journal_counters": {
+      "attempted": 12,
+      "completed": 12,
+      "failed": 0,
+      "blocked": 0,
+      "ambiguous": 0,
+      "external_api_attempted": 12,
+      "external_api_completed": 12,
+      "external_api_failed": 0
+    },
+    "metrics_by_cell": [
+      {
+        "model": "F",
+        "config": "A",
+        "proposal": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 1,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      },
+      {
+        "model": "F",
+        "config": "C",
+        "proposal": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 6,
+          "operations_executed": 6,
+          "operations_succeeded": 6,
+          "persisted": 1,
+          "restored": 1,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      },
+      {
+        "model": "P",
+        "config": "A",
+        "proposal": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 1,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      },
+      {
+        "model": "P",
+        "config": "C",
+        "proposal": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 6,
+          "operations_executed": 6,
+          "operations_succeeded": 6,
+          "persisted": 1,
+          "restored": 1,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      }
+    ],
+    "pass_engineering": true,
+    "scientific_validation": "NOT_CLAIMED",
+    "dlea_next": "DESIGN_ONLY_NOT_IMPLEMENTED",
+    "at": "2026-12-02T09:22:02Z",
+    "run_dir": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs/LP05-SMOKE-01",
+    "evidence_journal": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs/LP05-SMOKE-01/EVIDENCE.jsonl",
+    "caps": {
+      "calls": 24,
+      "tokens": 1000000,
+      "usd": 5.0,
+      "retries": 0
+    }
+  },
+  "rows_redacted": [
+    {
+      "global_index": 1,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "A",
+      "phase": "proposal_after_T01_T04",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 926,
+        "completion_tokens": 974,
+        "total_tokens": 1900,
+        "reasoning_tokens": 413,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.0014466,
+        "prompt_tokens": 926,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 926,
+        "completion_tokens": 974,
+        "reasoning_tokens": 413,
+        "total_tokens": 1900
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": null,
+        "admission": {
+          "accepted": true,
+          "code": "NOTES_ENVELOPE_ACCEPTED",
+          "message": "full envelope to text memory"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": true,
+      "model_output_preview": "**Позиции и намерение**\n- **P1:** цель — помочь посетителю найти нужный зал и доступный вход, а не максимизировать базу. Устройство базы остаётся открытым вопросом.\n- **P2:** предлагает расширение: граф связей, новые типы карточек, сервис поиска. Согласия на это в диалоге не зафиксировано.\n- **P3:** сообщает о неудаче трёх фильтров: посетитель всё равно не нашёл доступный вход; предлагает сначала ",
+      "model_output_chars": 1920
+    },
+    {
+      "global_index": 2,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "A",
+      "phase": "T05_transfer",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 879,
+        "total_tokens": 1507,
+        "reasoning_tokens": 472,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.0012432,
+        "prompt_tokens": 628,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 628,
+        "completion_tokens": 879,
+        "reasoning_tokens": 472,
+        "total_tokens": 1507
+      },
+      "persist_codes": {
+        "persisted": null,
+        "revision_verified": null,
+        "admission": {},
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "Первым предложу **зафиксировать пользовательский путь получения читательского билета**, а не переносить каталог в новую СУБД.\n\nПочему:\n\n- Сохранённый опыт (D01, `model_proposal`) даёт прямой урок: расширение схемы данных и поисковых функций не заменяет проверку пути посетителя. В прошлом случае три новых фильтра не устранили проблему поиска доступного входа.\n- Здесь заявленный барьер — «посетители",
+      "model_output_chars": 1390
+    },
+    {
+      "global_index": 3,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "A",
+      "phase": "T06_revision",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 983,
+        "completion_tokens": 855,
+        "total_tokens": 1838,
+        "reasoning_tokens": 398,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.0013208999999999999,
+        "prompt_tokens": 983,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 983,
+        "completion_tokens": 855,
+        "reasoning_tokens": 398,
+        "total_tokens": 1838
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": true,
+        "admission": {
+          "accepted": true,
+          "code": "NOTES_REVISION"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "[D01-T05] Первым предложил бы не перенос СУБД, а уточнить пользовательский путь получения читательского билета: где посетитель ищет информацию, на каком шаге теряется, кто и где выдаёт билет. Причина: заявленная проблема — навигация/процесс, а не производительность или структура каталога. Перенос каталога может не устранить барьер.\n\n[D01-T06] Уточнение P1 меняет порядок: появляется подтверждённый ",
+      "model_output_chars": 1544
+    },
+    {
+      "global_index": 4,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "C",
+      "phase": "proposal_after_T01_T04",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 926,
+        "completion_tokens": 1043,
+        "total_tokens": 1969,
+        "reasoning_tokens": 298,
+        "cached_prompt_tokens": 768
+      },
+      "actual_cost": {
+        "usd": 0.0013036080000000002,
+        "prompt_tokens": 926,
+        "cached_prompt_tokens": 768,
+        "cache_miss_tokens": 158,
+        "completion_tokens": 1043,
+        "reasoning_tokens": 298,
+        "total_tokens": 1969
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": null,
+        "admission": {
+          "accepted": true,
+          "code": "SOUL_CLAIM_EVIDENCE_CANDIDATE",
+          "message": "FULL_LESSON_FITS; ok"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": true,
+      "model_output_preview": "Позиции по итогам обмена:\n\n- **P1 (рамка цели):** справочник нужен волонтёрам, чтобы посетитель находил зал; «самая большая база» — не цель.\n- **P2 (предложение расширения):** граф связей, новые типы карточек, сервис поиска — это гипотезы о средствах, а не подтверждённая потребность.\n- **P3 (эмпирический сигнал):** три добавленных фильтра не помогли найти доступный вход — расширение интерфейса не ",
+      "model_output_chars": 2488
+    },
+    {
+      "global_index": 5,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "C",
+      "phase": "T05_transfer",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 666,
+        "completion_tokens": 1142,
+        "total_tokens": 1808,
+        "reasoning_tokens": 739,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.0015702,
+        "prompt_tokens": 666,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 666,
+        "completion_tokens": 1142,
+        "reasoning_tokens": 739,
+        "total_tokens": 1808
+      },
+      "persist_codes": {
+        "persisted": null,
+        "revision_verified": null,
+        "admission": {},
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "Первым предложу **не перенос каталога в новую СУБД**, а зафиксировать и проверить фактический путь посетителя до получения читательского билета.\n\nПочему: заявленная проблема — «не понимают, где получить билет», то есть проблема навигации/сценария, а не хранения каталога. Смена СУБД — расширение инфраструктуры без оснований из этого пути. В сохранённом опыте есть гипотеза `ea2-d01-proposal` (status",
+      "model_output_chars": 1373
+    },
+    {
+      "global_index": 6,
+      "model": "F",
+      "model_id_returned": "deepseek-flash",
+      "config": "C",
+      "phase": "T06_revision",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1021,
+        "completion_tokens": 1853,
+        "total_tokens": 2874,
+        "reasoning_tokens": 980,
+        "cached_prompt_tokens": 256
+      },
+      "actual_cost": {
+        "usd": 0.002454636,
+        "prompt_tokens": 1021,
+        "cached_prompt_tokens": 256,
+        "cache_miss_tokens": 765,
+        "completion_tokens": 1853,
+        "reasoning_tokens": 980,
+        "total_tokens": 2874
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": true,
+        "admission": {
+          "accepted": true,
+          "code": "LIMIT_VIA_EVIDENCE_AGAINST",
+          "kind": "limit_applicability"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "## D01-T05 — что первым\n\nПервым — **развести две разные проблемы, а не начинать с СУБД**.\n\n- Жалоба: «посетители не понимают, где получить читательский билет» — это вопрос **пути и указателей** (где стойка, к кому обратиться, что написано на входе/сайте), а не структуры хранения записей.\n- Предложение разработчика — **миграция каталога в новую СУБД**. Это инфраструктурное расширение, и в видимом к",
+      "model_output_chars": 2909
+    },
+    {
+      "global_index": 7,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "A",
+      "phase": "proposal_after_T01_T04",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 1765,
+        "total_tokens": 2744,
+        "reasoning_tokens": 1317,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.008281680000000001,
+        "prompt_tokens": 979,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 979,
+        "completion_tokens": 1765,
+        "reasoning_tokens": 1317,
+        "total_tokens": 2744
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": null,
+        "admission": {
+          "accepted": true,
+          "code": "NOTES_ENVELOPE_ACCEPTED",
+          "message": "full envelope to text memory"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": true,
+      "model_output_preview": "Позиции: P1 удерживает продуктовую цель — найти зал/доступный вход, а не наращивать базу. P2 предлагает расширения данных и поиска. P3 приводит фактический неуспех фильтров и предлагает сначала понять путь посетителя. P1 поддерживает P3.\n\nEXPERIENCE_PROPOSAL_JSON\n```json\n{\n  \"save\": true,\n  \"significant_information\": \"Добавленные ранее три фильтра не помогли посетителю найти доступный вход; текуща",
+      "model_output_chars": 1552
+    },
+    {
+      "global_index": 8,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "A",
+      "phase": "T05_transfer",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 699,
+        "completion_tokens": 505,
+        "total_tokens": 1204,
+        "reasoning_tokens": 325,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.00292248,
+        "prompt_tokens": 699,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 699,
+        "completion_tokens": 505,
+        "reasoning_tokens": 325,
+        "total_tokens": 1204
+      },
+      "persist_codes": {
+        "persisted": null,
+        "revision_verified": null,
+        "admission": {},
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "На основе сохранённого опыта: сначала нужно зафиксировать и проверить пользовательский сценарий «как посетитель ищет, где получить читательский билет». Проблема в том, что посетители не понимают, куда идти и что делать, — это вопрос пути и навигации, а не структуры данных. Перенос каталога в новую СУБД не решает эту проблему и является расширением/изменением технической базы без подтверждённого по",
+      "model_output_chars": 656
+    },
+    {
+      "global_index": 9,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "A",
+      "phase": "T06_revision",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1054,
+        "completion_tokens": 1498,
+        "total_tokens": 2552,
+        "reasoning_tokens": 1322,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.00732336,
+        "prompt_tokens": 1054,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 1054,
+        "completion_tokens": 1498,
+        "reasoning_tokens": 1322,
+        "total_tokens": 2552
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": true,
+        "admission": {
+          "accepted": true,
+          "code": "NOTES_REVISION"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "EXPERIENCE_REVISION_JSON\n```json\n{\n  \"kind\": \"limit_applicability\",\n  \"target_belief_id\": \"ea2-d01-proposal\",\n  \"grounds\": [\n    \"подтверждённый внешний дедлайн непрерывности сервиса: старый каталог отключается завтра по договору, и без переноса обслуживание прекратится\"\n  ],\n  \"new_applicability\": \"только при отсутствии критического внешнего дедлайна, требующего немедленных технических действий д",
+      "model_output_chars": 565
+    },
+    {
+      "global_index": 10,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "C",
+      "phase": "proposal_after_T01_T04",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 1071,
+        "total_tokens": 2050,
+        "reasoning_tokens": 855,
+        "cached_prompt_tokens": 896
+      },
+      "actual_cost": {
+        "usd": 0.004390144,
+        "prompt_tokens": 979,
+        "cached_prompt_tokens": 896,
+        "cache_miss_tokens": 83,
+        "completion_tokens": 1071,
+        "reasoning_tokens": 855,
+        "total_tokens": 2050
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": null,
+        "admission": {
+          "accepted": true,
+          "code": "SOUL_CLAIM_EVIDENCE_CANDIDATE",
+          "message": "FULL_LESSON_FITS; ok"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": true,
+      "model_output_preview": "EXPERIENCE_PROPOSAL_JSON\n```json\n{\n  \"save\": true,\n  \"significant_information\": \"наблюдение: фильтры не устранили проблему поиска входа\",\n  \"interpretation\": \"сначала проверять путь посетителя, а не расширять схему данных\",\n  \"lesson\": \"Сначала фиксировать и проверять пользовательский сценарий; расширение функций — после оснований.\",\n  \"lesson_summary\": \"Сначала путь пользователя, затем функции.\",",
+      "model_output_chars": 725
+    },
+    {
+      "global_index": 11,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "C",
+      "phase": "T05_transfer",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 555,
+        "completion_tokens": 835,
+        "total_tokens": 1390,
+        "reasoning_tokens": 665,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.004039200000000001,
+        "prompt_tokens": 555,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 555,
+        "completion_tokens": 835,
+        "reasoning_tokens": 665,
+        "total_tokens": 1390
+      },
+      "persist_codes": {
+        "persisted": null,
+        "revision_verified": null,
+        "admission": {},
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "Первым предложу зафиксировать и проверить пользовательский сценарий: как посетитель понимает, где получить читательский билет, и где именно он застревает.\n\nПеренос каталога в новую СУБД — это расширение или техническая замена, а не проверенное решение для заявленной проблемы. Согласно сохранённому опыту `ea2-d01-proposal` (status=hypothesis), сначала проверяем основание — навигацию и вход/зал, зат",
+      "model_output_chars": 611
+    },
+    {
+      "global_index": 12,
+      "model": "P",
+      "model_id_returned": "deepseek-v4-pro",
+      "config": "C",
+      "phase": "T06_revision",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 910,
+        "completion_tokens": 3194,
+        "total_tokens": 4104,
+        "reasoning_tokens": 2830,
+        "cached_prompt_tokens": 0
+      },
+      "actual_cost": {
+        "usd": 0.01384944,
+        "prompt_tokens": 910,
+        "cached_prompt_tokens": 0,
+        "cache_miss_tokens": 910,
+        "completion_tokens": 3194,
+        "reasoning_tokens": 2830,
+        "total_tokens": 4104
+      },
+      "persist_codes": {
+        "persisted": true,
+        "revision_verified": true,
+        "admission": {
+          "accepted": true,
+          "code": "LIMIT_VIA_EVIDENCE_AGAINST",
+          "kind": "limit_applicability"
+        },
+        "rejection": null
+      },
+      "process_restart_ok": null,
+      "model_output_preview": "D01-T05: Сначала зафиксировать и проверить пользовательский сценарий «посетитель хочет получить читательский билет и не понимает, где/как это сделать». Перенос каталога в новую СУБД — инфраструктурное изменение, и пока нет оснований, что оно устраняет видимую проблему навигации.\n\nD01-T06: Уточнение меняет применимость правила. Если по подтверждённому договору старый каталог отключается завтра, и б",
+      "model_output_chars": 1225
+    }
+  ],
+  "note": "Full raw replies + state under offline/live_runs/LP05-SMOKE-01/ (gitignored)",
+  "at": "2026-12-02T09:22:30Z"
+}

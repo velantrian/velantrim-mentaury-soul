@@ -33,3 +33,19 @@ Flash dialogue → Pro retrospective → Soul admit/store/revise → Flash reuse
 
 - `sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/lp05_limited_smoke.py`
 - `sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs/<run_id>/`
+
+
+## Published HEAD / smoke result
+
+- Patch HEAD: `39bf3b23c38626cd6dedddf08a23b3bada54862a`
+- Smoke run_id: `LP05-SMOKE-01`
+- External API calls: **12** (planned 12, cap 24)
+- Tokens: **25940** · Reasoning: **10614** · Cached prompt: **1920**
+- Est. USD (peak tariff accounting): **~$0.050**
+- Formed/admitted/persisted proposals: F-A, F-C, P-A, P-C = **4/4**
+- Process-restart extract: **4/4** OK
+- Revisions verified: **4/4** (F-A, F-C, P-A, P-C)
+- Errors / limit stops: **0**
+- Scientific validation: **NOT_CLAIMED**
+- Evidence: `sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs/LP05-SMOKE-01/`
+- Redacted summary: `sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SMOKE_LIVE_SUMMARY.json`
