@@ -10,7 +10,7 @@
     "ea3_accepted_head": "6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac",
     "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
     "branch": "cursor/causal01-wire-remediation-2584",
-    "head": "ad9aa285b413bdf65dda00d22847763df0feec4c"
+    "head": "a8ab969e26c5cd620e09087644c4795127e1c8bf"
   },
   "phase2_control_pair": {
     "family": "CF01",
