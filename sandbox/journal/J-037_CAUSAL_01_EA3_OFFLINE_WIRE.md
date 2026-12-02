@@ -26,6 +26,14 @@
 `sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/docs/offline-wire/`  
 `sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/ea3_wire/`
 
+## Notion
+
+https://app.notion.com/p/42aac84d054781fa9e9ec8abc531b468
+
+## HEAD
+
+`58151fb9d7f4afe18c8c0518ce8994b915de1094`
+
 ## STOP
 
 Independent acceptance PENDING. NO LIVE / NO MERGE.
