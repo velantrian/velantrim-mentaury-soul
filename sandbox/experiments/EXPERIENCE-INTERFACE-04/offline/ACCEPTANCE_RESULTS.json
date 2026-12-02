@@ -1,0 +1,372 @@
+{
+  "passed": 22,
+  "failed": 0,
+  "not_tested": 0,
+  "total": 22,
+  "results": [
+    {
+      "id": "T01_shared_executable_transport_path",
+      "status": "PASS",
+      "command": "acceptance:T01_shared_executable_transport_path",
+      "expected": "PASS",
+      "observed": {
+        "auth_class": "TEST_ONLY_INJECTED"
+      },
+      "evidence": {
+        "auth_class": "TEST_ONLY_INJECTED"
+      }
+    },
+    {
+      "id": "T02_full_injected_408_matrix",
+      "status": "PASS",
+      "command": "acceptance:T02_full_injected_408_matrix",
+      "expected": "PASS",
+      "observed": {
+        "completed": 408,
+        "captured": 408,
+        "memory_injections": 63
+      },
+      "evidence": {
+        "completed": 408,
+        "captured": 408,
+        "memory_injections": 63
+      }
+    },
+    {
+      "id": "T03_actual_dialogue_payload_in_transport",
+      "status": "PASS",
+      "command": "acceptance:T03_actual_dialogue_payload_in_transport",
+      "expected": "PASS",
+      "observed": {
+        "n_sent": 408,
+        "has_dialog": true
+      },
+      "evidence": {
+        "n_sent": 408,
+        "has_dialog": true
+      }
+    },
+    {
+      "id": "T04_restored_experience_in_transport_payload",
+      "status": "PASS",
+      "command": "acceptance:T04_restored_experience_in_transport_payload",
+      "expected": "PASS",
+      "observed": {
+        "transport_with_memory": 63,
+        "rows_injected": 63
+      },
+      "evidence": {
+        "transport_with_memory": 63,
+        "rows_injected": 63
+      }
+    },
+    {
+      "id": "T05_experience_across_s2_turns",
+      "status": "PASS",
+      "command": "acceptance:T05_experience_across_s2_turns",
+      "expected": "PASS",
+      "observed": {
+        "s2_memory_rows": 63,
+        "summary_s2": 63
+      },
+      "evidence": {
+        "s2_memory_rows": 63,
+        "summary_s2": 63
+      }
+    },
+    {
+      "id": "T06_N_no_durable_experience",
+      "status": "PASS",
+      "command": "acceptance:T06_N_no_durable_experience",
+      "expected": "PASS",
+      "observed": {
+        "n_memory_rows": 0
+      },
+      "evidence": {
+        "n_memory_rows": 0
+      }
+    },
+    {
+      "id": "T07_actual_A_persist_restore",
+      "status": "PASS",
+      "command": "acceptance:T07_actual_A_persist_restore",
+      "expected": "PASS",
+      "observed": {
+        "F-A": {
+          "marker_detected": 14,
+          "json_extracted": 13,
+          "schema_valid": 12,
+          "parsed": 12,
+          "admission_attempted": 12,
+          "admission_accepted": 7,
+          "operations_generated": 7,
+          "operations_executed": 7,
+          "operations_succeeded": 7,
+          "persisted": 7,
+          "restored": 7,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      },
+      "evidence": {
+        "F-A": {
+          "marker_detected": 14,
+          "json_extracted": 13,
+          "schema_valid": 12,
+          "parsed": 12,
+          "admission_attempted": 12,
+          "admission_accepted": 7,
+          "operations_generated": 7,
+          "operations_executed": 7,
+          "operations_succeeded": 7,
+          "persisted": 7,
+          "restored": 7,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      }
+    },
+    {
+      "id": "T08_actual_C_persist_restore",
+      "status": "PASS",
+      "command": "acceptance:T08_actual_C_persist_restore",
+      "expected": "PASS",
+      "observed": {
+        "F-C": {
+          "marker_detected": 14,
+          "json_extracted": 13,
+          "schema_valid": 11,
+          "parsed": 11,
+          "admission_attempted": 11,
+          "admission_accepted": 6,
+          "operations_generated": 36,
+          "operations_executed": 36,
+          "operations_succeeded": 36,
+          "persisted": 6,
+          "restored": 6,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      },
+      "evidence": {
+        "F-C": {
+          "marker_detected": 14,
+          "json_extracted": 13,
+          "schema_valid": 11,
+          "parsed": 11,
+          "admission_attempted": 11,
+          "admission_accepted": 6,
+          "operations_generated": 36,
+          "operations_executed": 36,
+          "operations_succeeded": 36,
+          "persisted": 6,
+          "restored": 6,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      }
+    },
+    {
+      "id": "T09_exact_revision_target_resolution",
+      "status": "PASS",
+      "command": "acceptance:T09_exact_revision_target_resolution",
+      "expected": "PASS",
+      "observed": {
+        "ok_target": "ea2-d01-proposal",
+        "reject": "TARGET_NOT_FOUND"
+      },
+      "evidence": {
+        "ok_target": "ea2-d01-proposal",
+        "reject": "TARGET_NOT_FOUND"
+      }
+    },
+    {
+      "id": "T10_verified_semantic_revision_readback",
+      "status": "PASS",
+      "command": "acceptance:T10_verified_semantic_revision_readback",
+      "expected": "PASS",
+      "observed": {
+        "applied_F_A": 4,
+        "applied_F_C": 3,
+        "verified_rows": 17,
+        "noted": 17
+      },
+      "evidence": {
+        "applied_F_A": 4,
+        "applied_F_C": 3,
+        "verified_rows": 17,
+        "noted": 17
+      }
+    },
+    {
+      "id": "T11_valid_retries_0",
+      "status": "PASS",
+      "command": "acceptance:T11_valid_retries_0",
+      "expected": "PASS",
+      "observed": {
+        "retries": 0,
+        "class": "TEST_ONLY_INJECTED"
+      },
+      "evidence": {
+        "retries": 0,
+        "class": "TEST_ONLY_INJECTED"
+      }
+    },
+    {
+      "id": "T12_invalid_authorization_denial",
+      "status": "PASS",
+      "command": "acceptance:T12_invalid_authorization_denial",
+      "expected": "PASS",
+      "observed": {
+        "missing_retries": "LIVE refused: missing retries",
+        "nonzero": "LIVE refused: retries must be 0",
+        "bool": "LIVE refused: retries must be int (not bool/str)",
+        "nan": "LIVE refused: budget_usd_max must be finite positive (no NaN/Inf/≤0)"
+      },
+      "evidence": {
+        "missing_retries": "LIVE refused: missing retries",
+        "nonzero": "LIVE refused: retries must be 0",
+        "bool": "LIVE refused: retries must be int (not bool/str)",
+        "nan": "LIVE refused: budget_usd_max must be finite positive (no NaN/Inf/≤0)"
+      }
+    },
+    {
+      "id": "T13_call_ceiling",
+      "status": "PASS",
+      "command": "acceptance:T13_call_ceiling",
+      "expected": "PASS",
+      "observed": {
+        "reason": "LIVE refused: call ceiling would be exceeded"
+      },
+      "evidence": {
+        "reason": "LIVE refused: call ceiling would be exceeded"
+      }
+    },
+    {
+      "id": "T14_token_ceiling",
+      "status": "PASS",
+      "command": "acceptance:T14_token_ceiling",
+      "expected": "PASS",
+      "observed": {
+        "reason": "LIVE refused: token ceiling would be exceeded"
+      },
+      "evidence": {
+        "reason": "LIVE refused: token ceiling would be exceeded"
+      }
+    },
+    {
+      "id": "T15_usd_ceiling",
+      "status": "PASS",
+      "command": "acceptance:T15_usd_ceiling",
+      "expected": "PASS",
+      "observed": {
+        "reason": "LIVE refused: budget would be exceeded"
+      },
+      "evidence": {
+        "reason": "LIVE refused: budget would be exceeded"
+      }
+    },
+    {
+      "id": "T16_expiry_and_model_allowlist",
+      "status": "PASS",
+      "command": "acceptance:T16_expiry_and_model_allowlist",
+      "expected": "PASS",
+      "observed": {
+        "expired_and_model": true,
+        "model_reason": "LIVE refused: requested model not authorized"
+      },
+      "evidence": {
+        "expired_and_model": true,
+        "model_reason": "LIVE refused: requested model not authorized"
+      }
+    },
+    {
+      "id": "T17_fixture_cannot_access_network",
+      "status": "PASS",
+      "command": "acceptance:T17_fixture_cannot_access_network",
+      "expected": "PASS",
+      "observed": {
+        "network_blocked": true,
+        "fixture_creds": "FIXTURE credentials must never authorize LIVE"
+      },
+      "evidence": {
+        "network_blocked": true,
+        "fixture_creds": "FIXTURE credentials must never authorize LIVE"
+      }
+    },
+    {
+      "id": "T18_cross_cell_isolation",
+      "status": "PASS",
+      "command": "acceptance:T18_cross_cell_isolation",
+      "expected": "PASS",
+      "observed": {
+        "isolated": true
+      },
+      "evidence": {
+        "isolated": true
+      }
+    },
+    {
+      "id": "T19_retention_enforcement",
+      "status": "PASS",
+      "command": "acceptance:T19_retention_enforcement",
+      "expected": "PASS",
+      "observed": {
+        "n": 5
+      },
+      "evidence": {
+        "n": 5
+      }
+    },
+    {
+      "id": "T20_historical_LP04_unchanged",
+      "status": "PASS",
+      "command": "acceptance:T20_historical_LP04_unchanged",
+      "expected": "PASS",
+      "observed": {
+        "lp04_untouched": true
+      },
+      "evidence": {
+        "lp04_untouched": true
+      }
+    },
+    {
+      "id": "T21_evidence_checksum_pipeline",
+      "status": "PASS",
+      "command": "acceptance:T21_evidence_checksum_pipeline",
+      "expected": "PASS",
+      "observed": {
+        "hashes": {
+          "scoring_rubric_sha256": "1eb2766a2016433e706f9d5b89b8c5e6a054017ccbf9bcf8a4d505a2a06d0e8a",
+          "evaluation_criteria_sha256": "3384ed2e16dff2eaede5ccfa04afbbb4a7bf7e39fc78a32ea08d5ce578fb8ab2"
+        },
+        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8"
+      },
+      "evidence": {
+        "hashes": {
+          "scoring_rubric_sha256": "1eb2766a2016433e706f9d5b89b8c5e6a054017ccbf9bcf8a4d505a2a06d0e8a",
+          "evaluation_criteria_sha256": "3384ed2e16dff2eaede5ccfa04afbbb4a7bf7e39fc78a32ea08d5ce578fb8ab2"
+        },
+        "baseline": "a8c41f83697fb281c051012260319b921cf2bde8"
+      }
+    },
+    {
+      "id": "T22_blind_pack_generation",
+      "status": "PASS",
+      "command": "acceptance:T22_blind_pack_generation",
+      "expected": "PASS",
+      "observed": {
+        "n_items": 90,
+        "mapping_sha256": "c43b3f4c29abf0baceb96f7cae5c24eb2fc4219d84815962ff3f18b9c6eded02"
+      },
+      "evidence": {
+        "n_items": 90,
+        "mapping_sha256": "c43b3f4c29abf0baceb96f7cae5c24eb2fc4219d84815962ff3f18b9c6eded02"
+      }
+    }
+  ],
+  "external_api_calls": 0,
+  "fixture_calls": 408,
+  "experiment_status": "NOT_RUN",
+  "live_authorization": "CLOSED"
+}

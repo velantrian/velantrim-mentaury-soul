@@ -1,0 +1,102 @@
+{
+  "package": "EXPERIENCE-INTERFACE-04",
+  "title": "FINAL EXECUTION PATH CLOSURE",
+  "base": "8ad90e9109086e175adce72c2787db2c10c8b030",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "head_at_package_build": "8ad90e9109086e175adce72c2787db2c10c8b030",
+  "changed_files": [
+    "sandbox/MANIFEST.json",
+    "sandbox/START_HERE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/.gitignore",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/ACCEPTANCE_RESULTS.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/AUTHORIZATION_REGRESSION_RESULTS.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/FINAL_EXECUTION_CLOSURE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/FULL_MATRIX_RESULTS.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/LIMITATIONS.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/LIVE_PREFLIGHT.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/MANIFEST.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/METRICS.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/MODEL_INPUT_VERIFICATION.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/REVISION_READBACK_EVIDENCE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/RUN_META.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/SHA256SUMS",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/TRANSPORT_PATH_EVIDENCE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/auth_templates/LIVE_AUTHORIZATION_CLOSED.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/auth_templates/TEST_ONLY_INJECTED.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/blind/BLIND_EVAL_PACK.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/ACCEPTANCE_RESULTS.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/BLIND_EVAL_PACK.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/FULL_MATRIX_RESULTS.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/RUN_META.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SEALED_BLIND_MAPPING.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SHA256_VERIFY.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/acceptance_suite.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/auth_gates.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/blind_pack.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/fixture_scripts.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/lp05_entry.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/metrics.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/orchestrator.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/paths.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/prompt_build.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/revision_verify.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/run_package.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/transport.py",
+    "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md"
+  ],
+  "fixture_calls": "408/408",
+  "external_api_calls": 0,
+  "captured_transport_requests": 408,
+  "durable_persistence_counts": {
+    "F-N": {
+      "proposal_persisted": 0,
+      "proposal_restored": 0,
+      "revision_applied": 0,
+      "revision_verified": 0
+    },
+    "F-A": {
+      "proposal_persisted": 7,
+      "proposal_restored": 7,
+      "revision_applied": 4,
+      "revision_verified": 4
+    },
+    "F-C": {
+      "proposal_persisted": 6,
+      "proposal_restored": 6,
+      "revision_applied": 3,
+      "revision_verified": 3
+    },
+    "P-N": {
+      "proposal_persisted": 0,
+      "proposal_restored": 0,
+      "revision_applied": 0,
+      "revision_verified": 0
+    },
+    "P-A": {
+      "proposal_persisted": 8,
+      "proposal_restored": 8,
+      "revision_applied": 5,
+      "revision_verified": 5
+    },
+    "P-C": {
+      "proposal_persisted": 8,
+      "proposal_restored": 8,
+      "revision_applied": 5,
+      "revision_verified": 5
+    }
+  },
+  "acceptance": {
+    "passed": 22,
+    "failed": 0,
+    "total": 22
+  },
+  "live_authorization": "CLOSED",
+  "previous_owner_go": "CONSUMED",
+  "experiment_status": "NOT_RUN",
+  "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE",
+  "engineering_readiness": "22/22",
+  "scientific_validation": "NOT_TESTED",
+  "at": "2026-12-02T07:05:02Z",
+  "journal": "sandbox/journal/J-026_EXPERIENCE_INTERFACE_04.md",
+  "notion_journal": "https://app.notion.com/p/42aac84d0547817fbb74f19b3456e606"
+}

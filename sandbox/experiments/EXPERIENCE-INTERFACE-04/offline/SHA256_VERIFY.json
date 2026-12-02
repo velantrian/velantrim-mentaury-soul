@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checked": [
+    "FINAL_EXECUTION_CLOSURE.md",
+    "TRANSPORT_PATH_EVIDENCE.md",
+    "MODEL_INPUT_VERIFICATION.md",
+    "REVISION_READBACK_EVIDENCE.md",
+    "AUTHORIZATION_REGRESSION_RESULTS.md",
+    "FULL_MATRIX_RESULTS.json",
+    "ACCEPTANCE_RESULTS.json",
+    "LIVE_PREFLIGHT.md",
+    "LIMITATIONS.md",
+    "RUN_META.json",
+    "MANIFEST.json",
+    "SHA256SUMS"
+  ],
+  "missing": []
+}
