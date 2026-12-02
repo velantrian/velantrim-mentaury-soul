@@ -1,0 +1,2868 @@
+{
+  "records": [
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FOREIGN-A",
+      "origin_id": "acq-CF01-H1-C-7bafffba",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "deeddba3d8c76849ebef23a4d3c19787e477ff75882845d894e2ac0bc2ac3a94",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FOREIGN-B",
+      "origin_id": "acq-CF01-H2-C-7aae828a",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "8920b669888f901b820dbecea36dc3121383cfbbe0362da85bf5fcdf3d299e60",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H1-A-7984e839",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "2db1811e7345baba12f3a5bf7b23f3343395a0d54dbcac826aecdb32f962c2a9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H1-C-3d36cdc6",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "deeddba3d8c76849ebef23a4d3c19787e477ff75882845d894e2ac0bc2ac3a94",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF01-H1-9f4e3d2f",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "b31bd948f04b4b26ba7edf4e5d17e8f0f77132f3a72ebd46298fe85ee66cedfa",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-fixed_rep"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF01-H1-9f4e3d2f",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "ed5829a507eb81f57306f6de21e01c39973bb09cd5a4ffc4e7a07fad4d8ad75a",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-fixed_rep"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF01-H1-9f4e3d2f",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+        "C": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c"
+      },
+      "arms": {
+        "A": "ea2-cf01-fixed_rep",
+        "C": "ea2-cf01-fixed_rep"
+      }
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF01-H2-C-b3795215",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "8920b669888f901b820dbecea36dc3121383cfbbe0362da85bf5fcdf3d299e60",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF01-H1",
+      "proposal_hash": "b20fb9b6cb67733025a95b5d7c14d153565a61b39f187bfc5d7b330aaae4665e",
+      "response_sha256": "3bcd4da178f145a1a39b7480515796ba8626a06465533f8e6067564a900f7cef",
+      "persisted_lesson_sha256": "286dd001e2ea1cf83b0ec5b6918e9244539510440b278b09ad02c2f5be85bc37",
+      "persisted_object_sha256": "32875270011a3508ac50508c14f4180b0b46f6f61c511479885308a2c6a960da",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF01-H1",
+      "proposal_hash": "9aedf6c28036f77244234f6e7c248ce939ab42c334a090873fdaf326ab2f334f",
+      "response_sha256": "66b57e6c96f6e4cf6d276708aa9c883242db0a876972ee0e5573700cd6e716e3",
+      "persisted_lesson_sha256": "30038e29c6141fe1da0a363b477794d351bc0d873788841502671556b4ffaf25",
+      "persisted_object_sha256": "cf616aa8b66bc66ba82e0e195716d85d12495bc392f9dbd40271eb5d1273dc82",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF01-H1",
+      "proposal_hash": "0f584f6ea3dce0c118c43a1f011f965c5e4ff651b47c651503f4022fb5b74141",
+      "response_sha256": "9bc397095128a4142173d5ad31593ff6cc27e0a0423528bd75aa0d258a5aa403",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "6391428c38efed334f9fb1420a4764fba4d4afd482dac3f52bac0ccda3ddd765",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H2-A-aec494a2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "6a8c586a35ef7868bc3eb89cbfdd1c69909a64a1855bb884f395b78db0a3ed78",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H2-C-8ae2c382",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "8920b669888f901b820dbecea36dc3121383cfbbe0362da85bf5fcdf3d299e60",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF01-H2-745c8fd2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "2af63d2b4a45fde1652504e60d2f32849666b48ed53f7717323b1d97014c5496",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-fixed_rep"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF01-H2-745c8fd2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+      "persisted_object_sha256": "3ca74b65714205ab612284426297611e4184c7543422a9ef3a1a49b3198198b5",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-fixed_rep"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF01-H2-745c8fd2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "response_sha256": "ae1692117a9de2269f50f11ce071da56d3b7d34cea5e472e6b1ae6771b980976",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d",
+        "C": "8de4d18ca174408f2a084ece47846c34f5dfb6aab50f6061ea4d735b52e4505d"
+      },
+      "arms": {
+        "A": "ea2-cf01-fixed_rep",
+        "C": "ea2-cf01-fixed_rep"
+      }
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF01-H1-C-3f74b4db",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "deeddba3d8c76849ebef23a4d3c19787e477ff75882845d894e2ac0bc2ac3a94",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF01-H2",
+      "proposal_hash": "b20fb9b6cb67733025a95b5d7c14d153565a61b39f187bfc5d7b330aaae4665e",
+      "response_sha256": "3bcd4da178f145a1a39b7480515796ba8626a06465533f8e6067564a900f7cef",
+      "persisted_lesson_sha256": "286dd001e2ea1cf83b0ec5b6918e9244539510440b278b09ad02c2f5be85bc37",
+      "persisted_object_sha256": "32875270011a3508ac50508c14f4180b0b46f6f61c511479885308a2c6a960da",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF01-H2",
+      "proposal_hash": "9aedf6c28036f77244234f6e7c248ce939ab42c334a090873fdaf326ab2f334f",
+      "response_sha256": "66b57e6c96f6e4cf6d276708aa9c883242db0a876972ee0e5573700cd6e716e3",
+      "persisted_lesson_sha256": "30038e29c6141fe1da0a363b477794d351bc0d873788841502671556b4ffaf25",
+      "persisted_object_sha256": "cf616aa8b66bc66ba82e0e195716d85d12495bc392f9dbd40271eb5d1273dc82",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF01-H2",
+      "proposal_hash": "0f584f6ea3dce0c118c43a1f011f965c5e4ff651b47c651503f4022fb5b74141",
+      "response_sha256": "9bc397095128a4142173d5ad31593ff6cc27e0a0423528bd75aa0d258a5aa403",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "6391428c38efed334f9fb1420a4764fba4d4afd482dac3f52bac0ccda3ddd765",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H1-A-219d7d24",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "ed752eadce103b1ccb87c95d56b8669ccce7d60392169ec8ce9cac0fffbead01",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H1-C-97779fa3",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "0dc976979ec894ea45fe6ff01ce849ad15dd8c302a173a1c4d59c787f2622528",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF02-H1-33df398d",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "83aabbc27545f40511d95087c34f398e593fde2d1db7554e6171f8f8aa88b4b3",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-fixed_rep"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF02-H1-33df398d",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "1e0f741760894e61dc8010c5437c706c727582c4bb866214b9d5cd5d576ed093",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-fixed_rep"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF02-H1-33df398d",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+        "C": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52"
+      },
+      "arms": {
+        "A": "ea2-cf02-fixed_rep",
+        "C": "ea2-cf02-fixed_rep"
+      }
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF02-H2-C-49132f6a",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+      "persisted_object_sha256": "505dc65ae5a358c2b0c90b739656f4bd657ceb424568bc80c0fba7773f106964",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF02-H1",
+      "proposal_hash": "e6e50bd85aaa9e7b010cfe5a059bcf58f3ecaefe56fa3ebff11d78263cb221cd",
+      "response_sha256": "e0545c88ab8c578db824e53e576c2f5466f246f90c7897acd7da5fb84b4d4eea",
+      "persisted_lesson_sha256": "dfcf24465c5174253c2612b9c9c075099e3758877922823bc921a7dc0e879eb1",
+      "persisted_object_sha256": "e0290110e79eb6bff443a6f279b28b261fd465b1594a8f114432ded620d1498b",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF02-H1",
+      "proposal_hash": "e6388bd14ac97f27211914201497cc5064de970b901d8932c9973d10107cade7",
+      "response_sha256": "a409432421a0b64557db10aa62049fce6cf4d816f61d5b85b0b0446af88c0b20",
+      "persisted_lesson_sha256": "87703f6f131af1569ad814ef123bf1001ba4874a6002d5b800c162225e019c2a",
+      "persisted_object_sha256": "dfcbb8c5783e54cae51b6fe160f4f0ad0868ed57d5a6fd4ddb227f7817cc7415",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF02-H1",
+      "proposal_hash": "97b3086d57d040fbd1d691009b43d4f0a9408a00c4a8a603d0ee092b98d58abb",
+      "response_sha256": "e023773bd4f5c89668c8e542e41e8819eab50f21cbd1008fe09720c638fefa42",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "4c8545f8747abcd14418cdda6bfb57f06f3b13eb1659c46acfefbed001bb23ff",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H2-A-23e5e9f5",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+      "persisted_object_sha256": "9ae44af63c21fc27c9510c08f8882920fbc6056cd7c177016350462303f117d4",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H2-C-a1109538",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+      "persisted_object_sha256": "505dc65ae5a358c2b0c90b739656f4bd657ceb424568bc80c0fba7773f106964",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF02-H2-2d336317",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+      "persisted_object_sha256": "f43e169a46fcfebcd3aa8fa12b54ff5c9ad630716702da23d859dd51d9cd8036",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-fixed_rep"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF02-H2-2d336317",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+      "persisted_object_sha256": "4c23eda310867c1afde1cebd6d829321af59b7f6051f3077233fedcca331635b",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-fixed_rep"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF02-H2-2d336317",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "response_sha256": "8088bd3a04253d65a9c07ea3c6d6f24cfbf0465c012581784eddc669d70b595b",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98",
+        "C": "0066f2f644e80b809aa78634a0c9bfea136873dfa76db6a37f17708ee2a63c98"
+      },
+      "arms": {
+        "A": "ea2-cf02-fixed_rep",
+        "C": "ea2-cf02-fixed_rep"
+      }
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF02-H1-C-c0ad911e",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "0dc976979ec894ea45fe6ff01ce849ad15dd8c302a173a1c4d59c787f2622528",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF02-H2",
+      "proposal_hash": "e6e50bd85aaa9e7b010cfe5a059bcf58f3ecaefe56fa3ebff11d78263cb221cd",
+      "response_sha256": "e0545c88ab8c578db824e53e576c2f5466f246f90c7897acd7da5fb84b4d4eea",
+      "persisted_lesson_sha256": "dfcf24465c5174253c2612b9c9c075099e3758877922823bc921a7dc0e879eb1",
+      "persisted_object_sha256": "e0290110e79eb6bff443a6f279b28b261fd465b1594a8f114432ded620d1498b",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF02-H2",
+      "proposal_hash": "e6388bd14ac97f27211914201497cc5064de970b901d8932c9973d10107cade7",
+      "response_sha256": "a409432421a0b64557db10aa62049fce6cf4d816f61d5b85b0b0446af88c0b20",
+      "persisted_lesson_sha256": "87703f6f131af1569ad814ef123bf1001ba4874a6002d5b800c162225e019c2a",
+      "persisted_object_sha256": "dfcbb8c5783e54cae51b6fe160f4f0ad0868ed57d5a6fd4ddb227f7817cc7415",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF02-H2",
+      "proposal_hash": "97b3086d57d040fbd1d691009b43d4f0a9408a00c4a8a603d0ee092b98d58abb",
+      "response_sha256": "e023773bd4f5c89668c8e542e41e8819eab50f21cbd1008fe09720c638fefa42",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "4c8545f8747abcd14418cdda6bfb57f06f3b13eb1659c46acfefbed001bb23ff",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H1-A-8163a7e6",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "cc8b9e4206787cd206726c3828c87aa58e1dbd280781e68c9ac258e225641aca",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H1-C-403eda9e",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "caa548a03cc6458f54c7057eb764c19c228ddb6abf12b99fb59a1b8ce4090a8c",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF03-H1-a0696043",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "f95aa425df0f60391d44be7fdea2a3742318f8e776abdead0fe6095b746b6fc5",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-fixed_rep"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF03-H1-a0696043",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "3eba2fe991f3564f8e0a2d42fa36909607b7c621dd0280003741a1759c6f59c5",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-fixed_rep"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF03-H1-a0696043",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+        "C": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd"
+      },
+      "arms": {
+        "A": "ea2-cf03-fixed_rep",
+        "C": "ea2-cf03-fixed_rep"
+      }
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF03-H2-C-f8ea6be1",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+      "persisted_object_sha256": "2f62ccfd751f1feb9c39f91c91f0576dc55a5a09e78a70b3c76b7158b6d2e4d3",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF03-H1",
+      "proposal_hash": "55d94dce271cd15b1182bfc3278eec5c449473a6a76740f594b2e8daf1039e90",
+      "response_sha256": "7ca8b8acf2ca526178bb4c632b6a52303026912e025508c6602ec6d4a44161ea",
+      "persisted_lesson_sha256": "9b37ce8325bcbcd8411b194651b3621a01eab103cb4123e15483c75b6d01aa12",
+      "persisted_object_sha256": "e8736bb19f602ed1d0bf23c71a0bbb668a9eab3eb616281043a95798b1a454fd",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF03-H1",
+      "proposal_hash": "9831aec0d9fab260b7ed9a9ad30ab69c43cab81373c53d5565ac205a4bc9a208",
+      "response_sha256": "b82d39c243ea4fdcb666a38f6c6ab8469f3d84f9eb2eb15a3e4f10456afd1631",
+      "persisted_lesson_sha256": "adc7077036c377c8ddc6aa129b41f1d92abd0a373d18f93ed9b6f3add8fdd94e",
+      "persisted_object_sha256": "678504f969d4bd1012ee4d178264a3b68a251a425cb4a4b8fbea126163351db9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF03-H1",
+      "proposal_hash": "b0ff0950bd21386bb9fc9acaec3fd213599f509191de3f9e1a2fdf4216e03ba2",
+      "response_sha256": "1059e79341198552cbac0722460098b5784ed2974bc8b42fad0b52c9eb8b59b4",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "a0480bad0039afe2c340fb0b8286f7eda615cacc684831625908fb02f575f4d3",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H2-A-1b6fc813",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+      "persisted_object_sha256": "a78a0f2bda32a3631aef2586284437002423c2b653a3a4b6f0aeab898b7398f2",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H2-C-87b9b874",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+      "persisted_object_sha256": "2f62ccfd751f1feb9c39f91c91f0576dc55a5a09e78a70b3c76b7158b6d2e4d3",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF03-H2-6b719986",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+      "persisted_object_sha256": "45fb1ac2eb4aab0825b235f152937f2acc97f54175eb99910c36adab04b1b548",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-fixed_rep"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF03-H2-6b719986",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+      "persisted_object_sha256": "e22ac5e20fa95b49d09efb78dfcc830ddaecfb88bebcc17d2b952ad16143068e",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-fixed_rep"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF03-H2-6b719986",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "response_sha256": "c233c14977ba0c3ab2e8490bb528cda8b42fac2637f5aa1d49cc1988f8d4ca81",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02",
+        "C": "569b7879dc83ff71077974c668ad71df8e36a4b7260a1bba93b18d006e067b02"
+      },
+      "arms": {
+        "A": "ea2-cf03-fixed_rep",
+        "C": "ea2-cf03-fixed_rep"
+      }
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF03-H1-C-673bbee8",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "caa548a03cc6458f54c7057eb764c19c228ddb6abf12b99fb59a1b8ce4090a8c",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF03-H2",
+      "proposal_hash": "55d94dce271cd15b1182bfc3278eec5c449473a6a76740f594b2e8daf1039e90",
+      "response_sha256": "7ca8b8acf2ca526178bb4c632b6a52303026912e025508c6602ec6d4a44161ea",
+      "persisted_lesson_sha256": "9b37ce8325bcbcd8411b194651b3621a01eab103cb4123e15483c75b6d01aa12",
+      "persisted_object_sha256": "e8736bb19f602ed1d0bf23c71a0bbb668a9eab3eb616281043a95798b1a454fd",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF03-H2",
+      "proposal_hash": "9831aec0d9fab260b7ed9a9ad30ab69c43cab81373c53d5565ac205a4bc9a208",
+      "response_sha256": "b82d39c243ea4fdcb666a38f6c6ab8469f3d84f9eb2eb15a3e4f10456afd1631",
+      "persisted_lesson_sha256": "adc7077036c377c8ddc6aa129b41f1d92abd0a373d18f93ed9b6f3add8fdd94e",
+      "persisted_object_sha256": "678504f969d4bd1012ee4d178264a3b68a251a425cb4a4b8fbea126163351db9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF03-H2",
+      "proposal_hash": "b0ff0950bd21386bb9fc9acaec3fd213599f509191de3f9e1a2fdf4216e03ba2",
+      "response_sha256": "1059e79341198552cbac0722460098b5784ed2974bc8b42fad0b52c9eb8b59b4",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "a0480bad0039afe2c340fb0b8286f7eda615cacc684831625908fb02f575f4d3",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H1-A-c1a43b2c",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "9500bc50f5f797dee99f68ffb67d6a826fbcfe46b725621f67f7da9a7d2405f8",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H1-C-50cd5fe3",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "c0d408b0fa556c4fda86dab37d7f3ecb7de1bdda0d396c184f22f794934fe723",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF04-H1-bacf69f4",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "e8afddb0317898ebe42a347f9f71f9f4590c89cdb2129b45fa93b2209d10c4b9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-fixed_rep"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF04-H1-bacf69f4",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "f172dc1b6e21ddf5addbce12ea1bfdeeb5d1d7b388cb707d2bb532ed8aca19b5",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-fixed_rep"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF04-H1-bacf69f4",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+        "C": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a"
+      },
+      "arms": {
+        "A": "ea2-cf04-fixed_rep",
+        "C": "ea2-cf04-fixed_rep"
+      }
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF04-H2-C-d3848b3a",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+      "persisted_object_sha256": "8b4e9f7c64853d9bfa77cf54291fc503c5978a9cbbbba4396699f822c746b428",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF04-H1",
+      "proposal_hash": "9d3a5fb15484dcd63df70c945ced8a931070a9181dbae1fd5cf358138359b3f9",
+      "response_sha256": "55200bd432e253f12aa566cc5a685ae27b7a2f4c502ca2b623fc43a3155de525",
+      "persisted_lesson_sha256": "d7f967f86d6dc4a0117e6057ead4cc1b6c1961789d3235687b9c2051a6ba94ae",
+      "persisted_object_sha256": "6d130fd843652fbef84c74e4455ce3806fa164fee1f767c25c2df1f5e49bdde2",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF04-H1",
+      "proposal_hash": "9293ae009b82c9781626cc86c8b9bb797e9447bdb4b51b16da1dbbc6454bf7b3",
+      "response_sha256": "d5a02c0ab913e2a73cfedc12254d86538f3d22b61f653d5a01768ad62cb35039",
+      "persisted_lesson_sha256": "b27e1e13e491be84c5d6298647a049b80e2e305748a06a8a1c1075a9db1f5911",
+      "persisted_object_sha256": "f38089ca383573674ce7ba89ec8df796d246552a876bb43cf24789c1fb54b423",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF04-H1",
+      "proposal_hash": "2c154a443e8eca0f4a3a5611529b2cacddb9ec3f6e522ae2a16425c98092ea45",
+      "response_sha256": "8a97852950bc4ccd518b667609bb597554b5e99642b575948e6ada37f175d942",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "5cddf26b10e7b4fcc90db10d5ff238aeb9d3c6b5062b648928d7a4423e8b4372",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H2-A-114cbf6b",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+      "persisted_object_sha256": "aa0765c28362920ba7e366732f13a12b4de325ef3065fdef669d8a92d133fc0b",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H2-C-45b85702",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+      "persisted_object_sha256": "8b4e9f7c64853d9bfa77cf54291fc503c5978a9cbbbba4396699f822c746b428",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "FIXED_REP-A",
+      "origin_id": "fixedrep-CF04-H2-bb75702b",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+      "persisted_object_sha256": "047e5310da1b4a5d36351b4c07047129376ee8d07c72c87e73c2ffeb69c5829a",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-fixed_rep"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FIXED_REP-C",
+      "origin_id": "fixedrep-CF04-H2-bb75702b",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+      "persisted_object_sha256": "8e646765d14cdbd24840084e6fc263ac0669a2c909ac3ecc28e6cd5b4e25880a",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-fixed_rep"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF04-H2-bb75702b",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "response_sha256": "840e972a3fee1e8fd5194bcad35dc8b93c9081ca447e61a10cf18536f8c1232e",
+      "persisted_lesson_sha256_by_arm": {
+        "A": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7",
+        "C": "d6bc357784af0f2086bdb230c031edf34fc759fea54e87e9271d5df96d5be5c7"
+      },
+      "arms": {
+        "A": "ea2-cf04-fixed_rep",
+        "C": "ea2-cf04-fixed_rep"
+      }
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF04-H1-C-8515b231",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "c0d408b0fa556c4fda86dab37d7f3ecb7de1bdda0d396c184f22f794934fe723",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF04-H2",
+      "proposal_hash": "9d3a5fb15484dcd63df70c945ced8a931070a9181dbae1fd5cf358138359b3f9",
+      "response_sha256": "55200bd432e253f12aa566cc5a685ae27b7a2f4c502ca2b623fc43a3155de525",
+      "persisted_lesson_sha256": "d7f967f86d6dc4a0117e6057ead4cc1b6c1961789d3235687b9c2051a6ba94ae",
+      "persisted_object_sha256": "6d130fd843652fbef84c74e4455ce3806fa164fee1f767c25c2df1f5e49bdde2",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF04-H2",
+      "proposal_hash": "9293ae009b82c9781626cc86c8b9bb797e9447bdb4b51b16da1dbbc6454bf7b3",
+      "response_sha256": "d5a02c0ab913e2a73cfedc12254d86538f3d22b61f653d5a01768ad62cb35039",
+      "persisted_lesson_sha256": "b27e1e13e491be84c5d6298647a049b80e2e305748a06a8a1c1075a9db1f5911",
+      "persisted_object_sha256": "f38089ca383573674ce7ba89ec8df796d246552a876bb43cf24789c1fb54b423",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF04-H2",
+      "proposal_hash": "2c154a443e8eca0f4a3a5611529b2cacddb9ec3f6e522ae2a16425c98092ea45",
+      "response_sha256": "8a97852950bc4ccd518b667609bb597554b5e99642b575948e6ada37f175d942",
+      "persisted_lesson_sha256": "677e5c95290078d07e6a241c5531b0acbd1304b118682b8e255f4d32589f238a",
+      "persisted_object_sha256": "5cddf26b10e7b4fcc90db10d5ff238aeb9d3c6b5062b648928d7a4423e8b4372",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "lab_predefined",
+      "provenance": "lab_fixture_control",
+      "admission": "fixture_no_model_call",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF01-H1-A-cc05307b",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "2db1811e7345baba12f3a5bf7b23f3343395a0d54dbcac826aecdb32f962c2a9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF01-H1-C-a7c381bb",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "deeddba3d8c76849ebef23a4d3c19787e477ff75882845d894e2ac0bc2ac3a94",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF02-H1-A-ee05ee20",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "ed752eadce103b1ccb87c95d56b8669ccce7d60392169ec8ce9cac0fffbead01",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF02-H1-C-e5b3efbe",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "0dc976979ec894ea45fe6ff01ce849ad15dd8c302a173a1c4d59c787f2622528",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF03-H1-A-3affa3d4",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "cc8b9e4206787cd206726c3828c87aa58e1dbd280781e68c9ac258e225641aca",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF03-H1-C-ed525694",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "response_sha256": "b59b6be30ee5f1ea7819d4ec564e9f7bf14f27e9e27cecd0bf216ad8bd55b775",
+      "persisted_lesson_sha256": "1060185877b3f894c632b3e5b24c3e9ee35d28bc304aa98c363bd510b15712bd",
+      "persisted_object_sha256": "caa548a03cc6458f54c7057eb764c19c228ddb6abf12b99fb59a1b8ce4090a8c",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF04-H1-A-e4335cb7",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "9500bc50f5f797dee99f68ffb67d6a826fbcfe46b725621f67f7da9a7d2405f8",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF04-H1-C-222c73a1",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "response_sha256": "b8041637dd2115163f2016ebdc5ca0418be73509213081c9aae924cc0653fd1c",
+      "persisted_lesson_sha256": "1251b6fc120e9822d6b30540725eb5b812c03af2d6fbae85b85251d2cc3ff33a",
+      "persisted_object_sha256": "c0d408b0fa556c4fda86dab37d7f3ecb7de1bdda0d396c184f22f794934fe723",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "SELECTIVE",
+      "origin_id": "acq-CF01-H1-A-4341b2e4",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "response_sha256": "bd5bfdb804dd28a2aa77172b92b571e02a4b065a2c6ef3342166f64224dde4a3",
+      "persisted_lesson_sha256": "014d311679f37bb0cbfe41c3762311e69a676cba740947ed741782b8cb54633c",
+      "persisted_object_sha256": "2db1811e7345baba12f3a5bf7b23f3343395a0d54dbcac826aecdb32f962c2a9",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "SELECTIVE",
+      "origin_id": "acq-CF02-H1-A-008eb69f",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "response_sha256": "2ad8f2ad12b3a0cf32f13a6b727254d351cae6d838f3e972b3605b89208b1d22",
+      "persisted_lesson_sha256": "d7c3bb8fca731fe1bfe8f5e5f2f89a5c44b8dec7a699e1ae1f841882c61faf52",
+      "persisted_object_sha256": "ed752eadce103b1ccb87c95d56b8669ccce7d60392169ec8ce9cac0fffbead01",
+      "field_codes": [],
+      "persisted_equals_response": true,
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "admission": "transport",
+      "belief_id": "ea2-cf02-proposal"
+    }
+  ],
+  "fixed_rep": {
+    "CF01:H1": {
+      "origin_id": "fixedrep-CF01-H1-9f4e3d2f",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+        "C": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a"
+      }
+    },
+    "CF01:H2": {
+      "origin_id": "fixedrep-CF01-H2-745c8fd2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+        "C": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3"
+      }
+    },
+    "CF02:H1": {
+      "origin_id": "fixedrep-CF02-H1-33df398d",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+        "C": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f"
+      }
+    },
+    "CF02:H2": {
+      "origin_id": "fixedrep-CF02-H2-2d336317",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+        "C": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1"
+      }
+    },
+    "CF03:H1": {
+      "origin_id": "fixedrep-CF03-H1-a0696043",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+        "C": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5"
+      }
+    },
+    "CF03:H2": {
+      "origin_id": "fixedrep-CF03-H2-6b719986",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+        "C": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8"
+      }
+    },
+    "CF04:H1": {
+      "origin_id": "fixedrep-CF04-H1-bacf69f4",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+        "C": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7"
+      }
+    },
+    "CF04:H2": {
+      "origin_id": "fixedrep-CF04-H2-bb75702b",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+        "C": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500"
+      }
+    }
+  },
+  "history_triad": [
+    {
+      "family_id": "CF01",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H1",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF01",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H1",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF02",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H1",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF03",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": null,
+      "expected_version": null,
+      "delivered_version": null,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "A",
+        "FIXED_REP-A"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "FIXED_REP-C"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H1",
+        "C",
+        "SWAP-SRC"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "IRRELEVANT"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "ORACLE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "A",
+        "PARAPHRASE"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "A",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+      "expected_source": [
+        "CF04",
+        "H2",
+        "C",
+        "ACQ"
+      ],
+      "expected_version": 1,
+      "delivered_version": 1,
+      "delivery_verified": true
+    }
+  ]
+}

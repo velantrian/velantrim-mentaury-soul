@@ -1,0 +1,111 @@
+{
+  "requirement": "REM-03: executed calls / upcoming call / used tokens / input+output reserve are separate; USD optimisation DEFERRED (Owner decision)",
+  "owner_decision": {
+    "USD_RESERVATION": "DEFERRED",
+    "USD_OPTIMIZATION": "DEFERRED",
+    "USD_BUDGET": "NON_BLOCKING_FOR_SCIENTIFIC_ACCEPTANCE"
+  },
+  "controls": {
+    "max_calls_1_and_reserves": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "max_calls=1: first allowed, second blocked; insufficient context / token reserve blocks",
+          "holds": false,
+          "detail": {
+            "first_call_allowed": false,
+            "first_error": "SPEND_LIMIT_BEFORE_CALL",
+            "second_call_blocked": true,
+            "insufficient_context_blocked": true,
+            "insufficient_token_reserve_blocked": true
+          }
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "max_calls=1: first allowed, second blocked; insufficient context / token reserve blocks",
+          "holds": true,
+          "detail": {
+            "first_call_allowed": true,
+            "second_call_blocked": true,
+            "insufficient_context_blocked": true,
+            "insufficient_token_reserve_blocked": true
+          }
+        }
+      ]
+    },
+    "length_error_truncation_no_retry": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "finish_reason=length / transport error stop dependent operations; truncated acquisition not persisted; no retries beyond the cap",
+          "holds": true,
+          "detail": {
+            "length": {
+              "stopped": true,
+              "http_calls": 1,
+              "dependent_probes": 0,
+              "truncated_not_persisted": true
+            },
+            "transport_error": {
+              "stopped": true,
+              "http_calls": 1,
+              "dependent_probes": 0
+            },
+            "no_uncontrolled_retries": {
+              "http_calls": 2,
+              "cap": 4
+            }
+          }
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "finish_reason=length / transport error stop dependent operations; truncated acquisition not persisted; no retries beyond the cap",
+          "holds": true,
+          "detail": {
+            "length": {
+              "stopped": true,
+              "http_calls": 1,
+              "dependent_probes": 0,
+              "truncated_not_persisted": true
+            },
+            "transport_error": {
+              "stopped": true,
+              "http_calls": 1,
+              "dependent_probes": 0
+            },
+            "no_uncontrolled_retries": {
+              "http_calls": 4,
+              "cap": 4
+            }
+          }
+        }
+      ]
+    }
+  },
+  "fresh_matrix": {
+    "spend_guard": {
+      "limits": {
+        "max_calls": 204,
+        "max_tokens": 2500000,
+        "max_usd": 1.0,
+        "retries": 0,
+        "context_limit_tokens": 128000,
+        "max_consecutive_errors": 2,
+        "fail_closed_on_length": true
+      },
+      "calls": 156,
+      "tokens": 57941,
+      "usd": 0.032752
+    },
+    "mock_transport_calls": 156,
+    "calls_by_phase": {
+      "acquire": 36,
+      "probe": 88,
+      "fixed_rep_acquire": 8,
+      "rev_probe1": 8,
+      "revision": 8,
+      "rev_probe2": 8
+    },
+    "api_calls_real": 0
+  }
+}

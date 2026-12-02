@@ -1,0 +1,382 @@
+{
+  "requirement": "REM-04: official preflight (explicit clean APP, pinned, fresh evidence, current SWAP contract, SHA256SUMS, exit 0 only on real pass) and the authorization boundary",
+  "preflight_run": {
+    "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+    "stage": "B",
+    "mode": "OFFLINE_OFFICIAL_PREFLIGHT",
+    "authorization_status": "CLOSED",
+    "live_status": "NOT_RUN",
+    "causal_effect": "NOT_TESTED",
+    "api_calls_real": 0,
+    "passed": 22,
+    "total": 22,
+    "all_pass": true,
+    "checks": [
+      {
+        "id": "B00_APP",
+        "pass": true,
+        "detail": {
+          "expected": "a8c41f83697fb281c051012260319b921cf2bde8",
+          "actual": "a8c41f83697fb281c051012260319b921cf2bde8",
+          "clean": true
+        }
+      },
+      {
+        "id": "B00_NO_API_KEY",
+        "pass": true,
+        "detail": "preflight runs without any provider key"
+      },
+      {
+        "id": "B00_SHA256SUMS",
+        "pass": true,
+        "detail": {
+          "checked": 74,
+          "mismatch_or_missing": []
+        }
+      },
+      {
+        "id": "B00_APP_PIN_CONSTANT",
+        "pass": true,
+        "detail": "a8c41f83697fb281c051012260319b921cf2bde8"
+      },
+      {
+        "id": "B01",
+        "pass": true,
+        "detail": {
+          "n_probe_cells": 88
+        }
+      },
+      {
+        "id": "B_FRESH_RUN",
+        "pass": true,
+        "detail": {
+          "returncode": 0,
+          "tail": " true\n  },\n  \"builder\": \"causal01_payload.build_probe_messages\",\n  \"render_profile_main\": \"neutral\",\n  \"extra_candidates\": null,\n  \"lp04_corpus_used\": false,\n  \"finished_at\": \"2026-12-02T21:47:53Z\"\n}\n"
+        }
+      },
+      {
+        "id": "B02",
+        "pass": true,
+        "detail": {
+          "n_transport_acquisitions": 52,
+          "api_calls_real": 0
+        }
+      },
+      {
+        "id": "B03",
+        "pass": true,
+        "detail": {
+          "offline_helper": false,
+          "synthetic_fixture": false
+        }
+      },
+      {
+        "id": "B04",
+        "pass": true,
+        "detail": {
+          "requests_audited": 156,
+          "oracle_outside": "ORACLE_OUTSIDE_CONTROL"
+        }
+      },
+      {
+        "id": "B05",
+        "pass": true,
+        "detail": {
+          "A": true,
+          "C": true
+        }
+      },
+      {
+        "id": "B06",
+        "pass": true,
+        "detail": {
+          "checked": 80
+        }
+      },
+      {
+        "id": "B07",
+        "pass": true,
+        "detail": {
+          "probes": 88,
+          "all_requests": 156
+        }
+      },
+      {
+        "id": "B08",
+        "pass": true,
+        "detail": {
+          "distinct_system": 1,
+          "hint_parity": "16/16"
+        }
+      },
+      {
+        "id": "B09",
+        "pass": true,
+        "detail": {
+          "n_swap": 8
+        }
+      },
+      {
+        "id": "B10",
+        "pass": true,
+        "detail": {
+          "n_revision": 8
+        }
+      },
+      {
+        "id": "B11",
+        "pass": true,
+        "detail": {
+          "probe_cells": {
+            "ok": 88,
+            "total": 88,
+            "stopped": 0,
+            "model_declined_save": 0
+          },
+          "revision_cells": {
+            "ok": 8,
+            "total": 8
+          },
+          "selective_cells": {
+            "ok": 2,
+            "total": 2
+          }
+        }
+      },
+      {
+        "id": "B12",
+        "pass": true,
+        "detail": {
+          "refusal_cases": 12,
+          "spy_calls_total": 1,
+          "bare_flag": {
+            "label": "bare_allow_network_flag_in_runner",
+            "refused": true,
+            "codes": [
+              "NETWORK_TRANSPORT_NOT_OBTAINED_VIA_ACTIVATION",
+              "BARE_ALLOW_NETWORK_FLAG_IS_NOT_OWNER_GO"
+            ],
+            "http_calls": 0
+          }
+        }
+      },
+      {
+        "id": "B12b",
+        "pass": true,
+        "detail": {
+          "pass": true,
+          "error": "LIVE refused: real network transport requires Owner GO + allow_network=true (serialization path remains open when http_transport is injected)"
+        }
+      },
+      {
+        "id": "B13",
+        "pass": true,
+        "detail": {
+          "max_calls=1_first_allowed": true,
+          "second_blocked": true
+        }
+      },
+      {
+        "id": "B14",
+        "pass": true,
+        "detail": "finish_reason=length stops dependent operations"
+      },
+      {
+        "id": "B15",
+        "pass": true,
+        "detail": {
+          "api_calls_real": 0
+        }
+      },
+      {
+        "id": "B16_OUTCOMES",
+        "pass": true,
+        "detail": {
+          "NO_EXPERIENCE": 8,
+          "EXPERIENCE_DELIVERED": 72,
+          "LAB_IRRELEVANT_EXPERIENCE": 8
+        }
+      }
+    ],
+    "finished_at": "2026-12-02T21:47:53Z"
+  },
+  "official_preflight_control": {
+    "before_on_BASE_9de0baf": [
+      {
+        "property": "official preflight exits 0 with an explicit clean APP checkout and no API key",
+        "holds": false,
+        "detail": {
+          "returncode": 1,
+          "tail": "py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', '-C', '/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83', 'rev-parse', 'HEAD']' returned non-zero exit status 128.\n"
+        }
+      }
+    ],
+    "after_on_HEAD": [
+      {
+        "property": "official preflight exits 0 with an explicit clean APP checkout and no API key",
+        "holds": true,
+        "detail": {
+          "returncode": 0,
+          "tail": "{\"passed\": 22, \"total\": 22, \"all_pass\": true, \"failed\": []}\n"
+        }
+      }
+    ]
+  },
+  "authorization": {
+    "bare_flag": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "allow_network=True alone does not reach the transport via the runner (spy called 0 times)",
+          "holds": false,
+          "detail": {
+            "runner": "RAN",
+            "spy_calls": 1
+          }
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "allow_network=True alone does not reach the transport via the runner (spy called 0 times)",
+          "holds": true,
+          "detail": {
+            "runner": "REFUSED:AuthorizationRefused",
+            "spy_calls": 0
+          }
+        }
+      ]
+    },
+    "owner_go": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "Owner GO activation point exists and refuses missing/corrupt/mismatched Owner GO before send",
+          "holds": false,
+          "detail": "live_activation.py absent"
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "Owner GO missing / corrupt / not bound to the pinned run → refusal BEFORE any send (transport spy)",
+          "holds": true,
+          "detail": {
+            "all_pass": true,
+            "refusal_cases": [
+              {
+                "label": "absent",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_ABSENT"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "path_does_not_exist",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_ABSENT"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "corrupt_json",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_UNREADABLE_OR_CORRUPT"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "template_closed",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_NOT_OPEN"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "signature_placeholder",
+                "refused": true,
+                "codes": [
+                  "OWNER_SIGNATURE_PLACEHOLDER_OR_TOO_SHORT"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "other_run_id",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_PIN_MISMATCH:run_id"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "rubric_hash_mismatch",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_PIN_MISMATCH:scoring_rubric_sha256"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "corpus_hash_mismatch",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_PIN_MISMATCH:corpus_archive_sha256"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "other_app_baseline",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_PIN_MISMATCH:application_baseline"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "expired",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_EXPIRED"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "retries_nonzero",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_RETRIES_NOT_ZERO"
+                ],
+                "http_calls": 0
+              },
+              {
+                "label": "missing_field",
+                "refused": true,
+                "codes": [
+                  "OWNER_GO_FIELD_MISSING:max_usd"
+                ],
+                "http_calls": 0
+              }
+            ],
+            "valid_case": {
+              "label": "valid_go_reaches_spy_only",
+              "refused": false,
+              "http_calls": 1
+            },
+            "bare_flag": {
+              "label": "bare_allow_network_flag_in_runner",
+              "refused": true,
+              "codes": [
+                "NETWORK_TRANSPORT_NOT_OBTAINED_VIA_ACTIVATION",
+                "BARE_ALLOW_NETWORK_FLAG_IS_NOT_OWNER_GO"
+              ],
+              "http_calls": 0
+            },
+            "total_spy_calls": 1,
+            "declared_limit": "owner_signature is checked for presence/shape only (no cryptographic identity verification in this layer)"
+          }
+        }
+      ]
+    }
+  },
+  "declared_limit": "owner_signature is checked for presence/shape only; no cryptographic identity verification in this layer"
+}

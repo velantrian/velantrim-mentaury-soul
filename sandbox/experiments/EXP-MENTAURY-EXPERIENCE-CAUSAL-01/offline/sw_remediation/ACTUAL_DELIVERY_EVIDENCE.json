@@ -1,0 +1,125 @@
+{
+  "requirement": "REM-02: the ACTUAL outbound request is compared with the verified source of the cell BEFORE sending; assigned / expected / delivered kept separately",
+  "controls_A_B_and_free_response": {
+    "wrong_history_and_swap": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "A/B: wrong history delivered → explicit stop, 0 probes",
+          "holds": false,
+          "detail": {
+            "A_assigned_H1_delivered_H2": {
+              "stopped": false,
+              "stop_reason": null,
+              "probes_sent": 1
+            },
+            "B_swap_planned_but_H1_delivered": {
+              "stopped": true,
+              "stop_reason": "SWAP_DELIVERY_MISMATCH",
+              "probes_sent": 0
+            }
+          }
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "A/B: wrong history delivered → explicit stop, 0 probes",
+          "holds": true,
+          "detail": {
+            "A_assigned_H1_delivered_H2": {
+              "stopped": true,
+              "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+              "probes_sent": 0
+            },
+            "B_swap_planned_but_H1_delivered": {
+              "stopped": true,
+              "stop_reason": "SWAP_DELIVERY_MISMATCH",
+              "probes_sent": 0
+            }
+          }
+        }
+      ]
+    },
+    "free_valid_response": {
+      "before_on_BASE_9de0baf": [
+        {
+          "property": "free valid model response (differs from the mock script) passes on a provider-shaped HTTP stub",
+          "holds": false,
+          "detail": {
+            "stopped": true,
+            "stop_reason": "MOCK_RESPONSE_ALTERED",
+            "http_calls": 1
+          }
+        }
+      ],
+      "after_on_HEAD": [
+        {
+          "property": "free valid model response (differs from the mock script) passes on a provider-shaped HTTP stub",
+          "holds": true,
+          "detail": {
+            "stopped": false,
+            "stop_reason": null,
+            "http_calls": 2
+          }
+        }
+      ]
+    }
+  },
+  "fresh_matrix_triads": {
+    "n": 88,
+    "delivery_verified_true": 88,
+    "delivery_verified_na_N_only": 0,
+    "fields": [
+      "assigned_history",
+      "expected_source",
+      "expected_version",
+      "delivered_history",
+      "delivered_version",
+      "model_decision"
+    ],
+    "sample": [
+      {
+        "family_id": "CF01",
+        "condition_id": "N",
+        "assigned_history": "H1",
+        "delivered_history": null,
+        "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+        "expected_source": null,
+        "expected_version": null,
+        "delivered_version": null,
+        "delivery_verified": true
+      },
+      {
+        "family_id": "CF01",
+        "condition_id": "A",
+        "assigned_history": "H1",
+        "delivered_history": "H1",
+        "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+        "expected_source": [
+          "CF01",
+          "H1",
+          "A",
+          "ACQ"
+        ],
+        "expected_version": 1,
+        "delivered_version": 1,
+        "delivery_verified": true
+      },
+      {
+        "family_id": "CF01",
+        "condition_id": "C",
+        "assigned_history": "H1",
+        "delivered_history": "H1",
+        "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)",
+        "expected_source": [
+          "CF01",
+          "H1",
+          "C",
+          "ACQ"
+        ],
+        "expected_version": 1,
+        "delivered_version": 1,
+        "delivery_verified": true
+      }
+    ]
+  }
+}

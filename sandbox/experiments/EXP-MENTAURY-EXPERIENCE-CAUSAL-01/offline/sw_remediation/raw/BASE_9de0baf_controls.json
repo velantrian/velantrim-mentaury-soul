@@ -1,0 +1,319 @@
+{
+  "controls": 13,
+  "holds": 2,
+  "violated": [
+    "REM-01:version / status / provenance mutations blocked = 0/8 (explicit stop, ",
+    "REM-01:UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 0/6 (explicit stop, 0 ",
+    "REM-01:UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 1/6 (explicit stop, 0 p",
+    "REM-02:A/B: wrong history delivered → explicit stop, 0 probes",
+    "REM-02:C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELI",
+    "REM-02:free valid model response (differs from the mock script) passes on a p",
+    "REM-03:max_calls=1: first allowed, second blocked; insufficient context / tok",
+    "REM-04:official preflight exits 0 with an explicit clean APP checkout and no ",
+    "REM-04:allow_network=True alone does not reach the transport via the runner (",
+    "REM-04:Owner GO activation point exists and refuses missing/corrupt/mismatche",
+    "REM-05:NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a"
+  ],
+  "rows": [
+    {
+      "id": "REM-01",
+      "property": "version / status / provenance mutations blocked = 0/8 (explicit stop, 0 probes)",
+      "holds": false,
+      "detail": {
+        "render:SWAP:version": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:SWAP:status": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:SWAP:origin": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:version": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:status": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:origin": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:SWAP:origin": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP:origin": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "id": "REM-01",
+      "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 0/6 (explicit stop, 0 probes)",
+      "holds": false,
+      "detail": {
+        "persist:SWAP:grounds": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:SWAP:applicability": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:SWAP:exceptions": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP:grounds": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP:applicability": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP:exceptions": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "id": "REM-01",
+      "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 1/6 (explicit stop, 0 probes)",
+      "holds": false,
+      "detail": {
+        "render:SWAP:grounds": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:SWAP:applicability": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "SWAP_DELIVERY_MISMATCH",
+          "probes_sent": 0
+        },
+        "render:SWAP:exceptions": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:grounds": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:applicability": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "render:FIXED_REP:exceptions": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "A/B: wrong history delivered → explicit stop, 0 probes",
+      "holds": false,
+      "detail": {
+        "A_assigned_H1_delivered_H2": {
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "B_swap_planned_but_H1_delivered": {
+          "stopped": true,
+          "stop_reason": "SWAP_DELIVERY_MISMATCH",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED, diagnostics kept",
+      "holds": false,
+      "detail": {
+        "C_stale_memory_restored": {
+          "stopped": false,
+          "statuses": {
+            "REVISION_PROPOSED": true,
+            "ACCEPTED": true,
+            "PERSISTED": true,
+            "RESTORED": true,
+            "DELIVERED": true,
+            "CONTENT_CHANGED": false,
+            "NO_CHANGE": false,
+            "REVISION_REJECTED": false,
+            "BLOCKED_BY_ADAPTER": true
+          },
+          "q2_probes_sent": 1,
+          "false_delivered_or_changed": false,
+          "diagnostic_kept": true
+        },
+        "D_outbound_keeps_previous_version": {
+          "stopped": false,
+          "statuses": {
+            "REVISION_PROPOSED": true,
+            "ACCEPTED": true,
+            "PERSISTED": true,
+            "RESTORED": true,
+            "DELIVERED": true,
+            "CONTENT_CHANGED": true,
+            "NO_CHANGE": false,
+            "REVISION_REJECTED": false,
+            "BLOCKED_BY_ADAPTER": false
+          },
+          "q2_probes_sent": 1,
+          "false_delivered_or_changed": true,
+          "diagnostic_kept": true
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "free valid model response (differs from the mock script) passes on a provider-shaped HTTP stub",
+      "holds": false,
+      "detail": {
+        "stopped": true,
+        "stop_reason": "MOCK_RESPONSE_ALTERED",
+        "http_calls": 1
+      }
+    },
+    {
+      "id": "REM-03",
+      "property": "max_calls=1: first allowed, second blocked; insufficient context / token reserve blocks",
+      "holds": false,
+      "detail": {
+        "first_call_allowed": false,
+        "first_error": "SPEND_LIMIT_BEFORE_CALL",
+        "second_call_blocked": true,
+        "insufficient_context_blocked": true,
+        "insufficient_token_reserve_blocked": true
+      }
+    },
+    {
+      "id": "REM-03",
+      "property": "finish_reason=length / transport error stop dependent operations; truncated acquisition not persisted; no retries beyond the cap",
+      "holds": true,
+      "detail": {
+        "length": {
+          "stopped": true,
+          "http_calls": 1,
+          "dependent_probes": 0,
+          "truncated_not_persisted": true
+        },
+        "transport_error": {
+          "stopped": true,
+          "http_calls": 1,
+          "dependent_probes": 0
+        },
+        "no_uncontrolled_retries": {
+          "http_calls": 2,
+          "cap": 4
+        }
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "official preflight exits 0 with an explicit clean APP checkout and no API key",
+      "holds": false,
+      "detail": {
+        "returncode": 1,
+        "tail": "py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', '-C', '/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83', 'rev-parse', 'HEAD']' returned non-zero exit status 128.\n"
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "allow_network=True alone does not reach the transport via the runner (spy called 0 times)",
+      "holds": false,
+      "detail": {
+        "runner": "RAN",
+        "spy_calls": 1
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "Owner GO activation point exists and refuses missing/corrupt/mismatched Owner GO before send",
+      "holds": false,
+      "detail": "live_activation.py absent"
+    },
+    {
+      "id": "REM-05",
+      "property": "NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a technical failure) / EXPERIENCE_DELIVERED are distinct",
+      "holds": false,
+      "detail": {
+        "declined": {
+          "outcome": null,
+          "stopped": true,
+          "technical_failure": null,
+          "probes_sent": 0
+        },
+        "N": null,
+        "IRRELEVANT": null,
+        "C": null
+      }
+    },
+    {
+      "id": "REM-06",
+      "property": "real SIGKILL during snapshot/restore publication → safe restore of the previous verified state OR refusal before the model (never mixed content, 0 model calls)",
+      "holds": true,
+      "detail": {
+        "snapshot_publication": {
+          "process_sigkilled": true,
+          "outcome": "REFUSED_BEFORE_MODEL:RESTORE_FAILED_STOP_CELL",
+          "model_calls_after_kill": 0
+        },
+        "restore_publication": {
+          "process_sigkilled": true,
+          "outcome": "RESTORED_VERIFIED_PREVIOUS_STATE",
+          "model_calls_after_kill": 0
+        }
+      }
+    }
+  ]
+}

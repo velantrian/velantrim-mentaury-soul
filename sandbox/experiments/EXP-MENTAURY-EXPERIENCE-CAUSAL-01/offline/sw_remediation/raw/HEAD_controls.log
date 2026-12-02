@@ -1,0 +1,14 @@
+HOLDS      REM-01 version / status / provenance mutations blocked = 8/8 (explicit stop, 0 probes)
+HOLDS      REM-01 UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 6/6 (explicit stop, 0 probes)
+HOLDS      REM-01 UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 6/6 (explicit stop, 0 probes)
+HOLDS      REM-02 A/B: wrong history delivered → explicit stop, 0 probes
+HOLDS      REM-02 C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED, diagnostics kept
+HOLDS      REM-02 free valid model response (differs from the mock script) passes on a provider-shaped HTTP stub
+HOLDS      REM-03 max_calls=1: first allowed, second blocked; insufficient context / token reserve blocks
+HOLDS      REM-03 finish_reason=length / transport error stop dependent operations; truncated acquisition not persisted; no retries beyond the cap
+HOLDS      REM-04 official preflight exits 0 with an explicit clean APP checkout and no API key
+HOLDS      REM-04 allow_network=True alone does not reach the transport via the runner (spy called 0 times)
+HOLDS      REM-04 Owner GO missing / corrupt / not bound to the pinned run → refusal BEFORE any send (transport spy)
+HOLDS      REM-05 NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a technical failure) / EXPERIENCE_DELIVERED are distinct
+HOLDS      REM-06 real SIGKILL during snapshot/restore publication → safe restore of the previous verified state OR refusal before the model (never mixed content, 0 model calls)
+{"controls": 13, "holds": 13}

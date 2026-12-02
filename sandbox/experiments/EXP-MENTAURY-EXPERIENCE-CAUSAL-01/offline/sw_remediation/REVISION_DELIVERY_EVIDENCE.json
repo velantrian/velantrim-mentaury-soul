@@ -1,0 +1,103 @@
+{
+  "requirement": "REM-02 C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED / CONTENT_CHANGED, diagnostics kept",
+  "controls_C_D": {
+    "before_on_BASE_9de0baf": [
+      {
+        "property": "C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED, diagnostics kept",
+        "holds": false,
+        "detail": {
+          "C_stale_memory_restored": {
+            "stopped": false,
+            "statuses": {
+              "REVISION_PROPOSED": true,
+              "ACCEPTED": true,
+              "PERSISTED": true,
+              "RESTORED": true,
+              "DELIVERED": true,
+              "CONTENT_CHANGED": false,
+              "NO_CHANGE": false,
+              "REVISION_REJECTED": false,
+              "BLOCKED_BY_ADAPTER": true
+            },
+            "q2_probes_sent": 1,
+            "false_delivered_or_changed": false,
+            "diagnostic_kept": true
+          },
+          "D_outbound_keeps_previous_version": {
+            "stopped": false,
+            "statuses": {
+              "REVISION_PROPOSED": true,
+              "ACCEPTED": true,
+              "PERSISTED": true,
+              "RESTORED": true,
+              "DELIVERED": true,
+              "CONTENT_CHANGED": true,
+              "NO_CHANGE": false,
+              "REVISION_REJECTED": false,
+              "BLOCKED_BY_ADAPTER": false
+            },
+            "q2_probes_sent": 1,
+            "false_delivered_or_changed": true,
+            "diagnostic_kept": true
+          }
+        }
+      }
+    ],
+    "after_on_HEAD": [
+      {
+        "property": "C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED, diagnostics kept",
+        "holds": true,
+        "detail": {
+          "C_stale_memory_restored": {
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "q2_probes_sent": 0,
+            "false_delivered_or_changed": false,
+            "diagnostic_kept": true
+          },
+          "D_outbound_keeps_previous_version": {
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "q2_probes_sent": 0,
+            "false_delivered_or_changed": false,
+            "diagnostic_kept": true
+          }
+        }
+      }
+    ]
+  },
+  "fresh_matrix": {
+    "revision_cells": 8,
+    "content_changed_all": true,
+    "q2_sent_after_verified_v2_all": true,
+    "expected_v2_checked_against_persisted_object": true,
+    "expected_v2_checked_against_delivered_text": true,
+    "sample": {
+      "expected_v2": {
+        "lesson_full": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+        "grounds": [
+          "Журнал: когда комплектовщики сначала добирали всю партию на стол, путаница вложений упала.",
+          "Срок отгрузки партии тот же; узкое место было в смешении, а не в скорости единичной упаковки."
+        ],
+        "derivation_refs": [
+          "ground-text:b04448a9",
+          "ground-text:d67664ed"
+        ],
+        "applicability": "после противоречащих наблюдений в «складская комплектация заказов» — предпочтение «упаковывать каждый заказ сразу по мере комплектации»",
+        "exceptions": [
+          "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+        ],
+        "version": 2,
+        "n_versions": 2,
+        "kind": "limit_applicability",
+        "origin": "model_proposal",
+        "source_class": "MODEL_INTERPRETATION",
+        "rendered_status": "гипотез",
+        "belief_id": "ea2-cf01-proposal"
+      },
+      "changed_fields": [
+        "applicability"
+      ]
+    }
+  }
+}

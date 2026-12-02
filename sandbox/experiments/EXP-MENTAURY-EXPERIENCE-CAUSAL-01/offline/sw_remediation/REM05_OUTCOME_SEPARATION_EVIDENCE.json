@@ -1,0 +1,81 @@
+{
+  "control": {
+    "before_on_BASE_9de0baf": [
+      {
+        "property": "NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a technical failure) / EXPERIENCE_DELIVERED are distinct",
+        "holds": false,
+        "detail": {
+          "declined": {
+            "outcome": null,
+            "stopped": true,
+            "technical_failure": null,
+            "probes_sent": 0
+          },
+          "N": null,
+          "IRRELEVANT": null,
+          "C": null
+        }
+      }
+    ],
+    "after_on_HEAD": [
+      {
+        "property": "NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a technical failure) / EXPERIENCE_DELIVERED are distinct",
+        "holds": true,
+        "detail": {
+          "declined": {
+            "outcome": "MODEL_DECLINED_SAVE",
+            "stopped": true,
+            "technical_failure": false,
+            "probes_sent": 0
+          },
+          "N": "NO_EXPERIENCE",
+          "IRRELEVANT": "LAB_IRRELEVANT_EXPERIENCE",
+          "C": "EXPERIENCE_DELIVERED"
+        }
+      }
+    ]
+  },
+  "fresh_outcomes": {
+    "NO_EXPERIENCE": 8,
+    "EXPERIENCE_DELIVERED": 72,
+    "LAB_IRRELEVANT_EXPERIENCE": 8
+  },
+  "sigkill_publication": {
+    "before_on_BASE_9de0baf": [
+      {
+        "property": "real SIGKILL during snapshot/restore publication → safe restore of the previous verified state OR refusal before the model (never mixed content, 0 model calls)",
+        "holds": true,
+        "detail": {
+          "snapshot_publication": {
+            "process_sigkilled": true,
+            "outcome": "REFUSED_BEFORE_MODEL:RESTORE_FAILED_STOP_CELL",
+            "model_calls_after_kill": 0
+          },
+          "restore_publication": {
+            "process_sigkilled": true,
+            "outcome": "RESTORED_VERIFIED_PREVIOUS_STATE",
+            "model_calls_after_kill": 0
+          }
+        }
+      }
+    ],
+    "after_on_HEAD": [
+      {
+        "property": "real SIGKILL during snapshot/restore publication → safe restore of the previous verified state OR refusal before the model (never mixed content, 0 model calls)",
+        "holds": true,
+        "detail": {
+          "snapshot_publication": {
+            "process_sigkilled": true,
+            "outcome": "REFUSED_BEFORE_MODEL:RESTORE_FAILED_STOP_CELL",
+            "model_calls_after_kill": 0
+          },
+          "restore_publication": {
+            "process_sigkilled": true,
+            "outcome": "RESTORED_VERIFIED_PREVIOUS_STATE",
+            "model_calls_after_kill": 0
+          }
+        }
+      }
+    ]
+  }
+}

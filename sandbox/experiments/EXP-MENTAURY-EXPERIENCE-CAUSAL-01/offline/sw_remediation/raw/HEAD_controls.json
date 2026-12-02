@@ -1,0 +1,402 @@
+{
+  "controls": 13,
+  "holds": 13,
+  "violated": [],
+  "rows": [
+    {
+      "id": "REM-01",
+      "property": "version / status / provenance mutations blocked = 8/8 (explicit stop, 0 probes)",
+      "holds": true,
+      "detail": {
+        "render:SWAP:version": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:SWAP:status": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:SWAP:origin": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:version": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:status": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:origin": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "persist:SWAP:origin": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP:origin": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "REM-01",
+      "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 6/6 (explicit stop, 0 probes)",
+      "holds": true,
+      "detail": {
+        "persist:SWAP:grounds": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:SWAP:applicability": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:SWAP:exceptions": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP:grounds": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP:applicability": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP:exceptions": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "REM-01",
+      "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 6/6 (explicit stop, 0 probes)",
+      "holds": true,
+      "detail": {
+        "render:SWAP:grounds": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:SWAP:applicability": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "SWAP_DELIVERY_MISMATCH",
+          "probes_sent": 0
+        },
+        "render:SWAP:exceptions": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:grounds": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:applicability": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "render:FIXED_REP:exceptions": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "A/B: wrong history delivered → explicit stop, 0 probes",
+      "holds": true,
+      "detail": {
+        "A_assigned_H1_delivered_H2": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "B_swap_planned_but_H1_delivered": {
+          "stopped": true,
+          "stop_reason": "SWAP_DELIVERY_MISMATCH",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED, diagnostics kept",
+      "holds": true,
+      "detail": {
+        "C_stale_memory_restored": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_probes_sent": 0,
+          "false_delivered_or_changed": false,
+          "diagnostic_kept": true
+        },
+        "D_outbound_keeps_previous_version": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_probes_sent": 0,
+          "false_delivered_or_changed": false,
+          "diagnostic_kept": true
+        }
+      }
+    },
+    {
+      "id": "REM-02",
+      "property": "free valid model response (differs from the mock script) passes on a provider-shaped HTTP stub",
+      "holds": true,
+      "detail": {
+        "stopped": false,
+        "stop_reason": null,
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "REM-03",
+      "property": "max_calls=1: first allowed, second blocked; insufficient context / token reserve blocks",
+      "holds": true,
+      "detail": {
+        "first_call_allowed": true,
+        "second_call_blocked": true,
+        "insufficient_context_blocked": true,
+        "insufficient_token_reserve_blocked": true
+      }
+    },
+    {
+      "id": "REM-03",
+      "property": "finish_reason=length / transport error stop dependent operations; truncated acquisition not persisted; no retries beyond the cap",
+      "holds": true,
+      "detail": {
+        "length": {
+          "stopped": true,
+          "http_calls": 1,
+          "dependent_probes": 0,
+          "truncated_not_persisted": true
+        },
+        "transport_error": {
+          "stopped": true,
+          "http_calls": 1,
+          "dependent_probes": 0
+        },
+        "no_uncontrolled_retries": {
+          "http_calls": 4,
+          "cap": 4
+        }
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "official preflight exits 0 with an explicit clean APP checkout and no API key",
+      "holds": true,
+      "detail": {
+        "returncode": 0,
+        "tail": "{\"passed\": 22, \"total\": 22, \"all_pass\": true, \"failed\": []}\n"
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "allow_network=True alone does not reach the transport via the runner (spy called 0 times)",
+      "holds": true,
+      "detail": {
+        "runner": "REFUSED:AuthorizationRefused",
+        "spy_calls": 0
+      }
+    },
+    {
+      "id": "REM-04",
+      "property": "Owner GO missing / corrupt / not bound to the pinned run → refusal BEFORE any send (transport spy)",
+      "holds": true,
+      "detail": {
+        "all_pass": true,
+        "refusal_cases": [
+          {
+            "label": "absent",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_ABSENT"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "path_does_not_exist",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_ABSENT"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "corrupt_json",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_UNREADABLE_OR_CORRUPT"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "template_closed",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_NOT_OPEN"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "signature_placeholder",
+            "refused": true,
+            "codes": [
+              "OWNER_SIGNATURE_PLACEHOLDER_OR_TOO_SHORT"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "other_run_id",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_PIN_MISMATCH:run_id"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "rubric_hash_mismatch",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_PIN_MISMATCH:scoring_rubric_sha256"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "corpus_hash_mismatch",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_PIN_MISMATCH:corpus_archive_sha256"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "other_app_baseline",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_PIN_MISMATCH:application_baseline"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "expired",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_EXPIRED"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "retries_nonzero",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_RETRIES_NOT_ZERO"
+            ],
+            "http_calls": 0
+          },
+          {
+            "label": "missing_field",
+            "refused": true,
+            "codes": [
+              "OWNER_GO_FIELD_MISSING:max_usd"
+            ],
+            "http_calls": 0
+          }
+        ],
+        "valid_case": {
+          "label": "valid_go_reaches_spy_only",
+          "refused": false,
+          "http_calls": 1
+        },
+        "bare_flag": {
+          "label": "bare_allow_network_flag_in_runner",
+          "refused": true,
+          "codes": [
+            "NETWORK_TRANSPORT_NOT_OBTAINED_VIA_ACTIVATION",
+            "BARE_ALLOW_NETWORK_FLAG_IS_NOT_OWNER_GO"
+          ],
+          "http_calls": 0
+        },
+        "total_spy_calls": 1,
+        "declared_limit": "owner_signature is checked for presence/shape only (no cryptographic identity verification in this layer)"
+      }
+    },
+    {
+      "id": "REM-05",
+      "property": "NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a technical failure) / EXPERIENCE_DELIVERED are distinct",
+      "holds": true,
+      "detail": {
+        "declined": {
+          "outcome": "MODEL_DECLINED_SAVE",
+          "stopped": true,
+          "technical_failure": false,
+          "probes_sent": 0
+        },
+        "N": "NO_EXPERIENCE",
+        "IRRELEVANT": "LAB_IRRELEVANT_EXPERIENCE",
+        "C": "EXPERIENCE_DELIVERED"
+      }
+    },
+    {
+      "id": "REM-06",
+      "property": "real SIGKILL during snapshot/restore publication → safe restore of the previous verified state OR refusal before the model (never mixed content, 0 model calls)",
+      "holds": true,
+      "detail": {
+        "snapshot_publication": {
+          "process_sigkilled": true,
+          "outcome": "REFUSED_BEFORE_MODEL:RESTORE_FAILED_STOP_CELL",
+          "model_calls_after_kill": 0
+        },
+        "restore_publication": {
+          "process_sigkilled": true,
+          "outcome": "RESTORED_VERIFIED_PREVIOUS_STATE",
+          "model_calls_after_kill": 0
+        }
+      }
+    }
+  ]
+}

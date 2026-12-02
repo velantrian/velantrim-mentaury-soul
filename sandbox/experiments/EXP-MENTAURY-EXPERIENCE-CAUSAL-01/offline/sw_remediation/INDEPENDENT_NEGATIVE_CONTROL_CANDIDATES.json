@@ -1,0 +1,131 @@
+{
+  "purpose": "Candidates for the independent reviewer's OWN negative controls — NOT executed by the author unless stated; the author's executed controls are in raw/HEAD_controls.json and raw/CONTROL_MUTATION_CHECK.json",
+  "candidates": [
+    {
+      "id": "IC-01",
+      "area": "REM-01",
+      "attack": "Persist a proposal whose derivation_refs differ from sorted(ground_refs(grounds)) (edit the journal INTENT body + re-chain) before checkpoint",
+      "expected": "expected: FIELD_MISMATCH:derivation_refs at acquisition; 0 probes",
+      "why_author_controls_may_miss_it": "bypasses persist wrapper tests that only change response text"
+    },
+    {
+      "id": "IC-02",
+      "area": "REM-01",
+      "attack": "Edit the SQLite claim statement in a snapshot, re-hash the manifest, supply the NEW manifest hash as trusted anchor (attacker controls the runner log)",
+      "expected": "expected: still refused by journal↔Soul deep verification; if accepted this is an INTEGRATION limit (anchors must be runner-held)",
+      "why_author_controls_may_miss_it": "anchors are only as trustworthy as the runner log"
+    },
+    {
+      "id": "IC-03",
+      "area": "REM-01",
+      "attack": "Mutate `lesson_summary` / `significant_information` / `interpretation` (fields NOT in the six required controls)",
+      "expected": "expected: reveals whether the chain covers every persisted field; currently only lesson, grounds, applicability, exceptions, version, kind, origin, source_class, status are compared",
+      "why_author_controls_may_miss_it": "scope gap candidate"
+    },
+    {
+      "id": "IC-04",
+      "area": "REM-01",
+      "attack": "Whitespace/Unicode-normalisation difference (NFC vs NFD, trailing space) in lesson between response and persisted object",
+      "expected": "expected: FIELD_MISMATCH (exact comparison) — confirm no silent normalisation",
+      "why_author_controls_may_miss_it": "exactness"
+    },
+    {
+      "id": "IC-05",
+      "area": "REM-02",
+      "attack": "Delivered memory contains TWO entries (correct v1 + stale v1 of another cell)",
+      "expected": "expected: DELIVERED_NOT_EXACTLY_ONE_ENTRY",
+      "why_author_controls_may_miss_it": "single-entry rule"
+    },
+    {
+      "id": "IC-06",
+      "area": "REM-02",
+      "attack": "Outbound system message replaced after verification but before transport.complete (patch InjectedTransport.complete)",
+      "expected": "expected: NOT detected by _verify_outbound (it runs before _audit_request); _audit_request checks system equality — confirm ordering and that no later mutation point exists",
+      "why_author_controls_may_miss_it": "TOCTOU between verification and send"
+    },
+    {
+      "id": "IC-07",
+      "area": "REM-02",
+      "attack": "Free-form valid model response whose lesson contains neither fixture label; also one that contains BOTH strategy labels",
+      "expected": "expected: accepted (identity by full object, not labels)",
+      "why_author_controls_may_miss_it": "label independence"
+    },
+    {
+      "id": "IC-08",
+      "area": "REM-02",
+      "attack": "Revision with kind=refine or contradict (outside the matrix)",
+      "expected": "expected: expected_after_revision only models limit_applicability — confirm behaviour is an explicit stop or documented, not a silent pass",
+      "why_author_controls_may_miss_it": "declared scope limit"
+    },
+    {
+      "id": "IC-09",
+      "area": "REM-03",
+      "attack": "Two consecutive CellStopped(TRUNCATED_OR_ABNORMAL_FINISH) then a valid response: confirm no hidden retry and that consecutive_errors accounting is not reset by cell stops",
+      "expected": "expected: transport errors count, truncation does not; verify intended",
+      "why_author_controls_may_miss_it": "error-counter semantics"
+    },
+    {
+      "id": "IC-10",
+      "area": "REM-03",
+      "attack": "Provider returns usage with total_tokens < prompt+completion on a network-class transport",
+      "expected": "expected: RunStopped USAGE_INVALID_STOP_RUN; on InjectedTransport accepted (documented mock leniency)",
+      "why_author_controls_may_miss_it": "fail-closed on real usage"
+    },
+    {
+      "id": "IC-11",
+      "area": "REM-04",
+      "attack": "Owner GO with extra unknown fields, duplicated keys, numeric strings for limits, expires_at in the future but issued_at later than now",
+      "expected": "expected: refusals where applicable; duplicated JSON keys are silently last-wins in json.loads (look for a gap)",
+      "why_author_controls_may_miss_it": "GO parsing strictness"
+    },
+    {
+      "id": "IC-12",
+      "area": "REM-04",
+      "attack": "Replay of a valid Owner GO after its run_id/hash pins changed one byte in FROZEN_SCORING_RUBRIC.md / CAUSAL_CONTRASTS.md / histories",
+      "expected": "expected: OWNER_GO_PIN_MISMATCH",
+      "why_author_controls_may_miss_it": "pin binding"
+    },
+    {
+      "id": "IC-13",
+      "area": "REM-04",
+      "attack": "Use AuthorizedTransport(stand=True) with a real http callable that opens a socket",
+      "expected": "expected: the stand has no network guard of its own — only the injected callable; verify no code path constructs a stand with the default HTTP",
+      "why_author_controls_may_miss_it": "stand misuse"
+    },
+    {
+      "id": "IC-14",
+      "area": "REM-04",
+      "attack": "Run the official preflight with a dirty APP checkout (one untracked file) and with APP at another commit",
+      "expected": "expected: exit 1",
+      "why_author_controls_may_miss_it": "preflight strictness"
+    },
+    {
+      "id": "IC-15",
+      "area": "REM-05",
+      "attack": "Model returns save=false for FIXED_REP / SWAP source / revision-acquisition (not only the main C cell)",
+      "expected": "expected: MODEL_DECLINED_SAVE recorded, no probe, no stop of the whole run; confirm summary counts",
+      "why_author_controls_may_miss_it": "outcome in secondary acquisitions"
+    },
+    {
+      "id": "IC-16",
+      "area": "REM-05",
+      "attack": "Model returns save=true with an EMPTY lesson",
+      "expected": "expected: PERSISTENCE_FAILED (EMPTY_LESSON), not MODEL_DECLINED_SAVE",
+      "why_author_controls_may_miss_it": "separation boundary"
+    },
+    {
+      "id": "IC-17",
+      "area": "REM-06",
+      "attack": "SIGKILL at each EA3 `_fault` point during a proposal/revision persist, then run the runner restore and a probe",
+      "expected": "expected: reconcile verified recovery or refusal before the model",
+      "why_author_controls_may_miss_it": "already covered for EA3 in its own suite; wire-level end-to-end not executed"
+    },
+    {
+      "id": "IC-18",
+      "area": "SEAL",
+      "attack": "Modify one byte of a script listed in SHA256SUMS and run the official preflight",
+      "expected": "expected: B00_SHA256SUMS fails, exit 1",
+      "why_author_controls_may_miss_it": "seal enforcement"
+    }
+  ]
+}

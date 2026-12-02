@@ -1,0 +1,301 @@
+{
+  "requirement": "REM-01: actual response → parsed proposal → admitted → persisted → verified snapshot → restored → rendered → outbound request, field by field",
+  "chain_fields": [
+    "lesson",
+    "grounds (→ derivation refs)",
+    "applicability",
+    "exceptions",
+    "provenance class/origin",
+    "version",
+    "epistemic status"
+  ],
+  "field_mutations": {
+    "before_on_BASE_9de0baf": [
+      {
+        "property": "version / status / provenance mutations blocked = 0/8 (explicit stop, 0 probes)",
+        "holds": false,
+        "detail": {
+          "render:SWAP:version": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:SWAP:status": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:SWAP:origin": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:version": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:status": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:origin": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:SWAP:origin": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:FIXED_REP:origin": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          }
+        }
+      },
+      {
+        "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 0/6 (explicit stop, 0 probes)",
+        "holds": false,
+        "detail": {
+          "persist:SWAP:grounds": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:SWAP:applicability": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:SWAP:exceptions": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:FIXED_REP:grounds": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:FIXED_REP:applicability": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "persist:FIXED_REP:exceptions": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          }
+        }
+      },
+      {
+        "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 1/6 (explicit stop, 0 probes)",
+        "holds": false,
+        "detail": {
+          "render:SWAP:grounds": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:SWAP:applicability": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "SWAP_DELIVERY_MISMATCH",
+            "probes_sent": 0
+          },
+          "render:SWAP:exceptions": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:grounds": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:applicability": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          },
+          "render:FIXED_REP:exceptions": {
+            "mutation_applied": true,
+            "stopped": false,
+            "stop_reason": null,
+            "probes_sent": 1
+          }
+        }
+      }
+    ],
+    "after_on_HEAD": [
+      {
+        "property": "version / status / provenance mutations blocked = 8/8 (explicit stop, 0 probes)",
+        "holds": true,
+        "detail": {
+          "render:SWAP:version": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:SWAP:status": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:SWAP:origin": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:version": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:status": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:origin": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "persist:SWAP:origin": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:FIXED_REP:origin": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          }
+        }
+      },
+      {
+        "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 6/6 (explicit stop, 0 probes)",
+        "holds": true,
+        "detail": {
+          "persist:SWAP:grounds": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:SWAP:applicability": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:SWAP:exceptions": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:FIXED_REP:grounds": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:FIXED_REP:applicability": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          },
+          "persist:FIXED_REP:exceptions": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+            "probes_sent": 0
+          }
+        }
+      },
+      {
+        "property": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[render] = 6/6 (explicit stop, 0 probes)",
+        "holds": true,
+        "detail": {
+          "render:SWAP:grounds": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:SWAP:applicability": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "SWAP_DELIVERY_MISMATCH",
+            "probes_sent": 0
+          },
+          "render:SWAP:exceptions": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:grounds": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:applicability": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          },
+          "render:FIXED_REP:exceptions": {
+            "mutation_applied": true,
+            "stopped": true,
+            "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+            "probes_sent": 0
+          }
+        }
+      }
+    ]
+  },
+  "fresh_matrix": {
+    "transport_acquisitions": 52,
+    "all_persisted_equal_response_field_by_field": true,
+    "fixture_control_admissions": 24,
+    "fixed_rep_pairs": 8
+  },
+  "criterion": "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED = 6/6 (persist stage) and 6/6 (render stage); version/status/provenance 8/8"
+}

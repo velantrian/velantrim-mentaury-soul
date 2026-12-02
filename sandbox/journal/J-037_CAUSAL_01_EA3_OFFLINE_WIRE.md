@@ -37,3 +37,11 @@ https://app.notion.com/p/42aac84d054781fa9e9ec8abc531b468
 ## STOP
 
 Independent acceptance PENDING. NO LIVE / NO MERGE.
+
+## Addendum — selected wire remediation (REM-01…05) · Claude A
+
+Independent comparative acceptance: **PREFER_CLAUDE · HOLD_WITH_BLOCKERS**. Selected route = Claude A (`9de0baffe7296726af0f7b24d7abe54f0d48d703`); Cursor B (`1f933ec804dffe684b13e8c227f807e7e2d629f0`) kept as historical candidate, nothing merged between them. Bounded remediation on branch `sw-remediation` (Git bundle for Codex): full field-by-field experience provenance chain (REM-01), outbound delivery verification against the verified source with assigned/expected/delivered kept apart (REM-02), `SpendGuard` first-call fix (REM-03; USD DEFERRED by Owner decision), official preflight + experimental Owner-GO activation point (REM-04), separated experience outcomes incl. `MODEL_DECLINED_SAVE` (REM-05), lab control freeze. EA3, core, matrix, rubric unchanged.
+
+Results (explicit denominators): controls REM-01…06 **13/13 on HEAD vs 2/13 on BASE**; field mutations 6/6 + 6/6 + 8/8 blocked with 0 probes; matrix 88/88 · 8/8 · 2/2; HINT parity 16/16; official preflight 22/22 exit 0; prior W1–W7 controls 16/16; control mutation check 6/6; real API calls 0. Report: `offline/sw_remediation/SELECTED_WIRE_REMEDIATION_REPORT.md`.
+
+Status: `REMEDIATION_COMPLETE_READY_FOR_INDEPENDENT_ACCEPTANCE` (author verdict; independent acceptance by Codex PENDING). `LIVE_AUTHORIZATION: CLOSED · MERGE: NOT_AUTHORIZED · CAUSAL_EFFECT: NOT_TESTED`.

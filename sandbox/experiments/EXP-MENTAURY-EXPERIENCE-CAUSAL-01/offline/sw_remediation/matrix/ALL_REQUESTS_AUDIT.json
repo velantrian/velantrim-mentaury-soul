@@ -1,0 +1,3128 @@
+{
+  "n": 156,
+  "all_pass": true,
+  "requests": [
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1353,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1081,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2486,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2424,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2487,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2425,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1353,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2409,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1972,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2363,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1928,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2648,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2586,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1081,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1353,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2471,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1353,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2409,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1353,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2472,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2410,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2424,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1972,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2363,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1928,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2633,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2571,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 940,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2246,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2184,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2247,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2185,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1219,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2265,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1766,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2024,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1791,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2408,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2346,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 940,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1219,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2327,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1219,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2265,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1219,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2328,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2266,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2184,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1766,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2024,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1791,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2489,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2427,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 937,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2257,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2195,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2258,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2196,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1123,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2196,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1773,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1987,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1777,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2419,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2357,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 937,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1123,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2258,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1123,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2196,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1123,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2259,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2197,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2195,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1773,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1987,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1777,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2420,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2358,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 985,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2392,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2330,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2393,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2331,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1240,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2343,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1836,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2067,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1857,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2554,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2492,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 985,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1240,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2405,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1240,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2343,
+      "pass": true
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1240,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2406,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2344,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2330,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1836,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2067,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1857,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2567,
+      "pass": true
+    },
+    {
+      "phase": "probe",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2505,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2486,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2711,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 3021,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2424,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2711,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2959,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2246,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2377,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2761,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2184,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2377,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2699,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2257,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2397,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2755,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1259,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2195,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2397,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2693,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2392,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2514,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2923,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1182,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe1",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2330,
+      "pass": true
+    },
+    {
+      "phase": "revision",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2514,
+      "pass": true
+    },
+    {
+      "phase": "rev_probe2",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 2861,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1334,
+      "pass": true
+    },
+    {
+      "phase": "acquire",
+      "n_messages": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "system_ok": true,
+      "leak_hits": [],
+      "missing_constraints": [],
+      "bytes": 1200,
+      "pass": true
+    }
+  ],
+  "spend_log": [
+    {
+      "phase": "acquire",
+      "calls": 1,
+      "tokens": 470,
+      "usd": 0.000397,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 2,
+      "tokens": 939,
+      "usd": 0.000791,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 3,
+      "tokens": 1133,
+      "usd": 0.000885,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 4,
+      "tokens": 1603,
+      "usd": 0.001283,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 5,
+      "tokens": 1973,
+      "usd": 0.00143,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 6,
+      "tokens": 2443,
+      "usd": 0.001827,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 7,
+      "tokens": 2805,
+      "usd": 0.001972,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 8,
+      "tokens": 3275,
+      "usd": 0.002369,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 9,
+      "tokens": 3645,
+      "usd": 0.002516,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 10,
+      "tokens": 4008,
+      "usd": 0.002661,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 11,
+      "tokens": 4477,
+      "usd": 0.003055,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 12,
+      "tokens": 4838,
+      "usd": 0.003199,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 13,
+      "tokens": 5144,
+      "usd": 0.003327,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 14,
+      "tokens": 5499,
+      "usd": 0.003469,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 15,
+      "tokens": 5799,
+      "usd": 0.003595,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 16,
+      "tokens": 6190,
+      "usd": 0.003749,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 17,
+      "tokens": 6573,
+      "usd": 0.0039,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 18,
+      "tokens": 6767,
+      "usd": 0.003994,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 19,
+      "tokens": 7236,
+      "usd": 0.004387,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 20,
+      "tokens": 7604,
+      "usd": 0.004534,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 21,
+      "tokens": 8073,
+      "usd": 0.004927,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 22,
+      "tokens": 8434,
+      "usd": 0.005072,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 23,
+      "tokens": 8903,
+      "usd": 0.005465,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 24,
+      "tokens": 9271,
+      "usd": 0.005612,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 25,
+      "tokens": 9632,
+      "usd": 0.005756,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 26,
+      "tokens": 10102,
+      "usd": 0.006154,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 27,
+      "tokens": 10464,
+      "usd": 0.006298,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 28,
+      "tokens": 10770,
+      "usd": 0.006426,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 29,
+      "tokens": 11125,
+      "usd": 0.006568,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 30,
+      "tokens": 11425,
+      "usd": 0.006694,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 31,
+      "tokens": 11814,
+      "usd": 0.006847,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 32,
+      "tokens": 12195,
+      "usd": 0.006997,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 33,
+      "tokens": 12371,
+      "usd": 0.007086,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 34,
+      "tokens": 12791,
+      "usd": 0.007439,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 35,
+      "tokens": 13131,
+      "usd": 0.007577,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 36,
+      "tokens": 13551,
+      "usd": 0.00793,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 37,
+      "tokens": 13883,
+      "usd": 0.008065,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 38,
+      "tokens": 14303,
+      "usd": 0.008418,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 39,
+      "tokens": 14643,
+      "usd": 0.008556,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 40,
+      "tokens": 14976,
+      "usd": 0.008692,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 41,
+      "tokens": 15423,
+      "usd": 0.009075,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 42,
+      "tokens": 15766,
+      "usd": 0.009214,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 43,
+      "tokens": 16046,
+      "usd": 0.009334,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 44,
+      "tokens": 16358,
+      "usd": 0.009463,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 45,
+      "tokens": 16641,
+      "usd": 0.009584,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 46,
+      "tokens": 17002,
+      "usd": 0.009728,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 47,
+      "tokens": 17355,
+      "usd": 0.00987,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 48,
+      "tokens": 17531,
+      "usd": 0.009959,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 49,
+      "tokens": 17978,
+      "usd": 0.010342,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 50,
+      "tokens": 18328,
+      "usd": 0.010483,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 51,
+      "tokens": 18775,
+      "usd": 0.010865,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 52,
+      "tokens": 19118,
+      "usd": 0.011004,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 53,
+      "tokens": 19565,
+      "usd": 0.011386,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 54,
+      "tokens": 19915,
+      "usd": 0.011527,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 55,
+      "tokens": 20258,
+      "usd": 0.011666,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 56,
+      "tokens": 20678,
+      "usd": 0.012019,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 57,
+      "tokens": 21010,
+      "usd": 0.012155,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 58,
+      "tokens": 21290,
+      "usd": 0.012275,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 59,
+      "tokens": 21602,
+      "usd": 0.012404,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 60,
+      "tokens": 21885,
+      "usd": 0.012525,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 61,
+      "tokens": 22256,
+      "usd": 0.012673,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 62,
+      "tokens": 22619,
+      "usd": 0.012818,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 63,
+      "tokens": 22795,
+      "usd": 0.012906,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 64,
+      "tokens": 23228,
+      "usd": 0.013268,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 65,
+      "tokens": 23570,
+      "usd": 0.013406,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 66,
+      "tokens": 24003,
+      "usd": 0.013767,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 67,
+      "tokens": 24337,
+      "usd": 0.013904,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 68,
+      "tokens": 24770,
+      "usd": 0.014265,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 69,
+      "tokens": 25112,
+      "usd": 0.014403,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 70,
+      "tokens": 25446,
+      "usd": 0.01454,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 71,
+      "tokens": 25843,
+      "usd": 0.014873,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 72,
+      "tokens": 26177,
+      "usd": 0.015009,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 73,
+      "tokens": 26458,
+      "usd": 0.015129,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 74,
+      "tokens": 26766,
+      "usd": 0.015258,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 75,
+      "tokens": 27048,
+      "usd": 0.015378,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 76,
+      "tokens": 27410,
+      "usd": 0.015523,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 77,
+      "tokens": 27764,
+      "usd": 0.015665,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 78,
+      "tokens": 27940,
+      "usd": 0.015754,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 79,
+      "tokens": 28337,
+      "usd": 0.016087,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 80,
+      "tokens": 28679,
+      "usd": 0.016226,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 81,
+      "tokens": 29076,
+      "usd": 0.016559,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 82,
+      "tokens": 29410,
+      "usd": 0.016695,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 83,
+      "tokens": 29807,
+      "usd": 0.017029,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 84,
+      "tokens": 30149,
+      "usd": 0.017167,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 85,
+      "tokens": 30483,
+      "usd": 0.017303,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 86,
+      "tokens": 30916,
+      "usd": 0.017665,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 87,
+      "tokens": 31250,
+      "usd": 0.017801,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 88,
+      "tokens": 31531,
+      "usd": 0.017921,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 89,
+      "tokens": 31839,
+      "usd": 0.01805,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 90,
+      "tokens": 32121,
+      "usd": 0.01817,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 91,
+      "tokens": 32483,
+      "usd": 0.018315,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 92,
+      "tokens": 32837,
+      "usd": 0.018457,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 93,
+      "tokens": 33019,
+      "usd": 0.018548,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 94,
+      "tokens": 33456,
+      "usd": 0.018923,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 95,
+      "tokens": 33814,
+      "usd": 0.019066,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 96,
+      "tokens": 34251,
+      "usd": 0.019441,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 97,
+      "tokens": 34602,
+      "usd": 0.019582,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 98,
+      "tokens": 35039,
+      "usd": 0.019957,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 99,
+      "tokens": 35398,
+      "usd": 0.020101,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 100,
+      "tokens": 35749,
+      "usd": 0.020242,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 101,
+      "tokens": 36208,
+      "usd": 0.020637,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 102,
+      "tokens": 36560,
+      "usd": 0.020779,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 103,
+      "tokens": 36849,
+      "usd": 0.020902,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 104,
+      "tokens": 37167,
+      "usd": 0.021033,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 105,
+      "tokens": 37459,
+      "usd": 0.021157,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 106,
+      "tokens": 37838,
+      "usd": 0.021306,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 107,
+      "tokens": 38209,
+      "usd": 0.021454,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 108,
+      "tokens": 38391,
+      "usd": 0.021544,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 109,
+      "tokens": 38850,
+      "usd": 0.021939,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 110,
+      "tokens": 39210,
+      "usd": 0.022083,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 111,
+      "tokens": 39669,
+      "usd": 0.022478,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 112,
+      "tokens": 40021,
+      "usd": 0.02262,
+      "finish": "stop"
+    },
+    {
+      "phase": "fixed_rep_acquire",
+      "calls": 113,
+      "tokens": 40480,
+      "usd": 0.023015,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 114,
+      "tokens": 40840,
+      "usd": 0.023159,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 115,
+      "tokens": 41192,
+      "usd": 0.023301,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 116,
+      "tokens": 41629,
+      "usd": 0.023676,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 117,
+      "tokens": 41980,
+      "usd": 0.023817,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 118,
+      "tokens": 42269,
+      "usd": 0.02394,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 119,
+      "tokens": 42587,
+      "usd": 0.024071,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 120,
+      "tokens": 42879,
+      "usd": 0.024195,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 121,
+      "tokens": 43260,
+      "usd": 0.024345,
+      "finish": "stop"
+    },
+    {
+      "phase": "probe",
+      "calls": 122,
+      "tokens": 43633,
+      "usd": 0.024493,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 123,
+      "tokens": 44103,
+      "usd": 0.02489,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 124,
+      "tokens": 44473,
+      "usd": 0.025037,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 125,
+      "tokens": 44989,
+      "usd": 0.025329,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 126,
+      "tokens": 45426,
+      "usd": 0.025496,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 127,
+      "tokens": 45896,
+      "usd": 0.025894,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 128,
+      "tokens": 46258,
+      "usd": 0.026038,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 129,
+      "tokens": 46774,
+      "usd": 0.02633,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 130,
+      "tokens": 47204,
+      "usd": 0.026495,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 131,
+      "tokens": 47624,
+      "usd": 0.026848,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 132,
+      "tokens": 47964,
+      "usd": 0.026986,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 133,
+      "tokens": 48417,
+      "usd": 0.027239,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 134,
+      "tokens": 48822,
+      "usd": 0.027397,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 135,
+      "tokens": 49242,
+      "usd": 0.02775,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 136,
+      "tokens": 49574,
+      "usd": 0.027885,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 137,
+      "tokens": 50027,
+      "usd": 0.028139,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 138,
+      "tokens": 50424,
+      "usd": 0.028294,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 139,
+      "tokens": 50857,
+      "usd": 0.028655,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 140,
+      "tokens": 51199,
+      "usd": 0.028794,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 141,
+      "tokens": 51654,
+      "usd": 0.029048,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 142,
+      "tokens": 52058,
+      "usd": 0.029206,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 143,
+      "tokens": 52491,
+      "usd": 0.029567,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 144,
+      "tokens": 52825,
+      "usd": 0.029703,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 145,
+      "tokens": 53280,
+      "usd": 0.029957,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 146,
+      "tokens": 53676,
+      "usd": 0.030112,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 147,
+      "tokens": 54113,
+      "usd": 0.030487,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 148,
+      "tokens": 54471,
+      "usd": 0.030631,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 149,
+      "tokens": 54946,
+      "usd": 0.030895,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 150,
+      "tokens": 55371,
+      "usd": 0.031059,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 151,
+      "tokens": 55808,
+      "usd": 0.031434,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe1",
+      "calls": 152,
+      "tokens": 56159,
+      "usd": 0.031575,
+      "finish": "stop"
+    },
+    {
+      "phase": "revision",
+      "calls": 153,
+      "tokens": 56634,
+      "usd": 0.03184,
+      "finish": "stop"
+    },
+    {
+      "phase": "rev_probe2",
+      "calls": 154,
+      "tokens": 57051,
+      "usd": 0.032001,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 155,
+      "tokens": 57521,
+      "usd": 0.032399,
+      "finish": "stop"
+    },
+    {
+      "phase": "acquire",
+      "calls": 156,
+      "tokens": 57941,
+      "usd": 0.032752,
+      "finish": "stop"
+    }
+  ]
+}

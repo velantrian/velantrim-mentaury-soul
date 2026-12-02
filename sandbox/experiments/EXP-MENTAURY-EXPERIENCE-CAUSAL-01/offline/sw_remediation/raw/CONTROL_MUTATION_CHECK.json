@@ -1,0 +1,46 @@
+{
+ "M1_outbound_verification_disabled": {
+  "control": "REM-02",
+  "detected": true,
+  "failed_properties": [
+   "A/B: wrong history delivered → explicit stop, 0 probes",
+   "C/D: expected v2 but v1 delivered → explicit stop, 0 Q2, no false DELI"
+  ]
+ },
+ "M2_field_comparison_disabled": {
+  "control": "REM-01",
+  "detected": true,
+  "failed_properties": [
+   "UNAUTHORIZED_FIELD_MUTATIONS_BLOCKED[persist] = 2/6 (explicit stop, 0 "
+  ]
+ },
+ "M3_guard_double_counts_first_call": {
+  "control": "REM-03",
+  "detected": true,
+  "failed_properties": [
+   "max_calls=1: first allowed, second blocked; insufficient context / tok"
+  ]
+ },
+ "M4_bare_network_flag_accepted": {
+  "control": "REM-04",
+  "detected": true,
+  "failed_properties": [
+   "allow_network=True alone does not reach the transport via the runner (",
+   "Owner GO missing / corrupt / not bound to the pinned run → refusal BEF"
+  ]
+ },
+ "M5_script_comparison_for_provider_stand": {
+  "control": "REM-02",
+  "detected": true,
+  "failed_properties": [
+   "free valid model response (differs from the mock script) passes on a p"
+  ]
+ },
+ "M6_declined_save_treated_as_failure": {
+  "control": "REM-05",
+  "detected": true,
+  "failed_properties": [
+   "NO_EXPERIENCE / LAB_IRRELEVANT_EXPERIENCE / MODEL_DECLINED_SAVE (not a"
+  ]
+ }
+}
