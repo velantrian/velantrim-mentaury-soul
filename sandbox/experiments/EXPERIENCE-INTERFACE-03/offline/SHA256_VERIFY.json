@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checked": [
+    "REAL_EXECUTION_INTEGRATION.md",
+    "EXECUTION_PATH_EVIDENCE.md",
+    "DURABLE_STATE_VERIFICATION.md",
+    "REVISION_INTEGRITY_REPORT.md",
+    "FULL_MATRIX_FIXTURE_RESULTS.json",
+    "METRICS.json",
+    "AUTHORIZATION_GATE_RESULTS.md",
+    "BLIND_EVALUATION_PROTOCOL.md",
+    "PREFLIGHT_ACCEPTANCE.md",
+    "LIMITATIONS.md",
+    "RUN_META.json",
+    "MANIFEST.json",
+    "SHA256SUMS"
+  ],
+  "missing": []
+}

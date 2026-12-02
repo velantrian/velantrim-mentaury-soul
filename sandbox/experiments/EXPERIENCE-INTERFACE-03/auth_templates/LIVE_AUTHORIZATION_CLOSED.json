@@ -1,0 +1,23 @@
+{
+  "authorization_class": "CLOSED",
+  "live_authorization": "CLOSED",
+  "owner_go": false,
+  "experiment_id": "LIVE-PILOT-05",
+  "expected_commit": "REPLACE_WITH_EXACT_HEAD_BEFORE_GO",
+  "run_id": "LP05-REPLACE-UNIQUE",
+  "expires_at": "REPLACE_WITH_UTC_EXPIRY",
+  "authorized_models": ["deepseek-flash", "deepseek-v4-pro"],
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "corpus_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "evaluation_criteria_frozen": true,
+  "synthetic_data_only": true,
+  "budget_usd_max": 15.0,
+  "max_total_tokens": 5000000,
+  "max_calls": 408,
+  "retries": 0,
+  "proposed_upper_limits_note": "408 calls / 5e6 tokens / 15 USD are proposed EI-02 ceilings, NOT authorization",
+  "fixture_credentials_for_live": false,
+  "previous_owner_go": "CONSUMED",
+  "experiment_status": "NOT_RUN",
+  "status": "CLOSED — fill REAL_LIVE fields only under separate Owner GO; never use fixture credentials"
+}

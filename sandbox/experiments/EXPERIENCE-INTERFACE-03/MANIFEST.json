@@ -1,0 +1,43 @@
+{
+  "package": "EXPERIENCE-INTERFACE-03",
+  "title": "REAL EXECUTION INTEGRATION",
+  "base": "10507a9cf0ef32c80dcaaa57b9208dbac34d9647",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "previous_stage": "EXPERIENCE-INTERFACE-02",
+  "journal": "sandbox/journal/J-025_EXPERIENCE_INTERFACE_03.md",
+  "live_authorization": "CLOSED",
+  "previous_owner_go": "CONSUMED",
+  "experiment_status": "NOT_RUN",
+  "external_api_calls": 0,
+  "fixture_matrix": "408",
+  "entry": "scripts/lp05_entry.py",
+  "artifacts": [
+    "REAL_EXECUTION_INTEGRATION.md",
+    "EXECUTION_PATH_EVIDENCE.md",
+    "DURABLE_STATE_VERIFICATION.md",
+    "REVISION_INTEGRITY_REPORT.md",
+    "FULL_MATRIX_FIXTURE_RESULTS.json",
+    "METRICS.json",
+    "AUTHORIZATION_GATE_RESULTS.md",
+    "BLIND_EVALUATION_PROTOCOL.md",
+    "PREFLIGHT_ACCEPTANCE.md",
+    "LIMITATIONS.md",
+    "RUN_META.json",
+    "SHA256SUMS",
+    "MANIFEST.json"
+  ],
+  "hard_boundaries": [
+    "NO_LIVE",
+    "NO_EXTERNAL_LLM_API",
+    "NO_OWNER_GO",
+    "NO_SOUL_CORE_CHANGES",
+    "NO_CANON_PROMOTION",
+    "NO_ADMISSION_WEAKENING",
+    "NO_HISTORICAL_EVIDENCE_REWRITE",
+    "NO_HOLDOUT_EXPOSURE",
+    "NO_UNBLINDING",
+    "NO_CRYSTAL_TITAN",
+    "NO_C0_C6",
+    "NO_MERGE"
+  ]
+}

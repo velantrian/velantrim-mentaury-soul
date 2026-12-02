@@ -1,0 +1,194 @@
+[
+  {
+    "model": "F",
+    "config": "N",
+    "proposal": {
+      "marker_detected": 0,
+      "json_extracted": 0,
+      "schema_valid": 0,
+      "parsed": 0,
+      "admission_attempted": 0,
+      "admission_accepted": 0,
+      "operations_generated": 0,
+      "operations_executed": 0,
+      "operations_succeeded": 0,
+      "persisted": 0,
+      "restored": 0,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 0,
+      "json_extracted": 0,
+      "schema_valid": 0,
+      "parsed": 0,
+      "admission_attempted": 0,
+      "admission_accepted": 0,
+      "operations_generated": 0,
+      "operations_executed": 0,
+      "operations_succeeded": 0,
+      "persisted": 0,
+      "restored": 0,
+      "revision_applied": 0
+    }
+  },
+  {
+    "model": "F",
+    "config": "A",
+    "proposal": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 12,
+      "parsed": 12,
+      "admission_attempted": 12,
+      "admission_accepted": 7,
+      "operations_generated": 7,
+      "operations_executed": 7,
+      "operations_succeeded": 7,
+      "persisted": 7,
+      "restored": 7,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 11,
+      "parsed": 11,
+      "admission_attempted": 11,
+      "admission_accepted": 5,
+      "operations_generated": 5,
+      "operations_executed": 5,
+      "operations_succeeded": 5,
+      "persisted": 5,
+      "restored": 0,
+      "revision_applied": 5
+    }
+  },
+  {
+    "model": "F",
+    "config": "C",
+    "proposal": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 11,
+      "parsed": 11,
+      "admission_attempted": 11,
+      "admission_accepted": 6,
+      "operations_generated": 36,
+      "operations_executed": 36,
+      "operations_succeeded": 36,
+      "persisted": 6,
+      "restored": 6,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 14,
+      "json_extracted": 12,
+      "schema_valid": 10,
+      "parsed": 10,
+      "admission_attempted": 10,
+      "admission_accepted": 3,
+      "operations_generated": 3,
+      "operations_executed": 3,
+      "operations_succeeded": 3,
+      "persisted": 3,
+      "restored": 0,
+      "revision_applied": 3
+    }
+  },
+  {
+    "model": "P",
+    "config": "N",
+    "proposal": {
+      "marker_detected": 0,
+      "json_extracted": 0,
+      "schema_valid": 0,
+      "parsed": 0,
+      "admission_attempted": 0,
+      "admission_accepted": 0,
+      "operations_generated": 0,
+      "operations_executed": 0,
+      "operations_succeeded": 0,
+      "persisted": 0,
+      "restored": 0,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 0,
+      "json_extracted": 0,
+      "schema_valid": 0,
+      "parsed": 0,
+      "admission_attempted": 0,
+      "admission_accepted": 0,
+      "operations_generated": 0,
+      "operations_executed": 0,
+      "operations_succeeded": 0,
+      "persisted": 0,
+      "restored": 0,
+      "revision_applied": 0
+    }
+  },
+  {
+    "model": "P",
+    "config": "A",
+    "proposal": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 12,
+      "parsed": 12,
+      "admission_attempted": 12,
+      "admission_accepted": 7,
+      "operations_generated": 7,
+      "operations_executed": 7,
+      "operations_succeeded": 7,
+      "persisted": 7,
+      "restored": 7,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 11,
+      "parsed": 11,
+      "admission_attempted": 11,
+      "admission_accepted": 5,
+      "operations_generated": 5,
+      "operations_executed": 5,
+      "operations_succeeded": 5,
+      "persisted": 5,
+      "restored": 0,
+      "revision_applied": 5
+    }
+  },
+  {
+    "model": "P",
+    "config": "C",
+    "proposal": {
+      "marker_detected": 14,
+      "json_extracted": 13,
+      "schema_valid": 11,
+      "parsed": 11,
+      "admission_attempted": 11,
+      "admission_accepted": 6,
+      "operations_generated": 36,
+      "operations_executed": 36,
+      "operations_succeeded": 36,
+      "persisted": 6,
+      "restored": 6,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 14,
+      "json_extracted": 12,
+      "schema_valid": 10,
+      "parsed": 10,
+      "admission_attempted": 10,
+      "admission_accepted": 3,
+      "operations_generated": 3,
+      "operations_executed": 3,
+      "operations_succeeded": 3,
+      "persisted": 3,
+      "restored": 0,
+      "revision_applied": 3
+    }
+  }
+]

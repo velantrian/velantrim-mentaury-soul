@@ -1,0 +1,26 @@
+{
+  "P0-01": {
+    "reproduced": true,
+    "evidence": "EI-02 mode=FIXTURE_TRANSPORT; EI-03 adds durable_cycle+shared orchestration"
+  },
+  "P0-02": {
+    "reproduced": true,
+    "before": "C persisted=false with ops generated",
+    "after_metric_key": "proposal.persisted for C cells"
+  },
+  "P0-03": {
+    "reproduced": true,
+    "before": "fabricated belief dict in ei02_runner",
+    "after": "find_belief from snapshot"
+  },
+  "P1-01": {
+    "reproduced": true,
+    "before": "revision_applied on notes transcript",
+    "after": "revision_applied only after ops success+readback"
+  },
+  "P1-02": {
+    "reproduced": true,
+    "before": "weak authorize_check",
+    "after": "auth_gates.validate_live_auth"
+  }
+}

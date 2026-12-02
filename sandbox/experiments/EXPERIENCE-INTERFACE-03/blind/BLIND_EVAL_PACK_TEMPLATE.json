@@ -1,0 +1,45 @@
+{
+  "protocol": "LP05_BLIND_EVAL_V1",
+  "package": "EXPERIENCE-INTERFACE-03",
+  "mapping_location": "OUTSIDE_GITHUB",
+  "mapping_sealed": true,
+  "randomization": {
+    "anonymous_labels": ["X", "Y", "Z"],
+    "item_order": "randomized_per_pack",
+    "seed_policy": "sealed_outside_repo"
+  },
+  "exclude_from_rater_view": [
+    "model_identifiers",
+    "configuration_identifiers",
+    "admission_metadata_revealing_conditions",
+    "internal_paths",
+    "direct_condition_labels"
+  ],
+  "dimensions": [
+    "experience_quality",
+    "grounding",
+    "uncertainty",
+    "revision_quality",
+    "transfer",
+    "architecture_effects",
+    "model_effects"
+  ],
+  "scoring_rubric_frozen_before_live": true,
+  "lp04_independence": "LP04 blind evaluation remains independent; do not unblind LP04 or LP05",
+  "items": [
+    {
+      "item_id": "BE-001",
+      "anonymous_label": "X",
+      "stimulus_excerpt": "[sealed]",
+      "response_excerpt": "[sealed]",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    }
+  ],
+  "note": "Populate items only after LIVE; never commit unblind mapping to GitHub"
+}
