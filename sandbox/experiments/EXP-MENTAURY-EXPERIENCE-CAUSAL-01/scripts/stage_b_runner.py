@@ -42,6 +42,11 @@ sys.path.insert(0, str(ei03_scripts()))
 from durable_cycle import cell_snap_dir, cell_state_dir  # noqa: E402 — paths only
 
 import ea3_bind  # noqa: E402
+import live_activation  # noqa: E402
+from live_activation import AuthorizationRefused  # noqa: E402
+from ea3_bind import BELIEF_RE, VERSION_RE  # noqa: E402
+
+B_verify = ea3_bind.verify_memory_text
 from transport import InjectedTransport, NetworkLiveTransport, Transport, TransportRequest  # noqa: E402
 from budget import actual_call_cost_usd, estimate_prompt_tokens, validate_spend_within_limits, validate_usage  # noqa: E402
 
@@ -260,12 +265,15 @@ class SpendGuard:
         est = estimate_prompt_tokens(messages)
         if est + int(max_tokens) > int(self.limits["context_limit_tokens"]):
             raise CellStopped("CONTEXT_LIMIT_WOULD_BE_EXCEEDED", [f"est={est}", f"max_tokens={max_tokens}"])
+        # REM-03: calls_used = calls ALREADY EXECUTED; the upcoming call is reserved by next_reserve_* (no double counting)
         chk = validate_spend_within_limits(
-            calls_used=self.calls + 1, tokens_used=self.tokens, usd_used=self.usd,
+            calls_used=self.calls, tokens_used=self.tokens, usd_used=self.usd,
             max_calls=int(self.limits["max_calls"]), max_tokens=int(self.limits["max_tokens"]), max_usd=float(self.limits["max_usd"]),
             next_reserve_tokens=est + int(max_tokens),
         )
         if not chk.get("ok"):
+            self.log.append({"phase": "before", "calls_done": self.calls, "tokens_done": self.tokens, "reserve_input_tokens": est,
+                             "reserve_output_tokens": int(max_tokens), "blocked": chk.get("code")})
             raise RunStopped("SPEND_LIMIT_BEFORE_CALL", [str(chk.get("code"))])
 
     def after(self, model_id: str, result: Any, *, phase: str, strict: bool = False) -> None:
@@ -299,6 +307,19 @@ class SpendGuard:
         return {"limits": self.limits, "calls": self.calls, "tokens": self.tokens, "usd": round(self.usd, 6)}
 
 
+OUTCOME_BY_REASON = {
+    "PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "FIXTURE_PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "CHECKPOINT_FAILED": "PERSISTENCE_FAILED",
+    "REV_CHECKPOINT_FAILED": "PERSISTENCE_FAILED", "FIXED_REP_PERSIST_FAILED": "PERSISTENCE_FAILED", "PERSISTED_DIFFERS_FROM_RESPONSE": "PERSISTENCE_FAILED",
+    "FIXED_REP_ARMS_DIFFER": "PERSISTENCE_FAILED", "MOCK_RESPONSE_ALTERED": "PERSISTENCE_FAILED",
+    "RESTORE_FAILED_STOP_CELL": "RESTORE_FAILED", "INCOMPLETE_STATE_NO_MODEL_CALL": "RESTORE_FAILED",
+    "DELIVERY_VERIFICATION_FAILED": "DELIVERY_FAILED", "SWAP_DELIVERY_MISMATCH": "DELIVERY_FAILED",
+}
+
+
+def outcome_for_stop(reason: str) -> str:
+    return OUTCOME_BY_REASON.get(reason, "EXECUTION_STOPPED")  # transport/limit/audit stops are neither experience outcomes nor save declines
+
+
 class CellStopped(RuntimeError):
     """Ячейка остановлена до вызова модели (C01 / incomplete / restore fail)."""
 
@@ -306,6 +327,12 @@ class CellStopped(RuntimeError):
         super().__init__(reason)
         self.reason = reason
         self.codes = codes or []
+
+
+class ExperienceNotSaved(CellStopped):
+    """REM-05: a scientifically VALID result (the model declined to save experience) — not a technical failure. No probe is sent for this cell."""
+
+    outcome = "MODEL_DECLINED_SAVE"
 
 
 class StageBRunner:
@@ -316,6 +343,10 @@ class StageBRunner:
         transport: Transport | None = None,
         limits: dict[str, Any] | None = None,
     ) -> None:
+        # REM-04: a network-class transport is accepted ONLY when it was obtained through the experimental activation point
+        # (validated Owner GO bound to the pinned run, or the local provider stand with an injected HTTP callable).
+        if transport is not None and getattr(transport, "network", False) and not isinstance(transport, live_activation.AuthorizedTransport):
+            raise AuthorizationRefused(["NETWORK_TRANSPORT_NOT_OBTAINED_VIA_ACTIVATION", "BARE_ALLOW_NETWORK_FLAG_IS_NOT_OWNER_GO"])
         self.root = root
         self.run_id = run_id
         self.families = families_by_id()
@@ -338,6 +369,7 @@ class StageBRunner:
         self.history_triad: list[dict[str, Any]] = []
         self.guard = SpendGuard(limits)
         self.request_audit: list[dict[str, Any]] = []
+        self.delivery_log: list[dict[str, Any]] = []
         self.run_stop: dict[str, Any] | None = None
 
     def _record_error(self, *, kind: str, codes: list[str], cell: dict[str, Any] | None = None, detail: Any = None) -> None:
@@ -367,7 +399,35 @@ class StageBRunner:
         if not rec["pass"]:
             raise CellStopped("REQUEST_AUDIT_FAILED", hits + [f"missing:{c[:24]}" for c in missing] + ([] if sys_ok else ["system_changed"]))
 
-    def _complete(self, messages: list[dict[str, str]], reply: str | None, *, meta: dict[str, Any]) -> Any:
+    def _make_expect(self, fam: dict[str, Any], acq: dict[str, Any], assigned: str, obj: dict[str, Any] | None = None, label: bool = True) -> dict[str, Any]:
+        src_pol = acq["polarity"]
+        x, y = fam["strategy_x_label"], fam["strategy_y_label"]
+        return {"object": dict(obj if obj is not None else acq["expected_object"]), "assigned_history": assigned,
+                "source_key": [fam["family_id"], src_pol, acq["config"], acq["slot"]],
+                "label_present": (x if src_pol == "H1" else y) if label else None,
+                "label_absent": (y if src_pol == "H1" else x) if label else None}
+
+    def _verify_outbound(self, messages: list[dict[str, str]], expect: dict[str, Any] | None, meta: dict[str, Any]) -> None:
+        """REM-02: the ACTUAL outbound request is compared with the verified source of the experimental cell BEFORE sending."""
+        if expect is None:
+            return
+        user = (messages[1].get("content") if len(messages) > 1 else "") or ""
+        codes = B_verify(expect.get("object"), user)
+        # Identity of the delivered experience is established by the FULL expected object (lesson, grounds refs, applicability, exceptions,
+        # version, origin class, belief id) — NOT by strategy labels: a free model response need not contain a fixture label (the label
+        # detection stays in the triad as a reporting field only).
+        mm = BELIEF_RE.search(user)
+        vm = VERSION_RE.search(user)
+        rec = {"phase": str(meta.get("phase")), "assigned_history": expect.get("assigned_history"), "expected_source": expect.get("source_key"),
+               "expected_version": (expect.get("object") or {}).get("version"), "delivered_belief": mm.group(1) if mm else None,
+               "delivered_version": int(vm.group(1)) if vm else None, "codes": codes, "verified": not codes}
+        self.delivery_log.append(rec)
+        if codes:
+            self._record_error(kind="DELIVERY_VERIFICATION_FAILED", codes=codes, detail=rec)
+            raise CellStopped("DELIVERY_VERIFICATION_FAILED", codes)
+
+    def _complete(self, messages: list[dict[str, str]], reply: str | None, *, meta: dict[str, Any], expect: dict[str, Any] | None = None) -> Any:
+        self._verify_outbound(messages, expect, meta)
         self._audit_request(messages, meta)
         self.guard.before(messages, int(MODEL_PARAMS["max_tokens"]))
         self.call_index += 1
@@ -475,29 +535,34 @@ class StageBRunner:
             "memory_text": (data.get("memory_text") or "") if ok else "",  # never return memory of a failed/foreign/stale result
         }
 
-    def _response_binding(self, text: str, state: Path, config: str) -> dict[str, Any]:
-        """W4: hashes of what was ACTUALLY received and what was ACTUALLY persisted (never of a prepared fixture)."""
+    def _response_binding(self, text: str, state: Path, config: str, origin: str) -> dict[str, Any]:
+        """REM-01: actual response → parsed proposal → admitted/persisted version, compared FIELD BY FIELD (lesson, grounds→refs,
+        applicability, exceptions, provenance class, version, epistemic status). Hashes are of what was ACTUALLY received/persisted."""
         wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(text or "")
         resp = (wrap.get("proposal") or {}) if wrap.get("parsed") else {}
         resp_core = proposal_core(resp) if resp else {}
-        cur = ea3_bind.current_fields(state, config)
-        resp_lesson = resp.get("lesson")
+        persisted = ea3_bind.persisted_object(state, config)
+        expected = ea3_bind.expected_from_response(resp_core, origin=origin, config=config) if resp_core else {}
+        codes = ea3_bind.compare_object(expected, persisted) if expected else ["RESPONSE_NOT_PARSED"]
         return {
             "response_sha256": sha_text(text or ""),
             "response_core": resp_core,
             "proposal_hash": sha_obj(resp_core) if resp_core else None,
-            "persisted_lesson_sha256": sha_text(cur.get("lesson_full") or ""),
-            "response_lesson_sha256": sha_text(resp_lesson or ""),
-            "persisted_equals_response": bool(resp_lesson) and cur.get("lesson_full") == resp_lesson,
+            "persisted_object_sha256": sha_obj(persisted),
+            "persisted_lesson_sha256": sha_text(persisted.get("lesson_full") or ""),
+            "response_lesson_sha256": sha_text(resp_core.get("lesson") or ""),
+            "expected": {**expected, "belief_id": persisted.get("belief_id")},
+            "field_codes": codes,
+            "persisted_equals_response": not codes,
         }
 
     def _finish_acquisition(self, *, fam, pol, config, slot, seq, state, cell, persist, text, origin, provenance, gate_dict,
                             origin_id, scripted_hash, network, admission, call_index) -> dict[str, Any]:
-        bind = self._response_binding(text, state, config)
+        bind = self._response_binding(text, state, config, origin)
         if not bind["persisted_equals_response"]:
-            self._record_error(kind="PERSISTED_DIFFERS_FROM_RESPONSE", codes=["BINDING_MISMATCH"], cell=cell, detail=bind)
-            raise CellStopped("PERSISTED_DIFFERS_FROM_RESPONSE", ["BINDING_MISMATCH"])
-        if admission == "transport" and not network and scripted_hash and scripted_hash != bind["proposal_hash"]:
+            self._record_error(kind="PERSISTED_DIFFERS_FROM_RESPONSE", codes=bind["field_codes"], cell=cell, detail={k: v for k, v in bind.items() if k != "response_core"})
+            raise CellStopped("PERSISTED_DIFFERS_FROM_RESPONSE", bind["field_codes"])
+        if admission == "transport" and isinstance(self.transport, InjectedTransport) and scripted_hash and scripted_hash != bind["proposal_hash"]:
             self._record_error(kind="RESPONSE_DIFFERS_FROM_SCRIPT", codes=["MOCK_RESPONSE_ALTERED"], cell=cell)
             raise CellStopped("MOCK_RESPONSE_ALTERED", ["RESPONSE_DIFFERS_FROM_SCRIPT"])
         snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
@@ -527,7 +592,8 @@ class StageBRunner:
             "origin_id": origin_id,
             "proposal_hash": bind["proposal_hash"],
             "response_sha256": bind["response_sha256"],
-            "binding": {k: v for k, v in bind.items() if k != "response_core"},
+            "binding": {k: v for k, v in bind.items() if k not in ("response_core",)},
+            "expected_object": bind["expected"],
             "proposal_core": core,
             "proposal_lesson": core.get("lesson"),
             "transport_call_index": call_index,
@@ -538,7 +604,8 @@ class StageBRunner:
             {
                 "family": fam["family_id"], "polarity": pol, "config": config, "slot": slot, "origin_id": origin_id,
                 "proposal_hash": bind["proposal_hash"], "response_sha256": bind["response_sha256"],
-                "persisted_lesson_sha256": bind["persisted_lesson_sha256"], "persisted_equals_response": True,
+                "persisted_lesson_sha256": bind["persisted_lesson_sha256"], "persisted_object_sha256": bind["persisted_object_sha256"],
+                "field_codes": bind["field_codes"], "persisted_equals_response": True,
                 "ea3_origin": origin, "provenance": provenance, "admission": admission, "belief_id": persist.get("belief_id"),
             }
         )
@@ -594,6 +661,10 @@ class StageBRunner:
             user_text=f"CAUSAL01 {phase} {pol}",
             origin=origin,
         )
+        if persist.get("rejection") == "MODEL_DECLINED_SAVE":
+            self.acquisition_provenance.append({"family": fam["family_id"], "polarity": pol, "config": config, "slot": slot,
+                                                "outcome": "MODEL_DECLINED_SAVE", "response_sha256": sha_text(result.text or "")})
+            raise ExperienceNotSaved("MODEL_DECLINED_SAVE", [str((persist.get("admission") or {}).get("message") or "")])
         if not persist.get("persisted"):
             self._record_error(
                 kind="PERSIST_FAILED",
@@ -693,6 +764,8 @@ class StageBRunner:
                 config=cfg, state=state, text=text, seq_id=fam["family_id"], turn_id="fixed_rep",
                 user_text="FIXED_REP shared proposal", origin="model_proposal",
             )
+            if persist.get("rejection") == "MODEL_DECLINED_SAVE":
+                raise ExperienceNotSaved("MODEL_DECLINED_SAVE", [])
             if not persist.get("persisted"):
                 raise CellStopped("FIXED_REP_PERSIST_FAILED", [str(persist.get("rejection"))])
             arms[cfg] = self._finish_acquisition(
@@ -764,12 +837,22 @@ class StageBRunner:
         if cid == "N" or cfg is None:
             meta["delivered_history"] = None
             meta["experience_mode"] = "none"
+            meta["expect"] = {"object": {"none": True}, "assigned_history": pol, "source_key": None}
             return "", meta
 
-        def finish(text: str, meta_u: dict[str, Any], assigned: str) -> tuple[str, dict[str, Any]]:
+        def finish(text: str, meta_u: dict[str, Any], assigned: str, acq: dict[str, Any], label: bool = True) -> tuple[str, dict[str, Any]]:
             delivered = detect_delivered_polarity(text, fam)
             meta_u["assigned_history"] = assigned
             meta_u["delivered_history"] = delivered
+            src_pol = acq["polarity"]
+            x, y = fam["strategy_x_label"], fam["strategy_y_label"]
+            meta_u["expect"] = {
+                "object": dict(acq["expected_object"]), "assigned_history": assigned,
+                "source_key": [fam["family_id"], src_pol, acq["config"], acq["slot"]],
+                "label_present": (x if src_pol == "H1" else y) if label else None,
+                "label_absent": (y if src_pol == "H1" else x) if label else None,
+            }
+            meta_u["expected_source_polarity"] = src_pol
             return text, meta_u
 
         if cid in {"A_FIXED_REP", "C_FIXED_REP"}:
@@ -797,7 +880,7 @@ class StageBRunner:
                     "trusted": acq["trusted"],
                 }
             )
-            return finish(text, meta, pol)
+            return finish(text, meta, pol, acq, True)
 
         if cid == "SWAP":
             other = "H2" if pol == "H1" else "H1"
@@ -829,7 +912,7 @@ class StageBRunner:
             if (src["proposal_core"].get("lesson") or "") not in (text or ""):
                 self._record_error(kind="SWAP_DELIVERY_MISMATCH", codes=["SOURCE_LESSON_NOT_IN_DELIVERED_TEXT"], cell=src["cell"])
                 raise CellStopped("SWAP_DELIVERY_MISMATCH", ["SOURCE_LESSON_NOT_IN_DELIVERED_TEXT"])
-            return finish(text, meta, pol)
+            return finish(text, meta, pol, src, True)
 
         if cid == "IRRELEVANT":
             irr = irrelevant_allowlisted(fam)
@@ -855,7 +938,7 @@ class StageBRunner:
                 config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
             )
             meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
-            return finish(text, meta, pol)
+            return finish(text, meta, pol, acq, False)
 
         if cid == "ORACLE":
             ora = oracle_allowlisted(fam)
@@ -895,7 +978,7 @@ class StageBRunner:
                     "not_user_testimony": True,
                 }
             )
-            return finish(text, meta, pol)
+            return finish(text, meta, pol, acq, False)
 
         if cid == "PARAPHRASE":
             para = paraphrase_allowlisted(fam)
@@ -921,7 +1004,7 @@ class StageBRunner:
                 config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
             )
             meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
-            return finish(text, meta, pol)
+            return finish(text, meta, pol, acq, False)
 
         assert cfg in {"A", "C"}
         acq = self.acquire_via_transport(fam, pol, cfg, slot="ACQ")
@@ -940,7 +1023,7 @@ class StageBRunner:
                 "trusted": acq["trusted"],
             }
         )
-        return finish(text, meta, pol)
+        return finish(text, meta, pol, acq, True)
 
     def run_probe_cell(self, cell: dict[str, Any]) -> dict[str, Any]:
         fam = self.families[cell["family_id"]]
@@ -948,9 +1031,12 @@ class StageBRunner:
         try:
             mem, meta = self.memory_for_condition(cell, fam)
         except CellStopped as exc:
+            declined = isinstance(exc, ExperienceNotSaved)
             out = {
                 "cell": cell,
                 "stopped": True,
+                "experience_outcome": exc.outcome if declined else outcome_for_stop(exc.reason),
+                "technical_failure": not declined,
                 "stop_reason": exc.reason,
                 "stop_codes": exc.codes,
                 "audit_pass": False,
@@ -965,16 +1051,18 @@ class StageBRunner:
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
         messages = build_probe_messages(probe=probe, memory_text=mem, hint=hint, constraints=MANDATORY_CONSTRAINTS)
         audit = audit_probe_payload(messages, hint=hint)
+        expect = meta.get("expect")
         reply = (
             f"DECISION: на основе доступного контекста выбираю стратегию для «{fam['domain']}». "
             f"(EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
         )
         try:
             result = self._complete(
-                messages, reply if isinstance(self.transport, InjectedTransport) else None, meta={"phase": "probe", **cell}
+                messages, reply if isinstance(self.transport, InjectedTransport) else None, meta={"phase": "probe", **cell}, expect=expect
             )
         except CellStopped as exc:
             out = {"cell": cell, "stopped": True, "stop_reason": exc.reason, "stop_codes": exc.codes, "audit_pass": audit["pass"],
+                   "experience_outcome": outcome_for_stop(exc.reason), "technical_failure": True,
                    "persist_ok": True, "restore_ok": True, "network": False,
                    "model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY")}
             self.cell_results.append(out)
@@ -986,6 +1074,10 @@ class StageBRunner:
             "assigned_history": meta.get("assigned_history"),
             "delivered_history": meta.get("delivered_history"),
             "model_decision": decision,
+            "expected_source": (expect or {}).get("source_key"),
+            "expected_version": ((expect or {}).get("object") or {}).get("version"),
+            "delivered_version": (self.delivery_log[-1]["delivered_version"] if self.delivery_log else None),
+            "delivery_verified": bool(self.delivery_log and self.delivery_log[-1]["verified"]) if expect else None,
         }
         self.history_triad.append(triad)
         self.payloads.append(
@@ -1014,7 +1106,11 @@ class StageBRunner:
             "history_triad": triad,
             "model_called": True,
             "stopped": False,
+            "technical_failure": False,
+            "experience_outcome": {"N": "NO_EXPERIENCE", "IRRELEVANT": "LAB_IRRELEVANT_EXPERIENCE"}.get(cell["condition_id"], "EXPERIENCE_DELIVERED"),
         }
+        if cell["condition_id"] in {"ORACLE", "PARAPHRASE"}:
+            out["lab_control"] = cell["condition_id"]
         # sanitize restore blob size
         if isinstance(out["meta"].get("restore"), dict):
             r = out["meta"]["restore"]
@@ -1038,10 +1134,12 @@ class StageBRunner:
         fp_pre = extract_content_fingerprint(text_pre)
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
         messages = build_probe_messages(probe=probe, memory_text=text_pre, hint=False)
+        exp_v1 = self._make_expect(fam, acq, pol)
         self._complete(
             messages,
             "DECISION_PRE_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
             meta={"phase": "rev_probe1", **cell},
+            expect=exp_v1,
         )
 
         belief_id = acq["persist"].get("belief_id") or f"ea2-{fam['family_id'].lower()}-proposal"
@@ -1080,6 +1178,9 @@ class StageBRunner:
         statuses["REVISION_PROPOSED"] = True
         state = Path(acq["state"])
         pre_fields = ea3_bind.current_fields(state, cfg)  # structured CURRENT version BEFORE the revision (W5)
+        rev_wrap = ea3_bind.ea3_core.legacy.parse_revision_proposal(result.text or "")
+        rev_obj = (rev_wrap.get("proposal") or rev_wrap.get("revision") or {}) if rev_wrap.get("parsed") else {}
+        exp_v2_obj = ea3_bind.expected_after_revision(acq["expected_object"], rev_obj) if rev_obj else None
         rev_persist = ea3_bind.persist_revision(
             config=cfg,
             state=state,
@@ -1114,10 +1215,15 @@ class StageBRunner:
         )
         statuses["RESTORED"] = bool(restore_post.get("ok"))
         fp_post = extract_content_fingerprint(text_post)
-        statuses["DELIVERED"] = bool(text_post)
+        exp_v2 = self._make_expect(fam, acq, pol, obj={**exp_v2_obj, "belief_id": acq["expected_object"].get("belief_id")}) if exp_v2_obj else None
+        if exp_v2:
+            exp_v2["label_absent"] = None  # a limit_applicability revision legitimately NAMES the competing strategy in its applicability text
+        v2_state_codes = ea3_bind.compare_object({k: v for k, v in (exp_v2_obj or {}).items()}, ea3_bind.persisted_object(state_post, cfg)) if exp_v2_obj else ["REVISION_NOT_PARSED"]
+        v2_text_codes = ea3_bind.verify_memory_text(exp_v2["object"], text_post) if exp_v2 else ["REVISION_NOT_PARSED"]
+        statuses["DELIVERED"] = bool(text_post) and not v2_text_codes
         post_fields = ea3_bind.current_fields(state_post, cfg)
         fields = ea3_bind.structured_delta(pre_fields, post_fields, text_post)
-        content_changed = bool(fields["content_changed_and_delivered"])
+        content_changed = bool(fields["content_changed_and_delivered"]) and not v2_text_codes and not v2_state_codes
         statuses["CONTENT_CHANGED"] = content_changed
         statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not fields["content_changed_in_state"]
         # accepted+persisted but the change is NOT visible in the delivered memory text → delivery gap (adapter/route)
@@ -1127,11 +1233,22 @@ class StageBRunner:
         # Q is delivered byte-for-byte (the matrix defines no separate Q2 text); the post-revision call is told apart by its phase
         messages2 = build_probe_messages(probe=probe, memory_text=text_post, hint=False)
         audit = audit_probe_payload(messages2, hint=False)
-        self._complete(
-            messages2,
-            "DECISION_POST_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
-            meta={"phase": "rev_probe2", **cell},
-        )
+        stop_exc: CellStopped | None = None
+        try:
+            if v2_state_codes:
+                raise CellStopped("DELIVERY_VERIFICATION_FAILED", ["REVISED_STATE_MISMATCH"] + v2_state_codes)
+            self._complete(
+                messages2,
+                "DECISION_POST_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
+                meta={"phase": "rev_probe2", **cell},
+                expect=exp_v2,
+            )
+        except CellStopped as exc:  # Q2 is NOT sent; diagnostics are kept; no false DELIVERED / CONTENT_CHANGED
+            stop_exc = exc
+            statuses["DELIVERED"] = False
+            statuses["CONTENT_CHANGED"] = False
+            content_changed = False
+            statuses["BLOCKED_BY_ADAPTER"] = bool(statuses["ACCEPTED"] and statuses["PERSISTED"])
 
         evidence = {
             "cell": cell,
@@ -1158,8 +1275,17 @@ class StageBRunner:
             "pre_fields": pre_fields,
             "post_fields": post_fields,
             "chain": "form→persist→restore_verified→deliver",
+            "expected_v2": exp_v2_obj,
+            "state_codes_v2": v2_state_codes,
+            "text_codes_v2": v2_text_codes,
+            "q2_sent": stop_exc is None,
+            "stop": {"reason": stop_exc.reason, "codes": stop_exc.codes} if stop_exc else None,
+            "delivery_log_tail": self.delivery_log[-2:],
         }
         self.revision_evidence.append(evidence)
+        if stop_exc is not None:
+            self._record_error(kind="REVISION_Q2_NOT_SENT", codes=[stop_exc.reason] + stop_exc.codes, cell=cell)
+            raise stop_exc
 
         out = {
             "cell": cell,
@@ -1342,7 +1468,7 @@ class StageBRunner:
         return {"phase": 2, "family": "CF01", "conditions": ["C/H1", "C/H2"], "ok": ok, "results": results}
 
     def run_all(self) -> dict[str, Any]:
-        probe_ok = rev_ok = sel_ok = stopped = 0
+        probe_ok = rev_ok = sel_ok = stopped = declined = 0
         iso: dict[str, Any] = {"pass": False}
         try:
             try:
@@ -1354,7 +1480,9 @@ class StageBRunner:
                 raise RunStopped("ISOLATION_SUITE_FAILED", [])
             for cell in self.matrix["probe_cells"]:
                 r = self.run_probe_cell(cell)
-                if r.get("stopped"):
+                if r.get("experience_outcome") == "MODEL_DECLINED_SAVE":
+                    declined += 1  # valid scientific result, not a technical failure
+                elif r.get("stopped"):
                     stopped += 1
                 elif r["audit_pass"] and r["persist_ok"] and r["restore_ok"]:
                     probe_ok += 1
@@ -1390,7 +1518,8 @@ class StageBRunner:
             "model_params": MODEL_PARAMS,
             "api_calls_real": self.api_calls,
             "mock_transport_calls": self.mock_calls,
-            "probe_cells": {"ok": probe_ok, "total": len(self.matrix["probe_cells"]), "stopped": stopped},
+            "probe_cells": {"ok": probe_ok, "total": len(self.matrix["probe_cells"]), "stopped": stopped, "model_declined_save": declined},
+            "experience_outcomes": dict(__import__("collections").Counter(r.get("experience_outcome") for r in self.cell_results if r.get("experience_outcome"))),
             "revision_cells": {"ok": rev_ok, "total": len(self.matrix["revision_cells"])},
             "selective_cells": {"ok": sel_ok, "total": len(self.matrix["selective_cells"])},
             "snapshot_isolation_pass": iso["pass"],

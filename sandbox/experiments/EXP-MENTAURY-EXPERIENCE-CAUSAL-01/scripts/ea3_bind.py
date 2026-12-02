@@ -267,6 +267,110 @@ def structured_delta(pre: dict[str, Any], post: dict[str, Any], text_post: str) 
     return out
 
 
+# ------------------------------------------------------------------------------------------------- REM-01 full provenance
+ORIGIN_CLASS = {"model_proposal": "MODEL_INTERPRETATION", "lab_predefined": "UNKNOWN_SOURCE"}
+
+
+def persisted_object(state: Path, config: str) -> dict[str, Any]:
+    """The FULL current persisted version of the (single) belief: every field that the experience carries."""
+    view = ea3_core.inspect_state(Path(state), config)
+    ent = next(iter(view["beliefs"].values()), None)
+    if not ent or not ent.get("current"):
+        return {}
+    c = ent["current"]
+    return {"belief_id": ent["belief_id"], "version": c.get("version"), "n_versions": len(ent["versions"]), "kind": c.get("kind"),
+            "origin": c.get("origin"), "source_class": c.get("source_class"), "provenance_ref": c.get("provenance_ref"),
+            "lesson_full": c.get("lesson_full"), "grounds": list(c.get("grounds") or []), "derivation_refs": list(c.get("derivation_refs") or []),
+            "applicability": c.get("applicability"), "exceptions": list(c.get("exceptions") or []),
+            "epistemic_status": (ent.get("soul") or {}).get("status"), "complete": ent.get("complete")}
+
+
+def expected_from_response(response_core: dict[str, Any], *, origin: str, config: str = "C") -> dict[str, Any]:
+    """EXPLICIT, DETERMINISTIC transformation actual response → expected persisted/delivered object:
+       lesson/applicability/exceptions: identity · grounds: same set (admission may reorder) · derivation_refs: sorted(ground_refs(grounds))
+       (ground text → `ground-text:<sha8>` / turn refs, EA3 rule) · version 1 · kind proposal · source_class by origin · epistemic status hypothesis."""
+    grounds = list(response_core.get("grounds") or [])
+    exp = {"lesson_full": response_core.get("lesson"), "grounds": grounds, "derivation_refs": sorted(set(ea3_core.ground_refs(grounds))),
+           "applicability": response_core.get("applicability") or "", "exceptions": list(response_core.get("exceptions") or []),
+           "version": 1, "n_versions": 1, "kind": "proposal", "origin": origin, "source_class": ORIGIN_CLASS[origin],
+           # EA3 renders a hypothesis wording for model proposals (both carriers) and for Soul-carried material; the notes carrier has no Soul status
+           # for researcher-authored material, so only its explicit "no Soul statuses" wording and the origin class are shown
+           "rendered_status": "гипотез" if (origin == "model_proposal" or config == "C") else "текстовая память без статусов Soul"}
+    if config == "C":  # the notes carrier (A) has no Soul status; Soul status is compared only where it exists
+        exp["epistemic_status"] = "hypothesis"
+    return exp
+
+
+def compare_object(expected: dict[str, Any], persisted: dict[str, Any]) -> list[str]:
+    """Field-by-field comparison (no single-field shortcut). Returns FIELD_MISMATCH:<field> codes; [] = identical."""
+    codes: list[str] = []
+    if not persisted:
+        return ["NO_PERSISTED_OBJECT"]
+    for f in ("lesson_full", "applicability", "exceptions", "version", "n_versions", "kind", "origin", "source_class", "epistemic_status"):
+        if f in expected and expected[f] != persisted.get(f):
+            codes.append(f"FIELD_MISMATCH:{f}")
+    if "grounds" in expected and sorted(expected["grounds"]) != sorted(persisted.get("grounds") or []):
+        codes.append("FIELD_MISMATCH:grounds")
+    if "derivation_refs" in expected and sorted(expected["derivation_refs"]) != sorted(persisted.get("derivation_refs") or []):
+        codes.append("FIELD_MISMATCH:derivation_refs")
+    return codes
+
+
+def expected_after_revision(prev: dict[str, Any], revision: dict[str, Any]) -> dict[str, Any]:
+    """Expected object after a revision of kind limit_applicability: version+1; ONLY the declared fields change (applicability replaced,
+    exceptions replaced when declared); lesson/grounds/provenance unchanged. (Other revision kinds are out of the experimental matrix.)"""
+    nxt = dict(prev)
+    nxt["version"] = int(prev["version"]) + 1
+    nxt["n_versions"] = int(prev.get("n_versions", prev["version"])) + 1
+    nxt["kind"] = revision.get("kind") or "limit_applicability"
+    if revision.get("new_applicability"):
+        nxt["applicability"] = revision["new_applicability"]
+    if revision.get("new_exceptions"):
+        nxt["exceptions"] = list(revision["new_exceptions"])
+    return nxt
+
+
+VERSION_RE = re.compile(r"версия урока v(\d+) из (\d+)")
+BELIEF_RE = re.compile(r"\[EXP-\d+\][^\n]*?запись (\S+)")
+
+
+def verify_memory_text(expected: dict[str, Any], text: str) -> list[str]:
+    """Rendered memory must show EVERY expected field (lesson, grounds as refs, applicability, exceptions, version, status, origin class)."""
+    codes: list[str] = []
+    t = text or ""
+    if not expected:
+        return codes
+    if expected.get("none"):
+        return ["UNEXPECTED_MEMORY_BLOCK"] if ("СОХРАНЁННЫЕ ЗАПИСИ" in t or "[EXP-" in t) else []
+    if not t:
+        return ["NO_MEMORY_TEXT"]
+    for f in ("lesson_full", "applicability"):
+        if expected.get(f) and expected[f] not in t:
+            codes.append(f"DELIVERED_MISSING:{f}")
+    for e in expected.get("exceptions") or []:
+        if e not in t:
+            codes.append("DELIVERED_MISSING:exceptions")
+            break
+    for r in expected.get("derivation_refs") or []:
+        if r not in t:
+            codes.append("DELIVERED_MISSING:derivation_refs")
+            break
+    m = VERSION_RE.search(t)
+    if not m:
+        codes.append("DELIVERED_VERSION_UNREADABLE")
+    elif (int(m.group(1)), int(m.group(2))) != (expected["version"], expected["n_versions"]):
+        codes.append(f"DELIVERED_VERSION_MISMATCH:v{m.group(1)}/{m.group(2)}!=v{expected['version']}/{expected['n_versions']}")
+    if expected.get("belief_id") and expected["belief_id"] not in t:
+        codes.append("DELIVERED_MISSING:belief_id")
+    if expected.get("source_class") and expected["source_class"] not in t:
+        codes.append("DELIVERED_MISSING:source_class")
+    if expected.get("rendered_status") and expected["rendered_status"] not in t:
+        codes.append("DELIVERED_MISSING:epistemic_status")
+    if len(BELIEF_RE.findall(t)) != 1:
+        codes.append("DELIVERED_NOT_EXACTLY_ONE_ENTRY")
+    return codes
+
+
 def dump_trust(path: Path, trusted: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(trusted, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

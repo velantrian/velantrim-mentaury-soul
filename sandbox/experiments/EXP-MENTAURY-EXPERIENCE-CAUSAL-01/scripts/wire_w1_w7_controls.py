@@ -49,9 +49,17 @@ def good_text(_b=None, pol="H1") -> str:
     return SB.proposal_text(SB.proposal_core(SB.mock_proposal_from_observations(FAM, pol)))
 
 
+def _stand(stub):
+    try:  # BASE has no activation module: the bare provider-shaped transport is what the BASE runner accepted
+        import live_activation as LA
+        return LA.offline_provider_stand(stub)
+    except ImportError:
+        return NetworkLiveTransport(allow_network=False, http_transport=stub, api_key="sk-offline-synthetic-0000000000000000", allow_synthetic_offline_key=True)
+
+
 def live_runner(stub, limits=None):
     root = Path(tempfile.mkdtemp(prefix="w17-"))
-    t = NetworkLiveTransport(allow_network=False, http_transport=stub, api_key="sk-offline-synthetic-0000000000000000", allow_synthetic_offline_key=True)
+    t = _stand(stub)
     return SB.StageBRunner(root, transport=t, limits=limits), t
 
 
