@@ -1,0 +1,198 @@
+{
+ "unmutated_head": {
+  "B01": "NOT_REPRODUCED",
+  "B02": "NOT_REPRODUCED",
+  "B04": "NOT_REPRODUCED",
+  "D01": "NOT_REPRODUCED",
+  "D04a": "NOT_REPRODUCED",
+  "D05": "NOT_REPRODUCED",
+  "D07": "NOT_REPRODUCED",
+  "D08C": "NOT_REPRODUCED",
+  "E01": "NOT_REPRODUCED",
+  "E02": "NOT_REPRODUCED",
+  "F01": "NOT_REPRODUCED",
+  "P01": "NOT_REPRODUCED",
+  "P02": "NOT_REPRODUCED",
+  "Q02": "NOT_REPRODUCED",
+  "R02": "NOT_REPRODUCED",
+  "R03": "NOT_REPRODUCED",
+  "U01": "NOT_REPRODUCED",
+  "V01": "NOT_REPRODUCED",
+  "V02": "NOT_REPRODUCED",
+  "X01": "NOT_REPRODUCED"
+ },
+ "mutants": [
+  {
+   "mutant": "M01_legacy_provenance_classification",
+   "targets": {
+    "F01": "REPRODUCED",
+    "P02": "REPRODUCED"
+   },
+   "caught": {
+    "F01": true,
+    "P02": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M02_render_first_version_as_current",
+   "targets": {
+    "R02": "REPRODUCED",
+    "R03": "REPRODUCED",
+    "V01": "REPRODUCED",
+    "V02": "REPRODUCED"
+   },
+   "caught": {
+    "R02": true,
+    "R03": true,
+    "V01": true,
+    "V02": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M03_no_snapshot_ownership_check",
+   "targets": {
+    "D07": "REPRODUCED"
+   },
+   "caught": {
+    "D07": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M04a_no_snapshot_file_hash_layer_only",
+   "targets": {
+    "D04a": "NOT_REPRODUCED",
+    "D05": "NOT_REPRODUCED"
+   },
+   "caught": {
+    "D04a": false,
+    "D05": false
+   },
+   "all_caught": false,
+   "any_caught": false
+  },
+  {
+   "mutant": "M04b_no_hash_layers_at_all",
+   "targets": {
+    "D04a": "REPRODUCED",
+    "D05": "REPRODUCED"
+   },
+   "caught": {
+    "D04a": true,
+    "D05": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M05_budget_not_enforced",
+   "targets": {
+    "B01": "REPRODUCED",
+    "B02": "REPRODUCED"
+   },
+   "caught": {
+    "B01": true,
+    "B02": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M06_reconcile_commits_without_verification",
+   "targets": {
+    "D01": "REPRODUCED"
+   },
+   "caught": {
+    "D01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M07_receipt_always_verified",
+   "targets": {
+    "Q02": "REPRODUCED"
+   },
+   "caught": {
+    "Q02": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M08_explicit_exceptions_ignored",
+   "targets": {
+    "E01": "REPRODUCED"
+   },
+   "caught": {
+    "E01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M09_everything_applicable",
+   "targets": {
+    "U01": "REPRODUCED",
+    "E02": "REPRODUCED",
+    "E01": "REPRODUCED"
+   },
+   "caught": {
+    "U01": true,
+    "E02": true,
+    "E01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M10_mandatory_constraints_dropped",
+   "targets": {
+    "B04": "REPRODUCED"
+   },
+   "caught": {
+    "B04": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M11_model_evidence_qualifies_by_policy",
+   "targets": {
+    "P01": "REPRODUCED"
+   },
+   "caught": {
+    "P01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M12_no_dedup_of_duplicate_candidates",
+   "targets": {
+    "X01": "REPRODUCED"
+   },
+   "caught": {
+    "X01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M13_snapshot_slot_overwritten_silently",
+   "targets": {
+    "D08C": "REPRODUCED"
+   },
+   "caught": {
+    "D08C": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+[
+ {
+  "id": "F01",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "P01",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "P01c",
+  "kind": "control",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "CONTROL_OK"
+ },
+ {
+  "id": "P02",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "R02",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "R03",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "R04",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "R05",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "V01",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "V02",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "V03",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "X02",
+  "kind": "feature",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "UNCHANGED_OK"
+ },
+ {
+  "id": "U01",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "U02",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "E01",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "E02",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "B01",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "B02",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "B03",
+  "kind": "control",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "CONTROL_OK"
+ },
+ {
+  "id": "B04",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "Q01",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "Q02",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "Q03",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "X01",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "D04a",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D04b",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D04c",
+  "kind": "defect",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "UNCHANGED_OK"
+ },
+ {
+  "id": "D05",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D04d",
+  "kind": "defect",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "D07",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "S1",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "S2",
+  "kind": "feature",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "S3",
+  "kind": "feature",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "UNCHANGED_OK"
+ },
+ {
+  "id": "D06",
+  "kind": "control",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "CONTROL_OK"
+ },
+ {
+  "id": "R01",
+  "kind": "control",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "CONTROL_OK"
+ },
+ {
+  "id": "R06",
+  "kind": "control",
+  "base": "NOT_REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "CONTROL_OK"
+ },
+ {
+  "id": "F06",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D01",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D01c",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "D03",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D08C",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ },
+ {
+  "id": "D02",
+  "kind": "defect",
+  "base": "REPRODUCED",
+  "head": "NOT_REPRODUCED",
+  "transition": "FIXED"
+ }
+]

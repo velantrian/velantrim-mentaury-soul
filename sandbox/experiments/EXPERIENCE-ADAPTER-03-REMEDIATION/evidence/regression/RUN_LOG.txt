@@ -1,0 +1,101 @@
+base  F01    defect   REPRODUCED
+base  P01    defect   REPRODUCED
+base  P01c   control  NOT_REPRODUCED
+base  P02    defect   REPRODUCED
+base  R02    defect   REPRODUCED
+base  R03    defect   REPRODUCED
+base  R04    defect   REPRODUCED
+base  R05    defect   REPRODUCED
+base  V01    feature  REPRODUCED
+base  V02    feature  REPRODUCED
+base  V03    feature  REPRODUCED
+base  X02    feature  NOT_REPRODUCED
+base  U01    feature  REPRODUCED
+base  U02    feature  REPRODUCED
+base  E01    defect   REPRODUCED
+base  E02    defect   REPRODUCED
+base  B01    defect   REPRODUCED
+base  B02    defect   REPRODUCED
+base  B03    control  NOT_REPRODUCED
+base  B04    feature  FEATURE_ABSENT
+base  Q01    feature  FEATURE_ABSENT
+base  Q02    feature  FEATURE_ABSENT
+base  Q03    feature  FEATURE_ABSENT
+base  X01    feature  FEATURE_ABSENT
+base  D04a   defect   REPRODUCED
+base  D04b   defect   REPRODUCED
+base  D04c   defect   NOT_REPRODUCED
+base  D05    defect   REPRODUCED
+base  D04d   defect   FEATURE_ABSENT
+base  D07    defect   REPRODUCED
+base  S1     feature  REPRODUCED
+base  S2     feature  REPRODUCED
+base  S3     feature  NOT_REPRODUCED
+base  D06    control  NOT_REPRODUCED
+base  R01    control  NOT_REPRODUCED
+base  R06    control  NOT_REPRODUCED
+base  F06    defect   REPRODUCED
+base  D01    defect   REPRODUCED
+base  D01c   feature  FEATURE_ABSENT
+base  D03    defect   REPRODUCED
+base  D08C   defect   REPRODUCED
+base  D02    defect   REPRODUCED
+head  F01    defect   NOT_REPRODUCED
+head  P01    defect   NOT_REPRODUCED
+head  P01c   control  NOT_REPRODUCED
+head  P02    defect   NOT_REPRODUCED
+head  R02    defect   NOT_REPRODUCED
+head  R03    defect   NOT_REPRODUCED
+head  R04    defect   NOT_REPRODUCED
+head  R05    defect   NOT_REPRODUCED
+head  V01    feature  NOT_REPRODUCED
+head  V02    feature  NOT_REPRODUCED
+head  V03    feature  NOT_REPRODUCED
+head  X02    feature  NOT_REPRODUCED
+head  U01    feature  NOT_REPRODUCED
+head  U02    feature  NOT_REPRODUCED
+head  E01    defect   NOT_REPRODUCED
+head  E02    defect   NOT_REPRODUCED
+head  B01    defect   NOT_REPRODUCED
+head  B02    defect   NOT_REPRODUCED
+head  B03    control  NOT_REPRODUCED
+head  B04    feature  NOT_REPRODUCED
+head  Q01    feature  NOT_REPRODUCED
+head  Q02    feature  NOT_REPRODUCED
+head  Q03    feature  NOT_REPRODUCED
+head  X01    feature  NOT_REPRODUCED
+head  D04a   defect   NOT_REPRODUCED
+head  D04b   defect   NOT_REPRODUCED
+head  D04c   defect   NOT_REPRODUCED
+head  D05    defect   NOT_REPRODUCED
+head  D04d   defect   NOT_REPRODUCED
+head  D07    defect   NOT_REPRODUCED
+head  S1     feature  NOT_REPRODUCED
+head  S2     feature  NOT_REPRODUCED
+head  S3     feature  NOT_REPRODUCED
+head  D06    control  NOT_REPRODUCED
+head  R01    control  NOT_REPRODUCED
+head  R06    control  NOT_REPRODUCED
+head  F06    defect   NOT_REPRODUCED
+head  D01    defect   NOT_REPRODUCED
+head  D01c   feature  NOT_REPRODUCED
+head  D03    defect   NOT_REPRODUCED
+head  D08C   defect   NOT_REPRODUCED
+head  D02    defect   NOT_REPRODUCED
+[]
+M01_legacy_provenance_classification             {'F01': 'REPRODUCED', 'P02': 'REPRODUCED'}
+M02_render_first_version_as_current              {'R02': 'REPRODUCED', 'R03': 'REPRODUCED', 'V01': 'REPRODUCED', 'V02': 'REPRODUCED'}
+M03_no_snapshot_ownership_check                  {'D07': 'REPRODUCED'}
+M04a_no_snapshot_file_hash_layer_only            {'D04a': 'NOT_REPRODUCED', 'D05': 'NOT_REPRODUCED'}
+M04b_no_hash_layers_at_all                       {'D04a': 'REPRODUCED', 'D05': 'REPRODUCED'}
+M05_budget_not_enforced                          {'B01': 'REPRODUCED', 'B02': 'REPRODUCED'}
+M06_reconcile_commits_without_verification       {'D01': 'REPRODUCED'}
+M07_receipt_always_verified                      {'Q02': 'REPRODUCED'}
+M08_explicit_exceptions_ignored                  {'E01': 'REPRODUCED'}
+M09_everything_applicable                        {'U01': 'REPRODUCED', 'E02': 'REPRODUCED', 'E01': 'REPRODUCED'}
+M10_mandatory_constraints_dropped                {'B04': 'REPRODUCED'}
+M11_model_evidence_qualifies_by_policy           {'P01': 'REPRODUCED'}
+M12_no_dedup_of_duplicate_candidates             {'X01': 'REPRODUCED'}
+M13_snapshot_slot_overwritten_silently           {'D08C': 'REPRODUCED'}
+unmutated: {'B01': 'NOT_REPRODUCED', 'B02': 'NOT_REPRODUCED', 'B04': 'NOT_REPRODUCED', 'D01': 'NOT_REPRODUCED', 'D04a': 'NOT_REPRODUCED', 'D05': 'NOT_REPRODUCED', 'D07': 'NOT_REPRODUCED', 'D08C': 'NOT_REPRODUCED', 'E01': 'NOT_REPRODUCED', 'E02': 'NOT_REPRODUCED', 'F01': 'NOT_REPRODUCED', 'P01': 'NOT_REPRODUCED', 'P02': 'NOT_REPRODUCED', 'Q02': 'NOT_REPRODUCED', 'R02': 'NOT_REPRODUCED', 'R03': 'NOT_REPRODUCED', 'U01': 'NOT_REPRODUCED', 'V01': 'NOT_REPRODUCED', 'V02': 'NOT_REPRODUCED', 'X01': 'NOT_REPRODUCED'}
+{'repo_head': '6723a3a175e0cce4160a87063ae45031f84e9ed0', 'repo_dirty_files': [], 'python': '3.13.18', 'obslab_zip_sha256': '8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678'}
