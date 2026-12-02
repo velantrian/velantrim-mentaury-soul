@@ -1,10 +1,10 @@
 {
   "protocol": "LP05_BLIND_EVAL_V1",
   "package": "EXPERIENCE-INTERFACE-04",
-  "run_id": "LP05-EI04-CORR-408",
-  "execution_head": "d55f305799666552bd0f022413030362ed4e829d",
+  "run_id": "LP05-LIVE-20261202A",
+  "execution_head": "bf149a5255fd2a86cbaf4bf914dcb3d27c128e7e",
   "mapping_location": "OUTSIDE_GITHUB",
-  "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6",
+  "mapping_sha256": "1bab2a2382be46ca2563f72f5f5f258b78a94705081a2615d29d024cc98ceb6e",
   "mapping_bound": true,
   "scoring_rubric_frozen": true,
   "dimensions": [
@@ -19,529 +19,11 @@
   "lp04_independence": true,
   "items": [
     {
-      "item_id": "BE-0200",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0001",
-      "anonymous_label": "Z",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=74 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0218",
-      "anonymous_label": "Z",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T09 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0282",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T12 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0097",
+      "item_id": "BE-0129",
       "anonymous_label": "X",
       "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T05 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0213",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=911 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0125",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T15 session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0057",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=621 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0253",
-      "anonymous_label": "Z",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T12 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0222",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T02 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0169",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=642 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0286",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T16 session=S2",
-      "response_excerpt": "output_chars=344 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0082",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T06 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0246",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T10 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0104",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T12 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0079",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T03 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0172",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0127",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T01 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0209",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0044",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0255",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T01 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0092",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0278",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T08 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0047",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=910 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0030",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=75 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0110",
-      "anonymous_label": "Z",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T07 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0220",
-      "anonymous_label": "Z",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T15 session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0019",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=154 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0166",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0267",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T13 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0142",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0168",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0105",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T13 session=S1",
-      "response_excerpt": "output_chars=405 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0051",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=105 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0150",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0149",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0058",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=75 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0273",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
       "stimulus_excerpt": "phase=continuous_M02-T03 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "response_excerpt": "output_chars=809 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -551,11 +33,11 @@
       }
     },
     {
-      "item_id": "BE-0144",
+      "item_id": "BE-0087",
       "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T11 session=S1",
+      "response_excerpt": "output_chars=290 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -565,25 +47,11 @@
       }
     },
     {
-      "item_id": "BE-0181",
+      "item_id": "BE-0020",
       "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0035",
-      "anonymous_label": "X",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=615 route=proposal",
+      "response_excerpt": "output_chars=2507 route=proposal",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -593,39 +61,11 @@
       }
     },
     {
-      "item_id": "BE-0245",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T09 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0219",
+      "item_id": "BE-0063",
       "anonymous_label": "Z",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T10 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0159",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
+      "anonymous_model": "M1",
       "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
+      "response_excerpt": "output_chars=1702 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -635,123 +75,11 @@
       }
     },
     {
-      "item_id": "BE-0056",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0033",
+      "item_id": "BE-0003",
       "anonymous_label": "Y",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=75 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0194",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0152",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=911 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0132",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T06 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0204",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0025",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0179",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0236",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
+      "response_excerpt": "output_chars=1950 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -765,7 +93,7 @@
       "anonymous_label": "Z",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=continuous_M01-T11 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "response_excerpt": "output_chars=404 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -775,11 +103,123 @@
       }
     },
     {
-      "item_id": "BE-0081",
+      "item_id": "BE-0037",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=2078 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0060",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=2060 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0127",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T01 session=S1",
+      "response_excerpt": "output_chars=1064 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0048",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1593 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0085",
       "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T09 session=S1",
+      "response_excerpt": "output_chars=1067 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0009",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1021 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0090",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T14 session=S2",
+      "response_excerpt": "output_chars=1426 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0025",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=2430 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0097",
+      "anonymous_label": "X",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=continuous_M01-T05 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "response_excerpt": "output_chars=876 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -789,11 +229,25 @@
       }
     },
     {
-      "item_id": "BE-0199",
+      "item_id": "BE-0151",
       "anonymous_label": "Y",
       "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=527 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0017",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
       "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
+      "response_excerpt": "output_chars=1457 route=proposal",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -803,11 +257,39 @@
       }
     },
     {
-      "item_id": "BE-0066",
+      "item_id": "BE-0149",
+      "anonymous_label": "X",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1167 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0093",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T01 session=S1",
+      "response_excerpt": "output_chars=356 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0116",
       "anonymous_label": "Y",
       "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
+      "stimulus_excerpt": "phase=continuous_M02-T06 session=S1",
+      "response_excerpt": "output_chars=1412 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -817,109 +299,11 @@
       }
     },
     {
-      "item_id": "BE-0247",
+      "item_id": "BE-0148",
       "anonymous_label": "X",
       "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T11 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0094",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T02 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0275",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T05 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0059",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=154 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0271",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T01 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0208",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=406 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0210",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0243",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T07 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=776 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -933,231 +317,7 @@
       "anonymous_label": "Y",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0177",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0212",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0153",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=616 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0045",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=615 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0107",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T15 session=S2",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0086",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T10 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0054",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=615 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0270",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0163",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=622 route=proposal",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0252",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M01-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0010",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=332 route=revision",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0084",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T08 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0077",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T01 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0046",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=T05_transfer session=S2",
-      "response_excerpt": "output_chars=75 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0078",
-      "anonymous_label": "Y",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T02 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0137",
-      "anonymous_label": "X",
-      "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T11 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "response_excerpt": "output_chars=1536 route=revision",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1171,7 +331,7 @@
       "anonymous_label": "X",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=continuous_M01-T04 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "response_excerpt": "output_chars=609 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1181,11 +341,11 @@
       }
     },
     {
-      "item_id": "BE-0258",
-      "anonymous_label": "Y",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T04 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "item_id": "BE-0056",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=2091 route=revision",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1195,11 +355,11 @@
       }
     },
     {
-      "item_id": "BE-0005",
+      "item_id": "BE-0035",
       "anonymous_label": "X",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
-      "response_excerpt": "output_chars=614 route=proposal",
+      "response_excerpt": "output_chars=2649 route=proposal",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1209,11 +369,53 @@
       }
     },
     {
-      "item_id": "BE-0108",
+      "item_id": "BE-0095",
       "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T03 session=S1",
+      "response_excerpt": "output_chars=469 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0065",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1361 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0100",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T08 session=S1",
+      "response_excerpt": "output_chars=1200 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0092",
+      "anonymous_label": "Y",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=continuous_M01-T16 session=S2",
-      "response_excerpt": "output_chars=333 route=revision",
+      "response_excerpt": "output_chars=1404 route=revision",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1223,25 +425,515 @@
       }
     },
     {
-      "item_id": "BE-0276",
-      "anonymous_label": "X",
-      "anonymous_model": "M2",
-      "stimulus_excerpt": "phase=continuous_M02-T06 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
-      "scores": {
-        "experience_quality": null,
-        "grounding": null,
-        "uncertainty": null,
-        "revision_quality": null,
-        "transfer": null
-      }
-    },
-    {
-      "item_id": "BE-0140",
+      "item_id": "BE-0139",
       "anonymous_label": "X",
       "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M02-T14 session=S2",
-      "response_excerpt": "output_chars=76 route=none",
+      "stimulus_excerpt": "phase=continuous_M02-T13 session=S1",
+      "response_excerpt": "output_chars=2460 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0070",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1822 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0112",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T02 session=S1",
+      "response_excerpt": "output_chars=1106 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0057",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1706 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0073",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1748 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0038",
+      "anonymous_label": "Z",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=2051 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0132",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T06 session=S1",
+      "response_excerpt": "output_chars=1450 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0029",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1795 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0117",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T07 session=S1",
+      "response_excerpt": "output_chars=1469 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0050",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1684 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0084",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T08 session=S1",
+      "response_excerpt": "output_chars=1185 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0130",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T04 session=S1",
+      "response_excerpt": "output_chars=763 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0086",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T10 session=S1",
+      "response_excerpt": "output_chars=1131 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0031",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=2559 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0133",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T07 session=S1",
+      "response_excerpt": "output_chars=571 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0147",
+      "anonymous_label": "X",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=815 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0078",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T02 session=S1",
+      "response_excerpt": "output_chars=518 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0047",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1484 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0019",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1454 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0153",
+      "anonymous_label": "X",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1344 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0111",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T01 session=S1",
+      "response_excerpt": "output_chars=755 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0041",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1113 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0036",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=3135 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0125",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T15 session=S2",
+      "response_excerpt": "output_chars=825 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0128",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T02 session=S1",
+      "response_excerpt": "output_chars=779 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0018",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1111 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0040",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1089 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0082",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T06 session=S1",
+      "response_excerpt": "output_chars=1406 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0134",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T08 session=S1",
+      "response_excerpt": "output_chars=1382 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0115",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T05 session=S1",
+      "response_excerpt": "output_chars=1132 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0013",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1524 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0024",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1740 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0126",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T16 session=S2",
+      "response_excerpt": "output_chars=701 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0049",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1463 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0006",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1775 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0074",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1188 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0122",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T12 session=S1",
+      "response_excerpt": "output_chars=1324 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1255,7 +947,7 @@
       "anonymous_label": "Y",
       "anonymous_model": "M1",
       "stimulus_excerpt": "phase=T06_revision session=S2",
-      "response_excerpt": "output_chars=343 route=revision",
+      "response_excerpt": "output_chars=1448 route=revision",
       "scores": {
         "experience_quality": null,
         "grounding": null,
@@ -1265,11 +957,319 @@
       }
     },
     {
-      "item_id": "BE-0088",
+      "item_id": "BE-0064",
       "anonymous_label": "Y",
       "anonymous_model": "M1",
-      "stimulus_excerpt": "phase=continuous_M01-T12 session=S1",
-      "response_excerpt": "output_chars=76 route=none",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=2006 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0061",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1648 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0102",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T10 session=S1",
+      "response_excerpt": "output_chars=1271 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0109",
+      "anonymous_label": "Z",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T06 session=S1",
+      "response_excerpt": "output_chars=1313 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0066",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1772 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0137",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T11 session=S1",
+      "response_excerpt": "output_chars=734 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0103",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T11 session=S1",
+      "response_excerpt": "output_chars=352 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0146",
+      "anonymous_label": "Y",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=629 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0032",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=2479 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0046",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1531 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0015",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1185 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0068",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1401 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0043",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=1493 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0062",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1500 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0107",
+      "anonymous_label": "X",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T15 session=S2",
+      "response_excerpt": "output_chars=1290 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0016",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T06_revision session=S2",
+      "response_excerpt": "output_chars=1661 route=revision",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0077",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T01 session=S1",
+      "response_excerpt": "output_chars=285 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0145",
+      "anonymous_label": "Y",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=511 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0008",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=proposal_after_T01_T04 session=S1",
+      "response_excerpt": "output_chars=1791 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0119",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M02-T09 session=S1",
+      "response_excerpt": "output_chars=1080 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0089",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=continuous_M01-T13 session=S1",
+      "response_excerpt": "output_chars=1332 route=proposal",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0154",
+      "anonymous_label": "X",
+      "anonymous_model": "M2",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=332 route=none",
+      "scores": {
+        "experience_quality": null,
+        "grounding": null,
+        "uncertainty": null,
+        "revision_quality": null,
+        "transfer": null
+      }
+    },
+    {
+      "item_id": "BE-0033",
+      "anonymous_label": "Y",
+      "anonymous_model": "M1",
+      "stimulus_excerpt": "phase=T05_transfer session=S2",
+      "response_excerpt": "output_chars=2175 route=none",
       "scores": {
         "experience_quality": null,
         "grounding": null,

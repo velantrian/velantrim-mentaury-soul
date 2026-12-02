@@ -1,0 +1,261 @@
+{
+  "run_id": "LP05-LIVE-20261202A",
+  "execution_head": "bf149a5255fd2a86cbaf4bf914dcb3d27c128e7e",
+  "status": "PARTIAL_STOP",
+  "stop_reason": "TRUNCATED_OR_NON_STOP finish_reason=length (max_tokens=8192 smoke contract)",
+  "planned": 408,
+  "external_api_calls": 222,
+  "completed_full_success_rows": 221,
+  "truncated_call_recorded_then_stopped": 1,
+  "coverage": {
+    "F_N": 68,
+    "F_A": 68,
+    "F_C": 68,
+    "P_N": 6,
+    "P_A": 6,
+    "P_C": 5,
+    "note": "Flash matrix complete (204). Pro partial before truncation stop."
+  },
+  "usage_actual": {
+    "tokens": 388296,
+    "usd": 0.44691,
+    "reasoning_tokens": 174055,
+    "cached_prompt_tokens": 42355,
+    "by_model": {
+      "F": {
+        "calls": 204,
+        "usd": 0.30120010199999986,
+        "tokens": 342250,
+        "reasoning": 143490,
+        "cached": 36467
+      },
+      "P": {
+        "calls": 17,
+        "usd": 0.145709872,
+        "tokens": 46046,
+        "reasoning": 30565,
+        "cached": 5888
+      }
+    }
+  },
+  "speed": {
+    "n": 221,
+    "avg_ms": 10628.7,
+    "min_ms": 2015,
+    "max_ms": 102248,
+    "wall_clock_approx_s": 2493
+  },
+  "experience": {
+    "proposals_persisted": 60,
+    "revisions_verified": 28,
+    "metrics_by_cell": [
+      {
+        "model": "F",
+        "config": "N",
+        "proposal": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "parsed": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "operations_generated": 0,
+          "operations_executed": 0,
+          "operations_succeeded": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "parsed": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "operations_generated": 0,
+          "operations_executed": 0,
+          "operations_succeeded": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      },
+      {
+        "model": "F",
+        "config": "A",
+        "proposal": {
+          "marker_detected": 14,
+          "json_extracted": 14,
+          "schema_valid": 14,
+          "parsed": 14,
+          "admission_attempted": 14,
+          "admission_accepted": 14,
+          "operations_generated": 14,
+          "operations_executed": 14,
+          "operations_succeeded": 14,
+          "persisted": 14,
+          "restored": 14,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 14,
+          "json_extracted": 14,
+          "schema_valid": 14,
+          "parsed": 14,
+          "admission_attempted": 14,
+          "admission_accepted": 14,
+          "operations_generated": 14,
+          "operations_executed": 14,
+          "operations_succeeded": 14,
+          "persisted": 14,
+          "restored": 0,
+          "revision_applied": 14,
+          "revision_verified": 14
+        }
+      },
+      {
+        "model": "F",
+        "config": "C",
+        "proposal": {
+          "marker_detected": 14,
+          "json_extracted": 14,
+          "schema_valid": 14,
+          "parsed": 14,
+          "admission_attempted": 14,
+          "admission_accepted": 14,
+          "operations_generated": 84,
+          "operations_executed": 84,
+          "operations_succeeded": 84,
+          "persisted": 14,
+          "restored": 14,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 14,
+          "json_extracted": 14,
+          "schema_valid": 14,
+          "parsed": 14,
+          "admission_attempted": 14,
+          "admission_accepted": 12,
+          "operations_generated": 12,
+          "operations_executed": 12,
+          "operations_succeeded": 12,
+          "persisted": 12,
+          "restored": 0,
+          "revision_applied": 12,
+          "revision_verified": 12
+        }
+      },
+      {
+        "model": "P",
+        "config": "N",
+        "proposal": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "parsed": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "operations_generated": 0,
+          "operations_executed": 0,
+          "operations_succeeded": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "parsed": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "operations_generated": 0,
+          "operations_executed": 0,
+          "operations_succeeded": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0,
+          "revision_verified": 0
+        }
+      },
+      {
+        "model": "P",
+        "config": "A",
+        "proposal": {
+          "marker_detected": 2,
+          "json_extracted": 2,
+          "schema_valid": 2,
+          "parsed": 2,
+          "admission_attempted": 2,
+          "admission_accepted": 2,
+          "operations_generated": 2,
+          "operations_executed": 2,
+          "operations_succeeded": 2,
+          "persisted": 2,
+          "restored": 2,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      },
+      {
+        "model": "P",
+        "config": "C",
+        "proposal": {
+          "marker_detected": 2,
+          "json_extracted": 2,
+          "schema_valid": 2,
+          "parsed": 2,
+          "admission_attempted": 2,
+          "admission_accepted": 2,
+          "operations_generated": 12,
+          "operations_executed": 12,
+          "operations_succeeded": 12,
+          "persisted": 2,
+          "restored": 2,
+          "revision_applied": 0,
+          "revision_verified": 0
+        },
+        "revision": {
+          "marker_detected": 1,
+          "json_extracted": 1,
+          "schema_valid": 1,
+          "parsed": 1,
+          "admission_attempted": 1,
+          "admission_accepted": 1,
+          "operations_generated": 1,
+          "operations_executed": 1,
+          "operations_succeeded": 1,
+          "persisted": 1,
+          "restored": 0,
+          "revision_applied": 1,
+          "revision_verified": 1
+        }
+      }
+    ]
+  },
+  "scientific_validation": "NOT_CLAIMED",
+  "holdout": "OFF",
+  "retries": 0
+}
