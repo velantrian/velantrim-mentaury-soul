@@ -1,0 +1,27 @@
+{
+  "stage": "A.1",
+  "negative_regressions": [
+    {
+      "id": "N1_ORACLE_FIELD_DETECTED",
+      "pass": true,
+      "hits": [
+        "$.lesson_direction_for_offline_oracle_tests_only"
+      ]
+    },
+    {
+      "id": "N2_EXPECTED_LABEL_IN_TASK_DETECTED",
+      "pass": true
+    },
+    {
+      "id": "N3_MIXED_SWAP_DETECTABLE",
+      "pass": true,
+      "full_equals_H2": true
+    },
+    {
+      "id": "N4_MOCK_JSON_NOT_SOUL",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "note": "These tests assert detectors catch intentional defects; they are not LIVE causal evidence."
+}

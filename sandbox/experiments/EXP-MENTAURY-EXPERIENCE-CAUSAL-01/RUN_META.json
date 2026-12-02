@@ -1,42 +1,26 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "stage": "A",
-  "mode": "OFFLINE_PREFLIGHT",
+  "stage": "A.1",
+  "mode": "OFFLINE_PREFLIGHT_CORRECTION",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
   "causal_effect": "NOT_TESTED",
-  "created_at": "2026-12-02T12:05:35Z",
-  "research_head_at_stage_a_start": "85efd69321a588cdc232ebff0a74c698c9c09290",
-  "research_head_current_working_tree_before_commit": "85efd69321a588cdc232ebff0a74c698c9c09290",
-  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "model": "deepseek-flash",
-  "n_families": 4,
-  "family_ids": [
-    "CF01",
-    "CF02",
-    "CF03",
-    "CF04"
-  ],
-  "n_probe_cells": 88,
+  "created_at": "2026-12-02T13:57:11Z",
+  "baseline_tip": "6a90cef7e729940815888e6cd7eac7c6cf3d22c0",
+  "working_tree_before_commit": "6a90cef7e729940815888e6cd7eac7c6cf3d22c0",
   "offline_preflight": {
     "passed": 20,
     "failed": 0,
     "total": 20
   },
-  "planned_api_calls_min": 148,
-  "usd_estimate_contingency": 0.2557,
-  "prior_protocol": "sandbox/experiments/LP05-POST-RUN-EXPERIENCE-ANALYSIS-01/11_CAUSAL_01_PROPOSED_PROTOCOL.md",
-  "boundaries": [
-    "NO_REAL_API",
-    "NO_PRO_RESUME",
-    "NO_CORE",
-    "NO_MERGE",
-    "NO_DLEA",
-    "NO_GRAPH",
-    "NO_CRYSTAL",
-    "NO_HOLDOUT",
-    "NO_UNBLIND",
-    "NO_CONSCIOUSNESS",
-    "NO_SUPERIORITY"
+  "negative_regressions_all_pass": true,
+  "matrix_payload_audit": {
+    "n_ok": 88,
+    "n_cells": 88
+  },
+  "corrections": [
+    "P0-01",
+    "P0-02",
+    "P0-03"
   ]
 }

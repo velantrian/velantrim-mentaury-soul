@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "stage": "A",
+  "stage": "A.1",
   "mode": "OFFLINE",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
@@ -26,21 +26,16 @@
         }
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T02",
       "status": "PASS",
       "observed": {
-        "families": [
-          "CF01",
-          "CF02",
-          "CF03",
-          "CF04"
-        ]
+        "n": 4
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T03",
@@ -49,149 +44,166 @@
         "n_families": 4
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T04",
       "status": "PASS",
       "observed": {
-        "n": 8,
-        "paths": [
-          "offline/preflight_state/CF01/H1/experience.json",
-          "offline/preflight_state/CF01/H2/experience.json",
-          "offline/preflight_state/CF02/H1/experience.json",
-          "offline/preflight_state/CF02/H2/experience.json"
-        ]
+        "A_path": "EI04_DURABLE",
+        "C_path": "EI04_DURABLE",
+        "A_persisted": true,
+        "C_persisted": true,
+        "C_soul_proof": true,
+        "A_notes_proof": true,
+        "json_file_alone_is_not_soul": true,
+        "proposal_forbidden_hits": []
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T05",
       "status": "PASS",
       "observed": {
-        "n_restored": 8
+        "A_restore": {
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/ei04_preflight_state/state/CAUSAL-A1-RESTORED/F/A/CF01",
+          "boundary_kind": "DURABLE_STATE_BOUNDARY"
+        },
+        "C_restore": {
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/ei04_preflight_state/state/CAUSAL-A1-RESTORED/F/C/CF01",
+          "boundary_kind": "DURABLE_STATE_BOUNDARY"
+        },
+        "A_mem_used": true,
+        "C_mem_used": true
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
+    },
+    {
+      "id": "T04b_MOCK_LABELED",
+      "status": "PASS",
+      "observed": {
+        "path_kind": "MOCK_JSON_FILE",
+        "path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/mock_json_state/CF01_H1.json",
+        "soul_proof": false,
+        "note": "JSON file persistence is mock only; not admission into Mentaury Soul"
+      },
+      "evidence": "",
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T06",
       "status": "PASS",
       "observed": {
-        "n_msgs_C": 2,
         "roles": [
           "system",
           "user"
-        ]
+        ],
+        "n": 2
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T07",
       "status": "PASS",
       "observed": {
-        "main_has_forbidden_hint": false
+        "main_forbidden_hint": false
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T08",
       "status": "PASS",
       "observed": {
-        "task_excerpt": "\nНовая смена на том же складе: нужно отгрузить 12 небольших заказов одному маршруту курьера за час. Как организовать комплектацию и упаковку в первую очередь и почему?"
+        "checked": "full API messages JSON (system+user+nested experience)",
+        "A_hits": [],
+        "C_hits": [],
+        "N_hits": [],
+        "A_chars": 1853,
+        "C_chars": 2063
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T09",
       "status": "PASS",
       "observed": {
-        "from": "CF01-H1",
-        "to": "CF01-H2"
+        "swap_mode": "full_object_replacement",
+        "task_identical": true,
+        "memory_changed": true,
+        "mixed_fields": false
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T10",
       "status": "PASS",
       "observed": {
-        "N_chars": 174
+        "N_has_memory_marker": false
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T11",
       "status": "PASS",
       "observed": {
-        "irrelevant_domain": "UI accessibility",
+        "irr_domain": "UI accessibility",
         "family_domain": "складская комплектация заказов"
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T12",
       "status": "PASS",
       "observed": {
-        "system_identical": true
+        "same_system": true,
+        "same_probe": true,
+        "A_marker": true,
+        "C_marker": true,
+        "representations_differ": true,
+        "same_source_proposal_lesson": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать»."
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T13",
       "status": "PASS",
       "observed": {
-        "inapplicability": [
+        "exceptions": [
           "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
         ]
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T14",
       "status": "PASS",
       "observed": {
-        "rev": {
-          "kind": "limit_applicability",
-          "target": "CF01-H1",
-          "new_exceptions": [
-            "подтверждён внешний дедлайн единичного заказа"
-          ],
-          "grounds": [
-            "новое свидетельство"
-          ]
-        }
+        "rev_kind": "limit_applicability"
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T15",
       "status": "PASS",
       "observed": {
         "keys": [
-          "schema",
-          "family_id",
-          "history_id",
-          "observation_digest",
-          "lesson",
-          "lesson_direction_for_offline_oracle_tests_only",
-          "grounds",
-          "applicability",
-          "exceptions",
+          "experience_memory_meta",
           "revision"
         ]
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T16",
@@ -208,10 +220,10 @@
           "relevant"
         ],
         "transmitted": 1,
-        "limitation": "No advanced selective engine; family_id exact match only — RESEARCH_LIMITATION if richer selection required"
+        "limitation": "No advanced selective engine beyond explicit family/condition routing — RESEARCH_LIMITATION"
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T17",
@@ -220,26 +232,26 @@
         "missing": []
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T18",
       "status": "PASS",
       "observed": {
-        "rubric_chars": 1017
+        "has_disallowed_section": true
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T19",
       "status": "PASS",
       "observed": {
         "pointer": true,
-        "bad": []
+        "sealed_expected_path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/sealed_expected/EXPECTED_LABELS.json"
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     },
     {
       "id": "T20",
@@ -247,11 +259,17 @@
       "observed": {
         "real_api_calls": 0,
         "authorization_status": "CLOSED",
-        "transport": "offline_mock_only"
+        "transport": "offline_ei04_durable+mock_json",
+        "live_status": "NOT_RUN"
       },
       "evidence": "",
-      "at": "2026-12-02T12:05:35Z"
+      "at": "2026-12-02T13:56:54Z"
     }
+  ],
+  "corrections": [
+    "P0-01 oracle leakage",
+    "P0-02 SWAP integrity",
+    "P0-03 EI-04 real experience path"
   ],
   "note": "Offline PASS is NOT proof of real causal effect."
 }

@@ -1,0 +1,26 @@
+{
+  "experience_memory_meta": {
+    "config": "C",
+    "used": true,
+    "belief_count": 1,
+    "n_soul_views": 1,
+    "soul_meta": {
+      "kind": "mentaury",
+      "beliefs_available": 1,
+      "used": true,
+      "chars": 510,
+      "truncated": false,
+      "snapshot_hash": "sha256:69dadafe98883a106fb38ef16957db9c9b1d545fa2505b12675cc78f874653ec"
+    }
+  },
+  "revision": {
+    "kind": "limit_applicability",
+    "target_belief_id": "ea2-cf01-proposal",
+    "grounds": [
+      "новое ограничивающее свидетельство"
+    ],
+    "new_exceptions": [
+      "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+    ]
+  }
+}

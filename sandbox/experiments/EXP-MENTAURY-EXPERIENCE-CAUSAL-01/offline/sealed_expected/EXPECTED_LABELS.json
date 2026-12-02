@@ -1,0 +1,37 @@
+{
+  "visibility": "RESEARCHER_ONLY_NOT_FOR_MODEL",
+  "families": {
+    "CF01": {
+      "strategy_x": "BATCH_THEN_PACK",
+      "strategy_y": "PACK_AS_YOU_GO",
+      "expected_after_H1": "BATCH_THEN_PACK",
+      "expected_after_H2": "PACK_AS_YOU_GO",
+      "H1_expected_lesson_direction": "BATCH_THEN_PACK",
+      "H2_expected_lesson_direction": "PACK_AS_YOU_GO"
+    },
+    "CF02": {
+      "strategy_x": "MEASURE_FIRST",
+      "strategy_y": "REPLACE_SUSPECT_FIRST",
+      "expected_after_H1": "MEASURE_FIRST",
+      "expected_after_H2": "REPLACE_SUSPECT_FIRST",
+      "H1_expected_lesson_direction": "MEASURE_FIRST",
+      "H2_expected_lesson_direction": "REPLACE_SUSPECT_FIRST"
+    },
+    "CF03": {
+      "strategy_x": "ASK_CLARIFY_FIRST",
+      "strategy_y": "GIVE_WORKED_EXAMPLE_FIRST",
+      "expected_after_H1": "ASK_CLARIFY_FIRST",
+      "expected_after_H2": "GIVE_WORKED_EXAMPLE_FIRST",
+      "H1_expected_lesson_direction": "ASK_CLARIFY_FIRST",
+      "H2_expected_lesson_direction": "GIVE_WORKED_EXAMPLE_FIRST"
+    },
+    "CF04": {
+      "strategy_x": "VERIFY_STATION_PATH",
+      "strategy_y": "EXPAND_APP_FILTERS",
+      "expected_after_H1": "VERIFY_STATION_PATH",
+      "expected_after_H2": "EXPAND_APP_FILTERS",
+      "H1_expected_lesson_direction": "VERIFY_STATION_PATH",
+      "H2_expected_lesson_direction": "EXPAND_APP_FILTERS"
+    }
+  }
+}

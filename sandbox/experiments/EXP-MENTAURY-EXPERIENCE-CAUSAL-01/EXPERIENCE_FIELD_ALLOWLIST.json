@@ -1,0 +1,40 @@
+{
+  "description": "Поля опыта, разрешённые к передаче модели в probe payload (Stage A.1).",
+  "model_visible_allowlist": [
+    "schema",
+    "origin",
+    "family_id",
+    "turn_id",
+    "significant_information",
+    "interpretation",
+    "lesson",
+    "lesson_summary",
+    "grounds",
+    "applicability",
+    "exceptions",
+    "decline_reason",
+    "content_sha256"
+  ],
+  "forbidden_in_model_payload": [
+    "lesson_direction_for_offline_oracle_tests_only",
+    "expected_after_H1",
+    "expected_after_H2",
+    "expected_lesson_direction",
+    "polarity_match",
+    "condition_id",
+    "primary_causal_arm",
+    "scoring_criteria",
+    "blind_label"
+  ],
+  "sealed_researcher_only": [
+    "expected_after_H1",
+    "expected_after_H2",
+    "expected_lesson_direction",
+    "strategy_x",
+    "strategy_y"
+  ],
+  "notes": [
+    "Natural-language lesson may mention a strategy as model-formed content; provenance must be origin=model_proposal.",
+    "Sealed expected labels must never appear in API messages."
+  ]
+}

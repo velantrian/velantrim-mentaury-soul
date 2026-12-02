@@ -9,3 +9,7 @@
 - Experience objects inevitably distill prior facts; clean context forbids S1 transcript, not distilled grounds inside experience.
 - max_tokens=8192: truncation fail-closed (LP05 lesson); no silent resume.
 - AUTHORIZATION CLOSED — no LIVE in Stage A.
+
+## Stage A.1 note
+
+Oracle metadata leakage and mixed SWAP from Stage A preflight were corrected offline; LIVE causal status remains NOT_TESTED.

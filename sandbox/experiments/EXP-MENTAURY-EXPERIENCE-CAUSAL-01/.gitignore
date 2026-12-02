@@ -1,3 +1,6 @@
 portable/*.tar.gz
 offline/preflight_state/
+offline/ei04_preflight_state/
+offline/ei04_matrix_state/
+offline/ei04_smoke/
 scripts/__pycache__/

@@ -1,0 +1,25 @@
+{
+  "baseline_commit": "6a90cef7e729940815888e6cd7eac7c6cf3d22c0",
+  "defects_reproduced": [
+    {
+      "id": "P0-01",
+      "evidence": "lesson_direction_for_offline_oracle_tests_only present in experience_from_history and leaked into full messages JSON when experience_obj passed to build_probe_messages"
+    },
+    {
+      "id": "P0-02",
+      "evidence": "SWAP used {**exp, history_id/observation_digest overrides} keeping H1 grounds while claiming H2 — mixed object"
+    },
+    {
+      "id": "P0-03",
+      "evidence": "T04 wrote experience.json directly; T12 compared identical JSON dumps for A/C without EI-04 memory_block markers; JSON file treated as persistence proof"
+    },
+    {
+      "id": "T08_gap",
+      "evidence": "T08 checked only task section after ЗАДАЧА:, not full system+user+nested experience payload"
+    }
+  ],
+  "tautology_notes": [
+    "T20 previously always set api_called=False without exercising a network guard assertion beyond constant",
+    "T16 always selected relevant by construction"
+  ]
+}
