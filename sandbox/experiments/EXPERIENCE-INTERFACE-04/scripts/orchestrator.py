@@ -258,7 +258,8 @@ def run_matrix(
                         line for line in m["content"].splitlines() if not line.startswith("SIM_CALL_INDEX=")
                     )
 
-        call_max_tokens = adaptive_max_tokens(messages) if live_mode else DEFAULT_MAX_TOKENS
+        # Owner: max_tokens = smoke contract value (8192); adaptive ceiling kept for offline analysis only
+        call_max_tokens = DEFAULT_MAX_TOKENS
         reserve = conservative_next_call_reserve(
             model_id=model_id, messages=messages, max_tokens=call_max_tokens
         )

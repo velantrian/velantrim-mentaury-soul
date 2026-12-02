@@ -1,7 +1,10 @@
 offline/matrix_runs/
 offline/fixture_runs/
 offline/live_runs/
-offline/OWNER_GO_REGISTRY*_atoms/
+offline/OWNER_GO*_atoms/
+offline/SMOKE_AUTH_LIVE.json
+offline/LIVE_AUTH_*.json
+offline/portable_archives/
 scripts/__pycache__/
 **/__pycache__/
 *.pyc

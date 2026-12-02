@@ -164,7 +164,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 2
         try:
-            transport = NetworkLiveTransport(allow_network=allow_network, api_key=key)
+            # Thinking mode: long completions; no auto-retries
+            transport = NetworkLiveTransport(allow_network=allow_network, api_key=key, timeout=300.0)
         except ApiKeyError as exc:
             print(
                 json.dumps(
