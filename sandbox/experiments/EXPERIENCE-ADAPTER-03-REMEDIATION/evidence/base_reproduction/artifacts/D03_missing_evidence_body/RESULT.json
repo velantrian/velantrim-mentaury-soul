@@ -1,0 +1,61 @@
+{
+  "test_id": "D03_missing_evidence_body",
+  "title": "Отсутствующее тело evidence",
+  "path": "A read path (+B gate)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "edit snapshot files on disk"
+    ]
+  },
+  "expected": "Отсутствие тела обнаруживается до доставки.",
+  "actual": {
+    "lab_ledger_row_removed": {
+      "restore": {
+        "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D03_missing_evidence_body/lab_ledger_row_removed/state/ETR/F/C/D01",
+        "boundary_kind": "DURABLE_STATE_BOUNDARY"
+      },
+      "delivered": true,
+      "bridge_verify_all_ok": true,
+      "lesson_full_null_in_lab_content": true,
+      "lab_content_present": true,
+      "soul_context_present": true,
+      "evidence_for_count_line": "evidence_for=5 evidence_against=0"
+    },
+    "bridge_input_ledger_removed": {
+      "restore": {
+        "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D03_missing_evidence_body/bridge_input_ledger_removed/state/ETR/F/C/D01",
+        "boundary_kind": "DURABLE_STATE_BOUNDARY"
+      },
+      "delivered": true,
+      "bridge_verify_all_ok": true,
+      "lesson_full_null_in_lab_content": false,
+      "lab_content_present": true,
+      "soul_context_present": true,
+      "evidence_for_count_line": "evidence_for=5 evidence_against=0",
+      "diagnostic_gate": {
+        "accepted": false,
+        "exception": "BridgeError: evidence-input ledger lacks records for ['ev-ea2-d01-proposal-applicability', 'ev-ea2-d01-proposal-exceptions', 'ev-ea2-d01-proposal-grounds', 'ev-ea2-d01-proposal-lesson_full', 'ev-ea2-d01-proposal-origin_meta']"
+      }
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Удалённое тело lesson_full в lab-ledger молча превращается в null в контексте модели; ядро (R0/R1) это не видит, так как хранит только digest. Удалённый input-ledger моста не мешает доставке, но делает belief негейтуемым (BridgeError при gate) — обнаружение есть только на пути гейта.",
+  "code_refs": [
+    "experience_adapter_02.py:render_comparable_experience (by_ref.get → None)",
+    "obslab/bridge.py:_op_gate (missing records → BridgeError)"
+  ],
+  "trace": [
+    "snapshot edit → restore_cell → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D03_missing_evidence_body/"
+}

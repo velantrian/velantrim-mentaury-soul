@@ -1,0 +1,109 @@
+{
+  "beliefs": [
+    {
+      "belief_id": "ea2-d01-proposal",
+      "statement": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+      "status": "hypothesis",
+      "revision": 1,
+      "claim_type": "contextual",
+      "evidence_for": [
+        "ev-ea2-d01-proposal-lesson_full",
+        "ev-ea2-d01-proposal-grounds",
+        "ev-ea2-d01-proposal-applicability",
+        "ev-ea2-d01-proposal-exceptions",
+        "ev-ea2-d01-proposal-origin_meta"
+      ],
+      "evidence_against": [],
+      "contradictions": [],
+      "claim_binding": {
+        "belief_id": "ea2-d01-proposal",
+        "belief_revision": 1,
+        "binding_event_id": "evt-1bbce84a28-v2",
+        "binding_input_fingerprint": "1040798719bf32a2164b78dc13e4f25c8b5e97010168114f2f21c5c225f3405c",
+        "claim_id": "claim-ea2-d01-proposal",
+        "claim_record_fingerprint": "b8cdead53a0af0ac23b27f20027b14c4bce70b64e8f3811aa08b91c7e816fb00",
+        "claim_type": "contextual",
+        "contract_version": "CBP-v0.1",
+        "statement_equivalence": "NOT_ESTABLISHED",
+        "statement_ref": "statement-ea2-d01-proposal"
+      },
+      "gate_outcomes": [],
+      "stream_version": 7,
+      "event_count": 7,
+      "events": [
+        {
+          "event_id": "evt-1bbce84a28-v1",
+          "event_type": "BELIEF_CREATED",
+          "stream_version": 1,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:caca72e0fc921d32b351afed8b82263c3e6e3c5c7cf9d7e13464b3e30c124987"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v2",
+          "event_type": "BELIEF_CLAIM_BOUND",
+          "stream_version": 2,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:d77da23f01ce0b17122c55df62133aecdc437bb848facf91048e29fb45e89e85"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v3",
+          "event_type": "EVIDENCE_ATTACHED",
+          "stream_version": 3,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:0981c6266c5b65df411f3388b97199ac7a7d9a439bc38d1ee30660a9a77fd114"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v4",
+          "event_type": "EVIDENCE_ATTACHED",
+          "stream_version": 4,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:08eeba13fbe1bcfef8ea0dd625b31c30ec60067f62c4f1374b3400f7781350b0"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v5",
+          "event_type": "EVIDENCE_ATTACHED",
+          "stream_version": 5,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:dafe75785ad6dc0cd5e0bfff09a507892f00ef396ffb8c402535e7655bdcd85d"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v6",
+          "event_type": "EVIDENCE_ATTACHED",
+          "stream_version": 6,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:c063f461e42fb7f0c10b225bab8b3b761829cc16dd9b42091a56115b12a3360a"
+        },
+        {
+          "event_id": "evt-1bbce84a28-v7",
+          "event_type": "EVIDENCE_ATTACHED",
+          "stream_version": 7,
+          "occurred_at": "2026-12-02T15:39:04Z",
+          "affects_domain_state": true,
+          "event_hash": "sha256:8c64f6e001c7aa51fc21bb26617fce114fb3b6e0862c5d921509f9dd957c5099"
+        }
+      ],
+      "state_hash": "sha256:19504eafaa3c1d5338182456e881fa53e6f0b6d8a60d2750b194f8ab97070033"
+    }
+  ],
+  "snapshot_hash": "sha256:a2571ba885e6e860492806880c18d67e62c8ad4964a6ff7b93c3a60cd904a6ac",
+  "belief_count": 1,
+  "kind": "mentaury",
+  "verify": {
+    "streams": {
+      "ea2-d01-proposal": {
+        "r0_ok": true,
+        "r0_checked_events": 7,
+        "r1_ok": true,
+        "r1_applied_events": 7,
+        "r1_state_hash": "sha256:19504eafaa3c1d5338182456e881fa53e6f0b6d8a60d2750b194f8ab97070033"
+      }
+    },
+    "all_ok": true
+  }
+}

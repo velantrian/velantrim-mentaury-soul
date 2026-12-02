@@ -1,0 +1,132 @@
+{
+  "isolation": [
+    {
+      "cases": [
+        {
+          "order": "H1_then_H2",
+          "seq_h1": "CF01-H1-ACQ",
+          "seq_h2": "CF01-H2-ACQ",
+          "paths_isolated": true,
+          "h1_restore_ok": true,
+          "h2_restore_ok": true,
+          "h1_has_x": true,
+          "h2_has_y": true,
+          "pass": true
+        },
+        {
+          "order": "H2_then_H1",
+          "seq_h1": "CF01-H1-ACQ",
+          "seq_h2": "CF01-H2-ACQ",
+          "paths_isolated": true,
+          "h1_restore_ok": true,
+          "h2_restore_ok": true,
+          "h1_has_x": true,
+          "h2_has_y": true,
+          "pass": true
+        }
+      ],
+      "foreign_snap": {
+        "ok_expected_false": true,
+        "codes": [
+          "WRONG_CELL:acquisition",
+          "WRONG_CELL:polarity",
+          "WRONG_CELL:seq_id",
+          "WRONG_CELL:slot"
+        ],
+        "stage": "PRE_COPY",
+        "error_recorded": true,
+        "pass": true
+      },
+      "missing_trust": {
+        "ok_expected_false": true,
+        "codes": [
+          "TRUSTED_EXPECTATION_MISSING",
+          "RUNNER_TRUST_ANCHOR_ABSENT"
+        ],
+        "pass": true
+      },
+      "corrupt_snap": {
+        "damaged_file": true,
+        "ok_expected_false": true,
+        "codes": [
+          "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+        ],
+        "pass": true
+      },
+      "crash_policy": {
+        "parent_fallback_forbidden": true,
+        "model_call_on_incomplete_forbidden": true,
+        "child_restore_fail_stops_cell": true,
+        "pass": true
+      },
+      "pass": true
+    }
+  ],
+  "error_records": [
+    {
+      "kind": "FOREIGN_SNAP_ATTEMPT",
+      "codes": [
+        "WRONG_CELL:acquisition",
+        "WRONG_CELL:polarity",
+        "WRONG_CELL:seq_id",
+        "WRONG_CELL:slot"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": "PRE_COPY",
+      "at": "2026-12-02T17:35:39Z"
+    },
+    {
+      "kind": "MISSING_TRUST",
+      "codes": [
+        "TRUSTED_EXPECTATION_MISSING",
+        "RUNNER_TRUST_ANCHOR_ABSENT"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": null,
+      "at": "2026-12-02T17:35:39Z"
+    },
+    {
+      "kind": "CORRUPT_SNAP",
+      "codes": [
+        "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+      ],
+      "cell": {
+        "run_id": "CAUSAL-EA3-WIRE",
+        "model": "F",
+        "config": "C",
+        "seq_id": "CF01-H1-FOREIGN-A",
+        "polarity": "H1",
+        "family": "CF01",
+        "slot": "FOREIGN-A",
+        "arm": "C",
+        "acquisition": "H1"
+      },
+      "detail": null,
+      "at": "2026-12-02T17:35:39Z"
+    }
+  ],
+  "trust_anchor_keys": [
+    "expected_journal_head",
+    "expected_manifest_hash"
+  ]
+}

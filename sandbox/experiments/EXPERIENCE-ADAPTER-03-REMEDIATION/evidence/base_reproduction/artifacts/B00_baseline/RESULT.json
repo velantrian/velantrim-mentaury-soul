@@ -1,0 +1,115 @@
+{
+  "test_id": "B00_baseline",
+  "title": "Baseline verification",
+  "path": "static + import introspection",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": []
+  },
+  "expected": "Exact SHAs; clean app checkout; obslab and adapter integrity; real modules imported.",
+  "actual": {
+    "research_head": "8d588133d48597c2580aca00eecc9902288738b8",
+    "research_dirty_files": [],
+    "app_head": "a8c41f83697fb281c051012260319b921cf2bde8",
+    "app_dirty_files": [],
+    "obslab_zip_sha256": "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678",
+    "obslab_versions_json": {
+      "package": "OBSERVATION-LAB-01-CONTEXT-CONTINUITY.zip",
+      "package_sha256": "8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678",
+      "lab_version": "1.1.0",
+      "required_now": {
+        "mentaury_soul": {
+          "url": "https://github.com/velantrian/velantrim-mentaury-soul",
+          "sha": "a8c41f83697fb281c051012260319b921cf2bde8",
+          "note": "main tip 179ca3776137cb840b5599925346b8fc54f578e9 differs only in docs (src/, tests/, pyproject.toml trees identical)"
+        },
+        "python": "3.13 (Soul requires >=3.13,<3.14); verified here with 3.13.18",
+        "third_party_packages": "none (standard library only)"
+      },
+      "reference_only_not_connected": {
+        "crystal": {
+          "url": "https://github.com/velantrian/velantrim-exocortex-crystal",
+          "sha": "383926ec7981462e60bad62c8334f1d5a5ede4e0",
+          "license": "AGPL-3.0"
+        },
+        "titan": {
+          "url": "https://github.com/velantrian/Velantrim-ExoCortex-Titan",
+          "sha": "155f20ddecdadca3591cdcbcfcbe6c216ac77ab1",
+          "license": "MIT"
+        }
+      }
+    },
+    "obslab_extracted_sums": {
+      "present": true,
+      "entries": 328,
+      "mismatches": []
+    },
+    "adapter_copies": {
+      "sandbox/experiments/EXPERIENCE-ADAPTER-02/scripts/experience_adapter_02.py": "f3232bbd5939352631c51d6eb0271cc39bd9af82317558b757265cff8b5a1119",
+      "sandbox/experiments/LIVE-PILOT-04/scripts/experience_adapter_02.py": "f3232bbd5939352631c51d6eb0271cc39bd9af82317558b757265cff8b5a1119"
+    },
+    "imported_modules": {
+      "durable_cycle": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base/sandbox/experiments/EXPERIENCE-INTERFACE-03/scripts/durable_cycle.py",
+      "experience_adapter_02": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base/sandbox/experiments/LIVE-PILOT-04/scripts/experience_adapter_02.py",
+      "prompt_build": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base/sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/prompt_build.py",
+      "revision_verify": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base/sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/revision_verify.py",
+      "obslab.bridge": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/_obslab/OBSERVATION-LAB-01/obslab/bridge.py",
+      "mentaury (core)": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/app/src/mentaury/__init__.py"
+    },
+    "imported_adapter_sha256": "f3232bbd5939352631c51d6eb0271cc39bd9af82317558b757265cff8b5a1119",
+    "ei04_package_sums": {
+      "present": true,
+      "entries": 28,
+      "mismatches": [
+        {
+          "file": "ACCEPTANCE_RESULTS.json",
+          "exists": true
+        },
+        {
+          "file": "blind/BLIND_EVAL_PACK.json",
+          "exists": true
+        },
+        {
+          "file": "scripts/acceptance_suite.py",
+          "exists": true
+        },
+        {
+          "file": "scripts/budget.py",
+          "exists": true
+        },
+        {
+          "file": "scripts/lp05_entry.py",
+          "exists": true
+        },
+        {
+          "file": "scripts/orchestrator.py",
+          "exists": true
+        },
+        {
+          "file": "scripts/transport.py",
+          "exists": true
+        }
+      ]
+    },
+    "ei03_package_sums": {
+      "present": true,
+      "entries": 19,
+      "mismatches": []
+    },
+    "lp04_scripts_listed_in_lp04_sums": "see LIVE-PILOT-04/SHA256SUMS",
+    "ei04_expected_app_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+    "gate_ops_issued_by_normal_track": []
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "See BASELINE_VERIFICATION.md.",
+  "code_refs": [],
+  "trace": [],
+  "controls": [],
+  "artifacts": "artifacts/B00_baseline/"
+}

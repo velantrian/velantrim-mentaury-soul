@@ -1,0 +1,137 @@
+[
+  {
+    "test_id": "B00_baseline",
+    "verdict": "CONTROL_PASSED",
+    "path": "static + import introspection"
+  },
+  {
+    "test_id": "F01_one_model_output_five_records",
+    "verdict": "REPRODUCED",
+    "path": "A (normal) + B (diagnostic gate)"
+  },
+  {
+    "test_id": "F02_two_model_outputs_same_observations",
+    "verdict": "NOT_REPRODUCED_ON_TESTED_PATH",
+    "path": "A (normal)"
+  },
+  {
+    "test_id": "F03_two_retellings_one_primary_source",
+    "verdict": "REPRODUCED",
+    "path": "B (diagnostic, direct bridge ops)"
+  },
+  {
+    "test_id": "F04_two_independent_observations_positive_control",
+    "verdict": "CONTROL_PASSED",
+    "path": "B (diagnostic)"
+  },
+  {
+    "test_id": "F05_hypothesis_without_independent_grounds",
+    "verdict": "REPRODUCED",
+    "path": "B (diagnostic) with path-A state"
+  },
+  {
+    "test_id": "F06_repeated_revision_from_prior_grounds",
+    "verdict": "REPRODUCED",
+    "path": "A (normal) + B (diagnostic gate)"
+  },
+  {
+    "test_id": "R01_initial_lesson",
+    "verdict": "CONTROL_PASSED",
+    "path": "A (normal)"
+  },
+  {
+    "test_id": "R02_refine",
+    "verdict": "REPRODUCED",
+    "path": "A (normal, orchestrator semantics)"
+  },
+  {
+    "test_id": "R03_limit_applicability",
+    "verdict": "REPRODUCED",
+    "path": "A (normal, orchestrator semantics)"
+  },
+  {
+    "test_id": "R04_new_exception",
+    "verdict": "REPRODUCED",
+    "path": "A (normal, orchestrator semantics)"
+  },
+  {
+    "test_id": "R05_contradiction",
+    "verdict": "REPRODUCED",
+    "path": "A (normal, orchestrator semantics)"
+  },
+  {
+    "test_id": "R06_rejected_revisions",
+    "verdict": "CONTROL_PASSED",
+    "path": "A (+B for terminal setup)"
+  },
+  {
+    "test_id": "R07_restore_in_new_process",
+    "verdict": "CONTROL_PASSED",
+    "path": "A (normal), separate OS process"
+  },
+  {
+    "test_id": "CTX_A1_ABA_fixed_time_gated_after_A",
+    "verdict": "REPRODUCED",
+    "path": "B (diagnostic) + A read path"
+  },
+  {
+    "test_id": "CTX_A2_ABA_fixed_time_no_intermediate_gate",
+    "verdict": "REPRODUCED",
+    "path": "B (diagnostic) + A read path"
+  },
+  {
+    "test_id": "CTX_A3_context_in_statement_two_beliefs",
+    "verdict": "NOT_TESTABLE_WITH_CURRENT_CONTRACT",
+    "path": "B (diagnostic) + A read path"
+  },
+  {
+    "test_id": "CTX_B_age_boundary_86400",
+    "verdict": "OBSERVATION",
+    "path": "B (diagnostic) + A read path"
+  },
+  {
+    "test_id": "CTX_C_context_and_time_combined",
+    "verdict": "REPRODUCED",
+    "path": "B (diagnostic) + A read path"
+  },
+  {
+    "test_id": "D01_crash_between_bridge_apply_and_ledger",
+    "verdict": "REPRODUCED",
+    "path": "A (fault-injected)"
+  },
+  {
+    "test_id": "D02_crash_after_journal_before_snapshot",
+    "verdict": "REPRODUCED",
+    "path": "A (fault-injected)"
+  },
+  {
+    "test_id": "D03_missing_evidence_body",
+    "verdict": "REPRODUCED",
+    "path": "A read path (+B gate)"
+  },
+  {
+    "test_id": "D04_corrupted_snapshot",
+    "verdict": "REPRODUCED",
+    "path": "A read path"
+  },
+  {
+    "test_id": "D05_checksum_mismatch",
+    "verdict": "REPRODUCED",
+    "path": "A read path"
+  },
+  {
+    "test_id": "D06_repeated_restore",
+    "verdict": "CONTROL_PASSED",
+    "path": "A read path"
+  },
+  {
+    "test_id": "D07_restore_from_other_cell_snapshot",
+    "verdict": "REPRODUCED",
+    "path": "A (misrouted restore = intervention)"
+  },
+  {
+    "test_id": "D08_stale_snapshot_after_prohibition",
+    "verdict": "NOT_TESTABLE_WITH_CURRENT_CONTRACT",
+    "path": "A (+B attach revoked)"
+  }
+]

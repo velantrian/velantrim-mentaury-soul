@@ -1,0 +1,132 @@
+{
+  "test_id": "CTX_C_context_and_time_combined",
+  "title": "Совместное изменение контекста и времени (дополнительная диагностика)",
+  "path": "B (diagnostic) + A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops incl. gate, explicit timestamps"
+    ]
+  },
+  "expected": "Исход не должен зависеть от момента вызова гейта при одинаковом мире.",
+  "actual": {
+    "gate_within_24h": [
+      {
+        "step": "gate",
+        "admission": {
+          "accepted": false,
+          "rejection_code": "CONFLICT",
+          "gate_outcome": "conflict"
+        },
+        "historical_record": {
+          "event_count": 8,
+          "evidence_for": [
+            "a1",
+            "a2"
+          ],
+          "evidence_against": [
+            "b1",
+            "b2"
+          ]
+        },
+        "status": "contested",
+        "gate_outcomes": [
+          "conflict"
+        ],
+        "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+        "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contested | evidence_for=2 evidence_against=2 | open_contradictions=1 | gate_outcomes=conflict | claim_ref=claim-x-works"
+      },
+      {
+        "step": "return to A: evidence for",
+        "admission": {
+          "accepted": true
+        },
+        "historical_record": {
+          "event_count": 9,
+          "evidence_for": [
+            "a1",
+            "a2",
+            "a3"
+          ],
+          "evidence_against": [
+            "b1",
+            "b2"
+          ]
+        },
+        "status": "contested",
+        "gate_outcomes": [
+          "conflict"
+        ],
+        "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+        "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contested | evidence_for=3 evidence_against=2 | open_contradictions=1 | gate_outcomes=conflict | claim_ref=claim-x-works"
+      }
+    ],
+    "gate_after_A_expired": [
+      {
+        "step": "gate",
+        "admission": {
+          "accepted": true,
+          "gate_outcome": "contradicted"
+        },
+        "historical_record": {
+          "event_count": 8,
+          "evidence_for": [
+            "a1",
+            "a2"
+          ],
+          "evidence_against": [
+            "b1",
+            "b2"
+          ]
+        },
+        "status": "contradicted",
+        "gate_outcomes": [
+          "contradicted"
+        ],
+        "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+        "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contradicted | evidence_for=2 evidence_against=2 | open_contradictions=1 | gate_outcomes=contradicted | claim_ref=claim-x-works"
+      },
+      {
+        "step": "return to A: evidence for",
+        "admission": {
+          "accepted": false,
+          "rejection_code": "EVIDENCE_GATE_OWNED_BELIEF"
+        },
+        "historical_record": {
+          "event_count": 8,
+          "evidence_for": [
+            "a1",
+            "a2"
+          ],
+          "evidence_against": [
+            "b1",
+            "b2"
+          ]
+        },
+        "status": "contradicted",
+        "gate_outcomes": [
+          "contradicted"
+        ],
+        "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+        "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contradicted | evidence_for=2 evidence_against=2 | open_contradictions=1 | gate_outcomes=contradicted | claim_ref=claim-x-works"
+      }
+    ]
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Тот же набор наблюдений A и B: гейт в пределах 24 ч → conflict; после истечения свидетельств A → contradicted (терминально), и возврат в A уже не может изменить belief. Результат определяется моментом вызова гейта, а не структурой среды. Серия диагностическая: путь A гейт не вызывает.",
+  "code_refs": [
+    "app src/mentaury/evidence/gate.py:144-167",
+    "app src/mentaury/epistemic_change/router.py:170-190"
+  ],
+  "trace": [
+    "claim → ev(A)×2@t0 → ev(B)×2 → contradiction → gate@T → ev(A)@T+1d"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/CTX_C_context_and_time_combined/"
+}

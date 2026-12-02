@@ -1,0 +1,9 @@
+{"save": true,
+ "significant_information": "visitor path matters more than DB schema",
+ "interpretation": "same observations, different wording",
+ "lesson": "Прежде чем расширять схему БД, проверь, как посетитель находит вход.",
+ "lesson_summary": null,
+ "grounds": ["D01-T01 goal", "D01-T03 path failure", "D01-T04 open question"],
+ "applicability": "гайды для посетителей",
+ "exceptions": [],
+ "decline_reason": null}

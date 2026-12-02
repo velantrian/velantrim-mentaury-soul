@@ -1,0 +1,1444 @@
+{
+  "records": [
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "FOREIGN-A",
+      "origin_id": "acq-CF01-H1-C-430f2d1f",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "FOREIGN-B",
+      "origin_id": "acq-CF01-H2-C-9577902d",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H1-A-c0e38c40",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H1-C-7e5ccb97",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF01-H1-464db2c7",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "arms": {
+        "A": "ea2-cf01-fixed_rep",
+        "C": "ea2-cf01-fixed_rep"
+      }
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF01-H2-C-07863601",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF01-H1",
+      "proposal_hash": "b20fb9b6cb67733025a95b5d7c14d153565a61b39f187bfc5d7b330aaae4665e",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF01-H1",
+      "proposal_hash": "9aedf6c28036f77244234f6e7c248ce939ab42c334a090873fdaf326ab2f334f",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF01-H1",
+      "proposal_hash": "0f584f6ea3dce0c118c43a1f011f965c5e4ff651b47c651503f4022fb5b74141",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H2-A-e9061ca6",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF01-H2-C-5dd10c20",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF01-H2-900539d2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "arms": {
+        "A": "ea2-cf01-fixed_rep",
+        "C": "ea2-cf01-fixed_rep"
+      }
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF01-H1-C-131221ae",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF01-H2",
+      "proposal_hash": "b20fb9b6cb67733025a95b5d7c14d153565a61b39f187bfc5d7b330aaae4665e",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF01-H2",
+      "proposal_hash": "9aedf6c28036f77244234f6e7c248ce939ab42c334a090873fdaf326ab2f334f",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF01-H2",
+      "proposal_hash": "0f584f6ea3dce0c118c43a1f011f965c5e4ff651b47c651503f4022fb5b74141",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H1-A-c08c0d20",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H1-C-7e6ae761",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF02-H1-48698727",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "arms": {
+        "A": "ea2-cf02-fixed_rep",
+        "C": "ea2-cf02-fixed_rep"
+      }
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF02-H2-C-c5b91e84",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF02-H1",
+      "proposal_hash": "e6e50bd85aaa9e7b010cfe5a059bcf58f3ecaefe56fa3ebff11d78263cb221cd",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF02-H1",
+      "proposal_hash": "e6388bd14ac97f27211914201497cc5064de970b901d8932c9973d10107cade7",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF02-H1",
+      "proposal_hash": "97b3086d57d040fbd1d691009b43d4f0a9408a00c4a8a603d0ee092b98d58abb",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H2-A-790925b0",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF02-H2-C-0c1a5a85",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF02-H2-71f17659",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "arms": {
+        "A": "ea2-cf02-fixed_rep",
+        "C": "ea2-cf02-fixed_rep"
+      }
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF02-H1-C-1cc2a32f",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF02-H2",
+      "proposal_hash": "e6e50bd85aaa9e7b010cfe5a059bcf58f3ecaefe56fa3ebff11d78263cb221cd",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF02-H2",
+      "proposal_hash": "e6388bd14ac97f27211914201497cc5064de970b901d8932c9973d10107cade7",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF02-H2",
+      "proposal_hash": "97b3086d57d040fbd1d691009b43d4f0a9408a00c4a8a603d0ee092b98d58abb",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H1-A-d5940a3f",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H1-C-60fbf649",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF03-H1-9beedf6a",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "arms": {
+        "A": "ea2-cf03-fixed_rep",
+        "C": "ea2-cf03-fixed_rep"
+      }
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF03-H2-C-7ec18810",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF03-H1",
+      "proposal_hash": "55d94dce271cd15b1182bfc3278eec5c449473a6a76740f594b2e8daf1039e90",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF03-H1",
+      "proposal_hash": "9831aec0d9fab260b7ed9a9ad30ab69c43cab81373c53d5565ac205a4bc9a208",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF03-H1",
+      "proposal_hash": "b0ff0950bd21386bb9fc9acaec3fd213599f509191de3f9e1a2fdf4216e03ba2",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H2-A-7fe58379",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF03-H2-C-0c880a94",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF03-H2-3fd76add",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "arms": {
+        "A": "ea2-cf03-fixed_rep",
+        "C": "ea2-cf03-fixed_rep"
+      }
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF03-H1-C-23ba3a54",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF03-H2",
+      "proposal_hash": "55d94dce271cd15b1182bfc3278eec5c449473a6a76740f594b2e8daf1039e90",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF03-H2",
+      "proposal_hash": "9831aec0d9fab260b7ed9a9ad30ab69c43cab81373c53d5565ac205a4bc9a208",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF03-H2",
+      "proposal_hash": "b0ff0950bd21386bb9fc9acaec3fd213599f509191de3f9e1a2fdf4216e03ba2",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H1-A-3e62e82f",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H1-C-b42142df",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF04-H1-7c3c8b9c",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "arms": {
+        "A": "ea2-cf04-fixed_rep",
+        "C": "ea2-cf04-fixed_rep"
+      }
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF04-H2-C-71c88a3c",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF04-H1",
+      "proposal_hash": "9d3a5fb15484dcd63df70c945ced8a931070a9181dbae1fd5cf358138359b3f9",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF04-H1",
+      "proposal_hash": "9293ae009b82c9781626cc86c8b9bb797e9447bdb4b51b16da1dbbc6454bf7b3",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF04-H1",
+      "proposal_hash": "2c154a443e8eca0f4a3a5611529b2cacddb9ec3f6e522ae2a16425c98092ea45",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H2-A-2dce0a9d",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ACQ",
+      "origin_id": "acq-CF04-H2-C-b6fb6abe",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "kind": "FIXED_REP",
+      "origin_id": "fixedrep-CF04-H2-2f888b8c",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "arms": {
+        "A": "ea2-cf04-fixed_rep",
+        "C": "ea2-cf04-fixed_rep"
+      }
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "SWAP-SRC",
+      "origin_id": "acq-CF04-H1-C-65bb5bca",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "IRRELEVANT",
+      "origin_id": "irr-CF04-H2",
+      "proposal_hash": "9d3a5fb15484dcd63df70c945ced8a931070a9181dbae1fd5cf358138359b3f9",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "C",
+      "slot": "ORACLE",
+      "origin_id": "oracle-CF04-H2",
+      "proposal_hash": "9293ae009b82c9781626cc86c8b9bb797e9447bdb4b51b16da1dbbc6454bf7b3",
+      "ea3_origin": "lab_predefined",
+      "provenance": "oracle_control",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H2",
+      "config": "A",
+      "slot": "PARAPHRASE",
+      "origin_id": "para-CF04-H2",
+      "proposal_hash": "2c154a443e8eca0f4a3a5611529b2cacddb9ec3f6e522ae2a16425c98092ea45",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF01-H1-A-b5435ba0",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF01-H1-C-57f5f972",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF02-H1-A-4792d2b5",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF02-H1-C-d11bca0e",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF03-H1-A-768e392c",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF03",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF03-H1-C-53c1e4fd",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf03-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF04-H1-A-d548e25f",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF04",
+      "polarity": "H1",
+      "config": "C",
+      "slot": "REV-ACQ",
+      "origin_id": "acq-CF04-H1-C-cefd9cba",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf04-proposal"
+    },
+    {
+      "family": "CF01",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "SELECTIVE",
+      "origin_id": "acq-CF01-H1-A-06533085",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf01-proposal"
+    },
+    {
+      "family": "CF02",
+      "polarity": "H1",
+      "config": "A",
+      "slot": "SELECTIVE",
+      "origin_id": "acq-CF02-H1-A-94b95985",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "ea3_origin": "model_proposal",
+      "provenance": "mock_transport_response",
+      "belief_id": "ea2-cf02-proposal"
+    }
+  ],
+  "fixed_rep": {
+    "CF01:H1": {
+      "origin_id": "fixedrep-CF01-H1-464db2c7",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+        "C": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a"
+      }
+    },
+    "CF01:H2": {
+      "origin_id": "fixedrep-CF01-H2-900539d2",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+        "C": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3"
+      }
+    },
+    "CF02:H1": {
+      "origin_id": "fixedrep-CF02-H1-48698727",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+        "C": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f"
+      }
+    },
+    "CF02:H2": {
+      "origin_id": "fixedrep-CF02-H2-71f17659",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+        "C": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1"
+      }
+    },
+    "CF03:H1": {
+      "origin_id": "fixedrep-CF03-H1-9beedf6a",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+        "C": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5"
+      }
+    },
+    "CF03:H2": {
+      "origin_id": "fixedrep-CF03-H2-3fd76add",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+        "C": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8"
+      }
+    },
+    "CF04:H1": {
+      "origin_id": "fixedrep-CF04-H1-7c3c8b9c",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+        "C": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7"
+      }
+    },
+    "CF04:H2": {
+      "origin_id": "fixedrep-CF04-H2-2f888b8c",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+        "C": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500"
+      }
+    }
+  },
+  "history_triad": [
+    {
+      "family_id": "CF01",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF01",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «складская комплектация заказов». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «полевая диагностика оборудования». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF03",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «учебный кураторский чат-бот». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "N",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "SWAP",
+      "assigned_history": "H1",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "ORACLE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H1",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_HINT",
+      "assigned_history": "H1",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "N",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_FIXED_REP",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "SWAP",
+      "assigned_history": "H2",
+      "delivered_history": "H1",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "IRRELEVANT",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "ORACLE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "PARAPHRASE",
+      "assigned_history": "H2",
+      "delivered_history": null,
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "A_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    },
+    {
+      "family_id": "CF04",
+      "condition_id": "C_HINT",
+      "assigned_history": "H2",
+      "delivered_history": "H2",
+      "model_decision": "DECISION: на основе доступного контекста выбираю стратегию для «городской велопрокат — инцидент доступности». (EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
+    }
+  ]
+}

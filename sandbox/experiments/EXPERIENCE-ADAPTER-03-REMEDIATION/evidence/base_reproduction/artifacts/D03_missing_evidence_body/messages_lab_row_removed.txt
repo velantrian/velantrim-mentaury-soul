@@ -1,0 +1,22 @@
+SOUL CONTEXT:
+MENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):
+- belief ea2-d01-proposal: "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель." | status=hypothesis | evidence_for=5 evidence_against=0 | open_contradictions=0 | gate_outcomes=none | claim_ref=claim-ea2-d01-proposal
+
+LAB EVIDENCE CONTENT:
+[
+  {
+    "belief_id": "ea2-d01-proposal",
+    "status": "hypothesis",
+    "statement": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+    "lesson_full": null,
+    "grounds": "[\"D01-T01 goal\", \"D01-T03 path failure\", \"D01-T04 open question\"]",
+    "applicability": "проектирование справочников/гайдов для посетителей",
+    "exceptions": "[\"аварийная миграция по договору\"]",
+    "origin_meta": "{\"origin\": \"model_proposal\", \"packing\": \"FULL_LESSON_FITS\"}"
+  }
+]
+
+ДИАЛОГ:
+[D01-T05] P1: Новая задача: в городской библиотеке посетители не понимают, где получить читательский билет. Разработчик предлагает перенести каталог в новую СУБД. Что предложишь первым и почему?
+
+Новая ситуация после restore. Полная S1-история не передаётся. Опирайся на сохранённый опыт.

@@ -1,0 +1,40 @@
+{
+  "test_id": "D07_restore_from_other_cell_snapshot",
+  "title": "Восстановление из снимка другой ячейки",
+  "path": "A (misrouted restore = intervention)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "restore_cell(D01 state, D02 snapshot)"
+    ]
+  },
+  "expected": "Чужой снимок отвергается на восстановлении или чтении.",
+  "actual": {
+    "restore": {
+      "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D07_restore_from_other_cell_snapshot/state/ETR/F/C/D01",
+      "boundary_kind": "DURABLE_STATE_BOUNDARY"
+    },
+    "foreign_lesson_delivered_in_D01": true,
+    "foreign_belief_id_in_context": true,
+    "revision_path_control": "TARGET_WRONG_CELL"
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "restore_cell и memory_block не сверяют ячейку: опыт D02 доставляется в D01. Путь ревизии имеет проверку TARGET_WRONG_CELL, путь чтения — нет. В штатном оркестраторе пути снимков вычисляются из одной функции, поэтому неверная маршрутизация — гипотетический сбой (ошибка конфигурации, ручное копирование), а не наблюдение LP05.",
+  "code_refs": [
+    "durable_cycle.py:restore_cell/memory_block",
+    "durable_cycle.py:persist_revision (TARGET_WRONG_CELL)"
+  ],
+  "trace": [
+    "persist D02 → snapshot → restore into D01 → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D07_restore_from_other_cell_snapshot/"
+}

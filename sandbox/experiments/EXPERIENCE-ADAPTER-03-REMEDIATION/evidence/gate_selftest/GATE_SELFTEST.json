@@ -1,0 +1,43 @@
+{
+ "results": {
+  "G1_failing_predicate": {
+   "exit": 1
+  },
+  "G2_raising_predicate": {
+   "exit": 1
+  },
+  "G3_good_control": {
+   "exit": 0
+  },
+  "G7_good_kill": {
+   "exit": 0,
+   "status": "KILLED"
+  },
+  "G4_survivor": {
+   "exit": 1,
+   "status": "SURVIVED"
+  },
+  "G5_stale_signature": {
+   "exit": 1,
+   "status": "ERROR",
+   "counted_as_kill": false,
+   "errors": [
+    "B01"
+   ]
+  },
+  "G6_inert": {
+   "exit": 1,
+   "status": "INERT"
+  }
+ },
+ "as_declared": {
+  "G1_failing_predicate": true,
+  "G2_raising_predicate": true,
+  "G3_good_control": true,
+  "G4_survivor": true,
+  "G5_stale_signature": true,
+  "G6_inert": true,
+  "G7_good_kill": true
+ },
+ "all_as_declared": true
+}

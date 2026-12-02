@@ -1,0 +1,127 @@
+{
+ "static_calls_into_audited_route": {
+  "persist_proposal": 4,
+  "persist_revision": 1,
+  "memory_block": 8,
+  "restore_cell": 8,
+  "snapshot_cell": 5,
+  "build_probe_messages": 3,
+  "build_messages": 0,
+  "assemble_request": 0,
+  "write_snapshot": 0,
+  "restore_verified": 0
+ },
+ "revision_cells_run_with_cursor_runner": {
+  "C_REVISION_CHAIN": {
+   "cell_reported": {
+    "content_changed": true,
+    "technical_state_changed": true,
+    "acquire_persisted": true
+   },
+   "revision_persist": {
+    "parsed": true,
+    "admission_accepted": true,
+    "revision_applied": true,
+    "persisted": true,
+    "rejection": null,
+    "operations_succeeded": 1,
+    "target_belief_id": "ea2-cf01-proposal"
+   },
+   "new_applicability_in_post_revision_payload": false,
+   "new_exception_in_post_revision_payload": true,
+   "old_applicability_in_post_revision_payload": true,
+   "post_revision_payload_chars": 1745
+  },
+  "A_REVISION_CHAIN": {
+   "cell_reported": {
+    "content_changed": true,
+    "technical_state_changed": true,
+    "acquire_persisted": true
+   },
+   "revision_persist": {
+    "parsed": true,
+    "admission_accepted": true,
+    "revision_applied": true,
+    "persisted": true,
+    "rejection": null,
+    "operations_succeeded": 1,
+    "target_belief_id": "ea2-cf01-proposal"
+   },
+   "new_applicability_in_post_revision_payload": true,
+   "new_exception_in_post_revision_payload": true,
+   "old_applicability_in_post_revision_payload": true,
+   "post_revision_payload_chars": 2308
+  }
+ },
+ "polarity_collision_reproduction": {
+  "h1_label": "сначала собрать все позиции партии, затем упаковать",
+  "h2_label": "упаковывать каждый заказ сразу по мере комплектации",
+  "same_state_and_snapshot_path": true,
+  "cached_H1_snapshot_delivers_before_H2_acquisition": [
+   "сначала собрать все позиции партии, затем упаковать"
+  ],
+  "cached_H1_snapshot_delivers_after_H2_acquisition": [
+   "упаковывать каждый заказ сразу по мере комплектации"
+  ],
+  "cross_polarity_contamination": true
+ },
+ "payload_audit_direction_check": {
+  "per_condition_lesson_direction_vs_cell_polarity": {
+   "A": {
+    "match": 8,
+    "mismatch": 0
+   },
+   "C": {
+    "match": 8,
+    "mismatch": 0
+   },
+   "A_FIXED_REP": {
+    "match": 8,
+    "mismatch": 0
+   },
+   "C_FIXED_REP": {
+    "match": 8,
+    "mismatch": 0
+   },
+   "SWAP": {
+    "match": 4,
+    "mismatch": 4
+   },
+   "A_HINT": {
+    "match": 8,
+    "mismatch": 0
+   },
+   "C_HINT": {
+    "match": 4,
+    "mismatch": 4
+   }
+  },
+  "note": "SWAP mismatches are by design (full-object swap control); C_HINT mismatches are not"
+ },
+ "arm_asymmetry_CF01": {
+  "A": {
+   "says_hypothesis_or_status": false,
+   "has_status_field": false,
+   "says_applicability_unknown": false
+  },
+  "C": {
+   "says_hypothesis_or_status": true,
+   "has_status_field": true,
+   "says_applicability_unknown": false
+  }
+ },
+ "budget_sizes": {
+  "cells": 88,
+  "max_total_message_bytes": 3086,
+  "uses_own_builder": "build_probe_messages",
+  "declared_prompt_limit_in_package": false
+ },
+ "provenance_in_acquisition": {
+  "evidence_records_from_one_model_output": 5,
+  "distinct_source_groups": 5,
+  "reliability_milli": [
+   800
+  ],
+  "gate_called_by_stage_b": false
+ }
+}

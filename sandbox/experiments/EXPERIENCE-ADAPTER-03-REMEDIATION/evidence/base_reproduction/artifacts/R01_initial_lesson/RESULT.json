@@ -1,0 +1,46 @@
+{
+  "test_id": "R01_initial_lesson",
+  "title": "Исходный урок: persist → snapshot → restore → messages",
+  "path": "A (normal)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)",
+      "revision_verify.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": []
+  },
+  "expected": "Урок и применимость доставляются в messages (положительный контроль тракта).",
+  "actual": {
+    "C": {
+      "persisted": true,
+      "lesson_in_messages": true,
+      "applicability_in_messages": true,
+      "soul_context_present": true,
+      "lab_content_present": true
+    },
+    "A": {
+      "persisted": true,
+      "lesson_in_messages": true,
+      "applicability_in_messages": true,
+      "soul_context_present": false,
+      "lab_content_present": false
+    }
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "Базовый тракт доставки работает для A и C.",
+  "code_refs": [
+    "durable_cycle.py:memory_block",
+    "prompt_build.py:build_messages"
+  ],
+  "trace": [
+    "persist_proposal → snapshot_cell → restore_cell → memory_block → build_messages"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/R01_initial_lesson/"
+}

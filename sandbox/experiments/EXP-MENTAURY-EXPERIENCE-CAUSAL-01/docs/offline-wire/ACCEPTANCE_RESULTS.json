@@ -1,0 +1,54 @@
+{
+  "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+  "milestone": "EA3_OFFLINE_WIRE",
+  "authorization": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "api_calls_real": 0,
+  "pins": {
+    "ea3_accepted_head": "6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac",
+    "integration_plan_tip": "b14221e9e24e8feaefd44cb05dfa8bfc8bdd4a2a",
+    "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+    "branch": "cursor/causal01-ea3-offline-wire-2584"
+  },
+  "phase2_control_pair": {
+    "family": "CF01",
+    "conditions": ["C/H1", "C/H2"],
+    "ok": true
+  },
+  "phase3_matrix": {
+    "probe_cells_ok": 88,
+    "probe_cells_total": 88,
+    "revision_cells_ok": 8,
+    "revision_cells_total": 8,
+    "selective_cells_ok": 2,
+    "selective_cells_total": 2,
+    "snapshot_isolation_pass": true,
+    "payload_audit_all_pass": true,
+    "mock_transport_calls": 180
+  },
+  "C01_C05": {
+    "C01_restore_fail_closed_no_parent_fallback": "PASS",
+    "C02_revision_form_persist_restore_deliver": "PASS",
+    "C03_swap_fixed_rep_acquisition_provenance": "PASS",
+    "C04_auth_closed_no_network": "PASS",
+    "C05_assigned_delivered_model_decision": "PASS"
+  },
+  "owner_requirements": {
+    "trusted_anchors_outside_snapshot": true,
+    "build_probe_messages_kept": true,
+    "neutral_profile_main": true,
+    "lp04_corpus_not_used_for_causal": true,
+    "system_q_constraints_identity_NAC": true,
+    "hint_differs_only_by_hint_line": true,
+    "crash_publish_restore_or_stop": true,
+    "no_parent_restore_fallback": true,
+    "no_model_on_incomplete": true,
+    "oracle_lab_predefined_not_user_testimony": true,
+    "extra_candidates_null": true,
+    "no_core_change": true,
+    "no_matrix_expansion": true
+  },
+  "verdict": "OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE",
+  "note": "Offline PASS ≠ causal proof. LIVE requires separate Owner GO."
+}

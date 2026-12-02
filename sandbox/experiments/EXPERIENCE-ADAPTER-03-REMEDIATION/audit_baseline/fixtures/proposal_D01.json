@@ -1,0 +1,9 @@
+{"save": true,
+ "significant_information": "visitor path before schema expansion",
+ "interpretation": "goal is findable entrance, not max DB",
+ "lesson": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+ "lesson_summary": "Путь посетителя важнее расширения схемы.",
+ "grounds": ["D01-T01 goal", "D01-T03 path failure", "D01-T04 open question"],
+ "applicability": "проектирование справочников/гайдов для посетителей",
+ "exceptions": ["аварийная миграция по договору"],
+ "decline_reason": null}

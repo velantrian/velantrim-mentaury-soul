@@ -1,0 +1,161 @@
+base  F01    defect   REPRODUCED
+base  P01    defect   REPRODUCED
+base  P01c   control  NOT_REPRODUCED
+base  P02    defect   REPRODUCED
+base  R02    defect   REPRODUCED
+base  R03    defect   REPRODUCED
+base  R04    defect   REPRODUCED
+base  R05    defect   REPRODUCED
+base  V01    feature  REPRODUCED
+base  V02    feature  REPRODUCED
+base  V03    feature  REPRODUCED
+base  X02    feature  NOT_REPRODUCED
+base  U01    feature  REPRODUCED
+base  U02    feature  REPRODUCED
+base  E01    defect   REPRODUCED
+base  E02    defect   REPRODUCED
+base  B01    defect   REPRODUCED
+base  B02    defect   REPRODUCED
+base  B03    control  NOT_REPRODUCED
+base  B04    feature  FEATURE_ABSENT
+base  Q01    feature  FEATURE_ABSENT
+base  Q02    feature  FEATURE_ABSENT
+base  Q03    feature  FEATURE_ABSENT
+base  X01    feature  FEATURE_ABSENT
+base  D04a   defect   REPRODUCED
+base  D04b   defect   REPRODUCED
+base  D04c   defect   NOT_REPRODUCED
+base  D05    defect   REPRODUCED
+base  D04d   defect   FEATURE_ABSENT
+base  D07    defect   REPRODUCED
+base  S1     feature  REPRODUCED
+base  S2     feature  REPRODUCED
+base  S3     feature  NOT_REPRODUCED
+base  D06    control  NOT_REPRODUCED
+base  R01    control  NOT_REPRODUCED
+base  R06    control  NOT_REPRODUCED
+base  F06    defect   REPRODUCED
+base  D01    defect   REPRODUCED
+base  D01c   feature  FEATURE_ABSENT
+base  D03    defect   REPRODUCED
+base  D08C   defect   REPRODUCED
+base  D02    defect   REPRODUCED
+base  N01    feature  FEATURE_ABSENT
+base  N02    feature  FEATURE_ABSENT
+base  N03    feature  FEATURE_ABSENT
+base  N04    feature  FEATURE_ABSENT
+base  N05    feature  FEATURE_ABSENT
+base  A01    feature  FEATURE_ABSENT
+base  A02    feature  FEATURE_ABSENT
+base  A03    feature  FEATURE_ABSENT
+base  A04    feature  FEATURE_ABSENT
+base  A05    feature  FEATURE_ABSENT
+base  A06    feature  FEATURE_ABSENT
+base  A07    feature  FEATURE_ABSENT
+base  A08    feature  FEATURE_ABSENT
+base  A09    feature  FEATURE_ABSENT
+base  N06    feature  FEATURE_ABSENT
+base  I01    feature  FEATURE_ABSENT
+head  F01    defect   NOT_REPRODUCED
+head  P01    defect   NOT_REPRODUCED
+head  P01c   control  NOT_REPRODUCED
+head  P02    defect   NOT_REPRODUCED
+head  R02    defect   NOT_REPRODUCED
+head  R03    defect   NOT_REPRODUCED
+head  R04    defect   NOT_REPRODUCED
+head  R05    defect   NOT_REPRODUCED
+head  V01    feature  NOT_REPRODUCED
+head  V02    feature  NOT_REPRODUCED
+head  V03    feature  NOT_REPRODUCED
+head  X02    feature  NOT_REPRODUCED
+head  U01    feature  NOT_REPRODUCED
+head  U02    feature  NOT_REPRODUCED
+head  E01    defect   NOT_REPRODUCED
+head  E02    defect   NOT_REPRODUCED
+head  B01    defect   NOT_REPRODUCED
+head  B02    defect   NOT_REPRODUCED
+head  B03    control  NOT_REPRODUCED
+head  B04    feature  NOT_REPRODUCED
+head  Q01    feature  NOT_REPRODUCED
+head  Q02    feature  NOT_REPRODUCED
+head  Q03    feature  NOT_REPRODUCED
+head  X01    feature  NOT_REPRODUCED
+head  D04a   defect   NOT_REPRODUCED
+head  D04b   defect   NOT_REPRODUCED
+head  D04c   defect   NOT_REPRODUCED
+head  D05    defect   NOT_REPRODUCED
+head  D04d   defect   NOT_REPRODUCED
+head  D07    defect   NOT_REPRODUCED
+head  S1     feature  NOT_REPRODUCED
+head  S2     feature  NOT_REPRODUCED
+head  S3     feature  NOT_REPRODUCED
+head  D06    control  NOT_REPRODUCED
+head  R01    control  NOT_REPRODUCED
+head  R06    control  NOT_REPRODUCED
+head  F06    defect   NOT_REPRODUCED
+head  D01    defect   NOT_REPRODUCED
+head  D01c   feature  NOT_REPRODUCED
+head  D03    defect   NOT_REPRODUCED
+head  D08C   defect   NOT_REPRODUCED
+head  D02    defect   NOT_REPRODUCED
+head  N01    feature  NOT_REPRODUCED
+head  N02    feature  NOT_REPRODUCED
+head  N03    feature  NOT_REPRODUCED
+head  N04    feature  NOT_REPRODUCED
+head  N05    feature  NOT_REPRODUCED
+head  A01    feature  NOT_REPRODUCED
+head  A02    feature  NOT_REPRODUCED
+head  A03    feature  NOT_REPRODUCED
+head  A04    feature  NOT_REPRODUCED
+head  A05    feature  NOT_REPRODUCED
+head  A06    feature  NOT_REPRODUCED
+head  A07    feature  NOT_REPRODUCED
+head  A08    feature  NOT_REPRODUCED
+head  A09    feature  NOT_REPRODUCED
+head  N06    feature  NOT_REPRODUCED
+head  I01    feature  NOT_REPRODUCED
+[]
+M01_legacy_provenance_classification                 KILL    KILLED    {'F01': 'REPRODUCED', 'P02': 'REPRODUCED'}
+M02_render_first_version_as_current                  KILL    KILLED    {'R02': 'REPRODUCED', 'R03': 'REPRODUCED', 'V01': 'REPRODUCED', 'V02': 'REPRODUCED'}
+M03_no_snapshot_ownership_check                      KILL    KILLED    {'D07': 'REPRODUCED'}
+M04a_no_snapshot_file_hash_layer_only                SURVIVE SURVIVED  {'D04a': 'NOT_REPRODUCED', 'D05': 'NOT_REPRODUCED'}
+M04b_no_hash_layers_at_all                           KILL    KILLED    {'D04a': 'REPRODUCED', 'D05': 'REPRODUCED'}
+M05_budget_not_enforced                              KILL    KILLED    {'B01': 'REPRODUCED', 'B02': 'REPRODUCED'}
+M06_reconcile_commits_without_verification           KILL    KILLED    {'D01': 'REPRODUCED'}
+M07_receipt_always_verified                          KILL    KILLED    {'Q02': 'REPRODUCED'}
+M08_explicit_exceptions_ignored                      KILL    KILLED    {'E01': 'REPRODUCED'}
+M09_everything_applicable                            KILL    KILLED    {'U01': 'REPRODUCED', 'E02': 'REPRODUCED', 'E01': 'REPRODUCED'}
+M10_mandatory_constraints_dropped                    KILL    KILLED    {'B04': 'REPRODUCED'}
+M11_model_evidence_qualifies_by_policy               KILL    KILLED    {'P01': 'REPRODUCED'}
+M12_no_dedup_of_duplicate_candidates                 KILL    KILLED    {'X01': 'REPRODUCED'}
+M13_snapshot_slot_overwritten_silently               KILL    KILLED    {'D08C': 'REPRODUCED'}
+M14_neutral_profile_renders_verdicts                 KILL    KILLED    {'N01': 'REPRODUCED'}
+M15_neutral_keeps_apply_instruction                  KILL    KILLED    {'N03': 'REPRODUCED'}
+M16_neutral_selection_by_context                     KILL    KILLED    {'N01': 'REPRODUCED'}
+M17_neutral_leak_guard_removed                       KILL    KILLED    {'N05': 'REPRODUCED'}
+M18_second_constraint_dropped (indep. I04)           KILL    KILLED    {'B04': 'REPRODUCED', 'N04': 'REPRODUCED', 'A09': 'NOT_REPRODUCED'}
+M19_trusted_pin_not_required                         KILL    KILLED    {'A02': 'REPRODUCED'}
+M20_trusted_manifest_pin_ignored                     KILL    KILLED    {'A02': 'REPRODUCED'}
+M21_trusted_head_pin_ignored                         KILL    KILLED    {'A02': 'REPRODUCED'}
+M22_no_rollback_on_failed_publication                KILL    KILLED    {'A03': 'REPRODUCED'}
+M23a_fixed_staging_names_lock_kept                   SURVIVE SURVIVED  {'A03': 'NOT_REPRODUCED'}
+M23b_fixed_staging_names_and_no_lock                 KILL    KILLED    {'A03': 'REPRODUCED'}
+M24_no_staged_and_final_verification                 KILL    KILLED    {'A04': 'REPRODUCED'}
+M24a_staged_verification_only_removed                SURVIVE SURVIVED  {'A04': 'NOT_REPRODUCED'}
+M25_symlinks_allowed_in_snapshot                     KILL    KILLED    {'A04': 'REPRODUCED'}
+M26_sqlite_sidecars_allowed                          KILL    KILLED    {'A04': 'REPRODUCED'}
+M27_journal_transitions_unchecked                    KILL    KILLED    {'A05': 'REPRODUCED'}
+M28_external_candidates_trusted_as_given             KILL    KILLED    {'A06': 'REPRODUCED'}
+M29_receipt_call_binding_removed                     KILL    KILLED    {'A07': 'REPRODUCED'}
+M30_policy_not_validated                             KILL    KILLED    {'A08': 'REPRODUCED'}
+M31_constraints_lost_in_arm_N (guard kept)           KILL    KILLED    {'A09': 'REPRODUCED'}
+M32_constraints_lost_in_arm_N_guard_removed          KILL    KILLED    {'A09': 'REPRODUCED'}
+M33_reserved_markers_admitted                        KILL    KILLED    {'A09': 'REPRODUCED'}
+M34_neutralisation_by_global_text_replace            KILL    KILLED    {'A01': 'REPRODUCED'}
+M35_lab_material_classified_as_user_testimony        KILL    KILLED    {'I01': 'REPRODUCED'}
+M36_snapshot_config_binding_ignored                  KILL    KILLED    {'A02': 'REPRODUCED'}
+M37_generation_reserve_ignored                       KILL    KILLED    {'A08': 'REPRODUCED'}
+M38_neutral_order_reversed                           KILL    KILLED    {'N06': 'REPRODUCED'}
+M39_transport_model_normalised_before_hash           KILL    KILLED    {'Q02': 'REPRODUCED'}
+summary: {"mutants_total": 42, "kill_expected": 39, "killed_substantively": 39, "errors": 0, "inert": 0, "expected_survivors": ["M04a_no_snapshot_file_hash_layer_only", "M23a_fixed_staging_names_lock_kept", "M24a_staged_verification_only_removed"], "unexpected": []}
+{'repo_head': 'f02db25ecf6ed08cae013d9e007fd74512f4390e', 'repo_dirty_files': [], 'python': '3.13.18', 'obslab_zip_sha256': '8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678'}
