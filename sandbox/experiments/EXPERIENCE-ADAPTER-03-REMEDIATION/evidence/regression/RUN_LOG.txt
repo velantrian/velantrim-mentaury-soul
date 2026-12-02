@@ -40,6 +40,11 @@ base  D01c   feature  FEATURE_ABSENT
 base  D03    defect   REPRODUCED
 base  D08C   defect   REPRODUCED
 base  D02    defect   REPRODUCED
+base  N01    feature  FEATURE_ABSENT
+base  N02    feature  FEATURE_ABSENT
+base  N03    feature  FEATURE_ABSENT
+base  N04    feature  FEATURE_ABSENT
+base  N05    feature  FEATURE_ABSENT
 head  F01    defect   NOT_REPRODUCED
 head  P01    defect   NOT_REPRODUCED
 head  P01c   control  NOT_REPRODUCED
@@ -82,6 +87,11 @@ head  D01c   feature  NOT_REPRODUCED
 head  D03    defect   NOT_REPRODUCED
 head  D08C   defect   NOT_REPRODUCED
 head  D02    defect   NOT_REPRODUCED
+head  N01    feature  NOT_REPRODUCED
+head  N02    feature  NOT_REPRODUCED
+head  N03    feature  NOT_REPRODUCED
+head  N04    feature  NOT_REPRODUCED
+head  N05    feature  NOT_REPRODUCED
 []
 M01_legacy_provenance_classification             {'F01': 'REPRODUCED', 'P02': 'REPRODUCED'}
 M02_render_first_version_as_current              {'R02': 'REPRODUCED', 'R03': 'REPRODUCED', 'V01': 'REPRODUCED', 'V02': 'REPRODUCED'}
@@ -93,9 +103,13 @@ M06_reconcile_commits_without_verification       {'D01': 'REPRODUCED'}
 M07_receipt_always_verified                      {'Q02': 'REPRODUCED'}
 M08_explicit_exceptions_ignored                  {'E01': 'REPRODUCED'}
 M09_everything_applicable                        {'U01': 'REPRODUCED', 'E02': 'REPRODUCED', 'E01': 'REPRODUCED'}
-M10_mandatory_constraints_dropped                {'B04': 'REPRODUCED'}
+M10_mandatory_constraints_dropped                {'B04': 'ERROR'}
 M11_model_evidence_qualifies_by_policy           {'P01': 'REPRODUCED'}
 M12_no_dedup_of_duplicate_candidates             {'X01': 'REPRODUCED'}
 M13_snapshot_slot_overwritten_silently           {'D08C': 'REPRODUCED'}
-unmutated: {'B01': 'NOT_REPRODUCED', 'B02': 'NOT_REPRODUCED', 'B04': 'NOT_REPRODUCED', 'D01': 'NOT_REPRODUCED', 'D04a': 'NOT_REPRODUCED', 'D05': 'NOT_REPRODUCED', 'D07': 'NOT_REPRODUCED', 'D08C': 'NOT_REPRODUCED', 'E01': 'NOT_REPRODUCED', 'E02': 'NOT_REPRODUCED', 'F01': 'NOT_REPRODUCED', 'P01': 'NOT_REPRODUCED', 'P02': 'NOT_REPRODUCED', 'Q02': 'NOT_REPRODUCED', 'R02': 'NOT_REPRODUCED', 'R03': 'NOT_REPRODUCED', 'U01': 'NOT_REPRODUCED', 'V01': 'NOT_REPRODUCED', 'V02': 'NOT_REPRODUCED', 'X01': 'NOT_REPRODUCED'}
-{'repo_head': '6723a3a175e0cce4160a87063ae45031f84e9ed0', 'repo_dirty_files': [], 'python': '3.13.18', 'obslab_zip_sha256': '8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678'}
+M14_neutral_profile_renders_verdicts             {'N01': 'REPRODUCED'}
+M15_neutral_keeps_apply_instruction              {'N03': 'REPRODUCED'}
+M16_neutral_selection_by_context                 {'N01': 'REPRODUCED'}
+M17_neutral_leak_guard_removed                   {'N05': 'REPRODUCED'}
+unmutated: {'B01': 'NOT_REPRODUCED', 'B02': 'NOT_REPRODUCED', 'B04': 'NOT_REPRODUCED', 'D01': 'NOT_REPRODUCED', 'D04a': 'NOT_REPRODUCED', 'D05': 'NOT_REPRODUCED', 'D07': 'NOT_REPRODUCED', 'D08C': 'NOT_REPRODUCED', 'E01': 'NOT_REPRODUCED', 'E02': 'NOT_REPRODUCED', 'F01': 'NOT_REPRODUCED', 'N01': 'NOT_REPRODUCED', 'N03': 'NOT_REPRODUCED', 'N05': 'NOT_REPRODUCED', 'P01': 'NOT_REPRODUCED', 'P02': 'NOT_REPRODUCED', 'Q02': 'NOT_REPRODUCED', 'R02': 'NOT_REPRODUCED', 'R03': 'NOT_REPRODUCED', 'U01': 'NOT_REPRODUCED', 'V01': 'NOT_REPRODUCED', 'V02': 'NOT_REPRODUCED', 'X01': 'NOT_REPRODUCED'}
+{'repo_head': '4b49a43b17ea827a06b06a02adffd47957f1f26a', 'repo_dirty_files': [], 'python': '3.13.18', 'obslab_zip_sha256': '8e700f26bdc2a4166a37127c54dddcaa7af780da50c395e15b5cd23420f27678'}

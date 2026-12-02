@@ -292,5 +292,40 @@
   "base": "REPRODUCED",
   "head": "NOT_REPRODUCED",
   "transition": "FIXED"
+ },
+ {
+  "id": "N01",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "N02",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "N03",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "N04",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "N05",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
  }
 ]

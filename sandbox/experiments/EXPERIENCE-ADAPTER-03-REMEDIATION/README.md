@@ -9,7 +9,7 @@ The audited files are **not modified** (LP05 evidence and CAUSAL-01 Stage B pin 
 |---|---|
 | `scripts/ea3_core.py` | admission, provenance (P0-04), write-ahead journal INTENT→Soul→COMMIT, revision versions (P0-01), inspection/reconcile (P0-03) |
 | `scripts/ea3_bridge.py` | Observation Lab bridge + one declared op `revise` = existing P0-014 `REVISE_BELIEF` |
-| `scripts/ea3_delivery.py` | verified snapshots (P0-02), tri-state applicability, render, final-payload budget, receipts (P1) |
+| `scripts/ea3_delivery.py` | verified snapshots (P0-02), tri-state applicability, render (profiles `annotated` default / `neutral` for no-hint arms), final-payload budget, receipts (P1) |
 | `scripts/ea3_env.py` | import environment (reuses the existing track modules unchanged) |
 | `tests/` | one regression suite run on BOTH routes (`regression.py`), mutation audit, CAUSAL-01 compatibility evidence |
 | `audit_baseline/` | ETR-01 audit harness (unchanged except a SHA-pin parameter) |

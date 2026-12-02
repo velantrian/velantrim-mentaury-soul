@@ -17,8 +17,8 @@
 | Бюджет / квитанции | нет проверки итогового payload, нет квитанций | проверка окончательного payload; квитанция = что реально получил mock-транспорт |
 
 ## Цифры
-Регрессия 42 теста × 2 маршрута: HEAD 42/42 NOT_REPRODUCED; 27 FIXED, 7 новых свойств, 5 контролей, 3 без изменений.
-Мутационный аудит: 13/14 (M04a ожидаемо). Воспроизведение на BASE: 27/27 вердиктов аудита.
+Регрессия 47 тестов × 2 маршрута: HEAD 47/47 NOT_REPRODUCED; 27 FIXED, 12 новых свойств, 5 контролей, 3 без изменений.
+Мутационный аудит: 17/18 (M04a ожидаемо). Воспроизведение на BASE: 27/27 вердиктов аудита.
 
 ## Новая находка для CAUSAL-01 (Stage B)
 Каталоги состояния/снимков ключуются без полярности: после получения опыта H2 (SWAP) закешированный снимок H1 восстанавливает урок H2.
@@ -31,9 +31,9 @@
 3. Контракт отзыва/удаления опыта (D08 по-прежнему NOT_TESTABLE).
 
 ## Ссылки
-Draft PR: https://github.com/velantrian/velantrim-mentaury-soul/pull/234 · Ветка: `ccr-0f346ab0-mzoup8` · HEAD: `18007efc107bdbc7a13ad25d37cd7cceedc66a7b` (код: `6723a3a175e0cce4160a87063ae45031f84e9ed0`) · BASE: `8d588133d48597c2580aca00eecc9902288738b8`
+Draft PR: https://github.com/velantrian/velantrim-mentaury-soul/pull/234 · Ветка: `ccr-0f346ab0-mzoup8` · HEAD: `18007efc107bdbc7a13ad25d37cd7cceedc66a7b` (код: `4b49a43b17ea827a06b06a02adffd47957f1f26a`) · BASE: `8d588133d48597c2580aca00eecc9902288738b8`
 Воспроизведение: `MENTAURY_APP_CHECKOUT=<clean a8c41f83…> bash run_all.sh <empty_dir>`
 
 ## Статус
-IMPLEMENTATION_STATUS: IMPLEMENTED_OFFLINE (P0-01 Soul-applicability STOPPED) · REGRESSION_STATUS: 42/42 HEAD · CAUSAL_COMPATIBILITY: AFFECTED (см. матрицу) ·
+IMPLEMENTATION_STATUS: IMPLEMENTED_OFFLINE (P0-01 Soul-applicability STOPPED) · REGRESSION_STATUS: 47/47 HEAD · CAUSAL_COMPATIBILITY: AFFECTED (см. матрицу) ·
 INDEPENDENT_ACCEPTANCE: PENDING · LIVE_AUTHORIZATION: CLOSED

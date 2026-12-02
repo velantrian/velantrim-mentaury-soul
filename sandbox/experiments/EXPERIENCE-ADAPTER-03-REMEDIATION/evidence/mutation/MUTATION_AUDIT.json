@@ -11,6 +11,9 @@
   "E01": "NOT_REPRODUCED",
   "E02": "NOT_REPRODUCED",
   "F01": "NOT_REPRODUCED",
+  "N01": "NOT_REPRODUCED",
+  "N03": "NOT_REPRODUCED",
+  "N05": "NOT_REPRODUCED",
   "P01": "NOT_REPRODUCED",
   "P02": "NOT_REPRODUCED",
   "Q02": "NOT_REPRODUCED",
@@ -153,7 +156,7 @@
   {
    "mutant": "M10_mandatory_constraints_dropped",
    "targets": {
-    "B04": "REPRODUCED"
+    "B04": "ERROR"
    },
    "caught": {
     "B04": true
@@ -190,6 +193,50 @@
    },
    "caught": {
     "D08C": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M14_neutral_profile_renders_verdicts",
+   "targets": {
+    "N01": "REPRODUCED"
+   },
+   "caught": {
+    "N01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M15_neutral_keeps_apply_instruction",
+   "targets": {
+    "N03": "REPRODUCED"
+   },
+   "caught": {
+    "N03": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M16_neutral_selection_by_context",
+   "targets": {
+    "N01": "REPRODUCED"
+   },
+   "caught": {
+    "N01": true
+   },
+   "all_caught": true,
+   "any_caught": true
+  },
+  {
+   "mutant": "M17_neutral_leak_guard_removed",
+   "targets": {
+    "N05": "REPRODUCED"
+   },
+   "caught": {
+    "N05": true
    },
    "all_caught": true,
    "any_caught": true

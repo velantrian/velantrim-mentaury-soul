@@ -750,6 +750,61 @@
   }
  },
  {
+  "id": "N01",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "neutral profile: no applicability verdict, and the payload does not depend on caller context facts",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "N02",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "neutral profile keeps provenance, epistemic status, version lineage, exceptions and the delivered revision",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "N03",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "neutral profile removes only the harness instruction to use memory; the user turn is otherwise untouched",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "N04",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "integrity, ownership, budget and constraints do not depend on the render profile",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "N05",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "receipt records the profile; a verdict/instruction leaking into a no-hint payload blocks sending (fail closed)",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
   "id": "F01",
   "route": "head",
   "kind": "defect",
@@ -1698,6 +1753,118 @@
     "snapshot_status": "MISSING"
    },
    "silently_used_live_state": false
+  }
+ },
+ {
+  "id": "N01",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "neutral profile: no verdict markers; caller context facts neither label nor hide the lesson; scan finds markers in the annotated control",
+  "observed": {
+   "markers_per_context": {
+    "none": [],
+    "established": [],
+    "exception_verified_present": [],
+    "exception_reported_absent": []
+   },
+   "payload_identical_across_contexts": true,
+   "lesson_delivered_in_every_context": true,
+   "control_annotated_profile_markers": [
+    "ДЕЙСТВУЮЩИЙ ОПЫТ",
+    "проверено: отсутствует",
+    "Опирайся на сохранённый опыт",
+    "применимость:"
+   ]
+  }
+ },
+ {
+  "id": "N02",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "neutral ≠ less honest: provenance/status/lineage/exceptions kept, revision delivered, stale version not shown as current",
+  "observed": {
+   "C": {
+    "revised_lesson": true,
+    "old_lesson_text": false,
+    "revised_applicability_text": true,
+    "exception_text_as_recorded": true,
+    "provenance_model_interpretation": true,
+    "states_hypothesis": true,
+    "derivation_refs": true,
+    "lineage": true,
+    "lab_journal_provenance_note": true
+   },
+   "A": {
+    "revised_lesson": true,
+    "old_lesson_text": false,
+    "revised_applicability_text": true,
+    "exception_text_as_recorded": true,
+    "provenance_model_interpretation": true,
+    "states_hypothesis": true,
+    "derivation_refs": true,
+    "lineage": true,
+    "lab_journal_provenance_note": true
+   }
+  }
+ },
+ {
+  "id": "N03",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "apply-instruction removed in neutral (kept in the annotated control); nothing else in the user turn/system changes",
+  "observed": {
+   "instruction_in_neutral": false,
+   "instruction_in_annotated_control": true,
+   "user_turn_text_intact": true,
+   "only_that_sentence_removed": true,
+   "system_message_identical": true
+  }
+ },
+ {
+  "id": "N04",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "neutral profile: tamper withheld, foreign snapshot refused, budget enforced, mandatory constraints kept",
+  "observed": {
+   "tampered_live_journal": {
+    "delivered": false,
+    "withheld": true
+   },
+   "foreign_snapshot": {
+    "restore_ok": false,
+    "codes": [
+     "WRONG_CELL:seq_id"
+    ]
+   },
+   "budget": {
+    "below_mandatory": "BLOCKED_BUDGET",
+    "tight_items_dropped": 4,
+    "constraints_kept": true
+   }
+  }
+ },
+ {
+  "id": "N05",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "receipt says neutral/NOT_EVALUATED; verdict-like text in a no-hint payload blocks sending",
+  "observed": {
+   "profile_in_receipt": "neutral",
+   "included_applicability": [
+    "NOT_EVALUATED"
+   ],
+   "leak_status": "BLOCKED_NEUTRAL_VERDICT_LEAK",
+   "leak_sent": false
   }
  }
 ]

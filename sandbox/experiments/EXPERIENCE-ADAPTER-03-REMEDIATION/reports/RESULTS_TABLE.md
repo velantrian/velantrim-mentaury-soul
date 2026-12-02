@@ -1,6 +1,6 @@
 # Таблица результатов регрессии (BASE vs HEAD)
 
-Сгенерировано из `evidence/regression/SUMMARY.json` и `RESULTS.json` (HEAD кода `6723a3a1…`).
+Сгенерировано из `evidence/regression/SUMMARY.json` и `RESULTS.json` (код `4b49a43b…`).
 
 | ID | Вид | Проверяемое свойство | BASE | HEAD | Переход |
 |---|---|---|---|---|---|
@@ -46,3 +46,8 @@
 | D03 | defect | missing lesson body / missing commit record: never delivered as complete experience (explicit withheld status) | REPRODUCED | NOT_REPRODUCED | FIXED |
 | D08C | defect | a snapshot slot is not silently overwritten by another identity: the cached H1 snapshot never delivers the H2 lesson AND still delivers the H1 lesson | REPRODUCED | NOT_REPRODUCED | FIXED |
 | D02 | defect | missing snapshot at restore time is surfaced explicitly and the live state is used only after verification | REPRODUCED | NOT_REPRODUCED | FIXED |
+| N01 | feature | neutral profile: no verdict markers; caller context facts neither label nor hide the lesson; scan finds markers in the annotated control | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| N02 | feature | neutral ≠ less honest: provenance/status/lineage/exceptions kept, revision delivered, stale version not shown as current | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| N03 | feature | apply-instruction removed in neutral (kept in the annotated control); nothing else in the user turn/system changes | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| N04 | feature | neutral profile: tamper withheld, foreign snapshot refused, budget enforced, mandatory constraints kept | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| N05 | feature | receipt says neutral/NOT_EVALUATED; verdict-like text in a no-hint payload blocks sending | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
