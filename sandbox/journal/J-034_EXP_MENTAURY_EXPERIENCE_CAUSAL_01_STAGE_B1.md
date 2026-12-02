@@ -31,3 +31,8 @@ All 4 BASE defects reproduced, then remediated (transport injectability, H1/H2 i
 ## Archive SHA256
 
 `09ef786fff18bedbe296de4aa061cbf3f57cb0880ae40b60080b32ac3b5b790c`
+
+## GitHub / Notion
+
+- HEAD: `c3080dc72495230c81b32cc446253b6b7877f412`
+- Notion: https://app.notion.com/p/42aac84d054781aab0e4e19e7a3b4e49
