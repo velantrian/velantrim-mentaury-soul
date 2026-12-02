@@ -3,7 +3,7 @@
   "title": "FINAL CORRECTION — LIVE-PILOT-05 route closure",
   "base": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "head_at_package_build": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
+  "head_at_package_build": "bac5cd5c5a3a471b875d7f314d71107ce6649bf4",
   "changed_files": [
     "sandbox/MANIFEST.json",
     "sandbox/START_HERE.md",
@@ -320,6 +320,7 @@
   "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE",
   "engineering_readiness": "22/22",
   "scientific_validation": "NOT_TESTED",
-  "at": "2026-12-02T07:38:59Z",
-  "journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md"
+  "at": "2026-12-02T07:40:21Z",
+  "journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md",
+  "final_head": "bac5cd5c5a3a471b875d7f314d71107ce6649bf4"
 }
