@@ -14,7 +14,7 @@
 | Фикстуры | `audit_baseline/fixtures/` (в этом пакете), корпус D01–D10 в `LIVE-PILOT-04/corpus_dev/dialogues` |
 | Параллельная работа Cursor | CAUSAL-01 Stage B (J-033, 16/16 preflight, 88/88 ячеек). Ветка Cursor **не изменялась**. Работа ведётся на отдельной ветке `ccr-0f346ab0-mzoup8`, созданной от BASE |
 | **HEAD кода (доказательства)** | `6723a3a175e0cce4160a87063ae45031f84e9ed0` |
-| HEAD ветки | см. PR / журнал J-034 (после него добавлены только отчёты и доказательства) |
+| HEAD ветки | см. PR / журнал J-035 (после него добавлены только отчёты и доказательства) |
 
 ## 1. Воспроизведение на BASE (до исправлений)
 
@@ -122,7 +122,7 @@ HEAD (`head_R03_C_user_message.txt`):
 
 ## 5. Изменённые файлы
 
-Все новые, под `sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/` (скрипты, тесты, `audit_baseline/`, `evidence/`, `reports/`) + запись журнала `sandbox/journal/J-034_EXPERIENCE_ADAPTER_P0_REMEDIATION.md`. **Существующие файлы не изменялись** (проверка: `git diff --diff-filter=M BASE..HEAD` пуст). `sandbox/MANIFEST.json` намеренно не тронут (файл Cursor; во избежание конфликтов).
+Все новые, под `sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/` (скрипты, тесты, `audit_baseline/`, `evidence/`, `reports/`) + запись журнала `sandbox/journal/J-035_EXPERIENCE_ADAPTER_P0_REMEDIATION.md`. **Существующие файлы не изменялись** (проверка: `git diff --diff-filter=M BASE..HEAD` пуст). `sandbox/MANIFEST.json` намеренно не тронут (файл Cursor; во избежание конфликтов).
 
 ## 6. Остающиеся ограничения (честно)
 

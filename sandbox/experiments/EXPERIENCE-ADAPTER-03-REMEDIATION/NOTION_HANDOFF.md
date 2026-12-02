@@ -1,6 +1,6 @@
 # Notion handoff — EXPERIENCE ADAPTER · P0 REMEDIATION (готов к вставке; в Notion НЕ публиковался)
 
-**Заголовок страницы:** `J-034 · Experience Adapter P0 Remediation — доставка опыта в контекст LLM`
+**Заголовок страницы:** `J-035 · Experience Adapter P0 Remediation — доставка опыта в контекст LLM`
 **Режим:** OFFLINE · LIVE закрыт · без merge · ядро не тронуто
 
 ## Что сделано (коротко)

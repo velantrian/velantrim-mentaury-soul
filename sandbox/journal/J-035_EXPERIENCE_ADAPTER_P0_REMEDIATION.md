@@ -1,4 +1,4 @@
-# J-034 — EXPERIENCE ADAPTER · P0 REMEDIATION (memory → LLM context delivery integrity)
+# J-035 — EXPERIENCE ADAPTER · P0 REMEDIATION (memory → LLM context delivery integrity)
 
 **MODE:** bounded implementation · OFFLINE ONLY · **LIVE_AUTHORIZATION:** CLOSED · **CAUSAL_EFFECT:** NOT_TESTED
 **Change class (AGENTS.md):** `EVIDENCE_ONLY` — sandbox research; no architecture, state meaning or Canon change; `src/`, `tests/`, CAUSAL-01 and historical archives untouched.
@@ -43,3 +43,7 @@ CAUSAL_COMPATIBILITY: AFFECTED (revision delivery, slot collision, arm asymmetry
 INDEPENDENT_ACCEPTANCE: PENDING
 LIVE_AUTHORIZATION: CLOSED
 ```
+
+## Note on numbering
+
+Cursor's branch already contains `J-034_EXP_MENTAURY_EXPERIENCE_CAUSAL_01_STAGE_B1.md` (Stage B.1, `9de0322`). This entry was renamed from J-034 to J-035 to avoid a duplicate number; renumber again if a different J-035 appears.
