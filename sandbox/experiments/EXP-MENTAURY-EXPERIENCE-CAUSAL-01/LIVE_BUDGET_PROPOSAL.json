@@ -1,0 +1,50 @@
+{
+  "stage": "A_PLANNING_ONLY",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "model": "deepseek-flash",
+  "pricing_usd_per_1m": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_hit": 0.006,
+    "source": "DeepSeek peak flash"
+  },
+  "assumptions": {
+    "avg_prompt_tokens": 1200,
+    "avg_completion_tokens": 900,
+    "avg_reasoning_tokens_included_in_completion_budget": true,
+    "max_tokens": 8192,
+    "fail_closed_on_length": true,
+    "no_auto_resume_truncated": true,
+    "lp05_pro_length_stop_lesson": "account headroom; do not silently continue truncated calls"
+  },
+  "call_counts": {
+    "probe_cells": 88,
+    "end_to_end_acquisition_calls": 32,
+    "probe_calls": 88,
+    "revision_chain_extra_calls_min": 24,
+    "selective_extra_calls_min": 4,
+    "planned_api_calls_min": 148,
+    "planned_api_calls_with_20pct_contingency": 177
+  },
+  "usd_estimate_peak": {
+    "per_call_approx": 0.0014399999999999999,
+    "total_min": 0.2131,
+    "total_contingency": 0.2557
+  },
+  "measurements_for_live": [
+    "api_latency_ms",
+    "retrieval_ms",
+    "persist_ms",
+    "restore_ms",
+    "n_available",
+    "n_retrieved",
+    "n_transmitted",
+    "prompt_tokens",
+    "completion_tokens",
+    "reasoning_tokens",
+    "cached_prompt_tokens",
+    "usd"
+  ],
+  "confirmatory_sample_size_note": "4 families = exploratory pilot only; confirmatory follow-up should pre-register ≥12 families or power analysis on binary polarity match endpoint before claiming generality."
+}

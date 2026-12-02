@@ -1,0 +1,3 @@
+portable/*.tar.gz
+offline/preflight_state/
+scripts/__pycache__/

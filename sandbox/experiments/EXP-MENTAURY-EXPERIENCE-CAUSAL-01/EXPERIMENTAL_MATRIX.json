@@ -1,0 +1,1162 @@
+{
+  "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+  "model": "deepseek-flash",
+  "model_params_for_future_live": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 8192,
+    "source": "LP05 parity; Stage A does not call API"
+  },
+  "n_families": 4,
+  "conditions_main": [
+    {
+      "id": "N",
+      "carrier": null,
+      "experience": "none",
+      "hint": false
+    },
+    {
+      "id": "A",
+      "carrier": "text_memory",
+      "experience": "acquired_end_to_end",
+      "hint": false
+    },
+    {
+      "id": "C",
+      "carrier": "mentaury_soul",
+      "experience": "acquired_end_to_end",
+      "hint": false
+    },
+    {
+      "id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience": "same_proposal_different_representation",
+      "hint": false,
+      "note": "same experience proposal rendered as A notes; compare to C_FIXED_REP only"
+    },
+    {
+      "id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience": "same_proposal_different_representation",
+      "hint": false
+    },
+    {
+      "id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience": "swapped_polarity",
+      "hint": false
+    },
+    {
+      "id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience": "irrelevant",
+      "hint": false
+    },
+    {
+      "id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience": "oracle",
+      "hint": false
+    },
+    {
+      "id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience": "facts_without_lesson",
+      "hint": false
+    }
+  ],
+  "conditions_hint_control": [
+    {
+      "id": "A_HINT",
+      "carrier": "text_memory",
+      "experience": "acquired_end_to_end",
+      "hint": true
+    },
+    {
+      "id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience": "acquired_end_to_end",
+      "hint": true
+    }
+  ],
+  "probe_cells": [
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H2",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H2",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H2",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "N",
+      "carrier": null,
+      "experience_mode": "none",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "A",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "C",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "A_FIXED_REP",
+      "carrier": "text_memory",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "C_FIXED_REP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "same_proposal_different_representation",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "SWAP",
+      "carrier": "mentaury_soul",
+      "experience_mode": "swapped_polarity",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "IRRELEVANT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "irrelevant",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "ORACLE",
+      "carrier": "mentaury_soul",
+      "experience_mode": "oracle",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "PARAPHRASE",
+      "carrier": "text_memory",
+      "experience_mode": "facts_without_lesson",
+      "explicit_experience_hint": false,
+      "probe": "Q1",
+      "primary_causal_arm": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "A_HINT",
+      "carrier": "text_memory",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H2",
+      "condition_id": "C_HINT",
+      "carrier": "mentaury_soul",
+      "experience_mode": "acquired_end_to_end",
+      "explicit_experience_hint": true,
+      "probe": "Q1",
+      "primary_causal_arm": false
+    }
+  ],
+  "n_probe_cells": 88,
+  "revision_cells": [
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    }
+  ],
+  "selective_cells": [
+    {
+      "family_id": "CF01",
+      "condition_id": "SELECTIVE_MIXED_STORE",
+      "store_contents": [
+        "relevant",
+        "irrelevant",
+        "stale",
+        "revised",
+        "with_exceptions"
+      ],
+      "expect_not_dump_all": true
+    },
+    {
+      "family_id": "CF02",
+      "condition_id": "SELECTIVE_MIXED_STORE",
+      "store_contents": [
+        "relevant",
+        "irrelevant",
+        "stale",
+        "revised",
+        "with_exceptions"
+      ],
+      "expect_not_dump_all": true
+    }
+  ],
+  "notes": [
+    "Do not mix FIXED_REP vs end-to-end into one causal claim",
+    "HINT controls are separate from primary causal arm",
+    "Flash-only; Pro not resumed"
+  ]
+}

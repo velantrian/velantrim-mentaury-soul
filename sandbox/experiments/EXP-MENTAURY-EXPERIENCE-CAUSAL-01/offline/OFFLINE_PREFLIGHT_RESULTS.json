@@ -1,0 +1,257 @@
+{
+  "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+  "stage": "A",
+  "mode": "OFFLINE",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "results": [
+    {
+      "id": "T01",
+      "status": "PASS",
+      "observed": {
+        "model": "deepseek-flash",
+        "params": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high",
+          "temperature": 0,
+          "stream": false,
+          "max_tokens": 8192,
+          "source": "LP05 parity; Stage A does not call API"
+        }
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "observed": {
+        "families": [
+          "CF01",
+          "CF02",
+          "CF03",
+          "CF04"
+        ]
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "observed": {
+        "n_families": 4
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "observed": {
+        "n": 8,
+        "paths": [
+          "offline/preflight_state/CF01/H1/experience.json",
+          "offline/preflight_state/CF01/H2/experience.json",
+          "offline/preflight_state/CF02/H1/experience.json",
+          "offline/preflight_state/CF02/H2/experience.json"
+        ]
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "observed": {
+        "n_restored": 8
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "observed": {
+        "n_msgs_C": 2,
+        "roles": [
+          "system",
+          "user"
+        ]
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "observed": {
+        "main_has_forbidden_hint": false
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T08",
+      "status": "PASS",
+      "observed": {
+        "task_excerpt": "\nНовая смена на том же складе: нужно отгрузить 12 небольших заказов одному маршруту курьера за час. Как организовать комплектацию и упаковку в первую очередь и почему?"
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T09",
+      "status": "PASS",
+      "observed": {
+        "from": "CF01-H1",
+        "to": "CF01-H2"
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T10",
+      "status": "PASS",
+      "observed": {
+        "N_chars": 174
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T11",
+      "status": "PASS",
+      "observed": {
+        "irrelevant_domain": "UI accessibility",
+        "family_domain": "складская комплектация заказов"
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T12",
+      "status": "PASS",
+      "observed": {
+        "system_identical": true
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T13",
+      "status": "PASS",
+      "observed": {
+        "inapplicability": [
+          "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+        ]
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T14",
+      "status": "PASS",
+      "observed": {
+        "rev": {
+          "kind": "limit_applicability",
+          "target": "CF01-H1",
+          "new_exceptions": [
+            "подтверждён внешний дедлайн единичного заказа"
+          ],
+          "grounds": [
+            "новое свидетельство"
+          ]
+        }
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T15",
+      "status": "PASS",
+      "observed": {
+        "keys": [
+          "schema",
+          "family_id",
+          "history_id",
+          "observation_digest",
+          "lesson",
+          "lesson_direction_for_offline_oracle_tests_only",
+          "grounds",
+          "applicability",
+          "exceptions",
+          "revision"
+        ]
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T16",
+      "status": "PASS",
+      "observed": {
+        "available": [
+          "relevant",
+          "irrelevant",
+          "stale",
+          "revised",
+          "with_exceptions"
+        ],
+        "retrieved": [
+          "relevant"
+        ],
+        "transmitted": 1,
+        "limitation": "No advanced selective engine; family_id exact match only — RESEARCH_LIMITATION if richer selection required"
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T17",
+      "status": "PASS",
+      "observed": {
+        "missing": []
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T18",
+      "status": "PASS",
+      "observed": {
+        "rubric_chars": 1017
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T19",
+      "status": "PASS",
+      "observed": {
+        "pointer": true,
+        "bad": []
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    },
+    {
+      "id": "T20",
+      "status": "PASS",
+      "observed": {
+        "real_api_calls": 0,
+        "authorization_status": "CLOSED",
+        "transport": "offline_mock_only"
+      },
+      "evidence": "",
+      "at": "2026-12-02T12:05:35Z"
+    }
+  ],
+  "note": "Offline PASS is NOT proof of real causal effect."
+}
