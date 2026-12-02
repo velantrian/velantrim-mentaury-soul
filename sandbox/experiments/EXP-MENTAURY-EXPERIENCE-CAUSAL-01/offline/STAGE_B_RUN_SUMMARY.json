@@ -1,6 +1,7 @@
 {
-  "stage": "B",
+  "stage": "B.1",
   "mode": "MOCK_TRANSPORT",
+  "transport_name": "injected",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
   "causal_effect": "NOT_TESTED",
@@ -16,7 +17,7 @@
     "max_tokens": 8192
   },
   "api_calls_real": 0,
-  "mock_transport_calls": 152,
+  "mock_transport_calls": 180,
   "probe_cells": {
     "ok": 88,
     "total": 88
@@ -29,6 +30,8 @@
     "ok": 2,
     "total": 2
   },
+  "snapshot_isolation_pass": true,
   "n_payloads_audited": 88,
-  "finished_at": "2026-12-02T14:46:56Z"
+  "n_fixed_rep_origins": 8,
+  "finished_at": "2026-12-02T15:41:57Z"
 }

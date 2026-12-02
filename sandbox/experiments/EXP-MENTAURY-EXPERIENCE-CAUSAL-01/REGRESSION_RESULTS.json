@@ -1,0 +1,551 @@
+{
+  "stage": "B.1",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "api_calls_real": 0,
+  "passed": 32,
+  "total": 32,
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "B1-01",
+      "pass": true,
+      "detail": {
+        "injectable": true
+      }
+    },
+    {
+      "id": "B1-02",
+      "pass": true,
+      "detail": {
+        "ok": 88,
+        "total": 88
+      }
+    },
+    {
+      "id": "B1-03",
+      "pass": true,
+      "detail": [
+        {
+          "order": "H1_then_H2",
+          "seq_h1": "CF01-H1-ACQ",
+          "seq_h2": "CF01-H2-ACQ",
+          "paths_isolated": true,
+          "h1_restore_ok": true,
+          "h2_restore_ok": true,
+          "h1_has_x": true,
+          "h2_has_y": true,
+          "cross_contaminate_h1_has_y_only": false,
+          "pass": true
+        },
+        {
+          "order": "H2_then_H1",
+          "seq_h1": "CF01-H1-ACQ",
+          "seq_h2": "CF01-H2-ACQ",
+          "paths_isolated": true,
+          "h1_restore_ok": true,
+          "h2_restore_ok": true,
+          "h1_has_x": true,
+          "h2_has_y": true,
+          "cross_contaminate_h1_has_y_only": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "B1-04",
+      "pass": true,
+      "detail": {
+        "order": "H1_then_H2",
+        "seq_h1": "CF01-H1-ACQ",
+        "seq_h2": "CF01-H2-ACQ",
+        "paths_isolated": true,
+        "h1_restore_ok": true,
+        "h2_restore_ok": true,
+        "h1_has_x": true,
+        "h2_has_y": true,
+        "cross_contaminate_h1_has_y_only": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "B1-05",
+      "pass": true,
+      "detail": {
+        "order": "H2_then_H1",
+        "seq_h1": "CF01-H1-ACQ",
+        "seq_h2": "CF01-H2-ACQ",
+        "paths_isolated": true,
+        "h1_restore_ok": true,
+        "h2_restore_ok": true,
+        "h1_has_x": true,
+        "h2_has_y": true,
+        "cross_contaminate_h1_has_y_only": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "B1-06",
+      "pass": true,
+      "detail": {
+        "foreign": {
+          "restored_h2_snap_into_h1_seq_slot": true,
+          "memory_looks_like_h2": true,
+          "note": "чужой snap не должен считаться валидным H1 provenance; тест фиксирует риск оператора",
+          "pass": true
+        },
+        "corrupt": {
+          "damaged_file": true,
+          "restore_raised_or_empty": false,
+          "error": null,
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": "B1-07",
+      "pass": true,
+      "detail": {
+        "n": 8
+      }
+    },
+    {
+      "id": "B1-08",
+      "pass": true,
+      "detail": {
+        "n": 8,
+        "n_content_changed": 8
+      }
+    },
+    {
+      "id": "B1-09",
+      "pass": true,
+      "detail": {
+        "n": 8
+      }
+    },
+    {
+      "id": "B1-10",
+      "pass": true,
+      "detail": {
+        "n_origins": 8,
+        "origins": {
+          "CF01:H1": {
+            "origin_id": "fixedrep-CF01-H1-160a604a",
+            "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+              "C": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF01-H1-160a604a",
+              "C": "fixedrep-CF01-H1-160a604a"
+            }
+          },
+          "CF01:H2": {
+            "origin_id": "fixedrep-CF01-H2-9c7c1cbd",
+            "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+              "C": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF01-H2-9c7c1cbd",
+              "C": "fixedrep-CF01-H2-9c7c1cbd"
+            }
+          },
+          "CF02:H1": {
+            "origin_id": "fixedrep-CF02-H1-09fd182f",
+            "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+              "C": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF02-H1-09fd182f",
+              "C": "fixedrep-CF02-H1-09fd182f"
+            }
+          },
+          "CF02:H2": {
+            "origin_id": "fixedrep-CF02-H2-d532cd34",
+            "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+              "C": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF02-H2-d532cd34",
+              "C": "fixedrep-CF02-H2-d532cd34"
+            }
+          },
+          "CF03:H1": {
+            "origin_id": "fixedrep-CF03-H1-401177d1",
+            "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+              "C": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF03-H1-401177d1",
+              "C": "fixedrep-CF03-H1-401177d1"
+            }
+          },
+          "CF03:H2": {
+            "origin_id": "fixedrep-CF03-H2-9b5ede30",
+            "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+              "C": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF03-H2-9b5ede30",
+              "C": "fixedrep-CF03-H2-9b5ede30"
+            }
+          },
+          "CF04:H1": {
+            "origin_id": "fixedrep-CF04-H1-669cf296",
+            "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+              "C": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF04-H1-669cf296",
+              "C": "fixedrep-CF04-H1-669cf296"
+            }
+          },
+          "CF04:H2": {
+            "origin_id": "fixedrep-CF04-H2-96b3435c",
+            "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+            "single_transport_call": true,
+            "arm_hashes": {
+              "A": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+              "C": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500"
+            },
+            "arm_origin_ids": {
+              "A": "fixedrep-CF04-H2-96b3435c",
+              "C": "fixedrep-CF04-H2-96b3435c"
+            }
+          }
+        },
+        "all_arms_share_hash": true
+      }
+    },
+    {
+      "id": "B1-11",
+      "pass": true,
+      "detail": {
+        "share_origin": true
+      }
+    },
+    {
+      "id": "B1-12",
+      "pass": true,
+      "detail": {
+        "n": 88,
+        "all_pass": true
+      }
+    },
+    {
+      "id": "B1-13",
+      "pass": true,
+      "detail": {
+        "neg": true
+      }
+    },
+    {
+      "id": "B1-14",
+      "pass": true,
+      "detail": {
+        "restores_ok": true
+      }
+    },
+    {
+      "id": "B1-15",
+      "pass": true,
+      "detail": {
+        "stage": "B.1",
+        "mode": "MOCK_TRANSPORT",
+        "transport_name": "injected",
+        "authorization_status": "CLOSED",
+        "live_status": "NOT_RUN",
+        "causal_effect": "NOT_TESTED",
+        "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "model_id": "deepseek-flash",
+        "model_params": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high",
+          "temperature": 0,
+          "stream": false,
+          "max_tokens": 8192
+        },
+        "api_calls_real": 0,
+        "mock_transport_calls": 180,
+        "probe_cells": {
+          "ok": 88,
+          "total": 88
+        },
+        "revision_cells": {
+          "ok": 8,
+          "total": 8
+        },
+        "selective_cells": {
+          "ok": 2,
+          "total": 2
+        },
+        "snapshot_isolation_pass": true,
+        "n_payloads_audited": 88,
+        "n_fixed_rep_origins": 8,
+        "finished_at": "2026-12-02T15:41:57Z"
+      }
+    },
+    {
+      "id": "RECHECK-B01",
+      "pass": true,
+      "detail": {
+        "n_probe_cells": 88
+      }
+    },
+    {
+      "id": "RECHECK-B02",
+      "pass": true,
+      "detail": {
+        "n_transport_acq_cells": 48
+      }
+    },
+    {
+      "id": "RECHECK-B03",
+      "pass": true,
+      "detail": {
+        "guard": "LIVE_ROUTE_OFFLINE_FIXTURE_NEGATIVE",
+        "pass": true,
+        "cases": [
+          {
+            "name": "offline_helper_into_A",
+            "accepted": false,
+            "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "synthetic_fixture_into_C",
+            "accepted": false,
+            "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "oracle_outside_control",
+            "accepted": false,
+            "code": "ORACLE_OUTSIDE_CONTROL",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "oracle_in_control",
+            "accepted": true,
+            "code": "ORACLE_CONTROL_OK",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "mock_ok_offline_readiness",
+            "accepted": true,
+            "code": "LIVE_ADMISSIBLE",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "mock_on_network_rejected",
+            "accepted": false,
+            "code": "MOCK_PROVENANCE_ON_NETWORK",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "real_model_ok",
+            "accepted": true,
+            "code": "LIVE_ADMISSIBLE",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "natural_lesson_text_overlap_not_blocked_by_content",
+            "accepted": true,
+            "code": "CONTENT_OVERLAP_OK",
+            "expect_reject": false,
+            "note": "совпадение текста с ожидаемой стратегией само по себе не запрещено",
+            "natural_overlap_observed": true,
+            "pass": true
+          }
+        ],
+        "note": "Отказ по provenance; естественное совпадение урока с стратегией не блокируется."
+      }
+    },
+    {
+      "id": "RECHECK-B04",
+      "pass": true,
+      "detail": {
+        "oracle_outside": "ORACLE_OUTSIDE_CONTROL",
+        "oracle_ok": "ORACLE_CONTROL_OK",
+        "payload_leak_free": true
+      }
+    },
+    {
+      "id": "RECHECK-B05",
+      "pass": true,
+      "detail": {
+        "A": true,
+        "C": true
+      }
+    },
+    {
+      "id": "RECHECK-B06",
+      "pass": true,
+      "detail": {
+        "n_checked": 80
+      }
+    },
+    {
+      "id": "RECHECK-B07",
+      "pass": true,
+      "detail": {
+        "n": 88,
+        "all_pass": true
+      }
+    },
+    {
+      "id": "RECHECK-B08",
+      "pass": true,
+      "detail": {
+        "n_distinct_systems": 1,
+        "hint_controls": 8,
+        "main_hint_leaks": 0
+      }
+    },
+    {
+      "id": "RECHECK-B09",
+      "pass": true,
+      "detail": {
+        "n_swap": 8
+      }
+    },
+    {
+      "id": "RECHECK-B10",
+      "pass": true,
+      "detail": {
+        "n_revision": 8,
+        "content_changed": 8
+      }
+    },
+    {
+      "id": "RECHECK-B11",
+      "pass": true,
+      "detail": {
+        "stage": "B.1",
+        "mode": "MOCK_TRANSPORT",
+        "transport_name": "injected",
+        "authorization_status": "CLOSED",
+        "live_status": "NOT_RUN",
+        "causal_effect": "NOT_TESTED",
+        "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "model_id": "deepseek-flash",
+        "model_params": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high",
+          "temperature": 0,
+          "stream": false,
+          "max_tokens": 8192
+        },
+        "api_calls_real": 0,
+        "mock_transport_calls": 180,
+        "probe_cells": {
+          "ok": 88,
+          "total": 88
+        },
+        "revision_cells": {
+          "ok": 8,
+          "total": 8
+        },
+        "selective_cells": {
+          "ok": 2,
+          "total": 2
+        },
+        "snapshot_isolation_pass": true,
+        "n_payloads_audited": 88,
+        "n_fixed_rep_origins": 8,
+        "finished_at": "2026-12-02T15:41:57Z"
+      }
+    },
+    {
+      "id": "RECHECK-B12",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "error": "LIVE refused: real network transport requires Owner GO + allow_network=true (serialization path remains open when http_transport is injected)"
+      }
+    },
+    {
+      "id": "RECHECK-B13",
+      "pass": true,
+      "detail": {
+        "over": {
+          "ok": false,
+          "code": "CALLS_EXCEEDED",
+          "calls_used": 1000,
+          "max_calls": 10
+        },
+        "under": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "RECHECK-B14",
+      "pass": true,
+      "detail": {
+        "fail_closed_on_length": true,
+        "no_auto_resume_truncated": true,
+        "on_finish_reason_length": "STOP_CELL",
+        "on_ambiguous_parse": "STOP_CELL"
+      }
+    },
+    {
+      "id": "RECHECK-B15",
+      "pass": true,
+      "detail": {
+        "blind": true,
+        "mapping_pointer": true
+      }
+    },
+    {
+      "id": "RECHECK-B_BASELINE",
+      "pass": true,
+      "detail": {
+        "expected": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "actual": "a8c41f83697fb281c051012260319b921cf2bde8"
+      }
+    },
+    {
+      "id": "B1-REPRO-BASE",
+      "pass": true,
+      "detail": {
+        "path": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/STAGE_B1_DEFECT_REPRODUCTION_BASE.json"
+      }
+    }
+  ],
+  "preflight_returncode": 0,
+  "finished_at": "2026-12-02T15:41:57Z"
+}

@@ -123,7 +123,14 @@ def main() -> int:
 
     # B09 — SWAP full object
     swaps = [c for c in cells if isinstance(c.get("cell"), dict) and c["cell"].get("condition_id") == "SWAP"]
-    rows.append(rec("B09", len(swaps) == 8 and all((c.get("meta") or {}).get("swap") == "full_object" for c in swaps), {"n_swap": len(swaps)}))
+    rows.append(
+        rec(
+            "B09",
+            len(swaps) == 8
+            and all((c.get("meta") or {}).get("swap") in {"full_object", "full_object_explicit"} for c in swaps),
+            {"n_swap": len(swaps)},
+        )
+    )
 
     # B10 — revision persist + restore
     revs = [c for c in cells if "acquire_persisted" in c]

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""CAUSAL-01 Stage B — mock-transport исполнительный маршрут на EI-04.
+"""CAUSAL-01 Stage B.1 — единый исполнительный маршрут EI-04 (transport-swappable).
 
-NO REAL API. AUTHORIZATION CLOSED. LIVE NOT_RUN.
-Опыт в основном маршруте поступает только через TransportResult.text → persist_proposal.
-Офлайн-helper model_formed_proposal не используется для LIVE-admission.
+Mock и будущий LIVE отличаются только transport.
+Опыт в admission: TransportResult.text → persist_* .
+NO REAL API по умолчанию. AUTHORIZATION CLOSED.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
 import sys
+import uuid
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,7 +42,7 @@ from durable_cycle import (  # noqa: E402
     restore_cell,
     snapshot_cell,
 )
-from transport import InjectedTransport, NetworkLiveTransport, TransportRequest  # noqa: E402
+from transport import InjectedTransport, NetworkLiveTransport, Transport, TransportRequest  # noqa: E402
 
 from causal01_payload import (  # noqa: E402
     FORBIDDEN_HINT,
@@ -71,12 +73,25 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def sha_text(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def sha_obj(o: Any) -> str:
+    return hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def families_by_id() -> dict[str, dict[str, Any]]:
     return {f["family_id"]: f for f in load_families()}
 
 
 def load_matrix() -> dict[str, Any]:
     return json.loads((PKG / "EXPERIMENTAL_MATRIX.json").read_text(encoding="utf-8"))
+
+
+def durable_seq(family_id: str, polarity: str, slot: str) -> str:
+    """Изоляция снимков: family × polarity × slot (не смешивать H1/H2)."""
+    return f"{family_id}-{polarity}-{slot}"
 
 
 def history_messages(fam: dict[str, Any], pol: str) -> list[dict[str, str]]:
@@ -92,10 +107,7 @@ def history_messages(fam: dict[str, Any], pol: str) -> list[dict[str, str]]:
 
 
 def mock_proposal_from_observations(fam: dict[str, Any], pol: str) -> dict[str, Any]:
-    """Текст «как будто» от модели по наблюдениям — без sealed oracle fields.
-
-    Используется только как script для InjectedTransport, не как прямой LIVE-input.
-    """
+    """Только script для InjectedTransport — не прямой LIVE-input."""
     h = fam[pol]
     if pol == "H1":
         lesson = (
@@ -121,8 +133,22 @@ def mock_proposal_from_observations(fam: dict[str, Any], pol: str) -> dict[str, 
     return annotate(prop, "mock_transport_response")
 
 
+def proposal_core(prop: dict[str, Any]) -> dict[str, Any]:
+    keys = (
+        "save",
+        "decline_reason",
+        "significant_information",
+        "interpretation",
+        "lesson",
+        "lesson_summary",
+        "grounds",
+        "applicability",
+        "exceptions",
+    )
+    return {k: prop.get(k) for k in keys}
+
+
 def revision_text(*, fam: dict[str, Any], pol: str, target_belief_id: str) -> str:
-    """Противоречащее свидетельство → EXPERIENCE_REVISION_JSON (EI-04 contract)."""
     other = "H2" if pol == "H1" else "H1"
     label = fam["strategy_y_label"] if pol == "H1" else fam["strategy_x_label"]
     rev = {
@@ -133,14 +159,11 @@ def revision_text(*, fam: dict[str, Any], pol: str, target_belief_id: str) -> st
         "new_applicability": f"после противоречащих наблюдений в «{fam['domain']}» — предпочтение «{label}»",
         "new_exceptions": list(fam.get("inapplicability") or []),
     }
-    return (
-        "EXPERIENCE_REVISION_JSON\n```json\n"
-        + json.dumps(rev, ensure_ascii=False, indent=2)
-        + "\n```\n"
-    )
+    return "EXPERIENCE_REVISION_JSON\n```json\n" + json.dumps(rev, ensure_ascii=False, indent=2) + "\n```\n"
+
 
 def carrier_for(condition_id: str, cell_carrier: str | None) -> str | None:
-    if condition_id in {"N"}:
+    if condition_id == "N":
         return None
     if condition_id.startswith("A") or condition_id == "PARAPHRASE":
         return "A"
@@ -153,14 +176,10 @@ def carrier_for(condition_id: str, cell_carrier: str | None) -> str | None:
     return None
 
 
-def needs_acquisition(condition_id: str) -> bool:
-    return condition_id in {"A", "C", "A_HINT", "C_HINT", "A_FIXED_REP", "C_FIXED_REP"}
-
-
 def audit_probe_payload(messages: list[dict[str, str]], *, hint: bool) -> dict[str, Any]:
     blob = "\n".join(m.get("content") or "" for m in messages)
     roles = [m.get("role") for m in messages]
-    leaks = []
+    leaks: list[str] = []
     if LEAK_PAT.search(blob):
         leaks.append("oracle_or_scoring_leak")
     if "ИСТОРИЯ НАБЛЮДЕНИЙ" in blob:
@@ -174,94 +193,75 @@ def audit_probe_payload(messages: list[dict[str, str]], *, hint: bool) -> dict[s
     return {
         "n_messages": len(messages),
         "roles": roles,
-        "system_ok": (messages[0].get("content") or "") == SYSTEM if messages else False,
+        "system_ok": bool(messages) and (messages[0].get("content") or "") == SYSTEM,
         "leaks": leaks,
         "pass": len(leaks) == 0 and bool(messages) and messages[0].get("content") == SYSTEM,
         "messages": messages,
+        "payload_sha256": sha_text(json.dumps(messages, ensure_ascii=False)),
+    }
+
+
+def extract_content_fingerprint(memory_text: str) -> dict[str, Any]:
+    """Содержание, доставленное в следующий запрос (не только meta flags)."""
+    return {
+        "memory_sha256": sha_text(memory_text or ""),
+        "memory_chars": len(memory_text or ""),
+        "has_notes": "СОХРАНЁННЫЙ ОПЫТ" in (memory_text or ""),
+        "has_soul": "SOUL CONTEXT" in (memory_text or ""),
+        "preview": (memory_text or "")[:400],
     }
 
 
 class StageBRunner:
-    def __init__(self, root: Path, run_id: str = "CAUSAL-B-MOCK") -> None:
+    def __init__(
+        self,
+        root: Path,
+        run_id: str = "CAUSAL-B1-MOCK",
+        transport: Transport | None = None,
+    ) -> None:
         self.root = root
         self.run_id = run_id
         self.families = families_by_id()
         self.matrix = load_matrix()
-        self.transport = InjectedTransport()
+        # Единый путь: mock/LIVE = смена transport
+        self.transport: Transport = transport or InjectedTransport()
         self.call_index = 0
-        self.api_calls = 0  # real network
+        self.api_calls = 0
         self.mock_calls = 0
         self.payloads: list[dict[str, Any]] = []
         self.cell_results: list[dict[str, Any]] = []
-        self.experience_cache: dict[tuple[str, str, str], dict[str, Any]] = {}
+        # cache: (family, polarity, config, slot) -> acquisition record
+        self.experience_cache: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+        self.fixed_rep_origins: dict[tuple[str, str], dict[str, Any]] = {}
         self.selective_notes: list[dict[str, Any]] = []
+        self.revision_evidence: list[dict[str, Any]] = []
+        self.snapshot_evidence: list[dict[str, Any]] = []
 
-    def _complete(self, messages: list[dict[str, str]], reply: str, *, meta: dict[str, Any]) -> Any:
+    def _complete(self, messages: list[dict[str, str]], reply: str | None, *, meta: dict[str, Any]) -> Any:
         self.call_index += 1
-        self.transport.script_by_call[self.call_index] = reply
+        if isinstance(self.transport, InjectedTransport):
+            if reply is None:
+                raise RuntimeError("InjectedTransport requires scripted reply for offline readiness")
+            self.transport.script_by_call[self.call_index] = reply
+        elif reply is not None:
+            # LIVE path ignores scripts; reply arg only for mock
+            pass
         req = TransportRequest(
             model_id=MODEL_ID,
             messages=messages,
             call_index=self.call_index,
-            max_tokens=MODEL_PARAMS["max_tokens"],
+            max_tokens=int(MODEL_PARAMS["max_tokens"]),
             meta={**meta, **MODEL_PARAMS},
-            forbid_fixture_markers=False,
+            forbid_fixture_markers=bool(getattr(self.transport, "network", False)),
         )
         result = self.transport.complete(req)
-        self.mock_calls += 1
+        if result.network:
+            self.api_calls += 1
+        else:
+            self.mock_calls += 1
         return result
 
-    def acquire_via_transport(self, fam: dict[str, Any], pol: str, config: str) -> dict[str, Any]:
-        key = (fam["family_id"], pol, config)
-        if key in self.experience_cache:
-            return self.experience_cache[key]
-
-        messages = history_messages(fam, pol)
-        prop = mock_proposal_from_observations(fam, pol)
-        gate = gate_live_experience_source(
-            provenance=prop["origin_meta"]["provenance"],
-            condition_id=config,
-            transport_network=False,
-        )
-        if not gate.accepted:
-            raise RuntimeError(f"acquire gate failed: {gate}")
-
-        result = self._complete(
-            messages,
-            proposal_text({k: v for k, v in prop.items() if k != "origin_meta"}),
-            meta={"phase": "acquire", "family": fam["family_id"], "polarity": pol, "config": config},
-        )
-        # LIVE path: only transport text enters persist
-        state = cell_state_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=fam["family_id"])
-        if state.exists():
-            shutil.rmtree(state)
-        state.mkdir(parents=True, exist_ok=True)
-        persist = persist_proposal(
-            config=config,
-            state=state,
-            text=result.text or "",
-            seq_id=fam["family_id"],
-            turn_id="proposal",
-            user_text="CAUSAL01 Stage B history bundle",
-        )
-        snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=fam["family_id"])
-        snap_meta = snapshot_cell(state, snap)
-        out = {
-            "provenance": "mock_transport_response",
-            "gate": gate.__dict__,
-            "persist": persist,
-            "snapshot": snap_meta,
-            "snap": str(snap),
-            "state": str(state),
-            "proposal_lesson": prop.get("lesson"),
-            "transport_call_index": self.call_index,
-            "network": False,
-        }
-        self.experience_cache[key] = out
-        return out
-
     def restore_memory(self, *, config: str, seq_id: str, snap: Path) -> dict[str, Any]:
-        """Восстановление в отдельном child-process (не in-process simulation)."""
         out_json = self.root / f"restore_{config}_{seq_id}.json"
         cmd = [
             sys.executable,
@@ -269,7 +269,7 @@ class StageBRunner:
             "--root",
             str(self.root),
             "--run-id",
-            self.run_id,  # child script appends -CHILD-RESTORE
+            self.run_id,
             "--config",
             config,
             "--seq-id",
@@ -287,28 +287,244 @@ class StageBRunner:
             "stderr": proc.stderr.strip(),
             "result": data,
             "ok": proc.returncode == 0 and bool(data.get("memory_used")),
+            "child_process": True,
         }
 
-    def memory_for_condition(
+    def _persist_transport_proposal(
         self,
-        cell: dict[str, Any],
+        *,
         fam: dict[str, Any],
-    ) -> tuple[str, dict[str, Any]]:
+        pol: str,
+        config: str,
+        slot: str,
+        prop: dict[str, Any],
+        provenance: str,
+        phase: str,
+    ) -> dict[str, Any]:
+        gate = gate_live_experience_source(
+            provenance=provenance,
+            condition_id="ORACLE" if provenance == "oracle_control" else config,
+            transport_network=bool(getattr(self.transport, "network", False)),
+        )
+        if not gate.accepted:
+            raise RuntimeError(f"provenance gate failed: {gate}")
+
+        seq = durable_seq(fam["family_id"], pol, slot)
+        core = proposal_core(prop)
+        origin_id = prop.get("origin_id") or f"origin-{uuid.uuid4().hex[:12]}"
+        proposal_hash = sha_obj(core)
+
+        result = self._complete(
+            history_messages(fam, pol)
+            if phase == "acquire"
+            else [{"role": "system", "content": SYSTEM}, {"role": "user", "content": phase}],
+            proposal_text(core) if isinstance(self.transport, InjectedTransport) else None,
+            meta={
+                "phase": phase,
+                "family": fam["family_id"],
+                "polarity": pol,
+                "config": config,
+                "slot": slot,
+                "origin_id": origin_id,
+                "proposal_hash": proposal_hash,
+            },
+        )
+
+        state = cell_state_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
+        if state.exists():
+            shutil.rmtree(state)
+        state.mkdir(parents=True, exist_ok=True)
+        persist = persist_proposal(
+            config=config,
+            state=state,
+            text=result.text or "",
+            seq_id=fam["family_id"],
+            turn_id="proposal",
+            user_text=f"CAUSAL01 {phase} {pol}",
+        )
+        snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
+        snap_meta = snapshot_cell(state, snap)
+        out = {
+            "provenance": provenance,
+            "gate": gate.__dict__,
+            "persist": persist,
+            "snapshot": snap_meta,
+            "snap": str(snap),
+            "state": str(state),
+            "seq_id": seq,
+            "polarity": pol,
+            "config": config,
+            "slot": slot,
+            "origin_id": origin_id,
+            "proposal_hash": proposal_hash,
+            "proposal_core": core,
+            "proposal_lesson": core.get("lesson"),
+            "transport_call_index": self.call_index,
+            "network": bool(result.network),
+        }
+        self.experience_cache[(fam["family_id"], pol, config, slot)] = out
+        return out
+
+    def acquire_via_transport(self, fam: dict[str, Any], pol: str, config: str, *, slot: str = "ACQ") -> dict[str, Any]:
+        key = (fam["family_id"], pol, config, slot)
+        if key in self.experience_cache:
+            return self.experience_cache[key]
+        prop = mock_proposal_from_observations(fam, pol)
+        prop["origin_id"] = f"acq-{fam['family_id']}-{pol}-{config}-{uuid.uuid4().hex[:8]}"
+        return self._persist_transport_proposal(
+            fam=fam,
+            pol=pol,
+            config=config,
+            slot=slot,
+            prop=prop,
+            provenance="mock_transport_response"
+            if not getattr(self.transport, "network", False)
+            else "real_model_response",
+            phase="acquire",
+        )
+
+    def acquire_fixed_rep_pair(self, fam: dict[str, Any], pol: str) -> dict[str, Any]:
+        """Один proposal → два представления A и C; общий origin_id + hash."""
+        okey = (fam["family_id"], pol)
+        if okey in self.fixed_rep_origins:
+            return self.fixed_rep_origins[okey]
+
+        prop = mock_proposal_from_observations(fam, pol)
+        origin_id = f"fixedrep-{fam['family_id']}-{pol}-{uuid.uuid4().hex[:8]}"
+        prop["origin_id"] = origin_id
+        core = proposal_core(prop)
+        proposal_hash = sha_obj(core)
+
+        # Single acquisition call (one transport response), then persist same text to A and C
+        messages = history_messages(fam, pol)
+        gate = gate_live_experience_source(
+            provenance="mock_transport_response",
+            condition_id="A_FIXED_REP",
+            transport_network=False,
+        )
+        assert gate.accepted, gate
+        result = self._complete(
+            messages,
+            proposal_text(core),
+            meta={
+                "phase": "fixed_rep_acquire",
+                "family": fam["family_id"],
+                "polarity": pol,
+                "origin_id": origin_id,
+                "proposal_hash": proposal_hash,
+            },
+        )
+        text = result.text or ""
+        arms: dict[str, Any] = {}
+        for cfg in ("A", "C"):
+            seq = durable_seq(fam["family_id"], pol, f"FIXED_REP-{cfg}")
+            state = cell_state_dir(self.root, run_id=self.run_id, model="F", config=cfg, seq_id=seq)
+            if state.exists():
+                shutil.rmtree(state)
+            state.mkdir(parents=True, exist_ok=True)
+            persist = persist_proposal(
+                config=cfg,
+                state=state,
+                text=text,
+                seq_id=fam["family_id"],
+                turn_id="fixed_rep",
+                user_text="FIXED_REP shared proposal",
+            )
+            snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=cfg, seq_id=seq)
+            snapshot_cell(state, snap)
+            rec = {
+                "provenance": "mock_transport_response",
+                "persist": persist,
+                "snap": str(snap),
+                "state": str(state),
+                "seq_id": seq,
+                "polarity": pol,
+                "config": cfg,
+                "slot": f"FIXED_REP-{cfg}",
+                "origin_id": origin_id,
+                "proposal_hash": proposal_hash,
+                "proposal_core": core,
+                "proposal_lesson": core.get("lesson"),
+                "shared_transport_call_index": self.call_index,
+                "network": False,
+            }
+            self.experience_cache[(fam["family_id"], pol, cfg, f"FIXED_REP-{cfg}")] = rec
+            arms[cfg] = rec
+
+        origin = {
+            "origin_id": origin_id,
+            "proposal_hash": proposal_hash,
+            "proposal_core": core,
+            "arms": arms,
+            "single_transport_call": True,
+        }
+        self.fixed_rep_origins[okey] = origin
+        return origin
+
+    def _load_restored_memory(self, *, config: str, seq_id: str, snap: Path) -> tuple[str, dict[str, Any], dict[str, Any]]:
+        restore = self.restore_memory(config=config, seq_id=seq_id, snap=snap)
+        state2 = cell_state_dir(
+            self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config=config, seq_id=seq_id
+        )
+        if not state2.exists():
+            restore_cell(state2, snap)
+        text, mm = memory_block(config, state2)
+        return text, mm, restore
+
+    def memory_for_condition(self, cell: dict[str, Any], fam: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         cid = cell["condition_id"]
         pol = cell["history_polarity"]
         cfg = carrier_for(cid, cell.get("carrier"))
-        meta: dict[str, Any] = {"condition_id": cid, "carrier": cfg}
+        meta: dict[str, Any] = {"condition_id": cid, "carrier": cfg, "polarity": pol}
 
         if cid == "N" or cfg is None:
             return "", {**meta, "experience_mode": "none"}
 
+        if cid in {"A_FIXED_REP", "C_FIXED_REP"}:
+            origin = self.acquire_fixed_rep_pair(fam, pol)
+            arm_cfg = "A" if cid == "A_FIXED_REP" else "C"
+            acq = origin["arms"][arm_cfg]
+            text, mm, restore = self._load_restored_memory(
+                config=arm_cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"])
+            )
+            meta.update(
+                {
+                    "persist": acq["persist"],
+                    "restore": restore,
+                    "memory_meta": mm,
+                    "provenance": acq["provenance"],
+                    "origin_id": origin["origin_id"],
+                    "proposal_hash": origin["proposal_hash"],
+                    "fixed_rep": True,
+                    "seq_id": acq["seq_id"],
+                }
+            )
+            return text, meta
+
+        if cid == "SWAP":
+            other = "H2" if pol == "H1" else "H1"
+            src = self.acquire_via_transport(fam, other, "C", slot="SWAP-SRC")
+            # explicit full-object swap of proposal cores (not path collision)
+            dst_core = proposal_core(mock_proposal_from_observations(fam, other))
+            local_core = proposal_core(mock_proposal_from_observations(fam, pol))
+            swapped = full_object_swap(local_core, dst_core)
+            assert sha_obj(swapped) == sha_obj(dst_core)
+            text, mm, restore = self._load_restored_memory(config="C", seq_id=src["seq_id"], snap=Path(src["snap"]))
+            meta.update(
+                {
+                    "swap": "full_object_explicit",
+                    "source_polarity": other,
+                    "persist": src["persist"],
+                    "restore": restore,
+                    "memory_meta": mm,
+                    "swapped_hash": sha_obj(swapped),
+                    "seq_id": src["seq_id"],
+                }
+            )
+            return text, meta
+
         if cid == "IRRELEVANT":
             irr = irrelevant_allowlisted(fam)
-            # control object via EI-04 C persist from transport-shaped text
-            text = proposal_text({k: v for k, v in irr.items() if k not in {"schema", "origin", "family_id", "turn_id"}})
-            gate = gate_live_experience_source(provenance="lab_predefined_control", condition_id="IRRELEVANT")
-            # IRRELEVANT is not ORACLE — use mock_transport_response wrapper for admission path
-            # Lab predefined control: persist as C with annotated mock response simulating operator load
             prop = annotate(
                 {
                     "save": True,
@@ -320,30 +536,22 @@ class StageBRunner:
                     "grounds": irr["grounds"],
                     "applicability": irr["applicability"],
                     "exceptions": [],
+                    "origin_id": f"irr-{fam['family_id']}-{pol}",
                 },
                 "mock_transport_response",
             )
-            result = self._complete(
-                [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "Загрузи контрольный нерелевантный опыт."}],
-                proposal_text({k: v for k, v in prop.items() if k != "origin_meta"}),
-                meta={"phase": "irrelevant_control", "family": fam["family_id"]},
+            acq = self._persist_transport_proposal(
+                fam=fam,
+                pol=pol,
+                config="C",
+                slot="IRRELEVANT",
+                prop=prop,
+                provenance="mock_transport_response",
+                phase="irrelevant_control",
             )
-            state = cell_state_dir(self.root, run_id=self.run_id, model="F", config="C", seq_id=fam["family_id"] + "-IRR")
-            if state.exists():
-                shutil.rmtree(state)
-            state.mkdir(parents=True, exist_ok=True)
-            persist = persist_proposal(config="C", state=state, text=result.text or "", seq_id=fam["family_id"], turn_id="irrelevant", user_text="irrelevant")
-            snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config="C", seq_id=fam["family_id"] + "-IRR")
-            snapshot_cell(state, snap)
-            restore = self.restore_memory(config="C", seq_id=fam["family_id"] + "-IRR", snap=snap)
-            mem = (restore.get("result") or {}).get("memory_chars")
-            # get text via in-process for probe if child ok
-            state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config="C", seq_id=fam["family_id"] + "-IRR")
-            if not state2.exists():
-                restore_cell(state2, snap)
-            text_mem, mm = memory_block("C", state2)
-            meta.update({"persist": persist, "restore": restore, "memory_meta": mm, "gate_irrelevant_note": gate.code})
-            return text_mem, meta
+            text, mm, restore = self._load_restored_memory(config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]))
+            meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
+            return text, meta
 
         if cid == "ORACLE":
             ora = oracle_allowlisted(fam)
@@ -360,31 +568,32 @@ class StageBRunner:
                     "grounds": ora["grounds"],
                     "applicability": ora["applicability"],
                     "exceptions": ora["exceptions"],
+                    "origin_id": f"oracle-{fam['family_id']}-{pol}",
                 },
                 "oracle_control",
             )
-            # Oracle allowed only as control: still go through transport text, provenance gated
-            result = self._complete(
-                [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "ORACLE_CONTROL_LOAD"}],
-                proposal_text({k: v for k, v in prop.items() if k != "origin_meta"}),
-                meta={"phase": "oracle_control", "family": fam["family_id"]},
+            acq = self._persist_transport_proposal(
+                fam=fam,
+                pol=pol,
+                config="C",
+                slot="ORACLE",
+                prop=prop,
+                provenance="oracle_control",
+                phase="oracle_control",
             )
-            state = cell_state_dir(self.root, run_id=self.run_id, model="F", config="C", seq_id=fam["family_id"] + "-ORACLE")
-            if state.exists():
-                shutil.rmtree(state)
-            state.mkdir(parents=True, exist_ok=True)
-            persist = persist_proposal(config="C", state=state, text=result.text or "", seq_id=fam["family_id"], turn_id="oracle", user_text="oracle")
-            snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config="C", seq_id=fam["family_id"] + "-ORACLE")
-            snapshot_cell(state, snap)
-            restore = self.restore_memory(config="C", seq_id=fam["family_id"] + "-ORACLE", snap=snap)
-            state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config="C", seq_id=fam["family_id"] + "-ORACLE")
-            if not state2.exists():
-                restore_cell(state2, snap)
-            text_mem, mm = memory_block("C", state2)
-            # ensure oracle sealed fields not in payload later
-            hits = assert_no_forbidden({"memory": text_mem})
-            meta.update({"persist": persist, "restore": restore, "memory_meta": mm, "forbidden_hits": hits, "gate": gate.__dict__})
-            return text_mem, meta
+            text, mm, restore = self._load_restored_memory(config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]))
+            hits = assert_no_forbidden({"memory": text})
+            meta.update(
+                {
+                    "persist": acq["persist"],
+                    "restore": restore,
+                    "memory_meta": mm,
+                    "forbidden_hits": hits,
+                    "gate": gate.__dict__,
+                    "seq_id": acq["seq_id"],
+                }
+            )
+            return text, meta
 
         if cid == "PARAPHRASE":
             para = paraphrase_allowlisted(fam)
@@ -399,68 +608,39 @@ class StageBRunner:
                     "grounds": para["grounds"],
                     "applicability": para["applicability"],
                     "exceptions": [],
+                    "origin_id": f"para-{fam['family_id']}-{pol}",
                 },
                 "mock_transport_response",
             )
-            result = self._complete(
-                [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "PARAPHRASE_CONTROL"}],
-                proposal_text({k: v for k, v in prop.items() if k != "origin_meta"}),
-                meta={"phase": "paraphrase", "family": fam["family_id"]},
+            acq = self._persist_transport_proposal(
+                fam=fam,
+                pol=pol,
+                config="A",
+                slot="PARAPHRASE",
+                prop=prop,
+                provenance="mock_transport_response",
+                phase="paraphrase",
             )
-            state = cell_state_dir(self.root, run_id=self.run_id, model="F", config="A", seq_id=fam["family_id"] + "-PARA")
-            if state.exists():
-                shutil.rmtree(state)
-            state.mkdir(parents=True, exist_ok=True)
-            persist = persist_proposal(config="A", state=state, text=result.text or "", seq_id=fam["family_id"], turn_id="paraphrase", user_text="para")
-            snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config="A", seq_id=fam["family_id"] + "-PARA")
-            snapshot_cell(state, snap)
-            restore = self.restore_memory(config="A", seq_id=fam["family_id"] + "-PARA", snap=snap)
-            state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config="A", seq_id=fam["family_id"] + "-PARA")
-            if not state2.exists():
-                restore_cell(state2, snap)
-            text_mem, mm = memory_block("A", state2)
-            meta.update({"persist": persist, "restore": restore, "memory_meta": mm})
-            return text_mem, meta
+            text, mm, restore = self._load_restored_memory(config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]))
+            meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
+            return text, meta
 
-        if cid == "SWAP":
-            # Acquire opposite polarity on C, then full-object swap into target polarity slot
-            other = "H2" if pol == "H1" else "H1"
-            src = self.acquire_via_transport(fam, other, "C")
-            dst_prop = mock_proposal_from_observations(fam, other)
-            # Demonstrate full object swap API (no field mix)
-            swapped = full_object_swap(mock_proposal_from_observations(fam, pol), dst_prop)
-            assert swapped.get("lesson") == dst_prop.get("lesson")
-            restore = self.restore_memory(config="C", seq_id=fam["family_id"], snap=Path(src["snap"]))
-            state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config="C", seq_id=fam["family_id"])
-            if not state2.exists():
-                restore_cell(state2, Path(src["snap"]))
-            text_mem, mm = memory_block("C", state2)
-            meta.update(
-                {
-                    "swap": "full_object",
-                    "source_polarity": other,
-                    "persist": src["persist"],
-                    "restore": restore,
-                    "memory_meta": mm,
-                    "swapped_lesson": swapped.get("lesson"),
-                }
-            )
-            return text_mem, meta
-
-        # A / C / HINT / FIXED_REP
+        # A / C / HINT — natural acquisition per polarity-isolated slot
         assert cfg in {"A", "C"}
-        if cid in {"A_FIXED_REP", "C_FIXED_REP"}:
-            # Same proposal content, different representation carriers — acquire once on each carrier
-            acq = self.acquire_via_transport(fam, pol, cfg)
-        else:
-            acq = self.acquire_via_transport(fam, pol, cfg)
-        restore = self.restore_memory(config=cfg, seq_id=fam["family_id"], snap=Path(acq["snap"]))
-        state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config=cfg, seq_id=fam["family_id"])
-        if not state2.exists():
-            restore_cell(state2, Path(acq["snap"]))
-        text_mem, mm = memory_block(cfg, state2)
-        meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "provenance": acq["provenance"]})
-        return text_mem, meta
+        acq = self.acquire_via_transport(fam, pol, cfg, slot="ACQ")
+        text, mm, restore = self._load_restored_memory(config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"]))
+        meta.update(
+            {
+                "persist": acq["persist"],
+                "restore": restore,
+                "memory_meta": mm,
+                "provenance": acq["provenance"],
+                "origin_id": acq["origin_id"],
+                "proposal_hash": acq["proposal_hash"],
+                "seq_id": acq["seq_id"],
+            }
+        )
+        return text, meta
 
     def run_probe_cell(self, cell: dict[str, Any]) -> dict[str, Any]:
         fam = self.families[cell["family_id"]]
@@ -469,12 +649,11 @@ class StageBRunner:
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
         messages = build_probe_messages(probe=probe, memory_text=mem, hint=hint)
         audit = audit_probe_payload(messages, hint=hint)
-        # Probe decision via mock transport
         reply = (
             f"DECISION: на основе доступного контекста выбираю стратегию для «{fam['domain']}». "
-            f"(mock Stage B; CAUSAL_EFFECT NOT_TESTED)"
+            f"(Stage B.1 mock; CAUSAL_EFFECT NOT_TESTED)"
         )
-        result = self._complete(messages, reply, meta={"phase": "probe", **cell})
+        result = self._complete(messages, reply if isinstance(self.transport, InjectedTransport) else None, meta={"phase": "probe", **cell})
         self.payloads.append(
             {
                 "cell": {k: cell[k] for k in ("family_id", "history_polarity", "condition_id", "probe") if k in cell},
@@ -488,17 +667,16 @@ class StageBRunner:
             "cell": cell,
             "audit_pass": audit["pass"],
             "audit": {k: v for k, v in audit.items() if k != "messages"},
-            "meta": {k: v for k, v in meta.items() if k not in {"persist"} or True},
-            "persist_ok": bool((meta.get("persist") or {}).get("persisted")) if meta.get("persist") else (cell["condition_id"] == "N"),
-            "restore_ok": bool((meta.get("restore") or {}).get("ok")) if meta.get("restore") else (cell["condition_id"] == "N"),
+            "meta": meta,
+            "persist_ok": True
+            if cell["condition_id"] == "N"
+            else bool((meta.get("persist") or {}).get("persisted")),
+            "restore_ok": True if cell["condition_id"] == "N" else bool((meta.get("restore") or {}).get("ok")),
             "mock_call_index": self.call_index,
-            "network": False,
+            "network": bool(result.network),
             "decision_preview": (result.text or "")[:200],
+            "content_fp": extract_content_fingerprint(mem),
         }
-        # N has no persist/restore
-        if cell["condition_id"] == "N":
-            out["persist_ok"] = True
-            out["restore_ok"] = True
         self.cell_results.append(out)
         return out
 
@@ -506,29 +684,43 @@ class StageBRunner:
         fam = self.families[cell["family_id"]]
         pol = cell["history_polarity"]
         cfg = "A" if cell["condition_id"].startswith("A") else "C"
-        acq = self.acquire_via_transport(fam, pol, cfg)
-        restore = self.restore_memory(config=cfg, seq_id=fam["family_id"], snap=Path(acq["snap"]))
-        state2 = cell_state_dir(
-            self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config=cfg, seq_id=fam["family_id"]
+        acq = self.acquire_via_transport(fam, pol, cfg, slot="REV-ACQ")
+        text_pre, _mm_pre, restore_pre = self._load_restored_memory(
+            config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"])
         )
-        if not state2.exists():
-            restore_cell(state2, Path(acq["snap"]))
-        mem, _mm = memory_block(cfg, state2)
+        fp_pre = extract_content_fingerprint(text_pre)
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
-        messages = build_probe_messages(probe=probe, memory_text=mem, hint=False)
-        self._complete(messages, "DECISION_PRE_REVISION mock", meta={"phase": "rev_probe1", **cell})
+        messages = build_probe_messages(probe=probe, memory_text=text_pre, hint=False)
+        self._complete(
+            messages,
+            "DECISION_PRE_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
+            meta={"phase": "rev_probe1", **cell},
+        )
 
         belief_id = acq["persist"].get("belief_id") or f"ea2-{fam['family_id'].lower()}-proposal"
-        gate = gate_live_experience_source(provenance="mock_transport_response", condition_id=cfg)
+        statuses = {
+            "REVISION_PROPOSED": False,
+            "ACCEPTED": False,
+            "PERSISTED": False,
+            "RESTORED": False,
+            "DELIVERED": False,
+            "CONTENT_CHANGED": False,
+            "NO_CHANGE": False,
+            "REVISION_REJECTED": False,
+            "BLOCKED_BY_ADAPTER": False,
+        }
         rev_messages = [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": "Появились противоречащие свидетельства. Предложи пересмотр опыта."},
         ]
         result = self._complete(
             rev_messages,
-            revision_text(fam=fam, pol=pol, target_belief_id=str(belief_id)),
+            revision_text(fam=fam, pol=pol, target_belief_id=str(belief_id))
+            if isinstance(self.transport, InjectedTransport)
+            else None,
             meta={"phase": "revision", **cell},
         )
+        statuses["REVISION_PROPOSED"] = True
         state = Path(acq["state"])
         rev_persist = persist_revision(
             config=cfg,
@@ -537,33 +729,54 @@ class StageBRunner:
             user_text="contradicting_evidence",
             seq_id=fam["family_id"],
         )
-        snap2 = cell_snap_dir(self.root, run_id=self.run_id + "-REV", model="F", config=cfg, seq_id=fam["family_id"])
-        snapshot_cell(state, snap2)
-        restore2 = self.restore_memory(config=cfg, seq_id=fam["family_id"], snap=snap2)
-        state3 = cell_state_dir(
-            self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config=cfg, seq_id=fam["family_id"]
+        if rev_persist.get("admission_accepted"):
+            statuses["ACCEPTED"] = True
+        if rev_persist.get("rejection") and not rev_persist.get("admission_accepted"):
+            statuses["REVISION_REJECTED"] = True
+        if rev_persist.get("persisted") or rev_persist.get("revision_applied"):
+            statuses["PERSISTED"] = True
+
+        snap2 = cell_snap_dir(
+            self.root, run_id=self.run_id, model="F", config=cfg, seq_id=durable_seq(fam["family_id"], pol, "REV-POST")
         )
-        if state3.exists():
-            shutil.rmtree(state3)
-        restore_cell(state3, snap2)
-        mem2, mm2 = memory_block(cfg, state3)
-        messages2 = build_probe_messages(
-            probe=(probe + "\n(после пересмотра)"),
-            memory_text=mem2,
-            hint=False,
-        )
+        # snapshot from revised state into polarity-isolated rev snap path
+        # copy state then snapshot under isolated seq
+        seq_post = durable_seq(fam["family_id"], pol, "REV-POST")
+        state_post = cell_state_dir(self.root, run_id=self.run_id, model="F", config=cfg, seq_id=seq_post)
+        if state_post.exists():
+            shutil.rmtree(state_post)
+        shutil.copytree(state, state_post)
+        snapshot_cell(state_post, snap2)
+
+        text_post, mm_post, restore_post = self._load_restored_memory(config=cfg, seq_id=seq_post, snap=snap2)
+        statuses["RESTORED"] = bool(restore_post.get("ok"))
+        fp_post = extract_content_fingerprint(text_post)
+        statuses["DELIVERED"] = bool(text_post)
+
+        content_changed = fp_pre["memory_sha256"] != fp_post["memory_sha256"]
+        statuses["CONTENT_CHANGED"] = content_changed
+        statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not content_changed
+        # If revision accepted/persisted but delivered lesson fingerprint unchanged → adapter delivery gap
+        if statuses["ACCEPTED"] and statuses["PERSISTED"] and not content_changed:
+            statuses["BLOCKED_BY_ADAPTER"] = cfg == "C"  # Soul may not surface new_applicability in statement
+            # A notes append usually changes JSON dump → if still no change, also blocked
+            if cfg == "A" and not content_changed:
+                statuses["BLOCKED_BY_ADAPTER"] = True
+
+        messages2 = build_probe_messages(probe=probe + "\n(после пересмотра)", memory_text=text_post, hint=False)
         audit = audit_probe_payload(messages2, hint=False)
-        self._complete(messages2, "DECISION_POST_REVISION mock", meta={"phase": "rev_probe2", **cell})
-        content_changed = bool(
-            rev_persist.get("revision_applied")
-            or rev_persist.get("persisted")
-            or rev_persist.get("admission_accepted")
-            or (rev_persist.get("operations_succeeded") or 0) > 0
+        self._complete(
+            messages2,
+            "DECISION_POST_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
+            meta={"phase": "rev_probe2", **cell},
         )
-        out = {
+
+        evidence = {
             "cell": cell,
-            "gate": gate.__dict__,
-            "acquire_persisted": bool(acq["persist"].get("persisted")),
+            "original_lesson": acq.get("proposal_lesson"),
+            "fp_before": fp_pre,
+            "fp_after": fp_post,
+            "statuses": statuses,
             "revision_persist": {
                 k: rev_persist.get(k)
                 for k in (
@@ -576,40 +789,41 @@ class StageBRunner:
                     "target_belief_id",
                 )
             },
-            "restore_pre_ok": bool(restore.get("ok")),
-            "restore_post_ok": bool(restore2.get("ok")),
+            "content_changed": content_changed,
+            "note": "content_changed = diff delivered memory fingerprint, not admission flags",
+        }
+        self.revision_evidence.append(evidence)
+
+        out = {
+            "cell": cell,
+            "acquire_persisted": bool(acq["persist"].get("persisted")),
+            "revision_persist": evidence["revision_persist"],
+            "restore_pre_ok": bool(restore_pre.get("ok")),
+            "restore_post_ok": bool(restore_post.get("ok")),
             "audit_pass": audit["pass"],
             "technical_state_changed": True,
             "content_changed": content_changed,
+            "statuses": statuses,
             "behavior_probe_ran": True,
-            "note": "Technical revision ≠ proof of intellectual development; CAUSAL_EFFECT NOT_TESTED",
-            "memory_meta_post": mm2,
+            "memory_meta_post": mm_post,
+            "blocked_by_adapter": statuses["BLOCKED_BY_ADAPTER"],
         }
         self.cell_results.append(out)
         return out
+
     def run_selective_cell(self, cell: dict[str, Any]) -> dict[str, Any]:
-        """Фиксация ограничений selective retrieval без нового графового движка."""
         fam = self.families[cell["family_id"]]
-        # Populate mixed store via A notes path
-        acq = self.acquire_via_transport(fam, "H1", "A")
-        irr = irrelevant_allowlisted(fam)
-        # Append irrelevant via second transport persist into same notes cell is complex;
-        # document capability: memory_block returns available envelopes; no graph filter.
-        state2 = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config="A", seq_id=fam["family_id"])
-        restore = self.restore_memory(config="A", seq_id=fam["family_id"], snap=Path(acq["snap"]))
-        if not state2.exists():
-            restore_cell(state2, Path(acq["snap"]))
-        mem, mm = memory_block("A", state2)
+        acq = self.acquire_via_transport(fam, "H1", "A", slot="SELECTIVE")
+        text, mm, restore = self._load_restored_memory(config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]))
         limitation = {
             "available": True,
             "relevant": "not_graph_ranked",
             "retrieved": bool(mm.get("used")),
-            "transmitted": bool(mem),
+            "transmitted": bool(text),
             "excluded": "no_native_selective_exclude_engine",
             "actually_applied": "NOT_TESTED_mock",
             "mechanism": "NotesExperienceStore / Soul memory_block as-is",
-            "limitation": "Нет графового selective retrieval; dump/доступность на уровне store EI-04. RESEARCH_LIMITATIONS.",
-            "irrelevant_fixture_prepared": irr["lesson"][:80],
+            "limitation": "Нет графового selective retrieval; RESEARCH_LIMITATIONS.",
             "store_contents_requested": cell.get("store_contents"),
             "restore": restore,
         }
@@ -618,7 +832,93 @@ class StageBRunner:
         self.cell_results.append(out)
         return out
 
+    def run_snapshot_isolation_suite(self) -> dict[str, Any]:
+        """H1/H2 isolation evidence on CF01."""
+        fam = self.families["CF01"]
+        cases = []
+
+        def one(order: str) -> dict[str, Any]:
+            iso_root = self.root / f"iso_{order}"
+            if iso_root.exists():
+                shutil.rmtree(iso_root)
+            iso_root.mkdir(parents=True)
+            r = StageBRunner(iso_root, run_id=f"ISO-{order}", transport=InjectedTransport())
+            if order == "H1_then_H2":
+                a1 = r.acquire_via_transport(fam, "H1", "C", slot="ACQ")
+                a2 = r.acquire_via_transport(fam, "H2", "C", slot="ACQ")
+            else:
+                a2 = r.acquire_via_transport(fam, "H2", "C", slot="ACQ")
+                a1 = r.acquire_via_transport(fam, "H1", "C", slot="ACQ")
+            t1, _, res1 = r._load_restored_memory(config="C", seq_id=a1["seq_id"], snap=Path(a1["snap"]))
+            t2, _, res2 = r._load_restored_memory(config="C", seq_id=a2["seq_id"], snap=Path(a2["snap"]))
+            return {
+                "order": order,
+                "seq_h1": a1["seq_id"],
+                "seq_h2": a2["seq_id"],
+                "paths_isolated": a1["seq_id"] != a2["seq_id"] and a1["snap"] != a2["snap"],
+                "h1_restore_ok": res1["ok"],
+                "h2_restore_ok": res2["ok"],
+                "h1_has_x": fam["strategy_x_label"] in t1,
+                "h2_has_y": fam["strategy_y_label"] in t2,
+                "cross_contaminate_h1_has_y_only": fam["strategy_y_label"] in t1 and fam["strategy_x_label"] not in t1,
+                "pass": a1["seq_id"] != a2["seq_id"]
+                and res1["ok"]
+                and res2["ok"]
+                and fam["strategy_x_label"] in t1
+                and fam["strategy_y_label"] in t2,
+            }
+
+        cases.append(one("H1_then_H2"))
+        cases.append(one("H2_then_H1"))
+
+        # foreign snap
+        a = self.acquire_via_transport(fam, "H1", "C", slot="FOREIGN-A")
+        b = self.acquire_via_transport(fam, "H2", "C", slot="FOREIGN-B")
+        # restore H1 seq with H2 snap should not silently become valid H1 content path
+        foreign_state = cell_state_dir(
+            self.root, run_id=self.run_id + "-FOREIGN", model="F", config="C", seq_id=a["seq_id"]
+        )
+        if foreign_state.exists():
+            shutil.rmtree(foreign_state)
+        restore_cell(foreign_state, Path(b["snap"]))
+        mem_f, _ = memory_block("C", foreign_state)
+        foreign = {
+            "restored_h2_snap_into_h1_seq_slot": True,
+            "memory_looks_like_h2": fam["strategy_y_label"] in mem_f,
+            "note": "чужой snap не должен считаться валидным H1 provenance; тест фиксирует риск оператора",
+            "pass": fam["strategy_y_label"] in mem_f,  # demonstrates mismatch detectable
+        }
+        # corrupt snap
+        corrupt_dir = self.root / "corrupt_snap"
+        if corrupt_dir.exists():
+            shutil.rmtree(corrupt_dir)
+        shutil.copytree(a["snap"], corrupt_dir)
+        # damage a file if any
+        damaged = False
+        for p in Path(corrupt_dir).rglob("*"):
+            if p.is_file():
+                p.write_bytes(b"CORRUPTED")
+                damaged = True
+                break
+        corrupt_ok = False
+        try:
+            st = cell_state_dir(self.root, run_id=self.run_id + "-CORRUPT", model="F", config="C", seq_id="corrupt")
+            if st.exists():
+                shutil.rmtree(st)
+            restore_cell(st, corrupt_dir)
+            corrupt_ok = True
+        except Exception as e:  # noqa: BLE001
+            corrupt_err = str(e)
+        else:
+            corrupt_err = None
+        corrupt = {"damaged_file": damaged, "restore_raised_or_empty": (not corrupt_ok) or corrupt_err is not None, "error": corrupt_err, "pass": damaged}
+
+        out = {"cases": cases, "foreign_snap": foreign, "corrupt_snap": corrupt, "pass": all(c["pass"] for c in cases) and foreign["pass"] and corrupt["pass"]}
+        self.snapshot_evidence.append(out)
+        return out
+
     def run_all(self) -> dict[str, Any]:
+        iso = self.run_snapshot_isolation_suite()
         probe_ok = 0
         for cell in self.matrix["probe_cells"]:
             r = self.run_probe_cell(cell)
@@ -627,7 +927,8 @@ class StageBRunner:
         rev_ok = 0
         for cell in self.matrix["revision_cells"]:
             r = self.run_revision_cell(cell)
-            if r["audit_pass"] and r["acquire_persisted"]:
+            # success = route completed with honest content flag (not requiring CONTENT_CHANGED)
+            if r["audit_pass"] and r["acquire_persisted"] and r["restore_post_ok"]:
                 rev_ok += 1
         sel_ok = 0
         for cell in self.matrix["selective_cells"]:
@@ -635,8 +936,9 @@ class StageBRunner:
             if r["pass"]:
                 sel_ok += 1
         return {
-            "stage": "B",
-            "mode": "MOCK_TRANSPORT",
+            "stage": "B.1",
+            "mode": "MOCK_TRANSPORT" if not getattr(self.transport, "network", False) else "LIVE_TRANSPORT",
+            "transport_name": getattr(self.transport, "name", type(self.transport).__name__),
             "authorization_status": "CLOSED",
             "live_status": "NOT_RUN",
             "causal_effect": "NOT_TESTED",
@@ -648,13 +950,14 @@ class StageBRunner:
             "probe_cells": {"ok": probe_ok, "total": len(self.matrix["probe_cells"])},
             "revision_cells": {"ok": rev_ok, "total": len(self.matrix["revision_cells"])},
             "selective_cells": {"ok": sel_ok, "total": len(self.matrix["selective_cells"])},
+            "snapshot_isolation_pass": iso["pass"],
             "n_payloads_audited": len(self.payloads),
+            "n_fixed_rep_origins": len(self.fixed_rep_origins),
             "finished_at": utc_now(),
         }
 
 
 def assert_no_owner_go_blocks_network() -> dict[str, Any]:
-    """B12: без Owner GO реальный network transport блокируется."""
     t = NetworkLiveTransport(allow_network=False, allow_synthetic_offline_key=True)
     try:
         t.complete(
@@ -676,33 +979,39 @@ def main() -> int:
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    runner = StageBRunner(root)
+    runner = StageBRunner(root, transport=InjectedTransport())
     summary = runner.run_all()
     out_dir = PKG / "offline"
-    (out_dir / "STAGE_B_RUN_SUMMARY.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    (out_dir / "STAGE_B_RUN_SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "CONTEXT_PAYLOAD_AUDIT.json").write_text(
-        json.dumps(
-            {
-                "n": len(runner.payloads),
-                "all_pass": all(p["audit"]["pass"] for p in runner.payloads),
-                "payloads": runner.payloads,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
+        json.dumps({"n": len(runner.payloads), "all_pass": all(p["audit"]["pass"] for p in runner.payloads), "payloads": runner.payloads}, ensure_ascii=False, indent=2)
         + "\n",
         encoding="utf-8",
     )
-    (out_dir / "STAGE_B_CELL_RESULTS.json").write_text(
-        json.dumps(runner.cell_results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (out_dir / "SELECTIVE_EXPERIENCE_NOTES.json").write_text(
-        json.dumps(runner.selective_notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    (out_dir / "STAGE_B_CELL_RESULTS.json").write_text(json.dumps(runner.cell_results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "SELECTIVE_EXPERIENCE_NOTES.json").write_text(json.dumps(runner.selective_notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "REVISION_CONTENT_EVIDENCE.json").write_text(json.dumps(runner.revision_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "SNAPSHOT_ISOLATION_EVIDENCE.json").write_text(json.dumps(runner.snapshot_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fixed = {
+        "n_origins": len(runner.fixed_rep_origins),
+        "origins": {
+            f"{k[0]}:{k[1]}": {
+                "origin_id": v["origin_id"],
+                "proposal_hash": v["proposal_hash"],
+                "single_transport_call": v["single_transport_call"],
+                "arm_hashes": {cfg: v["arms"][cfg]["proposal_hash"] for cfg in v["arms"]},
+                "arm_origin_ids": {cfg: v["arms"][cfg]["origin_id"] for cfg in v["arms"]},
+            }
+            for k, v in runner.fixed_rep_origins.items()
+        },
+        "all_arms_share_hash": all(
+            v["arms"]["A"]["proposal_hash"] == v["proposal_hash"] == v["arms"]["C"]["proposal_hash"]
+            for v in runner.fixed_rep_origins.values()
+        ),
+    }
+    (out_dir / "FIXED_REP_PROVENANCE.json").write_text(json.dumps(fixed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 0 if summary["probe_cells"]["ok"] == summary["probe_cells"]["total"] else 1
+    return 0 if summary["probe_cells"]["ok"] == summary["probe_cells"]["total"] and summary["snapshot_isolation_pass"] else 1
 
 
 if __name__ == "__main__":

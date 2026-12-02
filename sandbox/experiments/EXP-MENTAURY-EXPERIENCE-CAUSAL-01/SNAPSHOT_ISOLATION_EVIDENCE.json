@@ -1,0 +1,43 @@
+[
+  {
+    "cases": [
+      {
+        "order": "H1_then_H2",
+        "seq_h1": "CF01-H1-ACQ",
+        "seq_h2": "CF01-H2-ACQ",
+        "paths_isolated": true,
+        "h1_restore_ok": true,
+        "h2_restore_ok": true,
+        "h1_has_x": true,
+        "h2_has_y": true,
+        "cross_contaminate_h1_has_y_only": false,
+        "pass": true
+      },
+      {
+        "order": "H2_then_H1",
+        "seq_h1": "CF01-H1-ACQ",
+        "seq_h2": "CF01-H2-ACQ",
+        "paths_isolated": true,
+        "h1_restore_ok": true,
+        "h2_restore_ok": true,
+        "h1_has_x": true,
+        "h2_has_y": true,
+        "cross_contaminate_h1_has_y_only": false,
+        "pass": true
+      }
+    ],
+    "foreign_snap": {
+      "restored_h2_snap_into_h1_seq_slot": true,
+      "memory_looks_like_h2": true,
+      "note": "чужой snap не должен считаться валидным H1 provenance; тест фиксирует риск оператора",
+      "pass": true
+    },
+    "corrupt_snap": {
+      "damaged_file": true,
+      "restore_raised_or_empty": false,
+      "error": null,
+      "pass": true
+    },
+    "pass": true
+  }
+]

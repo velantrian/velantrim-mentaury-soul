@@ -1,0 +1,78 @@
+{
+  "base_head": "8d588133d48597c2580aca00eecc9902288738b8",
+  "package_seal": "a9306b2975ef47484ce5c8ad5de28ab39d8eb049",
+  "defects": [
+    {
+      "id": "P0_SNAPSHOT_PATH_COLLISION",
+      "reproduced": true,
+      "detail": {
+        "state_h1": "/tmp/b1_iso_ald8hx2g/state/ISO-TEST/F/C/CF01",
+        "state_h2": "/tmp/b1_iso_ald8hx2g/state/ISO-TEST/F/C/CF01",
+        "snap_h1": "/tmp/b1_iso_ald8hx2g/snapshots/ISO-TEST/F/C/CF01",
+        "snap_h2": "/tmp/b1_iso_ald8hx2g/snapshots/ISO-TEST/F/C/CF01",
+        "same_state_path": true,
+        "same_snap_path": true,
+        "lesson1_prefix": "В домене «складская комплектация заказов»: при наблюдениях о",
+        "lesson2_prefix": "В домене «складская комплектация заказов»: при наблюдениях о",
+        "h1_restore_has_h1": true,
+        "h2_restore_has_h2": true,
+        "note": "BASE acquire_via_transport uses seq_id=family_id without polarity → H1/H2 share durable paths"
+      }
+    },
+    {
+      "id": "P1_FIXED_REP_SEPARATE_ACQUISITION",
+      "reproduced": true,
+      "detail": {
+        "cache_keys": [
+          [
+            "CF01",
+            "H1",
+            "A"
+          ],
+          [
+            "CF01",
+            "H1",
+            "C"
+          ]
+        ],
+        "two_acquisitions": true,
+        "shared_origin_in_meta": false,
+        "lesson_a": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок сме",
+        "lesson_c": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок сме",
+        "call_indices": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "P0_REVISION_CONTENT_CHANGED_METADATA",
+      "reproduced": true,
+      "detail": {
+        "claimed_content_changed": true,
+        "revision_persist_keys": [
+          "parsed",
+          "admission_accepted",
+          "revision_applied",
+          "persisted",
+          "rejection",
+          "operations_succeeded",
+          "target_belief_id"
+        ],
+        "source_uses_ops_flags_not_lesson_diff": true,
+        "note": "BASE sets content_changed from admission/ops flags, not lesson/content diff before vs after restore"
+      }
+    },
+    {
+      "id": "P0_TRANSPORT_NOT_INJECTABLE",
+      "reproduced": true,
+      "detail": {
+        "hardcoded_injected_transport": true,
+        "transport_ctor_param": false,
+        "uses_model_formed_proposal_in_runner": true,
+        "note": "Mock/LIVE cannot share same runner path by swapping transport only"
+      }
+    }
+  ],
+  "all_reproduced": true
+}

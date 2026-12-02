@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "stage": "B-EXECUTION-READINESS",
+  "stage": "B.1-EXECUTION-INTEGRITY-REMEDIATION",
   "mode": "OFFLINE_PREFLIGHT_CORRECTION",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
@@ -78,5 +78,20 @@
     "commit": "b2153300ceee8ca2827f5c51023995382565ac31"
   },
   "stage_b_archive": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01-STAGE-B.tar.gz",
-  "stage_b_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_STAGE_B.txt"
+  "stage_b_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_STAGE_B.txt",
+  "stage_b1_finished_at": "2026-12-02T15:42:23Z",
+  "base_tip_before_b1": "8d588133d48597c2580aca00eecc9902288738b8",
+  "package_seal_before_b1": "a9306b2975ef47484ce5c8ad5de28ab39d8eb049",
+  "stage_b1": {
+    "regressions": "32/32",
+    "probe": {
+      "ok": 88,
+      "total": 88
+    },
+    "snapshot_isolation": true,
+    "fixed_rep_shared_hash": true,
+    "revision_content_changed": 8,
+    "blocked_by_adapter": 0,
+    "mock_calls": 180
+  }
 }

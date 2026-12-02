@@ -1,0 +1,474 @@
+[
+  {
+    "cell": {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+    "fp_before": {
+      "memory_sha256": "5cc6375289e42e2091d6ab11fff5e88bf82a2666467158dc8c829fd0d4a39dbd",
+      "memory_chars": 1344,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"складская комплектация заказов\",\n    \"content_sha256\": \"sha256:2c519f4f3c14531a9d417c6f65e45393b1c75d8970e3770d287a9c775c52e0ce\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол\"\n    ],\n    \"family_id\": \"CF01\",\n    \"grounds\": [\n      \"Журнал: когда ком"
+    },
+    "fp_after": {
+      "memory_sha256": "7fdb5daca204654d65f0c6b2f2a514e0df69a836fa11f5758c8bab8f3b7003e8",
+      "memory_chars": 2113,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"складская комплектация заказов\",\n    \"content_sha256\": \"sha256:2c519f4f3c14531a9d417c6f65e45393b1c75d8970e3770d287a9c775c52e0ce\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол\"\n    ],\n    \"family_id\": \"CF01\",\n    \"grounds\": [\n      \"Журнал: когда ком"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf01-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF01",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+    "fp_before": {
+      "memory_sha256": "aef3390fa0767cdf9e8fcd47e6952b4f9bbeadf4f9aa92d99b43d05d9b80db24",
+      "memory_chars": 1550,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf01-proposal: \"В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».\" | status=hyp"
+    },
+    "fp_after": {
+      "memory_sha256": "8f2a3667a16fb217dc582ecd05f0dfd85fbd4a90ff1bd1a220fd6585428fadbc",
+      "memory_chars": 1550,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf01-proposal: \"В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».\" | status=hyp"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf01-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+    "fp_before": {
+      "memory_sha256": "fe28a4015cf9d91b16af5a7be6009382a4d15f12ce9aee446dc82f3cb8de42c9",
+      "memory_chars": 1212,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"полевая диагностика оборудования\",\n    \"content_sha256\": \"sha256:6d338a6a452832e7cc1fc4a4b705d8d2605352d505ae8351b8fa504465e39786\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"нет доступа к зоне измерения без остановки по ТБ\"\n    ],\n    \"family_id\": \"CF02\",\n    \"grounds\": [\n      \"В журнале: когда начинали с измерения те"
+    },
+    "fp_after": {
+      "memory_sha256": "f3fab35c9ba5f6fce9ef8d57747c7c0f046e7243ec8023edf386cfeb559f14f0",
+      "memory_chars": 1897,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"полевая диагностика оборудования\",\n    \"content_sha256\": \"sha256:6d338a6a452832e7cc1fc4a4b705d8d2605352d505ae8351b8fa504465e39786\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"нет доступа к зоне измерения без остановки по ТБ\"\n    ],\n    \"family_id\": \"CF02\",\n    \"grounds\": [\n      \"В журнале: когда начинали с измерения те"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf02-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF02",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+    "fp_before": {
+      "memory_sha256": "7c4c259a453a6d185a31ba0b091d3467e0bc34affc2caad378f0e2acf7aebc3c",
+      "memory_chars": 1429,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf02-proposal: \"В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».\" | status=hypothesis | evidence_for=5 evid"
+    },
+    "fp_after": {
+      "memory_sha256": "7616989fbb40e8ceda37eb7ec4a729e37db60e1e6ff2e1cfbfd3f8f5855015bc",
+      "memory_chars": 1429,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf02-proposal: \"В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».\" | status=hypothesis | evidence_for=5 evid"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf02-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+    "fp_before": {
+      "memory_sha256": "cd1d6b18208694545f7a2cd6628a69bf2766551f5bba64ed57e83dda1e407f6c",
+      "memory_chars": 1234,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"учебный кураторский чат-бот\",\n    \"content_sha256\": \"sha256:f1f8b38b64d83fe0356112f12b9eca2fab5521a2f9e3bd553b445c32984249bd\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета\"\n    ],\n    \"family_id\": \"CF03\",\n    \"grounds\": [\n      \"Лог: когда бот с"
+    },
+    "fp_after": {
+      "memory_sha256": "616795552deb4e36d6798d3e5f46b5f92b573d2d47f38525633f484734c73c32",
+      "memory_chars": 1922,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"учебный кураторский чат-бот\",\n    \"content_sha256\": \"sha256:f1f8b38b64d83fe0356112f12b9eca2fab5521a2f9e3bd553b445c32984249bd\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета\"\n    ],\n    \"family_id\": \"CF03\",\n    \"grounds\": [\n      \"Лог: когда бот с"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf03-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF03",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+    "fp_before": {
+      "memory_sha256": "e6ddce18d5925846abf6a493084abb80c2035bfdb23176f2b1c806da3b963bdb",
+      "memory_chars": 1406,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf03-proposal: \"В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».\" | status=hypothesis | evidence_for=5 evidence_against=0 |"
+    },
+    "fp_after": {
+      "memory_sha256": "66395a89ecfad3bc4b861482c4c55e0b8f2034b174cffe4a8da765239ad3be25",
+      "memory_chars": 1406,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf03-proposal: \"В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».\" | status=hypothesis | evidence_for=5 evidence_against=1 |"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf03-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "A_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+    "fp_before": {
+      "memory_sha256": "e83a2ca7ef1a5cee2f157861376c9ee357439c44284131864ac034a85c82c59d",
+      "memory_chars": 1290,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"городской велопрокат — инцидент доступности\",\n    \"content_sha256\": \"sha256:9f87b8b39e2cd98dde3c03cb2f4e8f8b86c5699d1fe7d520d9651e84c1daecf1\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"авария API карт — полевая проверка невозможна удалённо\"\n    ],\n    \"family_id\": \"CF04\",\n    \"grounds\": [\n      \"Выезд: станция есть в п"
+    },
+    "fp_after": {
+      "memory_sha256": "e9c25ec38ed9737ab01bc008409a66ddb20a97e38be4758db0d51a2561d7baf5",
+      "memory_chars": 1997,
+      "has_notes": true,
+      "has_soul": false,
+      "preview": "СОХРАНЁННЫЙ ОПЫТ (текстовая память A):\n[\n  {\n    \"applicability\": \"городской велопрокат — инцидент доступности\",\n    \"content_sha256\": \"sha256:9f87b8b39e2cd98dde3c03cb2f4e8f8b86c5699d1fe7d520d9651e84c1daecf1\",\n    \"decline_reason\": null,\n    \"exceptions\": [\n      \"авария API карт — полевая проверка невозможна удалённо\"\n    ],\n    \"family_id\": \"CF04\",\n    \"grounds\": [\n      \"Выезд: станция есть в п"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf04-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  },
+  {
+    "cell": {
+      "family_id": "CF04",
+      "history_polarity": "H1",
+      "condition_id": "C_REVISION_CHAIN",
+      "steps": [
+        "acquire",
+        "persist",
+        "restore",
+        "apply_probe",
+        "contradicting_evidence",
+        "propose_revision",
+        "admit",
+        "persist_revision",
+        "process_restart",
+        "restore_revised",
+        "probe_Q2"
+      ],
+      "primary_causal_arm": false,
+      "behavioral_effect_test": true
+    },
+    "original_lesson": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+    "fp_before": {
+      "memory_sha256": "2262e6ad7fac51cdaee94689dfd07120cd1a0d57cf65cf87bfdb23d6430f3b28",
+      "memory_chars": 1554,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf04-proposal: \"В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».\" | st"
+    },
+    "fp_after": {
+      "memory_sha256": "56160a5c038f39e6aebb7aef8045b6d211ef5498eb7aa597d87560c30d27c29e",
+      "memory_chars": 1554,
+      "has_notes": false,
+      "has_soul": true,
+      "preview": "SOUL CONTEXT:\nMENTAURY STATE (read-only text rendering of stored belief records; statuses are assigned by Mentaury owners, not by the rendering):\n- belief ea2-cf04-proposal: \"В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».\" | st"
+    },
+    "statuses": {
+      "REVISION_PROPOSED": true,
+      "ACCEPTED": true,
+      "PERSISTED": true,
+      "RESTORED": true,
+      "DELIVERED": true,
+      "CONTENT_CHANGED": true,
+      "NO_CHANGE": false,
+      "REVISION_REJECTED": false,
+      "BLOCKED_BY_ADAPTER": false
+    },
+    "revision_persist": {
+      "parsed": true,
+      "admission_accepted": true,
+      "revision_applied": true,
+      "persisted": true,
+      "rejection": null,
+      "operations_succeeded": 1,
+      "target_belief_id": "ea2-cf04-proposal"
+    },
+    "content_changed": true,
+    "note": "content_changed = diff delivered memory fingerprint, not admission flags"
+  }
+]

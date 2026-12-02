@@ -1,0 +1,40 @@
+{
+  "stage": "B.1_UPDATED_AFTER_FIXED_REP",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "model": "deepseek-flash",
+  "pro_resume": false,
+  "retries": 0,
+  "historical_not_authorization": {
+    "min": 148,
+    "with_controls": 172,
+    "contingency": 206,
+    "max_usd": 1.0
+  },
+  "call_plan_recalculated": {
+    "probe_calls": 88,
+    "natural_acquisition_A_C": 16,
+    "fixed_rep_shared_acquisition": 8,
+    "hint_reuse_cached_acq": true,
+    "control_loads_irrelevant_oracle_paraphrase_swap": 32,
+    "revision_chain_extra_min": 24,
+    "selective_extra_min": 2,
+    "planned_api_calls_min": 170,
+    "planned_api_calls_with_20pct_contingency": 204,
+    "mock_transport_calls_observed_b1": 180,
+    "note": "FIXED_REP: 1 transport proposal per family×polarity (not per carrier). Historical 148/172/206/$1 is NOT a GO."
+  },
+  "proposed_hard_limits": {
+    "max_calls": 204,
+    "max_tokens": 2500000,
+    "max_usd": 1.0,
+    "retries": 0,
+    "fail_closed_on_length": true,
+    "no_auto_resume_truncated": true
+  },
+  "usd_estimate_peak": {
+    "per_call_approx": 0.00144,
+    "total_min_170": 0.2448,
+    "total_contingency_204": 0.2938
+  }
+}

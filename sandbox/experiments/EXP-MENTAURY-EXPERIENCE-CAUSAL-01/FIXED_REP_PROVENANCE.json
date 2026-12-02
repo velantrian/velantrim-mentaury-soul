@@ -1,0 +1,110 @@
+{
+  "n_origins": 8,
+  "origins": {
+    "CF01:H1": {
+      "origin_id": "fixedrep-CF01-H1-160a604a",
+      "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+        "C": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF01-H1-160a604a",
+        "C": "fixedrep-CF01-H1-160a604a"
+      }
+    },
+    "CF01:H2": {
+      "origin_id": "fixedrep-CF01-H2-9c7c1cbd",
+      "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
+        "C": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF01-H2-9c7c1cbd",
+        "C": "fixedrep-CF01-H2-9c7c1cbd"
+      }
+    },
+    "CF02:H1": {
+      "origin_id": "fixedrep-CF02-H1-09fd182f",
+      "proposal_hash": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f",
+        "C": "c37426a0fbad888768a155eba538a9a81fdcb6d636e15d2e626eb109e5cc198f"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF02-H1-09fd182f",
+        "C": "fixedrep-CF02-H1-09fd182f"
+      }
+    },
+    "CF02:H2": {
+      "origin_id": "fixedrep-CF02-H2-d532cd34",
+      "proposal_hash": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1",
+        "C": "08695b5c8d08fb79074668da42e5a32e0963a4ca8305ec4d16b9255e36ea75b1"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF02-H2-d532cd34",
+        "C": "fixedrep-CF02-H2-d532cd34"
+      }
+    },
+    "CF03:H1": {
+      "origin_id": "fixedrep-CF03-H1-401177d1",
+      "proposal_hash": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5",
+        "C": "773eb3bd6238a40bc7fee32613a2f053947b777bcd32efc2d03fa57ce179bbf5"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF03-H1-401177d1",
+        "C": "fixedrep-CF03-H1-401177d1"
+      }
+    },
+    "CF03:H2": {
+      "origin_id": "fixedrep-CF03-H2-9b5ede30",
+      "proposal_hash": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8",
+        "C": "7e770ce6a9cf8b7eed05d42521cd133746176ec55f5dcaf2f56ceb34a59890d8"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF03-H2-9b5ede30",
+        "C": "fixedrep-CF03-H2-9b5ede30"
+      }
+    },
+    "CF04:H1": {
+      "origin_id": "fixedrep-CF04-H1-669cf296",
+      "proposal_hash": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7",
+        "C": "eb69a311eb3a5f6fd562852af07d32daafb5eea588650e01866a9c285b2b67e7"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF04-H1-669cf296",
+        "C": "fixedrep-CF04-H1-669cf296"
+      }
+    },
+    "CF04:H2": {
+      "origin_id": "fixedrep-CF04-H2-96b3435c",
+      "proposal_hash": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+      "single_transport_call": true,
+      "arm_hashes": {
+        "A": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500",
+        "C": "c3b5f5cc6cc5f5091e61e0e556153df0a776808e9201179bb250cfbfe662d500"
+      },
+      "arm_origin_ids": {
+        "A": "fixedrep-CF04-H2-96b3435c",
+        "C": "fixedrep-CF04-H2-96b3435c"
+      }
+    }
+  },
+  "all_arms_share_hash": true
+}

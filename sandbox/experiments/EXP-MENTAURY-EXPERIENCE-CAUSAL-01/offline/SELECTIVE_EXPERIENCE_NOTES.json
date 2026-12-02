@@ -7,8 +7,7 @@
     "excluded": "no_native_selective_exclude_engine",
     "actually_applied": "NOT_TESTED_mock",
     "mechanism": "NotesExperienceStore / Soul memory_block as-is",
-    "limitation": "Нет графового selective retrieval; dump/доступность на уровне store EI-04. RESEARCH_LIMITATIONS.",
-    "irrelevant_fixture_prepared": "При выборе цветов интерфейса сначала проверить контрастность текста, затем декор",
+    "limitation": "Нет графового selective retrieval; RESEARCH_LIMITATIONS.",
     "store_contents_requested": [
       "relevant",
       "irrelevant",
@@ -24,7 +23,7 @@
         "pid_note": "child_process",
         "config": "A",
         "restore": {
-          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B-MOCK-CHILD-RESTORE/F/A/CF01",
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B1-MOCK-CHILD-RESTORE/F/A/CF01-H1-SELECTIVE",
           "boundary_kind": "DURABLE_STATE_BOUNDARY"
         },
         "memory_meta": {
@@ -33,14 +32,15 @@
           "n": 1
         },
         "memory_used": true,
-        "memory_chars": 1330,
+        "memory_chars": 1344,
         "has_notes_marker": true,
         "has_soul_marker": false,
         "has_oracle_field": false,
         "soul_proof": false,
         "notes_proof": true
       },
-      "ok": true
+      "ok": true,
+      "child_process": true
     }
   },
   {
@@ -51,8 +51,7 @@
     "excluded": "no_native_selective_exclude_engine",
     "actually_applied": "NOT_TESTED_mock",
     "mechanism": "NotesExperienceStore / Soul memory_block as-is",
-    "limitation": "Нет графового selective retrieval; dump/доступность на уровне store EI-04. RESEARCH_LIMITATIONS.",
-    "irrelevant_fixture_prepared": "В редактуре новостей сначала проверять источник цитаты, затем стиль заголовка.",
+    "limitation": "Нет графового selective retrieval; RESEARCH_LIMITATIONS.",
     "store_contents_requested": [
       "relevant",
       "irrelevant",
@@ -68,7 +67,7 @@
         "pid_note": "child_process",
         "config": "A",
         "restore": {
-          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B-MOCK-CHILD-RESTORE/F/A/CF02",
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B1-MOCK-CHILD-RESTORE/F/A/CF02-H1-SELECTIVE",
           "boundary_kind": "DURABLE_STATE_BOUNDARY"
         },
         "memory_meta": {
@@ -77,14 +76,15 @@
           "n": 1
         },
         "memory_used": true,
-        "memory_chars": 1308,
+        "memory_chars": 1212,
         "has_notes_marker": true,
         "has_soul_marker": false,
         "has_oracle_field": false,
         "soul_proof": false,
         "notes_proof": true
       },
-      "ok": true
+      "ok": true,
+      "child_process": true
     }
   }
 ]
