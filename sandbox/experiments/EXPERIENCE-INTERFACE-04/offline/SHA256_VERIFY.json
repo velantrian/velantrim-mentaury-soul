@@ -2,6 +2,7 @@
   "ok": true,
   "checked": [
     "FINAL_EXECUTION_CLOSURE.md",
+    "LP05_BLOCKER_CLOSURE.md",
     "TRANSPORT_PATH_EVIDENCE.md",
     "MODEL_INPUT_VERIFICATION.md",
     "REVISION_READBACK_EVIDENCE.md",

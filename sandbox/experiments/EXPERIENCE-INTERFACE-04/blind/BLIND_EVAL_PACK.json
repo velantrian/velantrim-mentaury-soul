@@ -2,9 +2,9 @@
   "protocol": "LP05_BLIND_EVAL_V1",
   "package": "EXPERIENCE-INTERFACE-04",
   "run_id": "LP05-EI04-CORR-408",
-  "execution_head": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
+  "execution_head": "d55f305799666552bd0f022413030362ed4e829d",
   "mapping_location": "OUTSIDE_GITHUB",
-  "mapping_sha256": "7c9dcfec542fb57035fa364dc8dc4fd7aea9fc4bb0dd02c44d3c1a95a00f9bcc",
+  "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6",
   "mapping_bound": true,
   "scoring_rubric_frozen": true,
   "dimensions": [

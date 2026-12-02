@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "completed": 408,
+  "external_api_calls": 0,
+  "attempted": 408,
+  "failed": 0,
+  "ambiguous": 0,
+  "run_dir": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs/LP05-A-E2E-OFFLINE",
+  "journal_counters": {
+    "attempted": 408,
+    "completed": 408,
+    "failed": 0,
+    "blocked": 0,
+    "ambiguous": 0,
+    "external_api_attempted": 0,
+    "external_api_completed": 0,
+    "external_api_failed": 0
+  },
+  "memory_injections": 63,
+  "note": "offline LIVE-path via NetworkLiveTransport + injected HTTP; no real network"
+}

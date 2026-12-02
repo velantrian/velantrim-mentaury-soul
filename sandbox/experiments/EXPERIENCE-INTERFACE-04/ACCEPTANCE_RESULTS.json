@@ -25,13 +25,15 @@
         "completed": 408,
         "captured": 408,
         "memory_injections": 63,
-        "evidence_rows": 520
+        "evidence_rows": 928,
+        "run_dir": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs/LP05-EI04-CORR-408"
       },
       "evidence": {
         "completed": 408,
         "captured": 408,
         "memory_injections": 63,
-        "evidence_rows": 520
+        "evidence_rows": 928,
+        "run_dir": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs/LP05-EI04-CORR-408"
       }
     },
     {
@@ -264,32 +266,46 @@
       "observed": {
         "reason": "LIVE refused: token ceiling would be exceeded",
         "reserve": {
-          "prompt_tokens_est": 2064,
+          "prompt_tokens_est": 4064,
           "completion_tokens_reserved": 512,
-          "total_tokens_reserved": 2576,
-          "usd_reserved": 0.0012336,
+          "reasoning_tokens_reserved": 0,
+          "total_tokens_reserved": 4576,
+          "usd_reserved": 0.0018336,
           "pricing": {
             "input": 0.3,
-            "output": 1.2
+            "output": 1.2,
+            "source": "DeepSeek peak cache-miss / peak output"
           },
-          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "thinking": {
+            "type": "disabled"
+          },
+          "temperature": 0,
+          "max_tokens_contract": 2048
         },
-        "tokens_used": 4997425
+        "tokens_used": 4995425
       },
       "evidence": {
         "reason": "LIVE refused: token ceiling would be exceeded",
         "reserve": {
-          "prompt_tokens_est": 2064,
+          "prompt_tokens_est": 4064,
           "completion_tokens_reserved": 512,
-          "total_tokens_reserved": 2576,
-          "usd_reserved": 0.0012336,
+          "reasoning_tokens_reserved": 0,
+          "total_tokens_reserved": 4576,
+          "usd_reserved": 0.0018336,
           "pricing": {
             "input": 0.3,
-            "output": 1.2
+            "output": 1.2,
+            "source": "DeepSeek peak cache-miss / peak output"
           },
-          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "thinking": {
+            "type": "disabled"
+          },
+          "temperature": 0,
+          "max_tokens_contract": 2048
         },
-        "tokens_used": 4997425
+        "tokens_used": 4995425
       }
     },
     {
@@ -299,11 +315,11 @@
       "expected": "PASS",
       "observed": {
         "reason": "LIVE refused: budget would be exceeded",
-        "reserve_usd": 0.0021149999999999997
+        "reserve_usd": 0.0021186
       },
       "evidence": {
         "reason": "LIVE refused: budget would be exceeded",
-        "reserve_usd": 0.0021149999999999997
+        "reserve_usd": 0.0021186
       }
     },
     {
@@ -401,11 +417,11 @@
       "expected": "PASS",
       "observed": {
         "n_items": 90,
-        "mapping_sha256": "7c9dcfec542fb57035fa364dc8dc4fd7aea9fc4bb0dd02c44d3c1a95a00f9bcc"
+        "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6"
       },
       "evidence": {
         "n_items": 90,
-        "mapping_sha256": "7c9dcfec542fb57035fa364dc8dc4fd7aea9fc4bb0dd02c44d3c1a95a00f9bcc"
+        "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6"
       }
     }
   ],
@@ -437,11 +453,11 @@
         "expected": "PASS",
         "observed": {
           "n": 1,
-          "pid": 22676
+          "pid": 25997
         },
         "evidence": {
           "n": 1,
-          "pid": 22676
+          "pid": 25997
         }
       },
       {
@@ -537,12 +553,12 @@
         "command": "acceptance:R_P0_02_evidence_append_only",
         "expected": "PASS",
         "observed": {
-          "before": 520,
-          "after": 521
+          "before": 928,
+          "after": 929
         },
         "evidence": {
-          "before": 520,
-          "after": 521
+          "before": 928,
+          "after": 929
         }
       },
       {
@@ -565,26 +581,40 @@
         "command": "acceptance:R_P0_04_conservative_budget",
         "expected": "PASS",
         "observed": {
-          "prompt_tokens_est": 241,
+          "prompt_tokens_est": 417,
           "completion_tokens_reserved": 512,
-          "total_tokens_reserved": 753,
-          "usd_reserved": 0.0006866999999999999,
+          "reasoning_tokens_reserved": 0,
+          "total_tokens_reserved": 929,
+          "usd_reserved": 0.0007394999999999999,
           "pricing": {
             "input": 0.3,
-            "output": 1.2
+            "output": 1.2,
+            "source": "DeepSeek peak cache-miss / peak output"
           },
-          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "thinking": {
+            "type": "disabled"
+          },
+          "temperature": 0,
+          "max_tokens_contract": 2048
         },
         "evidence": {
-          "prompt_tokens_est": 241,
+          "prompt_tokens_est": 417,
           "completion_tokens_reserved": 512,
-          "total_tokens_reserved": 753,
-          "usd_reserved": 0.0006866999999999999,
+          "reasoning_tokens_reserved": 0,
+          "total_tokens_reserved": 929,
+          "usd_reserved": 0.0007394999999999999,
           "pricing": {
             "input": 0.3,
-            "output": 1.2
+            "output": 1.2,
+            "source": "DeepSeek peak cache-miss / peak output"
           },
-          "method": "conservative_chars/2 + full max_tokens + peak tariff"
+          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "thinking": {
+            "type": "disabled"
+          },
+          "temperature": 0,
+          "max_tokens_contract": 2048
         }
       },
       {
@@ -595,6 +625,10 @@
         "observed": {
           "verified": false,
           "substantive": false,
+          "revision_recorded": false,
+          "expected_state_change_verified": false,
+          "updated_experience_retrieved": false,
+          "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
           "code": "STATEMENT_PRESERVED_OPS_OK",
           "changes": {},
           "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
@@ -602,6 +636,10 @@
         "evidence": {
           "verified": false,
           "substantive": false,
+          "revision_recorded": false,
+          "expected_state_change_verified": false,
+          "updated_experience_retrieved": false,
+          "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
           "code": "STATEMENT_PRESERVED_OPS_OK",
           "changes": {},
           "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
@@ -635,6 +673,195 @@
           "live_pass_allows_api": true,
           "fixture_external_api": 0,
           "marker_blocked": true
+        }
+      }
+    ]
+  },
+  "a_blockers": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "results": [
+      {
+        "id": "A01_missing_api_key_blocks_http",
+        "status": "PASS",
+        "command": "acceptance:A01_missing_api_key_blocks_http",
+        "expected": "PASS",
+        "observed": {
+          "http_blocked_before_transport": true
+        },
+        "evidence": {
+          "http_blocked_before_transport": true
+        }
+      },
+      {
+        "id": "A02_live_entry_injected_http_key",
+        "status": "PASS",
+        "command": "acceptance:A02_live_entry_injected_http_key",
+        "expected": "PASS",
+        "observed": {
+          "key_wired": true,
+          "redacted": true,
+          "max_tokens": 2048
+        },
+        "evidence": {
+          "key_wired": true,
+          "redacted": true,
+          "max_tokens": 2048
+        }
+      },
+      {
+        "id": "A03_crash_after_http_start_preserves_attempt",
+        "status": "PASS",
+        "command": "acceptance:A03_crash_after_http_start_preserves_attempt",
+        "expected": "PASS",
+        "observed": {
+          "attempted": 1,
+          "completed": 0,
+          "failed": 0,
+          "blocked": 0,
+          "ambiguous": 1,
+          "external_api_attempted": 1,
+          "external_api_completed": 0,
+          "external_api_failed": 0
+        },
+        "evidence": {
+          "attempted": 1,
+          "completed": 0,
+          "failed": 0,
+          "blocked": 0,
+          "ambiguous": 1,
+          "external_api_attempted": 1,
+          "external_api_completed": 0,
+          "external_api_failed": 0
+        }
+      },
+      {
+        "id": "A04_repeat_run_id_preserves_results",
+        "status": "PASS",
+        "command": "acceptance:A04_repeat_run_id_preserves_results",
+        "expected": "PASS",
+        "observed": {
+          "preserved_bytes": 3125508
+        },
+        "evidence": {
+          "preserved_bytes": 3125508
+        }
+      },
+      {
+        "id": "A05_concurrent_owner_go_single_consume",
+        "status": "PASS",
+        "command": "acceptance:A05_concurrent_owner_go_single_consume",
+        "expected": "PASS",
+        "observed": {
+          "ok": 1,
+          "rejected": 7
+        },
+        "evidence": {
+          "ok": 1,
+          "rejected": 7
+        }
+      },
+      {
+        "id": "A06_usage_model_budget_block",
+        "status": "PASS",
+        "command": "acceptance:A06_usage_model_budget_block",
+        "expected": "PASS",
+        "observed": {
+          "usage_gate": true,
+          "budget_gate": true,
+          "model_mismatch_visible": true
+        },
+        "evidence": {
+          "usage_gate": true,
+          "budget_gate": true,
+          "model_mismatch_visible": true
+        }
+      },
+      {
+        "id": "A07_foreign_evidence_not_substantive",
+        "status": "PASS",
+        "command": "acceptance:A07_foreign_evidence_not_substantive",
+        "expected": "PASS",
+        "observed": {
+          "verified": false,
+          "substantive": false,
+          "revision_recorded": true,
+          "expected_state_change_verified": false,
+          "updated_experience_retrieved": false,
+          "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
+          "code": "EVIDENCE_REF_NOT_MATCHING_OPS",
+          "changes": {
+            "new_soul_refs": [
+              "FOREIGN_REF_NOT_FROM_OPS"
+            ],
+            "expected_refs": [
+              "EXPECTED_REF_ONLY"
+            ]
+          }
+        },
+        "evidence": {
+          "verified": false,
+          "substantive": false,
+          "revision_recorded": true,
+          "expected_state_change_verified": false,
+          "updated_experience_retrieved": false,
+          "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
+          "code": "EVIDENCE_REF_NOT_MATCHING_OPS",
+          "changes": {
+            "new_soul_refs": [
+              "FOREIGN_REF_NOT_FROM_OPS"
+            ],
+            "expected_refs": [
+              "EXPECTED_REF_ONLY"
+            ]
+          }
+        }
+      },
+      {
+        "id": "A08_post_revision_current_experience",
+        "status": "PASS",
+        "command": "acceptance:A08_post_revision_current_experience",
+        "expected": "PASS",
+        "observed": {
+          "retrieved_belief_id": "ea2-d05-proposal",
+          "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+          "updated_experience_retrieved": true
+        },
+        "evidence": {
+          "retrieved_belief_id": "ea2-d05-proposal",
+          "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+          "updated_experience_retrieved": true
+        }
+      },
+      {
+        "id": "A09_corpus_pin_integrity_blocks_live",
+        "status": "PASS",
+        "command": "acceptance:A09_corpus_pin_integrity_blocks_live",
+        "expected": "PASS",
+        "observed": {
+          "missing_pin_blocks": true,
+          "tampered_pin_blocks": true
+        },
+        "evidence": {
+          "missing_pin_blocks": true,
+          "tampered_pin_blocks": true
+        }
+      },
+      {
+        "id": "A10_fixture_live_isolation",
+        "status": "PASS",
+        "command": "acceptance:A10_fixture_live_isolation",
+        "expected": "PASS",
+        "observed": {
+          "fixture_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs",
+          "live_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs",
+          "isolated": true
+        },
+        "evidence": {
+          "fixture_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs",
+          "live_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs",
+          "isolated": true
         }
       }
     ]

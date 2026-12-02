@@ -1,42 +1,40 @@
 {
   "package": "EXPERIENCE-INTERFACE-04",
-  "title": "FINAL CORRECTION — LIVE-PILOT-05 route closure",
-  "base": "baa1000350d9887ee10f5ac1b751f9f2cc5979bd",
+  "title": "LP05 EXECUTION BLOCKER CLOSURE",
+  "base": "d55f305799666552bd0f022413030362ed4e829d",
   "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "head_at_package_build": "bac5cd5c5a3a471b875d7f314d71107ce6649bf4",
+  "head_at_package_build": "d55f305799666552bd0f022413030362ed4e829d",
   "changed_files": [
-    "sandbox/MANIFEST.json",
-    "sandbox/START_HERE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/.gitignore",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/ACCEPTANCE_RESULTS.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/AUTHORIZATION_REGRESSION_RESULTS.md",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/FINAL_EXECUTION_CLOSURE.md",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/FULL_MATRIX_RESULTS.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/LIMITATIONS.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/LIVE_PREFLIGHT.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/LP05_BLOCKER_CLOSURE.md",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/MANIFEST.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/METRICS.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/MODEL_INPUT_VERIFICATION.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/REVISION_READBACK_EVIDENCE.md",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/TRANSPORT_PATH_EVIDENCE.md",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/RUN_META.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/SHA256SUMS",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/blind/BLIND_EVAL_PACK.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/ACCEPTANCE_RESULTS.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/BLIND_EVAL_PACK.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/CORPUS_CONTENT_PIN.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/E2E_OFFLINE_LIVE_INJECTED.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/FULL_MATRIX_RESULTS.json",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/OWNER_GO_REGISTRY_TEST.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/LATEST_FIXTURE_POINTER.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/OWNER_GO_A05_atoms/consumed-GO-A05-ONCE.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/RUN_META.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SEALED_BLIND_MAPPING.json",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/SHA256_VERIFY.json",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/acceptance_suite.py",
+    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/api_key.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/budget.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/corpus_verify.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/evidence.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/lp05_entry.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/orchestrator.py",
-    "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/prompt_build.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/revision_verify.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/run_lock.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/run_package.py",
     "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts/transport.py",
-    "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md"
+    "sandbox/journal/J-028_EXPERIENCE_INTERFACE_04_LP05_BLOCKER_CLOSURE.md"
   ],
   "fixture_calls": "408/408",
   "external_api_calls": 0,
@@ -111,11 +109,11 @@
           "expected": "PASS",
           "observed": {
             "n": 1,
-            "pid": 22676
+            "pid": 25997
           },
           "evidence": {
             "n": 1,
-            "pid": 22676
+            "pid": 25997
           }
         },
         {
@@ -211,12 +209,12 @@
           "command": "acceptance:R_P0_02_evidence_append_only",
           "expected": "PASS",
           "observed": {
-            "before": 520,
-            "after": 521
+            "before": 928,
+            "after": 929
           },
           "evidence": {
-            "before": 520,
-            "after": 521
+            "before": 928,
+            "after": 929
           }
         },
         {
@@ -239,26 +237,40 @@
           "command": "acceptance:R_P0_04_conservative_budget",
           "expected": "PASS",
           "observed": {
-            "prompt_tokens_est": 241,
+            "prompt_tokens_est": 417,
             "completion_tokens_reserved": 512,
-            "total_tokens_reserved": 753,
-            "usd_reserved": 0.0006866999999999999,
+            "reasoning_tokens_reserved": 0,
+            "total_tokens_reserved": 929,
+            "usd_reserved": 0.0007394999999999999,
             "pricing": {
               "input": 0.3,
-              "output": 1.2
+              "output": 1.2,
+              "source": "DeepSeek peak cache-miss / peak output"
             },
-            "method": "conservative_chars/2 + full max_tokens + peak tariff"
+            "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+            "thinking": {
+              "type": "disabled"
+            },
+            "temperature": 0,
+            "max_tokens_contract": 2048
           },
           "evidence": {
-            "prompt_tokens_est": 241,
+            "prompt_tokens_est": 417,
             "completion_tokens_reserved": 512,
-            "total_tokens_reserved": 753,
-            "usd_reserved": 0.0006866999999999999,
+            "reasoning_tokens_reserved": 0,
+            "total_tokens_reserved": 929,
+            "usd_reserved": 0.0007394999999999999,
             "pricing": {
               "input": 0.3,
-              "output": 1.2
+              "output": 1.2,
+              "source": "DeepSeek peak cache-miss / peak output"
             },
-            "method": "conservative_chars/2 + full max_tokens + peak tariff"
+            "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+            "thinking": {
+              "type": "disabled"
+            },
+            "temperature": 0,
+            "max_tokens_contract": 2048
           }
         },
         {
@@ -269,6 +281,10 @@
           "observed": {
             "verified": false,
             "substantive": false,
+            "revision_recorded": false,
+            "expected_state_change_verified": false,
+            "updated_experience_retrieved": false,
+            "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
             "code": "STATEMENT_PRESERVED_OPS_OK",
             "changes": {},
             "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
@@ -276,6 +292,10 @@
           "evidence": {
             "verified": false,
             "substantive": false,
+            "revision_recorded": false,
+            "expected_state_change_verified": false,
+            "updated_experience_retrieved": false,
+            "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
             "code": "STATEMENT_PRESERVED_OPS_OK",
             "changes": {},
             "note": "statement preserved + ops accepted is NOT sufficient proof of substantive revision"
@@ -312,6 +332,195 @@
           }
         }
       ]
+    },
+    "a_blockers": {
+      "passed": 10,
+      "failed": 0,
+      "total": 10,
+      "results": [
+        {
+          "id": "A01_missing_api_key_blocks_http",
+          "status": "PASS",
+          "command": "acceptance:A01_missing_api_key_blocks_http",
+          "expected": "PASS",
+          "observed": {
+            "http_blocked_before_transport": true
+          },
+          "evidence": {
+            "http_blocked_before_transport": true
+          }
+        },
+        {
+          "id": "A02_live_entry_injected_http_key",
+          "status": "PASS",
+          "command": "acceptance:A02_live_entry_injected_http_key",
+          "expected": "PASS",
+          "observed": {
+            "key_wired": true,
+            "redacted": true,
+            "max_tokens": 2048
+          },
+          "evidence": {
+            "key_wired": true,
+            "redacted": true,
+            "max_tokens": 2048
+          }
+        },
+        {
+          "id": "A03_crash_after_http_start_preserves_attempt",
+          "status": "PASS",
+          "command": "acceptance:A03_crash_after_http_start_preserves_attempt",
+          "expected": "PASS",
+          "observed": {
+            "attempted": 1,
+            "completed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "ambiguous": 1,
+            "external_api_attempted": 1,
+            "external_api_completed": 0,
+            "external_api_failed": 0
+          },
+          "evidence": {
+            "attempted": 1,
+            "completed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "ambiguous": 1,
+            "external_api_attempted": 1,
+            "external_api_completed": 0,
+            "external_api_failed": 0
+          }
+        },
+        {
+          "id": "A04_repeat_run_id_preserves_results",
+          "status": "PASS",
+          "command": "acceptance:A04_repeat_run_id_preserves_results",
+          "expected": "PASS",
+          "observed": {
+            "preserved_bytes": 3125508
+          },
+          "evidence": {
+            "preserved_bytes": 3125508
+          }
+        },
+        {
+          "id": "A05_concurrent_owner_go_single_consume",
+          "status": "PASS",
+          "command": "acceptance:A05_concurrent_owner_go_single_consume",
+          "expected": "PASS",
+          "observed": {
+            "ok": 1,
+            "rejected": 7
+          },
+          "evidence": {
+            "ok": 1,
+            "rejected": 7
+          }
+        },
+        {
+          "id": "A06_usage_model_budget_block",
+          "status": "PASS",
+          "command": "acceptance:A06_usage_model_budget_block",
+          "expected": "PASS",
+          "observed": {
+            "usage_gate": true,
+            "budget_gate": true,
+            "model_mismatch_visible": true
+          },
+          "evidence": {
+            "usage_gate": true,
+            "budget_gate": true,
+            "model_mismatch_visible": true
+          }
+        },
+        {
+          "id": "A07_foreign_evidence_not_substantive",
+          "status": "PASS",
+          "command": "acceptance:A07_foreign_evidence_not_substantive",
+          "expected": "PASS",
+          "observed": {
+            "verified": false,
+            "substantive": false,
+            "revision_recorded": true,
+            "expected_state_change_verified": false,
+            "updated_experience_retrieved": false,
+            "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
+            "code": "EVIDENCE_REF_NOT_MATCHING_OPS",
+            "changes": {
+              "new_soul_refs": [
+                "FOREIGN_REF_NOT_FROM_OPS"
+              ],
+              "expected_refs": [
+                "EXPECTED_REF_ONLY"
+              ]
+            }
+          },
+          "evidence": {
+            "verified": false,
+            "substantive": false,
+            "revision_recorded": true,
+            "expected_state_change_verified": false,
+            "updated_experience_retrieved": false,
+            "behavioral_effect": "BEHAVIORAL_EFFECT_NOT_TESTED",
+            "code": "EVIDENCE_REF_NOT_MATCHING_OPS",
+            "changes": {
+              "new_soul_refs": [
+                "FOREIGN_REF_NOT_FROM_OPS"
+              ],
+              "expected_refs": [
+                "EXPECTED_REF_ONLY"
+              ]
+            }
+          }
+        },
+        {
+          "id": "A08_post_revision_current_experience",
+          "status": "PASS",
+          "command": "acceptance:A08_post_revision_current_experience",
+          "expected": "PASS",
+          "observed": {
+            "retrieved_belief_id": "ea2-d05-proposal",
+            "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+            "updated_experience_retrieved": true
+          },
+          "evidence": {
+            "retrieved_belief_id": "ea2-d05-proposal",
+            "verification_code": "EXPECTED_STATE_CHANGE_VERIFIED",
+            "updated_experience_retrieved": true
+          }
+        },
+        {
+          "id": "A09_corpus_pin_integrity_blocks_live",
+          "status": "PASS",
+          "command": "acceptance:A09_corpus_pin_integrity_blocks_live",
+          "expected": "PASS",
+          "observed": {
+            "missing_pin_blocks": true,
+            "tampered_pin_blocks": true
+          },
+          "evidence": {
+            "missing_pin_blocks": true,
+            "tampered_pin_blocks": true
+          }
+        },
+        {
+          "id": "A10_fixture_live_isolation",
+          "status": "PASS",
+          "command": "acceptance:A10_fixture_live_isolation",
+          "expected": "PASS",
+          "observed": {
+            "fixture_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs",
+            "live_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs",
+            "isolated": true
+          },
+          "evidence": {
+            "fixture_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/fixture_runs",
+            "live_root": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXPERIENCE-INTERFACE-04/offline/live_runs",
+            "isolated": true
+          }
+        }
+      ]
     }
   },
   "live_authorization": "CLOSED",
@@ -320,7 +529,6 @@
   "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE",
   "engineering_readiness": "22/22",
   "scientific_validation": "NOT_TESTED",
-  "at": "2026-12-02T07:40:21Z",
-  "journal": "sandbox/journal/J-027_EXPERIENCE_INTERFACE_04_FINAL_CORRECTION.md",
-  "final_head": "bac5cd5c5a3a471b875d7f314d71107ce6649bf4"
+  "at": "2026-12-02T08:39:23Z",
+  "journal": "sandbox/journal/J-028_EXPERIENCE_INTERFACE_04_LP05_BLOCKER_CLOSURE.md"
 }

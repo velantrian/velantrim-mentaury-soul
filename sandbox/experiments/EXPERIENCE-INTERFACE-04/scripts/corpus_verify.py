@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Фактическая целостность корпуса (содержимое файлов), не только SHA в манифесте."""
+"""Фактическая целостность корпуса; отсутствующий pin блокирует LIVE."""
 from __future__ import annotations
 
 import hashlib
@@ -51,7 +51,23 @@ def hash_corpus_tree(corpus_dir: Path | None = None) -> dict[str, Any]:
     }
 
 
-def verify_corpus_integrity(*, declared_archive_sha: str) -> dict[str, Any]:
+def pin_path() -> Path:
+    return (
+        repo_root()
+        / "sandbox"
+        / "experiments"
+        / "EXPERIENCE-INTERFACE-04"
+        / "offline"
+        / "CORPUS_CONTENT_PIN.json"
+    )
+
+
+def verify_corpus_integrity(
+    *,
+    declared_archive_sha: str,
+    require_existing_pin: bool = False,
+    allow_create_pin: bool = False,
+) -> dict[str, Any]:
     if declared_archive_sha != EXPECTED_ARCHIVE_SHA:
         raise ValueError("declared archive sha mismatch")
     manifest = repo_root() / "sandbox" / "experiments" / "LIVE-PILOT-04" / "CORPUS_MANIFEST.json"
@@ -59,16 +75,22 @@ def verify_corpus_integrity(*, declared_archive_sha: str) -> dict[str, Any]:
     if man.get("archive_sha256") != EXPECTED_ARCHIVE_SHA:
         raise ValueError("CORPUS_MANIFEST archive_sha256 mismatch")
     content = hash_corpus_tree()
-    # pin content hash into offline sidecar expectation if present
-    pin_path = repo_root() / "sandbox" / "experiments" / "EXPERIENCE-INTERFACE-04" / "offline" / "CORPUS_CONTENT_PIN.json"
-    if pin_path.exists():
-        pin = json.loads(pin_path.read_text(encoding="utf-8"))
+    pp = pin_path()
+    if require_existing_pin or (not allow_create_pin):
+        if not pp.exists():
+            raise ValueError("CORPUS_CONTENT_PIN missing — LIVE/strict refuse (will not auto-create)")
+        pin = json.loads(pp.read_text(encoding="utf-8"))
         if pin.get("corpus_content_sha256") != content["corpus_content_sha256"]:
             raise ValueError("corpus content sha changed vs pin")
     else:
-        # first verification writes pin
-        pin_path.parent.mkdir(parents=True, exist_ok=True)
-        pin_path.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
+        if pp.exists():
+            pin = json.loads(pp.read_text(encoding="utf-8"))
+            if pin.get("corpus_content_sha256") != content["corpus_content_sha256"]:
+                raise ValueError("corpus content sha changed vs pin")
+        else:
+            pp.parent.mkdir(parents=True, exist_ok=True)
+            pp.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
     content["manifest_archive_sha256"] = man.get("archive_sha256")
     content["ok"] = True
+    content["pin_required"] = require_existing_pin
     return content

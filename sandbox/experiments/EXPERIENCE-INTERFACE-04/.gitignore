@@ -1,4 +1,7 @@
 offline/matrix_runs/
+offline/fixture_runs/
+offline/live_runs/
+offline/OWNER_GO_REGISTRY*_atoms/
 scripts/__pycache__/
 **/__pycache__/
 *.pyc

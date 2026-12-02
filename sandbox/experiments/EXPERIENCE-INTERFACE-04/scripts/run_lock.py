@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Атомарная уникальность run_id — без shutil.rmtree существующего запуска."""
+"""Атомарная уникальность run_id и одноразовое потребление authorization nonce."""
 from __future__ import annotations
 
 import json
@@ -36,27 +36,49 @@ def reserve_run_dir(root: Path, *, run_id: str, meta: dict[str, Any]) -> Path:
         "expected_commit": meta.get("expected_commit"),
         **{k: meta[k] for k in ("transport", "mode") if k in meta},
     }
-    # exclusive create
     fd = os.open(str(marker), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
     return run_dir
 
 
-def assert_owner_go_single_use(auth: dict[str, Any], registry: Path) -> None:
-    """Повторное использование того же Owner GO token/run authorization — reject."""
-    registry.parent.mkdir(parents=True, exist_ok=True)
-    go_id = auth.get("owner_go_token") or auth.get("authorization_nonce") or auth.get("run_id")
+def consume_authorization_nonce(auth: dict[str, Any], registry_dir: Path) -> Path:
+    """Атомарное одноразовое потребление nonce до первого внешнего вызова.
+
+    Создаёт exclusive файл registry_dir / nonce — без read-modify-write гонки.
+    """
+    registry_dir.mkdir(parents=True, exist_ok=True)
+    go_id = auth.get("authorization_nonce") or auth.get("owner_go_token")
     if not go_id:
-        raise RunIdentityError("LIVE refused: missing owner_go_token/authorization_nonce/run_id for single-use")
-    key = str(go_id)
-    used: dict[str, Any] = {}
-    if registry.exists():
-        used = json.loads(registry.read_text(encoding="utf-8"))
-    if key in used:
-        raise RunIdentityError(f"LIVE refused: Owner GO / authorization already consumed for {key}")
-    # atomic-ish append via rewrite with exclusive check
-    used[key] = {"consumed_at": _utc(), "run_id": auth.get("run_id")}
-    tmp = registry.with_suffix(".tmp")
-    tmp.write_text(json.dumps(used, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, registry)
+        raise RunIdentityError("LIVE refused: missing authorization_nonce/owner_go_token for single-use")
+    # безопасное имя файла
+    safe = "".join(c if c.isalnum() or c in "._-" else "_" for c in str(go_id))[:128]
+    path = registry_dir / f"consumed-{safe}.json"
+    payload = {
+        "authorization_nonce": str(go_id),
+        "run_id": auth.get("run_id"),
+        "consumed_at": _utc(),
+    }
+    try:
+        fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    except FileExistsError as exc:
+        raise RunIdentityError(
+            f"LIVE refused: authorization nonce already consumed: {go_id}"
+        ) from exc
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    return path
+
+
+def assert_owner_go_single_use(auth: dict[str, Any], registry: Path) -> None:
+    """Совместимость: directory-based nonce consume рядом с legacy registry path."""
+    # Если registry — файл, используем sibling directory
+    if registry.suffix == ".json":
+        reg_dir = registry.parent / (registry.stem + "_atoms")
+    else:
+        reg_dir = registry
+    consume_authorization_nonce(auth, reg_dir)

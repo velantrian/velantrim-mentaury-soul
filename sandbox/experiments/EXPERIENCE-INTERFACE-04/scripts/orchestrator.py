@@ -10,12 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from auth_gates import AuthError, validate_live_auth
-from budget import conservative_next_call_reserve
-from corpus_verify import verify_application_baseline_clean, verify_corpus_integrity
+from budget import LP05_MAX_TOKENS, conservative_next_call_reserve, validate_usage
+from corpus_verify import assert_clean_checkout, verify_application_baseline_clean, verify_corpus_integrity
 from evidence import EvidenceJournal
 from fixture_scripts import belief_id_for, build_script_map
 from metrics import CellMetrics, LaneMetrics
-from paths import ei02_scripts, ei03_scripts, lp04_corpus, lp04_scripts, offline_dir, pkg_root
+from paths import ei02_scripts, ei03_scripts, lp04_corpus, lp04_scripts, offline_dir, pkg_root, repo_root
 from prompt_build import build_messages, needs_experience_memory
 from revision_verify import (
     ledger_rows_for,
@@ -50,7 +50,7 @@ D_IDS = [f"D{i:02d}" for i in range(1, 13)]
 M_IDS = ("M01", "M02")
 PLANNED_PER_MODEL = 204
 PLANNED_TOTAL = 408
-DEFAULT_MAX_TOKENS = 512
+DEFAULT_MAX_TOKENS = LP05_MAX_TOKENS
 
 
 @dataclass
@@ -155,19 +155,22 @@ def run_matrix(
     live_mode: bool = False,
     clean_tree_required: bool = True,
 ) -> dict[str, Any]:
-    # P0-06 corpus integrity (content, not only manifest string)
+    # B06: LIVE requires existing CORPUS_CONTENT_PIN (no auto-create)
     corpus_info = verify_corpus_integrity(
         declared_archive_sha=str(
             auth.get("corpus_sha256") or "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c"
-        )
+        ),
+        require_existing_pin=bool(live_mode),
+        allow_create_pin=not live_mode,
     )
     app_clean: dict[str, Any] | None = None
+    runner_clean: str | None = None
     if live_mode and clean_tree_required:
-        # LIVE: закреплённый application baseline + чистое дерево checkout
         app_clean = verify_application_baseline_clean()
+        runner_clean = assert_clean_checkout(repo_root(), label="runner checkout")
 
-    runs_root = offline_dir() / "matrix_runs"
-    # P0-03: atomic reserve, NEVER rmtree existing run_id
+    # B02: isolate FIXTURE vs LIVE roots
+    runs_root = offline_dir() / ("live_runs" if live_mode else "fixture_runs")
     root = reserve_run_dir(
         runs_root,
         run_id=run_id,
@@ -181,6 +184,7 @@ def run_matrix(
     )
 
     if live_mode and auth.get("owner_go") is True:
+        # B03: consume nonce BEFORE any external call
         assert_owner_go_single_use(auth, offline_dir() / "OWNER_GO_REGISTRY.json")
 
     evidence = EvidenceJournal(root / "EVIDENCE.jsonl")
@@ -293,18 +297,36 @@ def run_matrix(
             forbid_fixture_markers=live_mode,
         )
 
+        # B02: durable REQUEST_STARTED before HTTP
+        will_network = bool(getattr(transport, "network", False) and allow_network and live_mode)
+        evidence.append(
+            {
+                "event": "REQUEST_STARTED",
+                "global_index": pc.global_index,
+                "call_index": pc.call_index,
+                "messages": messages,
+                "model_id_requested": model_id,
+                "network": will_network or bool(getattr(transport, "network", False) and getattr(transport, "allow_network", False)),
+                "max_tokens": DEFAULT_MAX_TOKENS,
+            },
+            fsync=True,
+        )
+
         try:
             result_t = transport.complete(req)
         except Exception as exc:  # noqa: BLE001
             evidence.append(
                 {
-                    "event": "transport_exception",
+                    "event": "TRANSPORT_ERROR",
                     "global_index": pc.global_index,
+                    "call_index": pc.call_index,
                     "error": type(exc).__name__,
                     "message": str(exc),
                     "messages": messages,
                     "model_id_requested": model_id,
-                }
+                    "network": bool(getattr(transport, "network", False)),
+                },
+                fsync=True,
             )
             rows.append(
                 {
@@ -314,14 +336,83 @@ def run_matrix(
                     "config": pc.config,
                 }
             )
+            if live_mode:
+                break
             break
+
+        if result_t.error and result_t.http_status is None and result_t.text is None:
+            evidence.append(
+                {
+                    "event": "TRANSPORT_ERROR",
+                    "global_index": pc.global_index,
+                    "call_index": pc.call_index,
+                    "error": result_t.error,
+                    "network": result_t.network,
+                    "model_id_requested": result_t.model_id_requested,
+                },
+                fsync=True,
+            )
+        else:
+            evidence.append(
+                {
+                    "event": "RESPONSE_RECEIVED",
+                    "global_index": pc.global_index,
+                    "call_index": pc.call_index,
+                    "raw_response": result_t.raw,
+                    "model_output": result_t.text,
+                    "model_id_requested": result_t.model_id_requested,
+                    "model_id_returned": result_t.model_id_returned,
+                    "usage": result_t.usage,
+                    "http_status": result_t.http_status,
+                    "finish_reason": result_t.finish_reason,
+                    "started_at": result_t.started_at,
+                    "finished_at": result_t.finished_at,
+                    "error": result_t.error,
+                    "network": result_t.network,
+                    "config": pc.config,
+                    "phase": pc.phase,
+                    "sequence_id": pc.sequence_id,
+                },
+                fsync=True,
+            )
 
         if result_t.network:
             external_api += 1
+
+        # B04: usage completeness / model match — LIVE stop on failure
+        usage_check = validate_usage(result_t.usage)
+        if live_mode and result_t.http_status == 200 and not usage_check.get("ok"):
+            evidence.append({"event": "LIVE_STOP", "reason": usage_check, "global_index": pc.global_index}, fsync=True)
+            rows.append({"global_index": pc.global_index, "transport_error": usage_check, "live_stop": True})
+            break
+        if live_mode and result_t.model_id_returned and result_t.model_id_returned != model_id:
+            # allow provider aliases only if exact match required — stop
+            evidence.append(
+                {
+                    "event": "LIVE_STOP",
+                    "reason": "MODEL_ID_MISMATCH",
+                    "requested": model_id,
+                    "returned": result_t.model_id_returned,
+                },
+                fsync=True,
+            )
+            rows.append({"global_index": pc.global_index, "transport_error": "MODEL_ID_MISMATCH", "live_stop": True})
+            break
+        if live_mode and result_t.finish_reason and result_t.finish_reason != "stop":
+            evidence.append(
+                {"event": "LIVE_STOP", "reason": "TRUNCATED_OR_NON_STOP", "finish_reason": result_t.finish_reason},
+                fsync=True,
+            )
+            rows.append({"global_index": pc.global_index, "transport_error": "TRUNCATED", "live_stop": True})
+            break
+
         usage["calls"] += 1
-        used_tokens = int(result_t.usage.get("total_tokens") or reserve["total_tokens_reserved"])
+        if usage_check.get("ok"):
+            used_tokens = int(result_t.usage["total_tokens"])
+        else:
+            # fixture path may have incomplete usage — charge reserve, never invent zero
+            used_tokens = int(reserve["total_tokens_reserved"])
         usage["tokens"] += used_tokens
-        # charge conservative reserve (worst-case) for budget accounting integrity
         usage["usd"] += float(reserve["usd_reserved"])
 
         model_output = result_t.text
@@ -345,6 +436,8 @@ def run_matrix(
             "blocked_before_transport": False,
             "http_status": result_t.http_status,
             "usage": result_t.usage,
+            "usage_check": usage_check,
+            "finish_reason": result_t.finish_reason,
             "started_at": result_t.started_at,
             "finished_at": result_t.finished_at,
             "latency_ms": result_t.latency_ms,
@@ -353,31 +446,12 @@ def run_matrix(
             "transport_error": result_t.error,
         }
 
-        # P0-02 full evidence (including partial/error)
-        evidence.append(
-            {
-                "event": "call",
-                "global_index": pc.global_index,
-                "messages": messages,
-                "raw_response": result_t.raw,
-                "model_output": model_output,
-                "model_id_requested": result_t.model_id_requested,
-                "model_id_returned": result_t.model_id_returned,
-                "usage": result_t.usage,
-                "http_status": result_t.http_status,
-                "started_at": result_t.started_at,
-                "finished_at": result_t.finished_at,
-                "error": result_t.error,
-                "config": pc.config,
-                "phase": pc.phase,
-                "sequence_id": pc.sequence_id,
-            }
-        )
-
         cell = metrics[(pc.model, pc.config)]
         if result_t.error or model_output is None:
             row["persist"] = {"skipped": True, "reason": "transport_or_parse_error"}
             rows.append(row)
+            if live_mode and result_t.network:
+                break
             continue
 
         if pc.config == "N" or route == "none":
@@ -482,10 +556,24 @@ def run_matrix(
 
         rows.append(row)
 
-    completed = len([r for r in rows if not r.get("blocked_before_transport") and not r.get("transport_error")])
-    # P0-07: fixture requires external_api==0; LIVE success allows external_api_calls>0
+    # B02: counters from journal (attempted/completed/failed/blocked/ambiguous)
+    jcounts = evidence.call_counters()
+    completed = int(jcounts.get("completed") or 0)
+    # in-memory completed for fixture path when RESPONSE without error
+    completed_rows = len(
+        [
+            r
+            for r in rows
+            if not r.get("blocked_before_transport")
+            and not r.get("transport_error")
+            and not r.get("live_stop")
+        ]
+    )
+    if not live_mode:
+        completed = max(completed, completed_rows)
+
     if live_mode:
-        matrix_pass = completed == PLANNED_TOTAL
+        matrix_pass = completed == PLANNED_TOTAL and jcounts.get("ambiguous", 0) == 0
     else:
         matrix_pass = completed == PLANNED_TOTAL and external_api == 0
 
@@ -498,8 +586,13 @@ def run_matrix(
         "package": "EXPERIENCE-INTERFACE-04",
         "planned_calls": PLANNED_TOTAL,
         "completed_calls": completed,
-        "blocked_before_transport": sum(1 for r in rows if r.get("blocked_before_transport")),
+        "attempted_calls": jcounts.get("attempted", 0),
+        "failed_calls": jcounts.get("failed", 0),
+        "ambiguous_calls": jcounts.get("ambiguous", 0),
+        "blocked_before_transport": sum(1 for r in rows if r.get("blocked_before_transport"))
+        + int(jcounts.get("blocked") or 0),
         "external_api_calls": external_api,
+        "journal_counters": jcounts,
         "usage": usage,
         "memory_injections": memory_injections,
         "s2_memory_turns": s2_memory_turns,
@@ -507,15 +600,21 @@ def run_matrix(
         "metrics_by_cell": [metrics[(m, c)].as_dict() for m in MODELS for c in CONFIGS],
         "corpus_integrity": corpus_info,
         "application_baseline_clean": app_clean,
+        "runner_checkout_clean": runner_clean,
         "pass": matrix_pass,
+        "run_dir": str(root),
         "disclaimer": "Injected success does not establish real-model conformance",
         "at": utc_now(),
         "evidence_journal": str(root / "EVIDENCE.jsonl"),
     }
 
+    # B02: results ONLY under unique run_dir — never overwrite shared package artifacts
     offline_dir().mkdir(parents=True, exist_ok=True)
     payload = {"summary": summary, "rows": rows, "transport_sent": getattr(transport, "sent", [])}
-    (offline_dir() / "FULL_MATRIX_RESULTS.json").write_text(json.dumps(payload, ensure_ascii=False) + "\n")
-    (pkg_root() / "FULL_MATRIX_RESULTS.json").write_text(json.dumps(payload, ensure_ascii=False) + "\n")
-    (pkg_root() / "METRICS.json").write_text(json.dumps(summary["metrics_by_cell"], ensure_ascii=False, indent=2) + "\n")
+    (root / "FULL_MATRIX_RESULTS.json").write_text(json.dumps(payload, ensure_ascii=False) + "\n")
+    (root / "METRICS.json").write_text(json.dumps(summary["metrics_by_cell"], ensure_ascii=False, indent=2) + "\n")
+    # fixture convenience pointer (not a shared overwrite of historical runs)
+    if not live_mode:
+        pointer = {"latest_fixture_run_id": run_id, "run_dir": str(root), "at": utc_now()}
+        (offline_dir() / "LATEST_FIXTURE_POINTER.json").write_text(json.dumps(pointer, ensure_ascii=False) + "\n")
     return summary

@@ -1,12 +1,14 @@
-# EXPERIENCE-INTERFACE-04 — FINAL CORRECTION (LIVE-PILOT-05 route)
+# EXPERIENCE-INTERFACE-04 — FINAL CORRECTION + LP05 BLOCKER CLOSURE
 
 Режим: **BOUNDED OFFLINE**. External API = **0**. Новый исследовательский этап **не** создавался.
+
+См. также `LP05_BLOCKER_CLOSURE.md` / журнал `J-028`.
 
 ## Вердикт
 
 **READY_FOR_INDEPENDENT_ACCEPTANCE**
 
-- Engineering readiness: **22/22** + Gate-02 **7/7** + P0 regressions **7/7**
+- Engineering readiness: **22/22** + Gate-02 **7/7** + P0 regressions **7/7** + A01–A10 **10/10**
 - Fixture matrix: **408/408**
 - Scientific validation: **NOT_TESTED**
 - LIVE_AUTHORIZATION = **CLOSED**
@@ -17,10 +19,10 @@
 
 | Поле | Значение |
 |------|----------|
-| BASE (correction) | `baa1000350d9887ee10f5ac1b751f9f2cc5979bd` |
+| Exact BASE (blocker closure) | `d55f305799666552bd0f022413030362ed4e829d` |
 | Application baseline | `a8c41f83697fb281c051012260319b921cf2bde8` |
 | Branch | `cursor/experience-interface-04-2584` |
-| Journal | `J-027` |
+| Journal | `J-028` |
 
 ## P0 corrections closed
 

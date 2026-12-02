@@ -22,8 +22,9 @@ from typing import Any, Callable, Protocol
 LIVE_ENDPOINT = "https://api.deepseek.com/chat/completions"
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
-# Параметры тела как у LiveProvider DEFAULT_PARAMS (без thinking — LP05 synthetic ceiling).
-LIVE_BODY_DEFAULTS = {"temperature": 0, "stream": False}
+# LP05 contract (DeepSeek docs): peak models deepseek-flash / deepseek-v4-pro;
+# thinking disabled for controlled synthetic/LIVE pilot budget.
+LIVE_BODY_DEFAULTS = {"temperature": 0, "stream": False, "thinking": {"type": "disabled"}}
 
 
 def utc_now() -> str:
@@ -77,10 +78,13 @@ class TransportResult:
     network: bool
     model_id_requested: str
     model_id_returned: str | None = None
+    finish_reason: str | None = None
     error: dict[str, Any] | None = None
     latency_ms: int = 0
     started_at: str = ""
     finished_at: str = ""
+    # True если Authorization содержал переданный ключ (без раскрытия значения)
+    api_key_present: bool = False
 
 
 class Transport(Protocol):
@@ -172,6 +176,7 @@ class InjectedTransport:
             network=False,
             model_id_requested=request.model_id,
             model_id_returned=raw.get("model"),
+            finish_reason="stop",
             latency_ms=int((time.monotonic() - t0) * 1000),
             started_at=started,
             finished_at=finished,
@@ -191,13 +196,17 @@ class NetworkLiveTransport:
         api_key: str | None = None,
         http_transport: TransportFn | None = None,
         timeout: float = 60.0,
+        allow_synthetic_offline_key: bool = False,
     ) -> None:
+        from api_key import resolve_api_key
+
         self.allow_network = allow_network
-        self.api_key = api_key or "TEST_ONLY_NO_LIVE_KEY"
+        # Без fallback на TEST_ONLY — отсутствие/placeholder блокирует до HTTP
+        self.api_key = resolve_api_key(
+            explicit=api_key, allow_synthetic_offline=allow_synthetic_offline_key or (http_transport is not None)
+        )
         self.timeout = timeout
         self.sent: list[dict[str, Any]] = []
-        # If caller supplies http_transport, we use it even when allow_network=False
-        # (offline serialization test). Real default_http_transport requires allow_network.
         self._http = http_transport
         self._using_default = http_transport is None
 
@@ -218,6 +227,7 @@ class NetworkLiveTransport:
             "Content-Type": "application/json",
             "Authorization": f"Bearer {self.api_key}",
         }
+        key_present = bool(self.api_key) and not self.api_key.upper().startswith("TEST_ONLY")
 
         http = self._http
         uses_real_network = False
@@ -238,6 +248,7 @@ class NetworkLiveTransport:
             "messages": request.messages,
             "request_body": body,
             "headers_redacted": {"Content-Type": headers["Content-Type"], "Authorization": "Bearer ***"},
+            "api_key_present": key_present,
             "network": uses_real_network,
             "http_transport": "default" if uses_real_network else "injected_http",
             "started_at": started,
@@ -261,6 +272,7 @@ class NetworkLiveTransport:
                 latency_ms=int((time.monotonic() - t0) * 1000),
                 started_at=started,
                 finished_at=finished,
+                api_key_present=key_present,
             )
 
         finished = utc_now()
@@ -280,6 +292,7 @@ class NetworkLiveTransport:
                 latency_ms=int((time.monotonic() - t0) * 1000),
                 started_at=started,
                 finished_at=finished,
+                api_key_present=key_present,
             )
 
         if status != 200:
@@ -295,10 +308,13 @@ class NetworkLiveTransport:
                 latency_ms=int((time.monotonic() - t0) * 1000),
                 started_at=started,
                 finished_at=finished,
+                api_key_present=key_present,
             )
 
         try:
-            text = raw["choices"][0]["message"]["content"]
+            choice = raw["choices"][0]
+            text = choice["message"]["content"]
+            finish_reason = choice.get("finish_reason")
         except (KeyError, IndexError, TypeError):
             return TransportResult(
                 text=None,
@@ -312,25 +328,39 @@ class NetworkLiveTransport:
                 latency_ms=int((time.monotonic() - t0) * 1000),
                 started_at=started,
                 finished_at=finished,
+                api_key_present=key_present,
             )
 
         usage = raw.get("usage") if isinstance(raw, dict) else {}
         if not isinstance(usage, dict):
             usage = {}
+        # Preserve reasoning_tokens if present (no double-count in orchestrator)
+        usage_norm = {
+            "prompt_tokens": int(usage["prompt_tokens"]) if "prompt_tokens" in usage else None,
+            "completion_tokens": int(usage["completion_tokens"]) if "completion_tokens" in usage else None,
+            "total_tokens": int(usage["total_tokens"]) if "total_tokens" in usage else None,
+        }
+        if "reasoning_tokens" in usage:
+            usage_norm["reasoning_tokens"] = int(usage["reasoning_tokens"])
+        # Drop Nones for validate_usage to see incompleteness
+        usage_out = {k: v for k, v in usage_norm.items() if v is not None}
         capture["response_preview"] = (text or "")[:200]
+        capture["finish_reason"] = finish_reason
+        err = None
+        if finish_reason and finish_reason != "stop":
+            err = {"class": f"FINISH_{str(finish_reason).upper()}", "message": "truncated/non-stop finish — not full success"}
         return TransportResult(
             text=text,
             raw=raw,
             http_status=status,
-            usage={
-                "prompt_tokens": int(usage.get("prompt_tokens") or 0),
-                "completion_tokens": int(usage.get("completion_tokens") or 0),
-                "total_tokens": int(usage.get("total_tokens") or 0),
-            },
+            usage=usage_out,  # type: ignore[arg-type]
             network=uses_real_network,
             model_id_requested=request.model_id,
             model_id_returned=raw.get("model"),
+            finish_reason=finish_reason,
+            error=err,
             latency_ms=int((time.monotonic() - t0) * 1000),
             started_at=started,
             finished_at=finished,
+            api_key_present=key_present,
         )

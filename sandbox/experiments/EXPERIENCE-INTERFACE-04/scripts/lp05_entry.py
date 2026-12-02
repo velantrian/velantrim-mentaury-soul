@@ -3,7 +3,9 @@
 
 --transport fixture              → InjectedTransport, FIXTURE auth
 --transport injected_authorized  → InjectedTransport через LIVE entry (test-only)
---transport real_live            → NetworkLiveTransport (offline: blocked)
+--transport real_live            → NetworkLiveTransport (offline: blocked без Owner GO)
+
+B01–B03: ключ из окружения; nonce до HTTP; без мутации предоставленной авторизации.
 """
 from __future__ import annotations
 
@@ -13,9 +15,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+from api_key import ApiKeyError, resolve_api_key
 from auth_gates import AuthError, compute_scoring_hashes, validate_live_auth, write_hashes_sidecar
+from evidence import EvidenceJournal
 from orchestrator import PLANNED_TOTAL, run_matrix
 from paths import EXPECTED_APP_BASELINE, EXPECTED_CORPUS_ARCHIVE_SHA, offline_dir, pkg_root, repo_root
+from run_lock import RunIdentityError
 from transport import InjectedTransport, NetworkLiveTransport
 
 
@@ -55,6 +60,47 @@ def make_test_only_auth(*, run_id: str, head: str) -> dict:
     }
 
 
+def _run_dir_for(run_id: str, *, live_mode: bool) -> Path:
+    return offline_dir() / ("live_runs" if live_mode else "fixture_runs") / run_id
+
+
+def _crash_report(*, run_id: str, live_mode: bool, auth_class: str, exc: BaseException) -> dict:
+    """Восстановить счётчики из журнала; не объявлять неизвестное как 0 вызовов."""
+    root = _run_dir_for(run_id, live_mode=live_mode)
+    journal_path = root / "EVIDENCE.jsonl"
+    if journal_path.exists():
+        counts = EvidenceJournal(journal_path).call_counters()
+        return {
+            "ok": False,
+            "stage": "run_matrix",
+            "authorization_class": auth_class,
+            "error": str(exc),
+            "error_class": type(exc).__name__,
+            "run_id": run_id,
+            "run_dir": str(root),
+            "journal_recovered": True,
+            "journal_counters": counts,
+            "external_api_calls": "UNKNOWN_IF_AMBIGUOUS"
+            if counts.get("ambiguous")
+            else counts.get("external_api_attempted", 0),
+            "attempted_calls": counts.get("attempted"),
+            "completed_calls": counts.get("completed"),
+            "failed_calls": counts.get("failed"),
+            "ambiguous_calls": counts.get("ambiguous"),
+        }
+    return {
+        "ok": False,
+        "stage": "run_matrix",
+        "authorization_class": auth_class,
+        "error": str(exc),
+        "error_class": type(exc).__name__,
+        "run_id": run_id,
+        "journal_recovered": False,
+        "external_api_calls": "UNKNOWN_NO_JOURNAL",
+        "note": "crash before durable journal — do not treat as zero external calls",
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="LIVE-PILOT-05 EI-04 entry")
     ap.add_argument(
@@ -82,24 +128,52 @@ def main(argv: list[str] | None = None) -> int:
         }
         transport_fixture = True
         allow_network = False
+        live_mode = False
         transport = InjectedTransport()
     elif args.transport == "injected_authorized":
-        auth = load_auth(args.auth_file) if args.auth_file else make_test_only_auth(run_id=args.run_id, head=head)
-        # force test-only injected semantics
-        auth["test_only_injected_transport"] = True
-        auth["allow_network"] = False
-        auth["run_id"] = args.run_id
-        auth["expected_commit"] = head
-        if auth.get("authorization_class") not in {"TEST_ONLY_INJECTED", "REAL_LIVE"}:
-            auth["authorization_class"] = "TEST_ONLY_INJECTED"
+        # B03: не мутировать предоставленные поля авторизации для прохождения проверки
+        if args.auth_file:
+            auth = load_auth(args.auth_file)
+        else:
+            auth = make_test_only_auth(run_id=args.run_id, head=head)
         transport_fixture = True
         allow_network = False
+        live_mode = False
         transport = InjectedTransport()
     else:
         auth = load_auth(args.auth_file)
         transport_fixture = False
         allow_network = bool(args.allow_network)
-        transport = NetworkLiveTransport(allow_network=allow_network)
+        live_mode = True
+        # B01: ключ из окружения до HTTP; отсутствие/placeholder → exit до транспорта
+        try:
+            key = resolve_api_key(explicit=None, allow_synthetic_offline=False)
+        except ApiKeyError as exc:
+            print(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "stage": "api_key",
+                        "error": str(exc),
+                        "external_api_calls": 0,
+                        "http_attempted": False,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 2
+        try:
+            transport = NetworkLiveTransport(allow_network=allow_network, api_key=key)
+        except ApiKeyError as exc:
+            print(
+                json.dumps(
+                    {"ok": False, "stage": "api_key", "error": str(exc), "external_api_calls": 0, "http_attempted": False},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 2
 
     try:
         auth_class = validate_live_auth(
@@ -122,24 +196,15 @@ def main(argv: list[str] | None = None) -> int:
             actual_head=head,
             transport_fixture=transport_fixture,
             allow_network=allow_network,
-            live_mode=(args.transport == "real_live"),
-            clean_tree_required=(args.transport == "real_live"),
+            live_mode=live_mode,
+            clean_tree_required=live_mode,
         )
+    except (RunIdentityError, ApiKeyError) as exc:
+        print(json.dumps(_crash_report(run_id=args.run_id, live_mode=live_mode, auth_class=auth_class, exc=exc), ensure_ascii=False, indent=2))
+        return 2
     except Exception as exc:  # noqa: BLE001
-        print(
-            json.dumps(
-                {
-                    "ok": False,
-                    "stage": "run_matrix",
-                    "authorization_class": auth_class,
-                    "error": str(exc),
-                    "external_api_calls": 0,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
-        )
-        return 3 if args.transport == "real_live" else 1
+        print(json.dumps(_crash_report(run_id=args.run_id, live_mode=live_mode, auth_class=auth_class, exc=exc), ensure_ascii=False, indent=2))
+        return 3 if live_mode else 1
 
     out = {
         "ok": bool(summary.get("pass")),
@@ -147,10 +212,16 @@ def main(argv: list[str] | None = None) -> int:
         "authorization_class": auth_class,
         "planned": PLANNED_TOTAL,
         "completed": summary.get("completed_calls"),
+        "attempted": summary.get("attempted_calls"),
+        "failed": summary.get("failed_calls"),
+        "ambiguous": summary.get("ambiguous_calls"),
         "external_api_calls": summary.get("external_api_calls"),
+        "journal_counters": summary.get("journal_counters"),
         "captured_transport_requests": summary.get("captured_transport_requests"),
         "artifacts": {
-            "matrix": str(pkg_root() / "FULL_MATRIX_RESULTS.json"),
+            "run_dir": summary.get("run_dir"),
+            "matrix": str(Path(str(summary.get("run_dir") or "")) / "FULL_MATRIX_RESULTS.json"),
+            "evidence": summary.get("evidence_journal"),
             "offline": str(offline_dir()),
         },
     }
