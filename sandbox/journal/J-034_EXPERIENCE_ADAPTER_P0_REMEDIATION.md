@@ -7,7 +7,7 @@
 ## Baseline
 
 - BASE (Cursor tip): `8d588133d48597c2580aca00eecc9902288738b8` · audited HEAD: `6a90cef7e729940815888e6cd7eac7c6cf3d22c0` · application: `a8c41f83697fb281c051012260319b921cf2bde8`
-- Code HEAD (evidence): `6723a3a175e0cce4160a87063ae45031f84e9ed0` · branch HEAD / Draft PR: see handoff stamp below
+- Code HEAD (evidence): `6723a3a175e0cce4160a87063ae45031f84e9ed0` · branch HEAD at PR creation: `18007efc107bdbc7a13ad25d37cd7cceedc66a7b` (later commits only stamp this entry) · Draft PR: https://github.com/velantrian/velantrim-mentaury-soul/pull/234
 - Branch: `ccr-0f346ab0-mzoup8` (from BASE). The Cursor branch `cursor/experience-interface-04-2584` was **not modified**.
 
 ## Result

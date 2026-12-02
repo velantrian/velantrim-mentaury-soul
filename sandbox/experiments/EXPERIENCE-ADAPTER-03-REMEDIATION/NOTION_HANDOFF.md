@@ -31,7 +31,7 @@
 3. Контракт отзыва/удаления опыта (D08 по-прежнему NOT_TESTABLE).
 
 ## Ссылки
-Draft PR: <STAMP_PR_URL> · Ветка: `ccr-0f346ab0-mzoup8` · HEAD: <STAMP_HEAD> · BASE: `8d588133d48597c2580aca00eecc9902288738b8`
+Draft PR: https://github.com/velantrian/velantrim-mentaury-soul/pull/234 · Ветка: `ccr-0f346ab0-mzoup8` · HEAD: `18007efc107bdbc7a13ad25d37cd7cceedc66a7b` (код: `6723a3a175e0cce4160a87063ae45031f84e9ed0`) · BASE: `8d588133d48597c2580aca00eecc9902288738b8`
 Воспроизведение: `MENTAURY_APP_CHECKOUT=<clean a8c41f83…> bash run_all.sh <empty_dir>`
 
 ## Статус
