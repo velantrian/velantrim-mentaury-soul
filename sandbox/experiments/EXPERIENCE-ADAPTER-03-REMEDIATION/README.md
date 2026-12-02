@@ -14,8 +14,11 @@ The audited files are **not modified** (LP05 evidence and CAUSAL-01 Stage B pin 
 | `tests/` | one regression suite run on BOTH routes (`regression.py`), mutation audit, CAUSAL-01 compatibility evidence |
 | `audit_baseline/` | ETR-01 audit harness (unchanged except a SHA-pin parameter) |
 | `evidence/` | base reproduction, regression results, mutation audit, compat evidence, payload before/after |
-| `reports/` | decision report, CAUSAL-01 compatibility matrix + Cursor handoff, limitations, CONTEXT-ACTIVATION-01 design note |
+| `reports/` | decision report, **`REMEDIATION2_REPORT.md` (BASE→HEAD after independent acceptance)**, **`INTEGRATION_CONTRACT_FOR_CURSOR.md`**, CAUSAL-01 compatibility matrix + handoff, limitations, CONTEXT-ACTIVATION-01 design note |
+| `tests/independent/` | independent reviewer's controls (originals byte-identical + disclosed derivatives) |
 
-Reproduce: `MENTAURY_APP_CHECKOUT=<clean a8c41f83…> bash run_all.sh <empty_dir>`.
+Reproduce: `MENTAURY_APP_CHECKOUT=<clean a8c41f83…> bash run_all.sh <empty_dir>` (58 predicates × 2 routes, 42 mutants, gate self-test; **non-zero exit on any bad verdict**) and `bash run_independent.sh <empty_dir>` (reviewer's controls).
 
-`LIVE_AUTHORIZATION: CLOSED` · `INDEPENDENT_ACCEPTANCE: PENDING` · `CAUSAL_EFFECT: NOT_TESTED`
+`LIVE_AUTHORIZATION: CLOSED` · `INDEPENDENT_ACCEPTANCE: DONE (findings fixed, re-review pending)` · `CAUSAL_EFFECT: NOT_TESTED` · `MERGE: NOT_AUTHORIZED`
+
+Since remediation-2 a snapshot restore **requires trusted pins recorded by the runner outside the snapshot** (see the integration contract).

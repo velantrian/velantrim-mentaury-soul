@@ -1,6 +1,8 @@
 # Таблица результатов регрессии (BASE vs HEAD)
 
-Сгенерировано из `evidence/regression/SUMMARY.json` и `RESULTS.json` (код `4b49a43b…`).
+Сгенерировано из `evidence/regression/SUMMARY.json` и `RESULTS.json` (код `f02db25…`, ремедиация-2). BASE = аудированный маршрут (ETR-01, без изменений), HEAD = маршрут EA3.
+
+Итого 58 предикатов: 27 FIXED · 23 NEW_FEATURE_OK · 5 CONTROL_OK · 3 UNCHANGED_OK · 0 ATTENTION · 0 ERROR. Гейт `GATE.json`: PASS.
 
 | ID | Вид | Проверяемое свойство | BASE | HEAD | Переход |
 |---|---|---|---|---|---|
@@ -41,7 +43,7 @@
 | R01 | control | positive control: the original lesson/applicability/exceptions are delivered | NOT_REPRODUCED | NOT_REPRODUCED | CONTROL_OK |
 | R06 | control | negative control: rejected revisions change neither state nor payload | NOT_REPRODUCED | NOT_REPRODUCED | CONTROL_OK |
 | F06 | defect | a repeated revision without effect is not a new basis; groups stay ≤1 | REPRODUCED | NOT_REPRODUCED | FIXED |
-| D01 | defect | crash between the Soul write and the journal commit / right after the intent: never delivered as complete; explicit withheld status; recovery only aft | REPRODUCED | NOT_REPRODUCED | FIXED |
+| D01 | defect | crash between the Soul write and the journal commit / right after the intent: never delivered as complete; explicit withheld status; recovery only after Soul effect is verified, else ABORT | REPRODUCED | NOT_REPRODUCED | FIXED |
 | D01c | feature | Soul failure after journal intent: controlled refusal, explicit ABORT, no partial/incomplete delivery | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
 | D03 | defect | missing lesson body / missing commit record: never delivered as complete experience (explicit withheld status) | REPRODUCED | NOT_REPRODUCED | FIXED |
 | D08C | defect | a snapshot slot is not silently overwritten by another identity: the cached H1 snapshot never delivers the H2 lesson AND still delivers the H1 lesson | REPRODUCED | NOT_REPRODUCED | FIXED |
@@ -51,3 +53,14 @@
 | N03 | feature | apply-instruction removed in neutral (kept in the annotated control); nothing else in the user turn/system changes | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
 | N04 | feature | neutral profile: tamper withheld, foreign snapshot refused, budget enforced, mandatory constraints kept | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
 | N05 | feature | receipt says neutral/NOT_EVALUATED; verdict-like text in a no-hint payload blocks sending | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A01 | feature | dialogue + constraints contain the literal hint sentence → kept exactly (2 occurrences); the harness's own copy is the only one removed | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A02 | feature | no pin → refused; stale head → refused; self-rehashed relabelled manifest → refused by ownership AND by the trusted manifest pin; omitted identity key → refused; correct pins → restored | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A03 | feature | publication failure never destroys the previous valid result; staging names are unique; concurrent restores are serialised | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A04 | feature | installed copy == manifest; links/sidecars/traversal/late extra file refused; a re-hashed SQLite payload edit is caught by the deep verification | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A05 | feature | impossible terminal transitions are critical (no delivery, no reconcile, no snapshot, no silent version change); a valid journal still delivers | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A06 | feature | stale/foreign/forged candidate objects never reach the payload; the text always comes from the verified state | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A07 | feature | wrong receipt id, replayed record of an earlier call and missing nonce each fail verification even with an identical body hash | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A08 | feature | non-positive / non-integer / unknown policy values are refused as policy errors; a valid-but-too-small limit is still a BUDGET refusal | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| A09 | feature | constraints present in N/A/C; reserved markers rejected at admission (case-insensitive) and never appear in the delivered payload; clean control persists | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| N06 | feature | neutral ordering: ascending belief id, identical under every context | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |
+| I01 | feature | lab_predefined → UNKNOWN_SOURCE/HYPOTHESIS with explicit gaps (existing classes only); user testimony and model output keep their own classes | FEATURE_ABSENT | NOT_REPRODUCED | NEW_FEATURE_OK |

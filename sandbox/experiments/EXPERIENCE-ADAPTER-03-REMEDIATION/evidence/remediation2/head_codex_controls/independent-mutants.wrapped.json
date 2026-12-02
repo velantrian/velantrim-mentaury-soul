@@ -1,0 +1,95 @@
+[
+  {
+    "mutant": "I01_ignore_expected_journal_head",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A02"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A02": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I02_ignore_manifest_config",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A02"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A02": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I03_ignore_policy_output_reserve",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "A08"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "A08": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I04_drop_second_mandatory_constraint",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "B01",
+      "B03",
+      "B04",
+      "N04"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "B01": "REPRODUCED",
+      "B03": "REPRODUCED",
+      "B04": "REPRODUCED",
+      "N04": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I05_reverse_neutral_candidate_order",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "N06"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "N06": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I06_normalize_transport_model_before_hash",
+    "independent_witness_detected": true,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [
+      "Q02"
+    ],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {
+      "Q02": "REPRODUCED"
+    }
+  },
+  {
+    "mutant": "I07_reuse_prior_transport_record",
+    "independent_witness_detected": false,
+    "witness_fires_on_baseline": false,
+    "predicate_failures": [],
+    "harness_errors": [],
+    "total_regressions": 58,
+    "other_labels": {}
+  }
+]

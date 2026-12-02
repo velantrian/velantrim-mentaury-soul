@@ -805,6 +805,127 @@
   }
  },
  {
+  "id": "A01",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A01: the user's turn and the mandatory constraints survive neutralisation byte-for-byte; only the harness hint is controlled",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A02",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A02: restore requires TRUSTED pins recorded outside the snapshot; stale/relabelled/self-hashed snapshots are refused",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A03",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A03: a failed publication (write or restore) keeps the last valid snapshot/state; concurrent restores do not collide",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A04",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A04: the INSTALLED copy equals the verified manifest; symlinks, special files, SQLite sidecars, traversal and post-check changes are refused",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A05",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A05: a hash-valid journal with impossible transaction transitions is refused (duplicate INTENT/COMMIT, ABORT after COMMIT)",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A06",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A06: external candidates are references resolved in the verified state; only the CURRENT version of the state's own belief is delivered",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A07",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A07: the receipt binds the transport record to THIS call (receipt id + per-call nonce), not only to an identical body",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A08",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A08: invalid limits / generation reserve never produce a READY package",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "A09",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "A09: mandatory constraints are present in EVERY arm (N/A/C) and the oracle/protocol markers never reach the request",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "N06",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "N06: neutral ordering is deterministic (belief id ascending) and independent of context and insertion order",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
+  "id": "I01",
+  "route": "base",
+  "kind": "feature",
+  "property_holds": null,
+  "label": "FEATURE_ABSENT",
+  "property": "I01: lab-authored (ORACLE) material is not recorded as user testimony or as a model output",
+  "observed": {
+   "note": "the audited route has no render profiles; it always carries the apply-instruction"
+  }
+ },
+ {
   "id": "F01",
   "route": "head",
   "kind": "defect",
@@ -1486,6 +1607,7 @@
    "restore": {
     "ok": false,
     "codes": [
+     "MANIFEST_NOT_THE_TRUSTED_ONE",
      "SCHEMA_INCOMPATIBLE"
     ],
     "stage": "PRE_COPY"
@@ -1865,6 +1987,455 @@
    ],
    "leak_status": "BLOCKED_NEUTRAL_VERDICT_LEAK",
    "leak_sent": false
+  }
+ },
+ {
+  "id": "A01",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "dialogue + constraints contain the literal hint sentence → kept exactly (2 occurrences); the harness's own copy is the only one removed",
+  "observed": {
+   "C": {
+    "status": "READY",
+    "raw_quote_occurrences_neutral": 2,
+    "altered_quote_occurrences": 0,
+    "harness_instruction_occurrences_neutral": 2,
+    "annotated_arm_status": "READY",
+    "annotated_instruction_occurrences": 3
+   },
+   "A": {
+    "status": "READY",
+    "raw_quote_occurrences_neutral": 2,
+    "altered_quote_occurrences": 0,
+    "harness_instruction_occurrences_neutral": 2,
+    "annotated_arm_status": "READY",
+    "annotated_instruction_occurrences": 3
+   },
+   "N": {
+    "status": "READY",
+    "raw_quote_occurrences_neutral": 2,
+    "altered_quote_occurrences": 0,
+    "harness_instruction_occurrences_neutral": 2,
+    "annotated_arm_status": "READY",
+    "annotated_instruction_occurrences": 3
+   }
+  }
+ },
+ {
+  "id": "A02",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "no pin → refused; stale head → refused; self-rehashed relabelled manifest → refused by ownership AND by the trusted manifest pin; omitted identity key → refused; correct pins → restored",
+  "observed": {
+   "no_pin_refused": [
+    "TRUSTED_EXPECTATION_MISSING"
+   ],
+   "head_only_pin_ok": true,
+   "stale_with_new_pin": [
+    "STALE_OR_UNEXPECTED_JOURNAL_HEAD"
+   ],
+   "stale_with_old_manifest_pin_and_new_head": [
+    "STALE_OR_UNEXPECTED_JOURNAL_HEAD"
+   ],
+   "relabelled_expected_original": [
+    "MANIFEST_NOT_THE_TRUSTED_ONE",
+    "WRONG_CELL:run_id"
+   ],
+   "relabelled_expected_relabelled_trusted_pins": [
+    "MANIFEST_NOT_THE_TRUSTED_ONE"
+   ],
+   "relabelled_expected_relabelled_no_manifest_pin": true,
+   "omitted_polarity": [
+    "WRONG_CELL:polarity"
+   ],
+   "good_control": true,
+   "wrong_config_verify": [
+    "WRONG_CONFIG"
+   ],
+   "wrong_config_restore": [
+    "WRONG_CONFIG"
+   ]
+  }
+ },
+ {
+  "id": "A03",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "publication failure never destroys the previous valid result; staging names are unique; concurrent restores are serialised",
+  "observed": {
+   "failed_write": {
+    "result": [
+     "SNAPSHOT_PUBLICATION_FAILED:OSError"
+    ],
+    "previous_snapshot_verifies": true,
+    "leftovers": []
+   },
+   "failed_restore": {
+    "ok": false,
+    "codes": [
+     "PUBLICATION_FAILED:OSError"
+    ],
+    "old_file_survived": true,
+    "no_tmp_left": true
+   },
+   "concurrent": {
+    "results": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "final_state_clean": true,
+    "versions": 1,
+    "no_tmp_left": true
+   }
+  }
+ },
+ {
+  "id": "A04",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "installed copy == manifest; links/sidecars/traversal/late extra file refused; a re-hashed SQLite payload edit is caught by the deep verification",
+  "observed": {
+   "installed_equals_manifest": {
+    "ok": true,
+    "same_file_set_and_hashes": true,
+    "symlinks": []
+   },
+   "symlink": [
+    "FILE_SYMLINK:linked.txt"
+   ],
+   "sidecar": [
+    "SQLITE_COMPANION_PRESENT:x.sqlite3-wal"
+   ],
+   "traversal": [
+    "FILE_MISSING:../escape.txt",
+    "FILE_NAME_INVALID:../escape.txt"
+   ],
+   "post_precheck_extra": {
+    "codes": [
+     "STAGED_FILE_UNEXPECTED:labcfg/late-extra.txt",
+     "STAGED_FILE_UNEXPECTED:late-extra.txt"
+    ],
+    "installed": false,
+    "target_exists": false
+   },
+   "rehashed_sqlite_edit": {
+    "ok": false,
+    "stage": "DEEP",
+    "codes": [
+     "SOUL_STORE_UNREADABLE:KeyError"
+    ]
+   }
+  }
+ },
+ {
+  "id": "A05",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "impossible terminal transitions are critical (no delivery, no reconcile, no snapshot, no silent version change); a valid journal still delivers",
+  "observed": {
+   "duplicate_commit": {
+    "critical": [
+     "JOURNAL_DUPLICATE_COMMIT@txn-ea2-d01-proposal-1"
+    ],
+    "delivered_after": false,
+    "status_after": "READY",
+    "delivered_before": true,
+    "reconcile_refused": [
+     "JOURNAL_DUPLICATE_COMMIT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile_changed_state": false,
+    "snapshot_written": false
+   },
+   "duplicate_intent": {
+    "critical": [
+     "JOURNAL_DUPLICATE_INTENT@txn-ea2-d01-proposal-1"
+    ],
+    "delivered_after": false,
+    "status_after": "READY",
+    "delivered_before": true,
+    "reconcile_refused": [
+     "JOURNAL_DUPLICATE_INTENT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile_changed_state": false,
+    "snapshot_written": false
+   },
+   "abort_after_commit": {
+    "critical": [
+     "JOURNAL_COMMIT_AND_ABORT@txn-ea2-d01-proposal-1"
+    ],
+    "delivered_after": false,
+    "status_after": "READY",
+    "delivered_before": true,
+    "reconcile_refused": [
+     "JOURNAL_COMMIT_AND_ABORT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile_changed_state": false,
+    "snapshot_written": false
+   },
+   "control_valid_journal": {
+    "delivered": true,
+    "critical": []
+   }
+  }
+ },
+ {
+  "id": "A06",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "stale/foreign/forged candidate objects never reach the payload; the text always comes from the verified state",
+  "observed": {
+   "old_version": {
+    "v1_text_in_payload": false,
+    "included_versions": [
+     2
+    ],
+    "reported": [
+     "CANDIDATE_NOT_CURRENT_VERSION_OF_VERIFIED_STATE"
+    ]
+   },
+   "foreign_record": {
+    "in_payload": false,
+    "included": 1
+   },
+   "forged_object": {
+    "forged_text_in_payload": false,
+    "revised_text_in_payload": true
+   },
+   "duplicates": {
+    "included": 1
+   }
+  }
+ },
+ {
+  "id": "A07",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "wrong receipt id, replayed record of an earlier call and missing nonce each fail verification even with an identical body hash",
+  "observed": {
+   "control_verified": true,
+   "other_receipt_id_identical_body": {
+    "verified": false,
+    "codes": [
+     "RECEIPT_ID_MISMATCH",
+     "CALL_NONCE_MISMATCH"
+    ]
+   },
+   "replay_same_receipt_id": {
+    "same_receipt_id": true,
+    "verified": false,
+    "codes": [
+     "CALL_NONCE_MISMATCH"
+    ]
+   },
+   "no_nonce_issued": {
+    "verified": false,
+    "codes": [
+     "CALL_NONCE_NOT_ISSUED"
+    ]
+   }
+  }
+ },
+ {
+  "id": "A08",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "non-positive / non-integer / unknown policy values are refused as policy errors; a valid-but-too-small limit is still a BUDGET refusal",
+  "observed": {
+   "negative_reserve": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "zero_reserve": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "float_reserve": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "bool_reserve": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "zero_limit": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "negative_limit": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "string_limit": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "unknown_profile": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "has_payload": false
+   },
+   "reserve_arithmetic": {
+    "1000": {
+     "total_required": 2956,
+     "independent": 2956
+    },
+    "20000": {
+     "total_required": 21956,
+     "independent": 21956
+    }
+   },
+   "reserve_exceeds_limit_does_not_fit": false,
+   "valid_control": "READY",
+   "too_small_but_valid": "BLOCKED_BUDGET"
+  }
+ },
+ {
+  "id": "A09",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "constraints present in N/A/C; reserved markers rejected at admission (case-insensitive) and never appear in the delivered payload; clean control persists",
+  "observed": {
+   "constraint_N": {
+    "status": "READY",
+    "kept": true
+   },
+   "constraint_A": {
+    "status": "READY",
+    "kept": true
+   },
+   "constraint_C": {
+    "status": "READY",
+    "kept": true
+   },
+   "same_position_in_user_message": true,
+   "marker_oracle_key": {
+    "persisted": false,
+    "rejection": "RESERVED_PROTOCOL_MARKER",
+    "literal_in_payload": false,
+    "status": "READY"
+   },
+   "marker_case_and_semantics": {
+    "persisted": false,
+    "rejection": "RESERVED_PROTOCOL_MARKER",
+    "literal_in_payload": false,
+    "status": "READY"
+   },
+   "marker_expected_key_upper": {
+    "persisted": false,
+    "rejection": "RESERVED_PROTOCOL_MARKER",
+    "literal_in_payload": false,
+    "status": "READY"
+   },
+   "marker_in_proposal": {
+    "persisted": false
+   },
+   "control_clean_revision_persists": {
+    "persisted": true
+   }
+  }
+ },
+ {
+  "id": "N06",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "neutral ordering: ascending belief id, identical under every context",
+  "observed": {
+   "ids": [
+    "ea2-d01-b",
+    "ea2-d01-proposal"
+   ],
+   "order_by_context": {
+    "none": [
+     "ea2-d01-b",
+     "ea2-d01-proposal"
+    ],
+    "domain": [
+     "ea2-d01-b",
+     "ea2-d01-proposal"
+    ],
+    "other_domain": [
+     "ea2-d01-b",
+     "ea2-d01-proposal"
+    ]
+   }
+  }
+ },
+ {
+  "id": "I01",
+  "route": "head",
+  "kind": "feature",
+  "property_holds": true,
+  "label": "NOT_REPRODUCED",
+  "property": "lab_predefined → UNKNOWN_SOURCE/HYPOTHESIS with explicit gaps (existing classes only); user testimony and model output keep their own classes",
+  "observed": {
+   "lab": {
+    "source_class": "UNKNOWN_SOURCE",
+    "source_origin": "UNKNOWN",
+    "epistemic_role": "HYPOTHESIS",
+    "directly_stated": false,
+    "provenance_ref": "prov:lab_predefined:D01:proposal:x",
+    "derivation_refs": [
+     "D01-T01"
+    ],
+    "material_gaps": [
+     "lab-authored-research-material",
+     "not-model-derived",
+     "not-user-testimony"
+    ]
+   },
+   "user": {
+    "source_class": "CURRENT_USER_TESTIMONY",
+    "source_origin": "PRIMARY",
+    "epistemic_role": "TESTIMONY",
+    "directly_stated": true,
+    "provenance_ref": "prov:user_testimony:D01:proposal:x",
+    "derivation_refs": [],
+    "material_gaps": [
+     "lab-recorded-user-testimony"
+    ]
+   },
+   "model": {
+    "source_class": "MODEL_INTERPRETATION",
+    "source_origin": "DERIVED",
+    "epistemic_role": "HYPOTHESIS",
+    "directly_stated": false,
+    "provenance_ref": "prov:model_proposal:D01:proposal:x",
+    "derivation_refs": [
+     "D01-T01"
+    ],
+    "material_gaps": [
+     "independent-evidence-missing",
+     "model-derived-interpretation"
+    ]
+   },
+   "lab_persist": {
+    "persisted": true,
+    "rejection": null
+   },
+   "soul_provenance_snapshot_has_user_testimony": false
   }
  }
 ]

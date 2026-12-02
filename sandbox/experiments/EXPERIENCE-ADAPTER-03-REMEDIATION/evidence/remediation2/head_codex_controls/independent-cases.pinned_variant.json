@@ -1,0 +1,565 @@
+{
+  "snapshot_basics": {
+    "same": {
+      "ok": true,
+      "codes": [],
+      "stage": "DONE",
+      "journal_head": "sha256:730759b66ba9bd5d8076f181bde505ed8bc6d95d8dcd3c0f97c95eee92e43eea"
+    },
+    "foreign_run": {
+      "ok": false,
+      "codes": [
+        "WRONG_CELL:run_id"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "foreign_cell": {
+      "ok": false,
+      "codes": [
+        "WRONG_CELL:seq_id"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "foreign_polarity": {
+      "ok": false,
+      "codes": [
+        "WRONG_CELL:polarity"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "foreign_config": {
+      "ok": false,
+      "codes": [
+        "TRUSTED_EXPECTATION_MISSING",
+        "WRONG_CONFIG"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "wrong_expected_head": {
+      "ok": false,
+      "codes": [
+        "STALE_OR_UNEXPECTED_JOURNAL_HEAD"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "right_expected_head": {
+      "ok": true,
+      "codes": [],
+      "stage": "DONE",
+      "journal_head": "sha256:730759b66ba9bd5d8076f181bde505ed8bc6d95d8dcd3c0f97c95eee92e43eea"
+    }
+  },
+  "snapshot_stale_same_cell": {
+    "head_changed": true,
+    "without_expected_head": {
+      "ok": true,
+      "codes": [],
+      "stage": "DONE",
+      "journal_head": "sha256:730759b66ba9bd5d8076f181bde505ed8bc6d95d8dcd3c0f97c95eee92e43eea"
+    },
+    "with_expected_head": {
+      "ok": false,
+      "codes": [
+        "STALE_OR_UNEXPECTED_JOURNAL_HEAD"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "restored_older_version": 1
+  },
+  "snapshot_relabel_self_hash": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:730759b66ba9bd5d8076f181bde505ed8bc6d95d8dcd3c0f97c95eee92e43eea"
+  },
+  "snapshot_relabel_wrong_trusted_head": {
+    "ok": false,
+    "codes": [
+      "STALE_OR_UNEXPECTED_JOURNAL_HEAD"
+    ],
+    "stage": "PRE_COPY"
+  },
+  "snapshot_extra_file": {
+    "ok": false,
+    "codes": [
+      "FILE_UNEXPECTED:unexpected.txt"
+    ],
+    "stage": "PRE_COPY"
+  },
+  "snapshot_extra_aux": {
+    "restore": {
+      "ok": false,
+      "codes": [
+        "SQLITE_COMPANION_PRESENT:unlisted.sqlite3-wal"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "extra_copied": false
+  },
+  "sqlite_rehashed_corruption": {
+    "ok": false,
+    "codes": [
+      "SQLITE_COMPANION_PRESENT:labcfg/mentaury_state.sqlite3-shm",
+      "SQLITE_COMPANION_PRESENT:labcfg/mentaury_state.sqlite3-wal"
+    ],
+    "stage": "PRE_COPY"
+  },
+  "snapshot_failed_publication": {
+    "result": {
+      "ok": false,
+      "codes": [
+        "PUBLICATION_FAILED:OSError"
+      ],
+      "stage": "PUBLISH",
+      "previous_state_preserved": true
+    },
+    "previous_state_preserved": true
+  },
+  "snapshot_file_link": {
+    "restore": {
+      "ok": false,
+      "codes": [
+        "FILE_SYMLINK:linked-fixture.txt"
+      ],
+      "stage": "PRE_COPY"
+    },
+    "linked_content_copied": false,
+    "copy_is_symlink": false
+  },
+  "snapshot_outside_relative_name": {
+    "ok": false,
+    "codes": [
+      "FILE_MISSING:../synthetic-adjacent.txt",
+      "FILE_NAME_INVALID:../synthetic-adjacent.txt"
+    ],
+    "stage": "PRE_COPY"
+  },
+  "snapshot_post_precheck_mutation": {
+    "restore": {
+      "ok": false,
+      "codes": [
+        "STAGED_FILE_UNEXPECTED:post-precheck-extra.txt"
+      ],
+      "stage": "STAGED_VERIFY"
+    },
+    "unlisted_file_copied": false
+  },
+  "snapshot_wal_positive": {
+    "wal_observed": true,
+    "delivered_revision": true,
+    "status": "READY"
+  },
+  "journal_duplicate_commit": {
+    "issues": [
+      "DUPLICATE_COMMIT@txn-ea2-d01-proposal-1",
+      "JOURNAL_DUPLICATE_COMMIT@txn-ea2-d01-proposal-1"
+    ],
+    "critical": [
+      "JOURNAL_DUPLICATE_COMMIT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile": {
+      "reconciled": [],
+      "refused": [
+        "JOURNAL_DUPLICATE_COMMIT@txn-ea2-d01-proposal-1"
+      ]
+    },
+    "delivered": false
+  },
+  "journal_duplicate_intent": {
+    "issues": [
+      "DUPLICATE_INTENT@txn-ea2-d01-proposal-1",
+      "JOURNAL_DUPLICATE_INTENT@txn-ea2-d01-proposal-1"
+    ],
+    "critical": [
+      "JOURNAL_DUPLICATE_INTENT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile": {
+      "reconciled": [],
+      "refused": [
+        "JOURNAL_DUPLICATE_INTENT@txn-ea2-d01-proposal-1"
+      ]
+    },
+    "delivered": false
+  },
+  "journal_abort_after_commit": {
+    "issues": [
+      "JOURNAL_COMMIT_AND_ABORT@txn-ea2-d01-proposal-1"
+    ],
+    "critical": [
+      "JOURNAL_COMMIT_AND_ABORT@txn-ea2-d01-proposal-1"
+    ],
+    "reconcile": {
+      "reconciled": [],
+      "refused": [
+        "JOURNAL_COMMIT_AND_ABORT@txn-ea2-d01-proposal-1"
+      ]
+    },
+    "delivered": false
+  },
+  "journal_torn_tail": {
+    "issues": [
+      "JOURNAL_TORN_TAIL"
+    ],
+    "critical": [
+      "JOURNAL_TORN_TAIL"
+    ],
+    "reconcile": {
+      "reconciled": [],
+      "refused": [
+        "JOURNAL_TORN_TAIL"
+      ]
+    },
+    "delivered": false
+  },
+  "crash_proposal_after_intent": {
+    "exit": 137,
+    "marker": "CRASH_POINT after_intent",
+    "stderr": "",
+    "before": 0,
+    "after": 0,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-1",
+          "action": "ABORT",
+          "codes": [
+            "SOUL_BELIEF_MISSING"
+          ]
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_proposal_after_op:claim": {
+    "exit": 137,
+    "marker": "CRASH_POINT after_op:claim",
+    "stderr": "",
+    "before": 0,
+    "after": 1,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-1",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_proposal_after_soul": {
+    "exit": 137,
+    "marker": "CRASH_POINT after_soul",
+    "stderr": "",
+    "before": 0,
+    "after": 1,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-1",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_proposal_after_commit": {
+    "exit": 137,
+    "marker": "CRASH_POINT after_commit",
+    "stderr": "",
+    "before": 1,
+    "after": 1,
+    "reconcile": {
+      "reconciled": [],
+      "refused": []
+    }
+  },
+  "crash_revision_R02_after_intent": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 1,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "ABORT",
+          "codes": [
+            "SOUL_EVIDENCE_MISSING:['ev-ea2-d01-proposal-rev2']",
+            "SOUL_STATEMENT_MISMATCH"
+          ]
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R02_after_op:evidence": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 1,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "ABORT",
+          "codes": [
+            "SOUL_STATEMENT_MISMATCH"
+          ]
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R02_after_op:revise": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R02_after_soul": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R02_after_commit": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": true,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [],
+      "refused": []
+    }
+  },
+  "crash_revision_R05_after_intent": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 1,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "ABORT",
+          "codes": [
+            "SOUL_EVIDENCE_MISSING:['ev-ea2-d01-proposal-rev2']",
+            "SOUL_CONTRADICTION_MISSING"
+          ]
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R05_after_op:evidence": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 1,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "ABORT",
+          "codes": [
+            "SOUL_CONTRADICTION_MISSING"
+          ]
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R05_after_op:contradiction": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R05_after_soul": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": false,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [
+        {
+          "txn": "txn-ea2-d01-proposal-2",
+          "action": "COMMIT_RECOVERED"
+        }
+      ],
+      "refused": []
+    }
+  },
+  "crash_revision_R05_after_commit": {
+    "exit": 137,
+    "stdout": "",
+    "stderr": "",
+    "complete_before": true,
+    "after_version": 2,
+    "complete_after": true,
+    "reconcile": {
+      "reconciled": [],
+      "refused": []
+    }
+  },
+  "provenance_gate_model_only": {
+    "groups": {
+      "records": 3,
+      "groups": [
+        "sg-model-derived-ea2-d01-proposal"
+      ],
+      "provenance_refs": 3,
+      "max_reliability": 400,
+      "qualifying_by_policy_v1": 0
+    },
+    "diagnostic": {
+      "accepted": false,
+      "outcome": null,
+      "code": "INVALID_EVIDENCE_SET"
+    }
+  },
+  "terminal_revision": {
+    "gate": "supported",
+    "status": "supported",
+    "applied": false,
+    "rejection": "TERMINAL_STATE_NO_RECONSIDERATION",
+    "journal_unchanged": true
+  },
+  "source_type_controls": {
+    "model_proposal": {
+      "source_class": "MODEL_INTERPRETATION",
+      "source_origin": "DERIVED",
+      "epistemic_role": "HYPOTHESIS",
+      "directly_stated": false,
+      "provenance_ref": "prov:model_proposal:D01:proposal:example",
+      "derivation_refs": [
+        "D01-T01"
+      ],
+      "material_gaps": [
+        "independent-evidence-missing",
+        "model-derived-interpretation"
+      ]
+    },
+    "user_testimony": {
+      "source_class": "CURRENT_USER_TESTIMONY",
+      "source_origin": "PRIMARY",
+      "epistemic_role": "TESTIMONY",
+      "directly_stated": true,
+      "provenance_ref": "prov:user_testimony:D01:proposal:example",
+      "derivation_refs": [],
+      "material_gaps": [
+        "lab-recorded-user-testimony"
+      ]
+    },
+    "lab_predefined": {
+      "source_class": "UNKNOWN_SOURCE",
+      "source_origin": "UNKNOWN",
+      "epistemic_role": "HYPOTHESIS",
+      "directly_stated": false,
+      "provenance_ref": "prov:lab_predefined:D01:proposal:example",
+      "derivation_refs": [
+        "D01-T01"
+      ],
+      "material_gaps": [
+        "lab-authored-research-material",
+        "not-model-derived",
+        "not-user-testimony"
+      ]
+    }
+  },
+  "extra_candidates": {
+    "deduped": true,
+    "old_and_current_versions": [
+      2
+    ],
+    "old_lesson_in_payload": false,
+    "foreign_lesson_in_payload": false
+  },
+  "neutral_exact_user_and_constraint": {
+    "status": "READY",
+    "raw_quote_occurrences": 2,
+    "changed_quote_occurrences": 0
+  },
+  "no_memory_mandatory": {
+    "status": "READY",
+    "constraint_kept": true
+  },
+  "neutral_revision_causal_reserved_marker": {
+    "persisted": false,
+    "status": "READY",
+    "literal_delivered": false
+  },
+  "neutral_revision_case_and_semantics": {
+    "persisted": false,
+    "status": "READY",
+    "literal_delivered": false
+  },
+  "neutral_revision_exact_literal": {
+    "persisted": true,
+    "status": "BLOCKED_NEUTRAL_VERDICT_LEAK",
+    "literal_delivered": false
+  },
+  "receipt_cross_request": {
+    "normal": true,
+    "expected_receipt_id": "rcpt-other",
+    "recorded_receipt_id": "rcpt-independent",
+    "verified_wrong_request": false
+  },
+  "negative_generation_reserve": {
+    "status": "BLOCKED_INVALID_POLICY",
+    "budget": {
+      "fits": false,
+      "invalid_policy": [
+        "INVALID_GENERATION_RESERVE:-8192"
+      ],
+      "limit": 1200,
+      "generation_reserve": -8192,
+      "total_required": null
+    }
+  }
+}

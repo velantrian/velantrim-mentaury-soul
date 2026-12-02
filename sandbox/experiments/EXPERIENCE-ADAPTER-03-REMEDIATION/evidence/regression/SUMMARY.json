@@ -327,5 +327,82 @@
   "base": "FEATURE_ABSENT",
   "head": "NOT_REPRODUCED",
   "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A01",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A02",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A03",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A04",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A05",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A06",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A07",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A08",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "A09",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "N06",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
+ },
+ {
+  "id": "I01",
+  "kind": "feature",
+  "base": "FEATURE_ABSENT",
+  "head": "NOT_REPRODUCED",
+  "transition": "NEW_FEATURE_OK"
  }
 ]

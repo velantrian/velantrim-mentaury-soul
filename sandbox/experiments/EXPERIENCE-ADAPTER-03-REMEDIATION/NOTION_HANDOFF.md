@@ -17,8 +17,9 @@
 | Бюджет / квитанции | нет проверки итогового payload, нет квитанций | проверка окончательного payload; квитанция = что реально получил mock-транспорт |
 
 ## Цифры
-Регрессия 47 тестов × 2 маршрута: HEAD 47/47 NOT_REPRODUCED; 27 FIXED, 12 новых свойств, 5 контролей, 3 без изменений.
-Мутационный аудит: 17/18 (M04a ожидаемо). Воспроизведение на BASE: 27/27 вердиктов аудита.
+Регрессия (ремедиация-2): 58 предикатов × 2 маршрута: HEAD 58/58 NOT_REPRODUCED; 27 FIXED, 23 новых свойства, 5 контролей, 3 без изменений.
+Мутационный аудит: 42 мутанта, 39/39 ожидаемых поймано содержательно (ERROR 0, INERT 0), 3 выживают по замыслу. Воспроизведение на BASE: 27/27 вердиктов аудита.
+(Прежнее «17/18» было завышено: ошибка в мутанте M10 считалась поимкой; строго 16/18 — исправлено.)
 
 ## Новая находка для CAUSAL-01 (Stage B)
 Каталоги состояния/снимков ключуются без полярности: после получения опыта H2 (SWAP) закешированный снимок H1 восстанавливает урок H2.
@@ -35,5 +36,9 @@ Draft PR: https://github.com/velantrian/velantrim-mentaury-soul/pull/234 · Ве
 Воспроизведение: `MENTAURY_APP_CHECKOUT=<clean a8c41f83…> bash run_all.sh <empty_dir>`
 
 ## Статус
-IMPLEMENTATION_STATUS: IMPLEMENTED_OFFLINE (P0-01 Soul-applicability STOPPED) · REGRESSION_STATUS: 47/47 HEAD · CAUSAL_COMPATIBILITY: AFFECTED (см. матрицу) ·
-INDEPENDENT_ACCEPTANCE: PENDING · LIVE_AUTHORIZATION: CLOSED
+IMPLEMENTATION_STATUS: IMPLEMENTED_OFFLINE (P0-01 Soul-applicability STOPPED) · REGRESSION_STATUS: 58/58 HEAD · CAUSAL_COMPATIBILITY: AFFECTED (см. матрицу) ·
+INDEPENDENT_ACCEPTANCE: DONE · ACCEPTANCE_FIXES: APPLIED_PENDING_REVIEW · LIVE_AUTHORIZATION: CLOSED
+
+## Ремедиация-2 после независимой приёмки (Codex)
+Исправлены в адаптере (код `f02db25`): A01 нейтральный профиль не меняет реплику/ограничения · A02 восстановление требует доверенных якорей, записанных раннером вне снимка · A03 откат публикации · A04 проверка установленной копии, symlink/sidecar · A05 невозможные переходы журнала · A06 кандидаты = ссылки · A07 квитанция привязана к вызову (id+nonce) · A08 проверка лимитов · A09 ограничения во всех плечах, зарезервированные метки · I01 ORACLE не «свидетельство пользователя» · T01/T02 честный учёт и код выхода тестов.
+Отчёт: `reports/REMEDIATION2_REPORT.md`. Контракт для Cursor: `reports/INTEGRATION_CONTRACT_FOR_CURSOR.md`. Остаётся у Cursor: C01–C05 (раннер). Подключение не выполнено; нужен Owner GO.
