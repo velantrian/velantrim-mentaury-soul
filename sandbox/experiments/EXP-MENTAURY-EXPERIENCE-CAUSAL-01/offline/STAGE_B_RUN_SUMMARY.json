@@ -1,0 +1,34 @@
+{
+  "stage": "B",
+  "mode": "MOCK_TRANSPORT",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "model_id": "deepseek-flash",
+  "model_params": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 8192
+  },
+  "api_calls_real": 0,
+  "mock_transport_calls": 152,
+  "probe_cells": {
+    "ok": 88,
+    "total": 88
+  },
+  "revision_cells": {
+    "ok": 8,
+    "total": 8
+  },
+  "selective_cells": {
+    "ok": 2,
+    "total": 2
+  },
+  "n_payloads_audited": 88,
+  "finished_at": "2026-12-02T14:46:56Z"
+}

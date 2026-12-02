@@ -1,0 +1,90 @@
+[
+  {
+    "available": true,
+    "relevant": "not_graph_ranked",
+    "retrieved": true,
+    "transmitted": true,
+    "excluded": "no_native_selective_exclude_engine",
+    "actually_applied": "NOT_TESTED_mock",
+    "mechanism": "NotesExperienceStore / Soul memory_block as-is",
+    "limitation": "Нет графового selective retrieval; dump/доступность на уровне store EI-04. RESEARCH_LIMITATIONS.",
+    "irrelevant_fixture_prepared": "При выборе цветов интерфейса сначала проверить контрастность текста, затем декор",
+    "store_contents_requested": [
+      "relevant",
+      "irrelevant",
+      "stale",
+      "revised",
+      "with_exceptions"
+    ],
+    "restore": {
+      "returncode": 0,
+      "stdout": "{\"ok\": true, \"config\": \"A\"}",
+      "stderr": "",
+      "result": {
+        "pid_note": "child_process",
+        "config": "A",
+        "restore": {
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B-MOCK-CHILD-RESTORE/F/A/CF01",
+          "boundary_kind": "DURABLE_STATE_BOUNDARY"
+        },
+        "memory_meta": {
+          "config": "A",
+          "used": true,
+          "n": 1
+        },
+        "memory_used": true,
+        "memory_chars": 1330,
+        "has_notes_marker": true,
+        "has_soul_marker": false,
+        "has_oracle_field": false,
+        "soul_proof": false,
+        "notes_proof": true
+      },
+      "ok": true
+    }
+  },
+  {
+    "available": true,
+    "relevant": "not_graph_ranked",
+    "retrieved": true,
+    "transmitted": true,
+    "excluded": "no_native_selective_exclude_engine",
+    "actually_applied": "NOT_TESTED_mock",
+    "mechanism": "NotesExperienceStore / Soul memory_block as-is",
+    "limitation": "Нет графового selective retrieval; dump/доступность на уровне store EI-04. RESEARCH_LIMITATIONS.",
+    "irrelevant_fixture_prepared": "В редактуре новостей сначала проверять источник цитаты, затем стиль заголовка.",
+    "store_contents_requested": [
+      "relevant",
+      "irrelevant",
+      "stale",
+      "revised",
+      "with_exceptions"
+    ],
+    "restore": {
+      "returncode": 0,
+      "stdout": "{\"ok\": true, \"config\": \"A\"}",
+      "stderr": "",
+      "result": {
+        "pid_note": "child_process",
+        "config": "A",
+        "restore": {
+          "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/stage_b_state/state/CAUSAL-B-MOCK-CHILD-RESTORE/F/A/CF02",
+          "boundary_kind": "DURABLE_STATE_BOUNDARY"
+        },
+        "memory_meta": {
+          "config": "A",
+          "used": true,
+          "n": 1
+        },
+        "memory_used": true,
+        "memory_chars": 1308,
+        "has_notes_marker": true,
+        "has_soul_marker": false,
+        "has_oracle_field": false,
+        "soul_proof": false,
+        "notes_proof": true
+      },
+      "ok": true
+    }
+  }
+]

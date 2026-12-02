@@ -1,0 +1,251 @@
+{
+  "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
+  "stage": "B",
+  "mode": "MOCK_TRANSPORT_PREFLIGHT",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "causal_effect": "NOT_TESTED",
+  "model_id": "deepseek-flash",
+  "model_params": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 8192
+  },
+  "api_calls_real": 0,
+  "passed": 16,
+  "total": 16,
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "B01",
+      "pass": true,
+      "detail": {
+        "n_probe_cells": 88
+      }
+    },
+    {
+      "id": "B02",
+      "pass": true,
+      "detail": {
+        "n_transport_acq_cells": 48
+      }
+    },
+    {
+      "id": "B03",
+      "pass": true,
+      "detail": {
+        "guard": "LIVE_ROUTE_OFFLINE_FIXTURE_NEGATIVE",
+        "pass": true,
+        "cases": [
+          {
+            "name": "offline_helper_into_A",
+            "accepted": false,
+            "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "synthetic_fixture_into_C",
+            "accepted": false,
+            "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "oracle_outside_control",
+            "accepted": false,
+            "code": "ORACLE_OUTSIDE_CONTROL",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "oracle_in_control",
+            "accepted": true,
+            "code": "ORACLE_CONTROL_OK",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "mock_ok_offline_readiness",
+            "accepted": true,
+            "code": "LIVE_ADMISSIBLE",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "mock_on_network_rejected",
+            "accepted": false,
+            "code": "MOCK_PROVENANCE_ON_NETWORK",
+            "expect_reject": true,
+            "pass": true
+          },
+          {
+            "name": "real_model_ok",
+            "accepted": true,
+            "code": "LIVE_ADMISSIBLE",
+            "expect_reject": false,
+            "pass": true
+          },
+          {
+            "name": "natural_lesson_text_overlap_not_blocked_by_content",
+            "accepted": true,
+            "code": "CONTENT_OVERLAP_OK",
+            "expect_reject": false,
+            "note": "совпадение текста с ожидаемой стратегией само по себе не запрещено",
+            "natural_overlap_observed": true,
+            "pass": true
+          }
+        ],
+        "note": "Отказ по provenance; естественное совпадение урока с стратегией не блокируется."
+      }
+    },
+    {
+      "id": "B04",
+      "pass": true,
+      "detail": {
+        "oracle_outside": "ORACLE_OUTSIDE_CONTROL",
+        "oracle_ok": "ORACLE_CONTROL_OK",
+        "payload_leak_free": true
+      }
+    },
+    {
+      "id": "B05",
+      "pass": true,
+      "detail": {
+        "A": true,
+        "C": true
+      }
+    },
+    {
+      "id": "B06",
+      "pass": true,
+      "detail": {
+        "n_checked": 80
+      }
+    },
+    {
+      "id": "B07",
+      "pass": true,
+      "detail": {
+        "n": 88,
+        "all_pass": true
+      }
+    },
+    {
+      "id": "B08",
+      "pass": true,
+      "detail": {
+        "n_distinct_systems": 1,
+        "hint_controls": 8,
+        "main_hint_leaks": 0
+      }
+    },
+    {
+      "id": "B09",
+      "pass": true,
+      "detail": {
+        "n_swap": 8
+      }
+    },
+    {
+      "id": "B10",
+      "pass": true,
+      "detail": {
+        "n_revision": 8,
+        "content_changed": 8
+      }
+    },
+    {
+      "id": "B11",
+      "pass": true,
+      "detail": {
+        "stage": "B",
+        "mode": "MOCK_TRANSPORT",
+        "authorization_status": "CLOSED",
+        "live_status": "NOT_RUN",
+        "causal_effect": "NOT_TESTED",
+        "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "model_id": "deepseek-flash",
+        "model_params": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high",
+          "temperature": 0,
+          "stream": false,
+          "max_tokens": 8192
+        },
+        "api_calls_real": 0,
+        "mock_transport_calls": 152,
+        "probe_cells": {
+          "ok": 88,
+          "total": 88
+        },
+        "revision_cells": {
+          "ok": 8,
+          "total": 8
+        },
+        "selective_cells": {
+          "ok": 2,
+          "total": 2
+        },
+        "n_payloads_audited": 88,
+        "finished_at": "2026-12-02T14:46:56Z"
+      }
+    },
+    {
+      "id": "B12",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "error": "LIVE refused: real network transport requires Owner GO + allow_network=true (serialization path remains open when http_transport is injected)"
+      }
+    },
+    {
+      "id": "B13",
+      "pass": true,
+      "detail": {
+        "over": {
+          "ok": false,
+          "code": "CALLS_EXCEEDED",
+          "calls_used": 1000,
+          "max_calls": 10
+        },
+        "under": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "B14",
+      "pass": true,
+      "detail": {
+        "fail_closed_on_length": true,
+        "no_auto_resume_truncated": true,
+        "on_finish_reason_length": "STOP_CELL",
+        "on_ambiguous_parse": "STOP_CELL"
+      }
+    },
+    {
+      "id": "B15",
+      "pass": true,
+      "detail": {
+        "blind": true,
+        "mapping_pointer": true
+      }
+    },
+    {
+      "id": "B_BASELINE",
+      "pass": true,
+      "detail": {
+        "expected": "a8c41f83697fb281c051012260319b921cf2bde8",
+        "actual": "a8c41f83697fb281c051012260319b921cf2bde8"
+      }
+    }
+  ],
+  "finished_at": "2026-12-02T14:47:04Z"
+}

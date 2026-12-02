@@ -1,0 +1,53 @@
+{
+  "stage": "B_FINAL_PROPOSAL",
+  "authorization_status": "CLOSED",
+  "live_status": "NOT_RUN",
+  "model": "deepseek-flash",
+  "model_id_verified": "deepseek-flash",
+  "model_params": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 8192
+  },
+  "pro_resume": false,
+  "pricing_usd_per_1m": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_hit": 0.006,
+    "source": "DeepSeek peak flash"
+  },
+  "call_plan": {
+    "probe_cells": 88,
+    "end_to_end_acquisition_calls": 32,
+    "probe_calls": 88,
+    "revision_chain_extra_calls_min": 24,
+    "selective_extra_calls_min": 4,
+    "control_object_loads_estimated": 24,
+    "planned_api_calls_min": 148,
+    "planned_api_calls_with_controls": 172,
+    "planned_api_calls_with_20pct_contingency": 206,
+    "mock_transport_calls_observed_stage_b": 152
+  },
+  "proposed_hard_limits": {
+    "max_calls": 206,
+    "max_tokens": 2500000,
+    "max_usd": 1.0,
+    "fail_closed_on_length": true,
+    "no_auto_resume_truncated": true,
+    "retries": 0
+  },
+  "usd_estimate_peak": {
+    "assumptions": {
+      "avg_prompt_tokens": 1200,
+      "avg_completion_tokens": 900
+    },
+    "per_call_approx": 0.00144,
+    "total_min_148": 0.2131,
+    "total_contingency_206": 0.2966
+  },
+  "note": "Предложение лимитов ≠ Owner GO. Предыдущая оценка 148/~177/~$0.26 уточнена с учётом control loads; contingency 206 / $1 hard cap."
+}

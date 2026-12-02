@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "stage": "A.1-FINAL-RECONCILIATION",
+  "stage": "B-EXECUTION-READINESS",
   "mode": "OFFLINE_PREFLIGHT_CORRECTION",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
@@ -48,5 +48,35 @@
   "historical_a1_archive_sha256": "04b665e1046babee09f0f111783e72d3dab41013c5f80d08658e232010fc7ab9",
   "final_archive": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01-STAGE-A1-FINAL.tar.gz",
   "final_archive_sha256_note": "authoritative value is portable/ARCHIVE_SHA256_FINAL.txt; if this field drifts, trust sidecar",
-  "final_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_FINAL.txt"
+  "final_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_FINAL.txt",
+  "stage_b_finished_at": "2026-12-02T14:47:25Z",
+  "prior_tip_before_stage_b": "87c5741bb6ed3a2d048ac2635ec8894a3581eed6",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "api_calls_real": 0,
+  "stage_b": {
+    "preflight": "16/16",
+    "probe_cells": {
+      "ok": 88,
+      "total": 88
+    },
+    "revision_cells": {
+      "ok": 8,
+      "total": 8
+    },
+    "selective_cells": {
+      "ok": 2,
+      "total": 2
+    },
+    "mock_transport_calls": 152,
+    "payload_audit_all_pass": true,
+    "live_isolation_negative": true
+  },
+  "live_experience_lab_pointer": {
+    "implemented": false,
+    "notion": "https://app.notion.com/p/42aac84d0547810e825cf1f71c028722",
+    "github": "https://github.com/velantrian/velantrim-mentaury-soul/tree/research/live-experience-lab/sandbox/experiments/MENTAURY-LIVE-EXPERIENCE-LAB",
+    "commit": "b2153300ceee8ca2827f5c51023995382565ac31"
+  },
+  "stage_b_archive": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01-STAGE-B.tar.gz",
+  "stage_b_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_STAGE_B.txt"
 }

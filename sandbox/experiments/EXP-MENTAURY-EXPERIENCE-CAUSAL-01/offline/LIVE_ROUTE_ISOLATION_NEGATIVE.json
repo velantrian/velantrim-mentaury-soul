@@ -1,0 +1,65 @@
+{
+  "guard": "LIVE_ROUTE_OFFLINE_FIXTURE_NEGATIVE",
+  "pass": true,
+  "cases": [
+    {
+      "name": "offline_helper_into_A",
+      "accepted": false,
+      "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+      "expect_reject": true,
+      "pass": true
+    },
+    {
+      "name": "synthetic_fixture_into_C",
+      "accepted": false,
+      "code": "OFFLINE_FIXTURE_REJECTED_FROM_LIVE",
+      "expect_reject": true,
+      "pass": true
+    },
+    {
+      "name": "oracle_outside_control",
+      "accepted": false,
+      "code": "ORACLE_OUTSIDE_CONTROL",
+      "expect_reject": true,
+      "pass": true
+    },
+    {
+      "name": "oracle_in_control",
+      "accepted": true,
+      "code": "ORACLE_CONTROL_OK",
+      "expect_reject": false,
+      "pass": true
+    },
+    {
+      "name": "mock_ok_offline_readiness",
+      "accepted": true,
+      "code": "LIVE_ADMISSIBLE",
+      "expect_reject": false,
+      "pass": true
+    },
+    {
+      "name": "mock_on_network_rejected",
+      "accepted": false,
+      "code": "MOCK_PROVENANCE_ON_NETWORK",
+      "expect_reject": true,
+      "pass": true
+    },
+    {
+      "name": "real_model_ok",
+      "accepted": true,
+      "code": "LIVE_ADMISSIBLE",
+      "expect_reject": false,
+      "pass": true
+    },
+    {
+      "name": "natural_lesson_text_overlap_not_blocked_by_content",
+      "accepted": true,
+      "code": "CONTENT_OVERLAP_OK",
+      "expect_reject": false,
+      "note": "совпадение текста с ожидаемой стратегией само по себе не запрещено",
+      "natural_overlap_observed": true,
+      "pass": true
+    }
+  ],
+  "note": "Отказ по provenance; естественное совпадение урока с стратегией не блокируется."
+}

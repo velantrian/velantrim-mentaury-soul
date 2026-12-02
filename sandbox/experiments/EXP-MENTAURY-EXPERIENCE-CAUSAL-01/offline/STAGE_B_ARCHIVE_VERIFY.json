@@ -1,0 +1,9 @@
+{
+  "n_listed": 49,
+  "ok": 49,
+  "fail": 0,
+  "failures": [],
+  "archive_sha256": "d118fa779c59925a27170a2ab33a4700bae9870e46768da46948f05f674222c0",
+  "pass": true,
+  "deterministic_gzip": true
+}

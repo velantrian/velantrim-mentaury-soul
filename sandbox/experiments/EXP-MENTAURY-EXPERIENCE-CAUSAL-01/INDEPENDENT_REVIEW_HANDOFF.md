@@ -1,32 +1,25 @@
-# INDEPENDENT_REVIEW_HANDOFF — CAUSAL-01 Stage A
+# INDEPENDENT_REVIEW_HANDOFF — CAUSAL-01 Stage B
 
-## For reviewer (Manus / Claude / independent)
+## What to review
 
-You will receive **after LIVE** (not now):
+Stage B **execution readiness** (mock transport). Not LIVE results.
 
-1. Blind pack of anonymized probe answers
-2. Frozen rubric (this package)
-3. Family probes without condition labels
+## Exact pins
 
-You will **not** receive sealed mapping.
+- Application baseline: `a8c41f83697fb281c051012260319b921cf2bde8`
+- Prior tip before Stage B work: `87c5741bb6ed3a2d048ac2635ec8894a3581eed6`
+- Package: `sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/`
 
-## Stage A status
+## Must verify
 
-Blind pack for LIVE answers: **NOT_CREATED** (LIVE NOT_RUN).  
-Placeholder structure: `blind/BLIND_PACK_PLACEHOLDER.json`.
+1. B01–B15 all PASS in `EXECUTION_PREFLIGHT_RESULTS.json`
+2. 88/88 probe cells + revision/selective in `STAGE_B_RUN_SUMMARY.json`
+3. `LIVE_ROUTE_ISOLATION_NEGATIVE.json` rejects offline fixtures by provenance
+4. `CONTEXT_PAYLOAD_AUDIT.json` — no history replay / oracle / main-arm hint leaks
+5. API real calls = 0
+6. Historical Stage A/A.1 archives untouched
+7. Live Experience Lab not implemented (pointer only)
 
-## Conflict of interest
+## Non-goals
 
-Executor of Stage A is **not** independent blind scorer of future LIVE.
-
-
-## Stage A.1 correction checks for independent reviewer
-
-Verify against primary artifacts (not chat summaries):
-
-1. No `lesson_direction_for_offline_oracle_tests_only` / `expected_after_H*` in `offline/PREFLIGHT_MESSAGE_EXAMPLES.json` or matrix audit payloads.
-2. Sealed labels only under `offline/sealed_expected/` with visibility marker.
-3. A payloads contain `СОХРАНЁННЫЙ ОПЫТ`; C payloads contain `SOUL CONTEXT` for same source proposal (T12).
-4. SWAP cells use full opposite-polarity memory; mixed-swap negative regression exists.
-5. `MOCK_JSON_FILE` explicitly `soul_proof=false`.
-6. Do not treat offline PASS as causal proof.
+NO causal effect claim · NO LIVE · NO merge · NO core · NO graph · NO unblind

@@ -13,3 +13,9 @@
 ## Stage A.1 note
 
 Oracle metadata leakage and mixed SWAP from Stage A preflight were corrected offline; LIVE causal status remains NOT_TESTED.
+
+## Stage B note
+
+- Selective experience: EI-04 `memory_block` / NotesExperienceStore без графового ранжирования exclude — зафиксировано в `offline/SELECTIVE_EXPERIENCE_NOTES.json`.
+- Mock transport readiness ≠ LIVE; API calls remain 0 until Owner GO.
+- Live Experience Lab — pointer only, не смешивать с матрицей CAUSAL-01.

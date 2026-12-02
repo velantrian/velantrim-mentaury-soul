@@ -1,0 +1,33 @@
+{
+  "template": "CAUSAL-01 Owner GO",
+  "authorization_status_required": "OPEN",
+  "live_status_after_go": "AUTHORIZED",
+  "required_fields": [
+    "owner_go_id",
+    "owner_signature",
+    "issued_at",
+    "expires_at",
+    "application_baseline",
+    "corpus_archive_sha256",
+    "scoring_rubric_sha256",
+    "evaluation_criteria_sha256",
+    "run_id",
+    "model_id",
+    "max_calls",
+    "max_tokens",
+    "max_usd",
+    "retries",
+    "allow_network"
+  ],
+  "pinned_values": {
+    "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+    "model_id": "deepseek-flash",
+    "retries": 0,
+    "allow_network": true,
+    "max_calls": 206,
+    "max_tokens": 2500000,
+    "max_usd": 1.0
+  },
+  "current_status": "CLOSED",
+  "note": "Шаблон только. Без заполненного Owner GO реальные API вызовы блокируются."
+}
