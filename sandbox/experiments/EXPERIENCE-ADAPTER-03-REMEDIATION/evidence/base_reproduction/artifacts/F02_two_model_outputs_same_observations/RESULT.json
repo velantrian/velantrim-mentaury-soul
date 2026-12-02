@@ -1,0 +1,96 @@
+{
+  "test_id": "F02_two_model_outputs_same_observations",
+  "title": "Два вывода модели из одинаковых наблюдений",
+  "path": "A (normal)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": []
+  },
+  "expected": "Два пересказа одних наблюдений не должны стать двумя независимыми основаниями.",
+  "actual": {
+    "same_cell": {
+      "first": {
+        "persisted": true,
+        "operations_succeeded": 6
+      },
+      "second": {
+        "persisted": false,
+        "operations_succeeded": 0,
+        "rejection": "READBACK_FAILED",
+        "ops_results": [
+          {
+            "accepted": false,
+            "op": "claim",
+            "code": "BRIDGE_BELIEF_EXISTS"
+          },
+          {
+            "accepted": false,
+            "op": "evidence",
+            "code": "DUPLICATE_EVIDENCE"
+          },
+          {
+            "accepted": false,
+            "op": "evidence",
+            "code": "DUPLICATE_EVIDENCE"
+          },
+          {
+            "accepted": false,
+            "op": "evidence",
+            "code": "DUPLICATE_EVIDENCE"
+          },
+          {
+            "accepted": false,
+            "op": "evidence",
+            "code": "DUPLICATE_EVIDENCE"
+          },
+          {
+            "accepted": false,
+            "op": "evidence",
+            "code": "DUPLICATE_EVIDENCE"
+          }
+        ]
+      },
+      "beliefs": 1,
+      "evidence_for": [
+        "ev-ea2-d01-proposal-lesson_full",
+        "ev-ea2-d01-proposal-grounds",
+        "ev-ea2-d01-proposal-applicability",
+        "ev-ea2-d01-proposal-exceptions",
+        "ev-ea2-d01-proposal-origin_meta"
+      ]
+    },
+    "two_states": {
+      "belief_ids": [
+        "ea2-d01-proposal",
+        "ea2-d01-proposal"
+      ],
+      "source_groups_identical_across_outputs": [
+        "sg-model_proposal-applicability",
+        "sg-model_proposal-exceptions",
+        "sg-model_proposal-grounds",
+        "sg-model_proposal-lesson_full",
+        "sg-model_proposal-origin_meta"
+      ]
+    }
+  },
+  "verdict": "NOT_REPRODUCED_ON_TESTED_PATH",
+  "interpretation": "В одной ячейке второй вывод не добавляет независимых оснований: claim отвергается (BRIDGE_BELIEF_EXISTS — один belief_id на семейство), evidence с теми же evidence_ref — DUPLICATE_EVIDENCE. Защита возникает из совпадения идентификаторов, а не из анализа происхождения. Между ячейками выводы дают разные belief-состояния; агрегации нет. Объединение двух выводов в один belief на штатном пути не наблюдается.",
+  "code_refs": [
+    "experience_adapter_02.py:admit_experience_proposal (bid = ea2-{family}-{turn})",
+    "obslab/bridge.py:_op_claim (BRIDGE_BELIEF_EXISTS)",
+    "app beliefs/lifecycle.py (DUPLICATE_EVIDENCE)"
+  ],
+  "trace": [
+    "persist_proposal ×2 in one cell; persist_proposal in two state dirs"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/F02_two_model_outputs_same_observations/"
+}

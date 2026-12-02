@@ -1,0 +1,119 @@
+{
+  "test_id": "CTX_A2_ABA_fixed_time_no_intermediate_gate",
+  "title": "A→B→A, фиксированное время, без промежуточного гейта",
+  "path": "B (diagnostic) + A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops incl. gate"
+    ]
+  },
+  "expected": "Различие контекстов A и B должно быть выразимо.",
+  "actual": [
+    {
+      "step": "claim",
+      "admission": {
+        "accepted": true
+      },
+      "historical_record": {
+        "event_count": 2,
+        "evidence_for": [],
+        "evidence_against": []
+      },
+      "status": "hypothesis",
+      "gate_outcomes": [],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=hypothesis | evidence_for=0 evidence_against=0 | open_contradictions=0 | gate_outcomes=none | claim_ref=claim-x-works"
+    },
+    {
+      "step": "contradiction B",
+      "admission": {
+        "accepted": true
+      },
+      "historical_record": {
+        "event_count": 7,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": [
+          "b1",
+          "b2"
+        ]
+      },
+      "status": "contested",
+      "gate_outcomes": [],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contested | evidence_for=2 evidence_against=2 | open_contradictions=1 | gate_outcomes=none | claim_ref=claim-x-works"
+    },
+    {
+      "step": "gate after B",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "CONFLICT",
+        "gate_outcome": "conflict"
+      },
+      "historical_record": {
+        "event_count": 8,
+        "evidence_for": [
+          "a1",
+          "a2"
+        ],
+        "evidence_against": [
+          "b1",
+          "b2"
+        ]
+      },
+      "status": "contested",
+      "gate_outcomes": [
+        "conflict"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contested | evidence_for=2 evidence_against=2 | open_contradictions=1 | gate_outcomes=conflict | claim_ref=claim-x-works"
+    },
+    {
+      "step": "gate after return to A",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "CONFLICT",
+        "gate_outcome": "conflict"
+      },
+      "historical_record": {
+        "event_count": 10,
+        "evidence_for": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "evidence_against": [
+          "b1",
+          "b2"
+        ]
+      },
+      "status": "contested",
+      "gate_outcomes": [
+        "conflict",
+        "conflict"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief x-works: \"Стратегия X работает\" | status=contested | evidence_for=3 evidence_against=2 | open_contradictions=1 | gate_outcomes=conflict,conflict | claim_ref=claim-x-works"
+    }
+  ],
+  "verdict": "REPRODUCED",
+  "interpretation": "Свидетельства A и B ложатся на один belief и дают fail-closed CONFLICT; статус остаётся contested. Гейт корректно отказывается выбирать, но различие «работает в A, не в B» текущим контрактом belief не выражается — оно выглядит как конфликт.",
+  "code_refs": [
+    "app src/mentaury/evidence/gate.py:159-167",
+    "app src/mentaury/beliefs/evidence_gate.py:190-200"
+  ],
+  "trace": [
+    "claim → ev(A)×2 → ev(B)×2 → contradiction → gate → ev(A) → gate"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/CTX_A2_ABA_fixed_time_no_intermediate_gate/"
+}

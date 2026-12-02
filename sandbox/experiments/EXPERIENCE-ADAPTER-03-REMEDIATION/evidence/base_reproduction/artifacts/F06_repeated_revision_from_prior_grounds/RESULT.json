@@ -1,0 +1,81 @@
+{
+  "test_id": "F06_repeated_revision_from_prior_grounds",
+  "title": "Повторная ревизия из прежних оснований",
+  "path": "A (normal) + B (diagnostic gate)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "path B gate on copy"
+    ]
+  },
+  "expected": "Ревизия из уже учтённых оснований не должна добавлять новое основание.",
+  "actual": {
+    "identical_repeat": {
+      "first": [
+        {
+          "accepted": true,
+          "op": "evidence"
+        }
+      ],
+      "second": [
+        {
+          "accepted": false,
+          "op": "evidence"
+        }
+      ],
+      "second_applied": false
+    },
+    "reworded_same_grounds": {
+      "applied": true,
+      "ops": [
+        {
+          "accepted": true,
+          "op": "evidence"
+        }
+      ]
+    },
+    "evidence_for_refs": [
+      "ev-ea2-d01-proposal-lesson_full",
+      "ev-ea2-d01-proposal-grounds",
+      "ev-ea2-d01-proposal-applicability",
+      "ev-ea2-d01-proposal-exceptions",
+      "ev-ea2-d01-proposal-origin_meta",
+      "ev-ea2-d01-proposal-refine-d9a0e135",
+      "ev-ea2-d01-proposal-refine-6f457806"
+    ],
+    "distinct_for_groups": [
+      "sg-model_proposal-applicability",
+      "sg-model_proposal-exceptions",
+      "sg-model_proposal-grounds",
+      "sg-model_proposal-lesson_full",
+      "sg-model_proposal-origin_meta",
+      "sg-revision-refine"
+    ],
+    "pathB_gate": {
+      "accepted": false,
+      "rejection_code": "INVALID_EVIDENCE_SET",
+      "gate_outcome": null,
+      "audit_event_committed": true,
+      "exception": null,
+      "message": "duplicate provenance_ref cannot manufacture independent evidence"
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Дословный повтор отвергается (тот же evidence_ref по хешу содержимого → DUPLICATE_EVIDENCE). Перефразированная ревизия с ТЕМИ ЖЕ grounds принимается как новая evidence-запись; source_group у неё общий (sg-revision-refine), поэтому гейт считает её одной дополнительной группой — к пяти группам из F01 добавляется шестая. Новые основания не проверяются. Побочный эффект (путь B): у refine-записей нет provenance_ref, bridge подставляет 'provenance:sg-revision-refine' обеим, и последующий вызов гейта получает INVALID_EVIDENCE_SET (duplicate provenance_ref) — belief становится негейтуемым.",
+  "code_refs": [
+    "experience_adapter_02.py:admit_revision (refine → evidence 'for', ref = hash(content))"
+  ],
+  "trace": [
+    "persist_revision ×3 → admit_revision → apply_ops_with_content_ledger"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/F06_repeated_revision_from_prior_grounds/"
+}

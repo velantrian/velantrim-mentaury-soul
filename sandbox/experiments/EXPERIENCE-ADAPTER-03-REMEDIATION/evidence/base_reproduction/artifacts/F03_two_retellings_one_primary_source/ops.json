@@ -1,0 +1,39 @@
+[
+  {
+    "accepted": true,
+    "rejection_code": null,
+    "message": null,
+    "event_ids": [
+      "evt-0f1ea7604e-v1",
+      "evt-0f1ea7604e-v2"
+    ],
+    "op": "claim",
+    "belief_id": "f03",
+    "at": "2026-12-02T12:00:00Z",
+    "stream_version_before": 0
+  },
+  {
+    "accepted": true,
+    "rejection_code": null,
+    "message": null,
+    "event_ids": [
+      "evt-0f1ea7604e-v3"
+    ],
+    "op": "evidence",
+    "belief_id": "f03",
+    "at": "2026-12-02T12:00:00Z",
+    "stream_version_before": 2
+  },
+  {
+    "accepted": true,
+    "rejection_code": null,
+    "message": null,
+    "event_ids": [
+      "evt-0f1ea7604e-v4"
+    ],
+    "op": "evidence",
+    "belief_id": "f03",
+    "at": "2026-12-02T12:00:00Z",
+    "stream_version_before": 3
+  }
+]

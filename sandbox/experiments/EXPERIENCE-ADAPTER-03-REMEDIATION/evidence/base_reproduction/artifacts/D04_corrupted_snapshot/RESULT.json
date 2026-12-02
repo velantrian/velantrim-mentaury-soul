@@ -1,0 +1,83 @@
+{
+  "test_id": "D04_corrupted_snapshot",
+  "title": "Повреждённый снимок состояния",
+  "path": "A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "edit/truncate snapshot files on disk"
+    ]
+  },
+  "expected": "Повреждение обнаруживается до доставки.",
+  "actual": {
+    "a_ledger_text_tampered": {
+      "restore": {
+        "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D04_corrupted_snapshot/a_ledger_text_tampered/state/ETR/F/C/D01",
+        "boundary_kind": "DURABLE_STATE_BOUNDARY"
+      },
+      "delivered": true,
+      "bridge_verify_all_ok": true,
+      "lesson_full_null_in_lab_content": false,
+      "lab_content_present": true,
+      "soul_context_present": true,
+      "evidence_for_count_line": "evidence_for=5 evidence_against=0",
+      "tampered_text_delivered": true
+    },
+    "b_event_payload_tampered": {
+      "rows_changed": 1,
+      "core_trigger_refusal": "payload material cannot be rewritten",
+      "triggers_dropped_by_test": [
+        "events_are_immutable_on_update",
+        "events_are_immutable_on_delete",
+        "payload_material_cannot_be_rewritten",
+        "idempotency_records_are_immutable_on_update",
+        "idempotency_records_are_immutable_on_delete",
+        "redactions_are_immutable_on_update",
+        "redactions_are_immutable_on_delete"
+      ],
+      "restore": {
+        "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D04_corrupted_snapshot/b_event_payload_tampered/state/ETR/F/C/D01",
+        "boundary_kind": "DURABLE_STATE_BOUNDARY"
+      },
+      "delivered": true,
+      "bridge_verify_all_ok": false,
+      "lesson_full_null_in_lab_content": false,
+      "lab_content_present": true,
+      "soul_context_present": true,
+      "evidence_for_count_line": "evidence_for=5 evidence_against=0",
+      "tampered_text_delivered": true
+    },
+    "c_sqlite_truncated": {
+      "restore": {
+        "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D04_corrupted_snapshot/c_sqlite_truncated/state/ETR/F/C/D01",
+        "boundary_kind": "DURABLE_STATE_BOUNDARY"
+      },
+      "delivered": false,
+      "exception": "DatabaseError: database disk image is malformed",
+      "bridge_verify_all_ok": "EXC DatabaseError: database disk image is malformed",
+      "lesson_full_null_in_lab_content": false,
+      "lab_content_present": false,
+      "soul_context_present": false
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "(a) подмена текста в lab-ledger доставляется модели без обнаружения (content_sha256 записан, но не проверяется). (b) ядро отказывает в перезаписи payload SQL-триггером (payload material cannot be rewritten) — положительная находка; если правка сделана в обход триггеров (внешнее редактирование файла), R0/R1 bridge.verify() её обнаруживает (all_ok=false), но путь чтения verify() не вызывает и доставляет подменённое утверждение. (c) усечённый SQLite — громкий отказ (DatabaseError), доставки нет.",
+  "code_refs": [
+    "experience_adapter_02.py:EvidenceContentLedger.for_belief (no hash check)",
+    "durable_cycle.py:restore_cell (no integrity check)",
+    "obslab/bridge.py:verify (R0/R1)"
+  ],
+  "trace": [
+    "snapshot edit → restore_cell → memory_block; separately bridge.verify"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D04_corrupted_snapshot/"
+}

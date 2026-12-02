@@ -1,0 +1,45 @@
+{
+  "test_id": "D05_checksum_mismatch",
+  "title": "Несовпадение контрольной суммы снимка",
+  "path": "A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "edit snapshot file after SNAPSHOT_META"
+    ]
+  },
+  "expected": "restore_cell отказывает при несовпадении content_sha256.",
+  "actual": {
+    "recomputed_differs_from_SNAPSHOT_META": true,
+    "meta_file_after_restore_in_state": false,
+    "restore": {
+      "restored_to": "/tmp/claude-0/-home-user-velantrim-mentaury-soul/0455a263-302f-592a-9a50-e443fac8584c/scratchpad/p0/base_run/artifacts/D05_checksum_mismatch/state/ETR/F/C/D01",
+      "boundary_kind": "DURABLE_STATE_BOUNDARY"
+    },
+    "delivered": true,
+    "bridge_verify_all_ok": true,
+    "lesson_full_null_in_lab_content": false,
+    "lab_content_present": true,
+    "soul_context_present": true,
+    "evidence_for_count_line": "evidence_for=5 evidence_against=0",
+    "altered_applicability_delivered": true
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "snapshot_cell вычисляет и пишет content_sha256, restore_cell его не проверяет и удаляет SNAPSHOT_META.json из восстановленного каталога; изменённая применимость («любых систем» вместо «гайдов для посетителей») доставляется модели.",
+  "code_refs": [
+    "durable_cycle.py:snapshot_cell / restore_cell"
+  ],
+  "trace": [
+    "snapshot_cell → edit → restore_cell → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D05_checksum_mismatch/"
+}

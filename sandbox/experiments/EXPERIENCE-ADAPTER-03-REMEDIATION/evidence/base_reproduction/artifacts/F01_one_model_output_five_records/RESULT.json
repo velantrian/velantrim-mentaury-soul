@@ -1,0 +1,138 @@
+{
+  "test_id": "F01_one_model_output_five_records",
+  "title": "Один вывод модели → пять производных evidence-записей",
+  "path": "A (normal) + B (diagnostic gate)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)",
+      "P0-015 EvidenceGate via bridge gate op (path B only)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "path B: explicit bridge.apply({'op':'gate'}) on a copy of the path-A state"
+    ]
+  },
+  "expected": "Одна модельная интерпретация = один источник; гейт не должен давать supported.",
+  "actual": {
+    "pathA": {
+      "persisted": true,
+      "ops": 6,
+      "status": "hypothesis",
+      "gate_outcomes": [],
+      "evidence": [
+        {
+          "evidence_ref": "ev-ea2-d01-proposal-lesson_full",
+          "side": "for",
+          "source_group": "sg-model_proposal-lesson_full",
+          "provenance_ref": "prov:model_proposal:D01:proposal:lesson_full",
+          "reliability_milli": 800,
+          "relevance_milli": 900,
+          "observed_at": "2026-12-02T15:39:04Z"
+        },
+        {
+          "evidence_ref": "ev-ea2-d01-proposal-grounds",
+          "side": "for",
+          "source_group": "sg-model_proposal-grounds",
+          "provenance_ref": "prov:model_proposal:D01:proposal:grounds",
+          "reliability_milli": 800,
+          "relevance_milli": 900,
+          "observed_at": "2026-12-02T15:39:04Z"
+        },
+        {
+          "evidence_ref": "ev-ea2-d01-proposal-applicability",
+          "side": "for",
+          "source_group": "sg-model_proposal-applicability",
+          "provenance_ref": "prov:model_proposal:D01:proposal:applicability",
+          "reliability_milli": 800,
+          "relevance_milli": 900,
+          "observed_at": "2026-12-02T15:39:04Z"
+        },
+        {
+          "evidence_ref": "ev-ea2-d01-proposal-exceptions",
+          "side": "for",
+          "source_group": "sg-model_proposal-exceptions",
+          "provenance_ref": "prov:model_proposal:D01:proposal:exceptions",
+          "reliability_milli": 800,
+          "relevance_milli": 900,
+          "observed_at": "2026-12-02T15:39:04Z"
+        },
+        {
+          "evidence_ref": "ev-ea2-d01-proposal-origin_meta",
+          "side": "for",
+          "source_group": "sg-model_proposal-origin_meta",
+          "provenance_ref": "prov:model_proposal:D01:proposal:origin_meta",
+          "reliability_milli": 800,
+          "relevance_milli": 900,
+          "observed_at": "2026-12-02T15:39:04Z"
+        }
+      ],
+      "pcr_rebuilt": {
+        "fingerprint": "b8cdead53a0af0ac23b27f20027b14c4bce70b64e8f3811aa08b91c7e816fb00",
+        "source_class": "CURRENT_USER_TESTIMONY",
+        "source_origin": "PRIMARY",
+        "epistemic_role": "HYPOTHESIS",
+        "claim_type": "contextual",
+        "scope": {
+          "applies_to": [
+            "scope:ea2-d01-proposal"
+          ],
+          "may_support": [
+            "question:ea2-d01-proposal"
+          ],
+          "does_not_establish": [
+            "truth:universal"
+          ],
+          "unknowns": [
+            "unknown:independent-evidence",
+            "unknown:owner-authorization"
+          ],
+          "transfer_limits": [
+            "no:auto-belief"
+          ]
+        }
+      },
+      "pcr_fingerprint_matches_bound": true,
+      "distinct_source_groups_for": [
+        "sg-model_proposal-applicability",
+        "sg-model_proposal-exceptions",
+        "sg-model_proposal-grounds",
+        "sg-model_proposal-lesson_full",
+        "sg-model_proposal-origin_meta"
+      ]
+    },
+    "pathB": {
+      "gate": {
+        "accepted": true,
+        "rejection_code": null,
+        "gate_outcome": "supported",
+        "audit_event_committed": false,
+        "exception": null,
+        "message": null
+      },
+      "status_after": "supported",
+      "verify_all_ok": true
+    }
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Путь A: гейт штатным трактом НЕ вызывается (в EI-04/EI-03/LP04 нет ни одного op 'gate'), статус остаётся hypothesis. Но состояние, которое путь A оставляет, содержит 5 записей 'for' с 5 разными source_group/provenance_ref (reliability 800, relevance 900) из ОДНОГО ответа модели; любой последующий вызов гейта (путь B) переводит урок в терминальный supported. Это латентный дефект адаптера, а не наблюдение пути A. PCR-запись, связанная отпечатком, классифицирует model_proposal как CURRENT_USER_TESTIMONY (epistemic_role=HYPOTHESIS).",
+  "code_refs": [
+    "LIVE-PILOT-04/scripts/experience_adapter_02.py:_source_for_origin (all origins → CURRENT_USER_TESTIMONY)",
+    "LIVE-PILOT-04/scripts/experience_adapter_02.py:build_soul_experience_ops (5 evidence, source_group=f'sg-{origin}-{kind}')",
+    "app src/mentaury/evidence/gate.py:100-167 (counts distinct source_group; caller-asserted)",
+    "app src/mentaury/evidence/contracts.py:192-200 (≥2 groups, ≥800/800, ≤86400 s)",
+    "obslab/bridge.py:_op_gate"
+  ],
+  "trace": [
+    "dc.persist_proposal → ad.parse_experience_proposal → ad.admit_experience_proposal(config=C)",
+    "→ ad.build_soul_experience_ops → ad.apply_ops_with_content_ledger → bridge.apply(claim|evidence×5)",
+    "→ ClaimBoundBeliefLifecycle / BeliefLifecycle.decide → event store; EvidenceContentLedger.record ×5",
+    "[B] bridge.apply(gate) → EvidenceGatedBeliefLifecycle.decide → evaluate_evidence_gate"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/F01_one_model_output_five_records/"
+}

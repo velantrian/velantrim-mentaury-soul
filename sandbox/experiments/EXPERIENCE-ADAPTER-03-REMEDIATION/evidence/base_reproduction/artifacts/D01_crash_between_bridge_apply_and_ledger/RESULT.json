@@ -1,0 +1,46 @@
+{
+  "test_id": "D01_crash_between_bridge_apply_and_ledger",
+  "title": "Остановка между bridge.apply() и записью в EvidenceContentLedger",
+  "path": "A (fault-injected)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "os._exit(137) at first EvidenceContentLedger.record"
+    ]
+  },
+  "expected": "Неполное состояние обнаруживается и не доставляется модели.",
+  "actual": {
+    "child_rc": 137,
+    "lab_ledger_exists": false,
+    "bridge_input_ledger_rows": 1,
+    "restore": {
+      "error": "NO_SNAPSHOT"
+    },
+    "delivered": true,
+    "bridge_verify_all_ok": true,
+    "lesson_full_null_in_lab_content": true,
+    "lab_content_present": true,
+    "soul_context_present": true,
+    "evidence_for_count_line": "evidence_for=1 evidence_against=0"
+  },
+  "verdict": "REPRODUCED",
+  "interpretation": "Soul уже содержит claim и первое evidence, lab-ledger — нет. Снимка нет (persist не завершился), оркестратор фиксирует NO_SNAPSHOT и затем всё равно строит память из живого каталога ячейки: модели уходит урок с lesson_full/grounds/applicability = null без пометки о неполноте. R0/R1 проходят — ядро целостно; рассогласование между ядром и lab-ledger никем не проверяется. Оговорка: в EI-04 новый запуск создаёт новый run_dir; дефект проявляется при продолжении в том же каталоге ячейки.",
+  "code_refs": [
+    "experience_adapter_02.py:apply_ops_with_content_ledger (apply → record, no transaction)",
+    "EI-04 orchestrator.py:218-230 (NO_SNAPSHOT → memory_block on live state)"
+  ],
+  "trace": [
+    "child: persist_proposal → bridge.apply(claim) → bridge.apply(evidence) → ledger.record ✗ exit 137",
+    "parent: restore_cell? (no snapshot) → memory_block → build_messages"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D01_crash_between_bridge_apply_and_ledger/"
+}

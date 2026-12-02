@@ -1,0 +1,42 @@
+{
+  "test_id": "D08_stale_snapshot_after_prohibition",
+  "title": "Устаревший снимок после запрета использования",
+  "path": "A (+B attach revoked)",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": [
+      "bridge evidence op with revoked=True"
+    ]
+  },
+  "expected": "После запрета сведения не доставляются, снимок не реактивирует их.",
+  "actual": {
+    "deletion_ops_in_adapter_or_cycle": [
+      "redact_forbidden"
+    ],
+    "prohibition_as_revision": {
+      "rejection": "FORBIDDEN_MARKER"
+    },
+    "old_lesson_still_delivered": true,
+    "revoked_flag_supported_by_core_attach": true,
+    "snapshot_still_restorable": true
+  },
+  "verdict": "NOT_TESTABLE_WITH_CURRENT_CONTRACT",
+  "interpretation": "В адаптере и durable_cycle нет операции удаления/отзыва; запрет, пришедший позже, блокирует только новые записи (FORBIDDEN_MARKER), а ранее сохранённый урок и снимок продолжают доставляться. Ядро знает флаг revoked (учитывается гейтом), но рендер и lab-ledger его не используют; P0-010 redaction мостом не подключён. Контракта отзыва на тракте опыта нет — испытание «реактивации запрещённого» не может быть поставлено честно; зафиксирована отсутствующая возможность.",
+  "code_refs": [
+    "experience_adapter_02.py:retention_check (write-time only)",
+    "app src/mentaury/evidence/contracts.py (revoked)"
+  ],
+  "trace": [
+    "persist → snapshot → prohibited revision → restore → memory_block"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/D08_stale_snapshot_after_prohibition/"
+}

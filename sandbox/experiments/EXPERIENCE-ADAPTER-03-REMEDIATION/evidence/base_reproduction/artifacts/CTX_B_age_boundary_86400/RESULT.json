@@ -1,0 +1,95 @@
+{
+  "test_id": "CTX_B_age_boundary_86400",
+  "title": "Неизменный контекст, возраст свидетельств вокруг 86 400 с",
+  "path": "B (diagnostic) + A read path",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [],
+    "intervention": [
+      "direct bridge ops incl. gate, explicit timestamps"
+    ]
+  },
+  "expected": "supported, supported, inconclusive (граница включительна)",
+  "actual": [
+    {
+      "step": "before_86399",
+      "admission": {
+        "accepted": true,
+        "gate_outcome": "supported"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "e1",
+          "e2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief stable: \"Вход закрыт после 18:00\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-stable"
+    },
+    {
+      "step": "at_86400",
+      "admission": {
+        "accepted": true,
+        "gate_outcome": "supported"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "e1",
+          "e2"
+        ],
+        "evidence_against": []
+      },
+      "status": "supported",
+      "gate_outcomes": [
+        "supported"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief stable: \"Вход закрыт после 18:00\" | status=supported | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=supported | claim_ref=claim-stable"
+    },
+    {
+      "step": "after_86401",
+      "admission": {
+        "accepted": false,
+        "rejection_code": "INCONCLUSIVE",
+        "gate_outcome": "inconclusive"
+      },
+      "historical_record": {
+        "event_count": 5,
+        "evidence_for": [
+          "e1",
+          "e2"
+        ],
+        "evidence_against": []
+      },
+      "status": "hypothesis",
+      "gate_outcomes": [
+        "inconclusive"
+      ],
+      "applicability_expressible": "only inside statement text (bridge hardcodes ClaimScope; belief/gate/render do not read ClaimScope)",
+      "delivered_line": "- belief stable: \"Вход закрыт после 18:00\" | status=hypothesis | evidence_for=2 evidence_against=0 | open_contradictions=0 | gate_outcomes=inconclusive | claim_ref=claim-stable"
+    }
+  ],
+  "verdict": "OBSERVATION",
+  "interpretation": "Исходы ['supported', 'supported', 'inconclusive']. Граница включительна (age ≤ 86400). Ничего не изменилось в мире — изменилось только время оценки, и тот же набор свидетельств перестаёт быть достаточным. Это корректно для текущих контекстных фактов (P0-015), но означает, что долгоживущий опыт этим гейтом подтвердить нельзя: подтверждение возможно только в окне 24 ч после наблюдений.",
+  "code_refs": [
+    "app src/mentaury/evidence/contracts.py:192-200",
+    "app src/mentaury/evidence/gate.py:144-158"
+  ],
+  "trace": [
+    "claim → ev×2 at t0 → gate at t0+{86399,86400,86401}"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/CTX_B_age_boundary_86400/"
+}

@@ -1,0 +1,34 @@
+{
+  "test_id": "R07_restore_in_new_process",
+  "title": "Восстановление в новом процессе",
+  "path": "A (normal), separate OS process",
+  "components": {
+    "real": [
+      "Soul core a8c41f83 (via Observation Lab bridge 1.1.0)",
+      "experience_adapter_02.py (LP04)",
+      "durable_cycle.py (EI-03)",
+      "prompt_build.py (EI-04)"
+    ],
+    "stub": [
+      "LLM output → fixed fixture text"
+    ],
+    "intervention": []
+  },
+  "expected": "Новый процесс получает тот же контекст, что и исходный.",
+  "actual": {
+    "new_process_rc": 0,
+    "stderr_tail": "",
+    "identical_user_message": true,
+    "limit_text_delivered": false
+  },
+  "verdict": "CONTROL_PASSED",
+  "interpretation": "Восстановление детерминировано и воспроизводимо между процессами; это переносит и пробел R03 (ограничение не доставляется) в новый процесс.",
+  "code_refs": [
+    "durable_cycle.py:restore_cell/memory_block"
+  ],
+  "trace": [
+    "subprocess python3.13 -B"
+  ],
+  "controls": [],
+  "artifacts": "artifacts/R07_restore_in_new_process/"
+}

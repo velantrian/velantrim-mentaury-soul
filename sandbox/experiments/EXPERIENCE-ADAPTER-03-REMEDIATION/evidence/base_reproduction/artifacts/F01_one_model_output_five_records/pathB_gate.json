@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "rejection_code": null,
+  "message": null,
+  "event_ids": [
+    "evt-1bbce84a28-v8"
+  ],
+  "gate_outcome": "supported",
+  "audit_event_committed": false,
+  "op": "gate",
+  "belief_id": "ea2-d01-proposal",
+  "at": "2026-12-02T15:39:04Z",
+  "stream_version_before": 7
+}

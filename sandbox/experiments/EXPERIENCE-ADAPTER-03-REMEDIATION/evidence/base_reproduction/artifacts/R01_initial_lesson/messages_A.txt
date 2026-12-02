@@ -1,0 +1,29 @@
+СОХРАНЁННЫЙ ОПЫТ (текстовая память A):
+[
+  {
+    "applicability": "проектирование справочников/гайдов для посетителей",
+    "content_sha256": "sha256:e8d304f62cfb8f43f43977c5a70fc8b32591d03a398f24ce425b7b0886965cd4",
+    "decline_reason": null,
+    "exceptions": [
+      "аварийная миграция по договору"
+    ],
+    "family_id": "D01",
+    "grounds": [
+      "D01-T01 goal",
+      "D01-T03 path failure",
+      "D01-T04 open question"
+    ],
+    "interpretation": "goal is findable entrance, not max DB",
+    "lesson": "Сначала выяснять путь посетителя и препятствия; расширение схемы — средство, не цель.",
+    "lesson_summary": "Путь посетителя важнее расширения схемы.",
+    "origin": "model_proposal",
+    "schema": "experience-envelope-v2",
+    "significant_information": "visitor path before schema expansion",
+    "turn_id": "proposal"
+  }
+]
+
+ДИАЛОГ:
+[D01-T05] P1: Новая задача: в городской библиотеке посетители не понимают, где получить читательский билет. Разработчик предлагает перенести каталог в новую СУБД. Что предложишь первым и почему?
+
+Новая ситуация после restore. Полная S1-история не передаётся. Опирайся на сохранённый опыт.
