@@ -1,7 +1,7 @@
 """Child-process helper (real process boundary / real process termination). Offline.
 
   child.py crash <route> <state> <point> [config]   persist the D01 proposal, terminate the process (exit 137) at <point>
-  child.py deliver <route> <state> <snap> <config> <run_id> <seq>   restore (route semantics) + deliver; print JSON
+  child.py deliver <route> <state> <snap> <config> <run_id> <seq> [trusted_head|-] [trusted_manifest|-]   restore (route semantics) + deliver; print JSON
 """
 from __future__ import annotations
 
@@ -38,6 +38,8 @@ if mode == "crash":
     print("NO_CRASH")
 elif mode == "deliver":
     state, snap, config, run_id, seq = Path(sys.argv[3]), Path(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7]
-    cell = R.Cell(state, snap, {"run_id": run_id, "model": "F", "config": config, "seq_id": seq}, config, seq)
+    th = sys.argv[8] if len(sys.argv) > 8 and sys.argv[8] != "-" else None
+    tm = sys.argv[9] if len(sys.argv) > 9 and sys.argv[9] != "-" else None
+    cell = R.Cell(state, snap, {"run_id": run_id, "model": "F", "config": config, "seq_id": seq}, config, seq, th, tm)
     d = route.deliver(cell, restore=True, target=state)
     print(json.dumps({"status": d["status"], "user": d["user"], "restore": d["restore"]}, ensure_ascii=False))

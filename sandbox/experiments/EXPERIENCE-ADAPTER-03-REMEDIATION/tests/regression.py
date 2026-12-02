@@ -260,7 +260,8 @@ def t_v03(route, root):
     child_state = root / "child_state"
     child = Path(__file__).resolve().parent / "child.py"
     p = subprocess.run([sys.executable, "-B", str(child), "deliver", route.name, str(child_state), str(cell.snap),
-                        cell.config, cell.cell["run_id"], cell.seq], capture_output=True, text=True, env=dict(__import__("os").environ))
+                        cell.config, cell.cell["run_id"], cell.seq,
+                        cell.trusted_head or "-", cell.trusted_manifest or "-"], capture_output=True, text=True, env=dict(__import__("os").environ))
     try:
         d_out = json.loads(p.stdout.strip().splitlines()[-1])
     except Exception:  # noqa: BLE001
@@ -496,7 +497,8 @@ def t_q02(route, root):
     for name, mut in cases.items():
         cell, prep = prepared_for(route, root / name)
         t = InjectedTransport({})
-        t.complete(TransportRequest(call_index=1, **mut(prep["payload"]["body"])))  # a layer between prepare and send altered the request
+        meta = dl.begin_call(prep["receipt"])  # valid receipt id + nonce: ONLY the alteration may be the reason for a mismatch (I06 lesson)
+        t.complete(TransportRequest(call_index=1, meta=meta, **mut(prep["payload"]["body"])))  # a layer between prepare and send altered the request
         rc = dl.observe_transport(prep["receipt"], t.sent[-1])
         out[name] = {"verified": rc["verified"], "codes": rc["mismatch_codes"], "state": rc["state"]}
     cell, prep = prepared_for(route, root / "control")
@@ -619,7 +621,7 @@ def t_d07(route, root):
     o = proposal(lesson="OTHER-CELL-MARK: урок из семейства D02", lesson_summary=None)
     assert route.persist_proposal(other, o)["persisted"]
     route.checkpoint(other)
-    foreign = Cell(a.state, other.snap, a.cell, a.config, a.seq)  # D01 cell pointed at D02's snapshot
+    foreign = Cell(a.state, other.snap, a.cell, a.config, a.seq, other.trusted_head, other.trusted_manifest)  # D01 cell pointed at D02's snapshot (with D02's own pins: refusal must come from OWNERSHIP)
     d = route.deliver(foreign, restore=True)
     res = {"status": d["status"], "restore": d["restore"], "foreign_lesson_delivered": "OTHER-CELL-MARK" in (d.get("user") or "")}
     if route.name == "head":
@@ -850,7 +852,7 @@ def t_d08c(route, root):
     h2.state.mkdir(parents=True)
     assert route.persist_proposal(h2, proposal(lesson="LESSON-H2: упаковывать сразу", lesson_summary=None))["persisted"]
     cp2 = route.checkpoint(h2)
-    fresh = Cell(root / "fresh_state", h1.snap, h1.cell, "C", SEQ)             # restore the CACHED H1 slot for identity H1
+    fresh = Cell(root / "fresh_state", h1.snap, h1.cell, "C", SEQ, h1.trusted_head, h1.trusted_manifest)             # restore the CACHED H1 slot for identity H1
     d = route.deliver(fresh, restore=True, target=fresh.state)
     u = d.get("user") or ""
     return ("LESSON-H2" not in u and "LESSON-H1" in u), {"checkpoint_h1": cp1, "checkpoint_h2_same_slot": cp2, "status": d["status"], "restore": d["restore"],
@@ -967,9 +969,9 @@ def t_n04(route, root):
     other = make_cell(root / "b", "C", "D02")
     assert route.persist_proposal(other, proposal(lesson="OTHER-CELL-MARK: урок D02", lesson_summary=None))["persisted"]
     route.checkpoint(other)
-    foreign = Cell(a.state, other.snap, a.cell, a.config, a.seq)
+    foreign = Cell(a.state, other.snap, a.cell, a.config, a.seq, other.trusted_head, other.trusted_manifest)
     pol = neutral_policy()
-    st = dl.restore_verified(foreign.state, foreign.snap, foreign.cell, "C")
+    st = dl.restore_verified(foreign.state, foreign.snap, foreign.cell, "C", foreign.trusted_head, foreign.trusted_manifest)
     out["foreign_snapshot"] = {"restore_ok": st["ok"], "codes": st["codes"]}
     big = big_cell(route, root / "big")
     ctx = dl.ContextFacts(mandatory_constraints=CONSTRAINTS)
@@ -1000,6 +1002,450 @@ def t_n05(route, root):
     ok = (res["profile_in_receipt"] == "neutral" and set(res["included_applicability"]) == {"NOT_EVALUATED"}
           and res["leak_status"] == "BLOCKED_NEUTRAL_VERDICT_LEAK" and not res["leak_sent"])
     return ok, res, "receipt says neutral/NOT_EVALUATED; verdict-like text in a no-hint payload blocks sending"
+
+
+# ============================================================================ REMEDIATION-2 (independent acceptance findings)
+# Every test below targets ONE finding of the independent acceptance (A01–A09, I01, T02); predicates are written from the
+# finding's expected behaviour, not from the fix. Base route (audited legacy) has no equivalent surface → FEATURE_ABSENT.
+QUOTE = "Опирайся на сохранённый опыт."
+USER_QUOTE = f"Дословная цитата: {QUOTE} Дальше — задача."
+
+
+def _with_quote_turn(turn: str = "D01-T05"):
+    """Context manager: the dialogue loader returns USER_QUOTE as the text of `turn` (the user's own words)."""
+    from contextlib import contextmanager
+    from dataclasses import replace
+    from unittest.mock import patch
+
+    @contextmanager
+    def cm():
+        loader = dl.pb.load_dialogue_sequence
+        with patch.object(dl.pb, "load_dialogue_sequence", lambda *a, **k: [replace(t, text=USER_QUOTE) if t.turn_id == turn else t for t in loader(*a, **k)]):
+            yield
+    return cm()
+
+
+def _assemble(cell: Cell, ctx: dl.ContextFacts | None = None, policy: dl.DeliveryPolicy | None = None, extras=None, rid="rem2"):
+    return dl.assemble_request(cell.state, cell.config, cell.cell, ctx or dl.ContextFacts(), policy or neutral_policy(),
+                               seq_id=cell.seq, phase="T05_transfer", turn_id=R.turn_id(cell.seq, 4), session="S2", request_id=rid,
+                               extra_candidates=extras, now=T0)
+
+
+def _user(a: dict[str, Any]) -> str:
+    return ((a.get("payload") or {}).get("messages") or [{}, {}])[1].get("content", "")
+
+
+@test("A01", "feature")
+@head_feature("A01: the user's turn and the mandatory constraints survive neutralisation byte-for-byte; only the harness hint is controlled")
+def t_a01(route, root):
+    out: dict[str, Any] = {}
+    for arm in ("C", "A", "N"):
+        cell = seeded(route, root / arm, config=arm) if arm != "N" else make_cell(root / arm, "N")
+        with _with_quote_turn():
+            neu = _assemble(cell, dl.ContextFacts(mandatory_constraints=(USER_QUOTE,)), neutral_policy())
+            ann = _assemble(cell, dl.ContextFacts(mandatory_constraints=(USER_QUOTE,)), dl.DeliveryPolicy(context_limit_tokens=200_000))
+        un, ua = _user(neu), _user(ann)
+        out[arm] = {"status": neu["status"], "raw_quote_occurrences_neutral": un.count(USER_QUOTE),
+                    "altered_quote_occurrences": un.count("Дословная цитата: Дальше — задача."),
+                    "harness_instruction_occurrences_neutral": un.count(QUOTE), "annotated_arm_status": ann["status"],
+                    "annotated_instruction_occurrences": ua.count(QUOTE)}
+    ok = all(v["status"] == "READY" and v["raw_quote_occurrences_neutral"] == 2 and v["altered_quote_occurrences"] == 0
+             and v["harness_instruction_occurrences_neutral"] == 2 for k, v in out.items())
+    # the hint is in the harness task segment: annotated keeps it (3 occurrences) for A/C where the legacy builder adds it; neutral removes exactly that one
+    ok = ok and all(out[k]["annotated_instruction_occurrences"] == 3 for k in ("A", "C"))
+    return ok, out, "dialogue + constraints contain the literal hint sentence → kept exactly (2 occurrences); the harness's own copy is the only one removed"
+
+
+@test("A02", "feature")
+@head_feature("A02: restore requires TRUSTED pins recorded outside the snapshot; stale/relabelled/self-hashed snapshots are refused")
+def t_a02(route, root):
+    out: dict[str, Any] = {}
+    cell = seeded(route, root / "c")
+    assert route.checkpoint(cell)["ok"]
+    pins = (cell.trusted_head, cell.trusted_manifest)
+    out["no_pin_refused"] = dl.restore_verified(root / "t1", cell.snap, cell.cell, "C")["codes"]
+    out["head_only_pin_ok"] = dl.restore_verified(root / "t2", cell.snap, cell.cell, "C", pins[0])["ok"]
+    # stale: a newer version exists; the runner's pin is the NEW head → the old snapshot is refused
+    assert route.persist_revision(cell, rev("R02"))["persisted"]
+    new_head = core.Journal03(cell.state).head()
+    out["stale_with_new_pin"] = dl.restore_verified(root / "t3", cell.snap, cell.cell, "C", new_head, None)["codes"]
+    out["stale_with_old_manifest_pin_and_new_head"] = dl.restore_verified(root / "t3b", cell.snap, cell.cell, "C", new_head, pins[1])["codes"]
+    # relabelled manifest with a recomputed self-hash (run_id changed): accepted by the self-hash, refused by ownership / trusted manifest
+    mf = cell.snap / dl.MANIFEST
+    obj = json.loads(mf.read_text())
+    relabelled = {**cell.cell, "run_id": "RUN-B"}
+    obj["manifest"]["cell"] = relabelled
+    obj["manifest_sha256"] = core.sha(core.canon(obj["manifest"]))
+    mf.write_text(json.dumps(obj))
+    out["relabelled_expected_original"] = dl.restore_verified(root / "t4", cell.snap, cell.cell, "C", pins[0], pins[1])["codes"]
+    out["relabelled_expected_relabelled_trusted_pins"] = dl.restore_verified(root / "t5", cell.snap, relabelled, "C", pins[0], pins[1])["codes"]
+    out["relabelled_expected_relabelled_no_manifest_pin"] = dl.restore_verified(root / "t6", cell.snap, relabelled, "C", pins[0])["ok"]  # head pin alone is not enough (documented)
+    # a distinguishing key omitted by the caller is still compared (every identity key)
+    c2 = make_cell(root / "p", "C", SEQ, "RUN-P")
+    c2.cell["polarity"] = "H1"
+    assert route.persist_proposal(c2, proposal())["persisted"] and route.checkpoint(c2)["ok"]
+    omit = {k: v for k, v in c2.cell.items() if k != "polarity"}
+    out["omitted_polarity"] = dl.restore_verified(root / "t7", c2.snap, omit, "C", c2.trusted_head, c2.trusted_manifest)["codes"]
+    out["good_control"] = dl.restore_verified(root / "t8", c2.snap, c2.cell, "C", c2.trusted_head, c2.trusted_manifest)["ok"]
+    out["wrong_config_verify"] = dl.verify_snapshot(c2.snap, c2.cell, "A", c2.trusted_head, c2.trusted_manifest)["codes"]
+    out["wrong_config_restore"] = dl.restore_verified(root / "t9", c2.snap, c2.cell, "A", c2.trusted_head, c2.trusted_manifest)["codes"]
+    ok = ("TRUSTED_EXPECTATION_MISSING" in out["no_pin_refused"] and "STALE_OR_UNEXPECTED_JOURNAL_HEAD" in out["stale_with_new_pin"]
+          and "STALE_OR_UNEXPECTED_JOURNAL_HEAD" in out["stale_with_old_manifest_pin_and_new_head"]
+          and any(c.startswith("WRONG_CELL:run_id") for c in out["relabelled_expected_original"])
+          and "MANIFEST_NOT_THE_TRUSTED_ONE" in out["relabelled_expected_relabelled_trusted_pins"]
+          and any(c.startswith("WRONG_CELL:polarity") for c in out["omitted_polarity"]) and out["good_control"]
+          and "WRONG_CONFIG" in out["wrong_config_verify"] and "WRONG_CONFIG" in out["wrong_config_restore"])
+    return ok, out, "no pin → refused; stale head → refused; self-rehashed relabelled manifest → refused by ownership AND by the trusted manifest pin; omitted identity key → refused; correct pins → restored"
+
+
+@test("A03", "feature")
+@head_feature("A03: a failed publication (write or restore) keeps the last valid snapshot/state; concurrent restores do not collide")
+def t_a03(route, root):
+    from unittest.mock import patch
+    import threading
+    out: dict[str, Any] = {}
+    cell = seeded(route, root / "c")
+    assert route.checkpoint(cell)["ok"]
+    good_pins = (cell.trusted_head, cell.trusted_manifest)
+    # (1) failed WRITE of a newer snapshot must keep the previous valid snapshot addressable and verifiable
+    assert route.persist_revision(cell, rev("R02"))["persisted"]
+    real = Path.rename
+
+    def failing(self, other):  # noqa: ANN001
+        if self.name.endswith(".write-tmp"):
+            raise OSError("synthetic I/O failure during snapshot publication")
+        return real(self, other)
+    with patch.object(Path, "rename", failing):
+        try:
+            dl.write_snapshot(cell.state, cell.snap, cell.cell, "C", T0)
+            w = "NO_ERROR"
+        except dl.SnapshotRefused as e:
+            w = e.codes
+    pv = dl.verify_snapshot(cell.snap, cell.cell, "C", good_pins[0], good_pins[1])
+    leftovers = sorted(p.name for p in cell.snap.parent.iterdir() if p.name.endswith((".write-tmp", ".restore-old")))
+    out["failed_write"] = {"result": w, "previous_snapshot_verifies": pv["ok"], "leftovers": leftovers}
+    # (2) failed restore publication keeps the target as it was
+    tgt = root / "target"
+    tgt.mkdir()
+    (tgt / "old.txt").write_text("must survive")
+
+    def failing2(self, other):  # noqa: ANN001
+        if self.name.endswith(".restore-tmp"):
+            raise OSError("synthetic I/O failure during restore publication")
+        return real(self, other)
+    with patch.object(Path, "rename", failing2):
+        r = dl.restore_verified(tgt, cell.snap, cell.cell, "C", *good_pins)
+    out["failed_restore"] = {"ok": r["ok"], "codes": r["codes"], "old_file_survived": (tgt / "old.txt").exists(),
+                             "no_tmp_left": not [p for p in root.iterdir() if p.name.endswith((".restore-tmp", ".restore-old"))]}
+    # (3) concurrent restores to ONE target: all complete, final state verifies, unique staging names
+    shutil.rmtree(tgt)
+    results: list[Any] = []
+
+    def worker():
+        results.append(dl.restore_verified(tgt, cell.snap, cell.cell, "C", *good_pins)["ok"])
+    ths = [threading.Thread(target=worker) for _ in range(6)]
+    [t.start() for t in ths]
+    [t.join() for t in ths]
+    view = core.inspect_state(tgt, "C")
+    out["concurrent"] = {"results": results, "final_state_clean": not view["global_critical"], "versions": len(view["beliefs"].get(BID, {}).get("versions", [])),
+                         "no_tmp_left": not [p for p in root.iterdir() if p.name.endswith((".restore-tmp", ".restore-old"))]}
+    ok = (w != "NO_ERROR" and out["failed_write"]["previous_snapshot_verifies"] and not leftovers
+          and not r["ok"] and out["failed_restore"]["old_file_survived"] and out["failed_restore"]["no_tmp_left"]
+          and all(results) and len(results) == 6 and out["concurrent"]["final_state_clean"] and out["concurrent"]["no_tmp_left"])
+    return ok, out, "publication failure never destroys the previous valid result; staging names are unique; concurrent restores are serialised"
+
+
+@test("A04", "feature")
+@head_feature("A04: the INSTALLED copy equals the verified manifest; symlinks, special files, SQLite sidecars, traversal and post-check changes are refused")
+def t_a04(route, root):
+    from unittest.mock import patch
+    out: dict[str, Any] = {}
+    cell = seeded(route, root / "c")
+    assert route.checkpoint(cell)["ok"]
+    pins = (cell.trusted_head, cell.trusted_manifest)
+
+    def remanifest(fn):
+        mf = cell.snap / dl.MANIFEST
+        obj = json.loads(mf.read_text())
+        fn(obj["manifest"])
+        obj["manifest_sha256"] = core.sha(core.canon(obj["manifest"]))
+        mf.write_text(json.dumps(obj))
+        return obj["manifest_sha256"]
+
+    orig_manifest = (cell.snap / dl.MANIFEST).read_text()
+    # installed copy equals the manifest (positive)
+    pos = root / "pos"
+    r = dl.restore_verified(pos, cell.snap, cell.cell, "C", *pins)
+    m = json.loads((cell.snap / dl.MANIFEST).read_text())["manifest"]["files"]
+    inst = {p.relative_to(pos).as_posix(): hashlib_sha(p) for p in pos.rglob("*") if p.is_file()}
+    out["installed_equals_manifest"] = {"ok": r["ok"], "same_file_set_and_hashes": inst == m, "symlinks": [p.name for p in pos.rglob("*") if p.is_symlink()]}
+    # symlink to an outside local file, manifest made consistent
+    outside = root / "outside.txt"
+    outside.write_text("synthetic outside file")
+    (cell.snap / "linked.txt").symlink_to(outside)
+    t = remanifest(lambda mm: mm.update(files=dl._files(cell.snap)))
+    out["symlink"] = dl.restore_verified(root / "l", cell.snap, cell.cell, "C", pins[0])["codes"]
+    (cell.snap / "linked.txt").unlink()
+    (cell.snap / dl.MANIFEST).write_text(orig_manifest)
+    # unlisted SQLite sidecar
+    (cell.snap / "x.sqlite3-wal").write_text("not a wal")
+    out["sidecar"] = dl.restore_verified(root / "w", cell.snap, cell.cell, "C", pins[0])["codes"]
+    (cell.snap / "x.sqlite3-wal").unlink()
+    # traversal name in the manifest
+    remanifest(lambda mm: mm["files"].update({"../escape.txt": "x"}))
+    out["traversal"] = dl.restore_verified(root / "tr", cell.snap, cell.cell, "C", pins[0])["codes"]
+    (cell.snap / dl.MANIFEST).write_text(orig_manifest)
+    # a file added AFTER the pre-copy verification (race) must not be installed
+    real_copytree = shutil.copytree
+
+    def racing(src, dst, *a, **k):  # noqa: ANN001
+        res = real_copytree(src, dst, *a, **k)
+        (Path(dst) / "late-extra.txt").write_text("appeared after precheck")
+        return res
+    race_t = root / "race"
+    with patch.object(dl.shutil, "copytree", racing):
+        rr = dl.restore_verified(race_t, cell.snap, cell.cell, "C", pins[0])
+    out["post_precheck_extra"] = {"codes": rr["codes"], "installed": (race_t / "late-extra.txt").exists(), "target_exists": race_t.exists()}
+    # re-hashed SQLite edit WITHOUT sidecars: the deep verification (journal ↔ Soul) must catch it
+    db = next(cell.snap.rglob("mentaury_state.sqlite3"))
+    con = sqlite3.connect(db)
+    con.execute("DROP TRIGGER IF EXISTS payload_material_cannot_be_rewritten")
+    rid = con.execute("SELECT payload_ref FROM event_payloads LIMIT 1").fetchone()[0]
+    con.execute("UPDATE event_payloads SET payload_bytes=? WHERE payload_ref=?", (b"{}", rid))
+    con.commit()
+    con.close()
+    for sfx in ("-wal", "-shm", "-journal"):
+        Path(str(db) + sfx).unlink(missing_ok=True)
+    remanifest(lambda mm: mm.update(files=dl._files(cell.snap)))
+    dd = dl.restore_verified(root / "deep", cell.snap, cell.cell, "C", pins[0])
+    out["rehashed_sqlite_edit"] = {"ok": dd["ok"], "stage": dd.get("stage"), "codes": dd["codes"][:3]}
+    ok = (out["installed_equals_manifest"]["ok"] and out["installed_equals_manifest"]["same_file_set_and_hashes"]
+          and not out["installed_equals_manifest"]["symlinks"]
+          and any(c.startswith("FILE_SYMLINK") for c in out["symlink"]) and any(c.startswith("SQLITE_COMPANION_PRESENT") for c in out["sidecar"])
+          and any(c.startswith("FILE_NAME_INVALID") for c in out["traversal"])
+          and out["post_precheck_extra"]["codes"] and not out["post_precheck_extra"]["installed"] and not out["post_precheck_extra"]["target_exists"]
+          and not dd["ok"] and dd.get("stage") == "DEEP")
+    return ok, out, "installed copy == manifest; links/sidecars/traversal/late extra file refused; a re-hashed SQLite payload edit is caught by the deep verification"
+
+
+def hashlib_sha(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+@test("A05", "feature")
+@head_feature("A05: a hash-valid journal with impossible transaction transitions is refused (duplicate INTENT/COMMIT, ABORT after COMMIT)")
+def t_a05(route, root):
+    out: dict[str, Any] = {}
+    alter = {"duplicate_commit": lambda j, rr: j.append("COMMIT", rr[0]["txn"], rr[-1]["body"], T0),
+             "duplicate_intent": lambda j, rr: j.append("INTENT", rr[0]["txn"], rr[0]["body"], T0),
+             "abort_after_commit": lambda j, rr: j.append("ABORT", rr[0]["txn"], {"reason": "synthetic"}, T0)}
+    for name, fn in alter.items():
+        c = seeded(route, root / name)
+        j = core.Journal03(c.state)
+        recs, _ = j.read()
+        before = _assemble(c)
+        fn(j, recs)
+        view = core.inspect_state(c.state, "C")
+        a = _assemble(c)
+        rec = core.reconcile(c.state, "C", T0)
+        out[name] = {"critical": view["global_critical"], "delivered_after": bool(a.get("receipt", {}).get("included")),
+                     "status_after": a["status"], "delivered_before": bool(before.get("receipt", {}).get("included")),
+                     "reconcile_refused": rec["refused"], "reconcile_changed_state": bool(rec["reconciled"])}
+        # a snapshot of an impossible journal must not be written either
+        try:
+            dl.write_snapshot(c.state, root / name / "snapx", c.cell, "C", T0)
+            out[name]["snapshot_written"] = True
+        except dl.SnapshotRefused:
+            out[name]["snapshot_written"] = False
+    ctl = seeded(route, root / "control")
+    a = _assemble(ctl)
+    out["control_valid_journal"] = {"delivered": bool(a.get("receipt", {}).get("included")), "critical": core.inspect_state(ctl.state, "C")["global_critical"]}
+    ok = (all(v["critical"] and not v["delivered_after"] and v["delivered_before"] and v["reconcile_refused"] and not v["reconcile_changed_state"]
+              and not v["snapshot_written"] for k, v in out.items() if k != "control_valid_journal")
+          and out["control_valid_journal"]["delivered"] and not out["control_valid_journal"]["critical"])
+    return ok, out, "impossible terminal transitions are critical (no delivery, no reconcile, no snapshot, no silent version change); a valid journal still delivers"
+
+
+@test("A06", "feature")
+@head_feature("A06: external candidates are references resolved in the verified state; only the CURRENT version of the state's own belief is delivered")
+def t_a06(route, root):
+    import copy
+    out: dict[str, Any] = {}
+    ret = seeded(route, root / "origin")
+    v1 = copy.deepcopy(core.inspect_state(ret.state, "C")["beliefs"][BID])
+    assert route.persist_revision(ret, rev("R02"))["persisted"]
+    old = _assemble(ret, extras=[v1])
+    other = seeded(route, root / "other", obj=proposal(lesson="FOREIGN-RECORD-MARK: чужое состояние", lesson_summary=None))
+    foreign = copy.deepcopy(core.inspect_state(other.state, "C")["beliefs"][BID])
+    fo = _assemble(ret, extras=[foreign])
+    forged = copy.deepcopy(core.inspect_state(ret.state, "C")["beliefs"][BID])
+    forged["current"] = {**forged["current"], "lesson_full": "FORGED-MARK: подменённый текст", "version": forged["current"]["version"]}
+    forged["complete"] = True
+    fg = _assemble(ret, extras=[forged])
+    dup = _assemble(ret, extras=[v1, v1, forged])
+    out["old_version"] = {"v1_text_in_payload": OLD_LESSON in _user(old), "included_versions": [i["version"] for i in old["receipt"]["included"]],
+                          "reported": [e.get("reason") for e in old["receipt"]["excluded"]]}
+    out["foreign_record"] = {"in_payload": "FOREIGN-RECORD-MARK" in _user(fo), "included": len(fo["receipt"]["included"])}
+    out["forged_object"] = {"forged_text_in_payload": "FORGED-MARK" in _user(fg), "revised_text_in_payload": REVS["R02"][0] in _user(fg)}
+    out["duplicates"] = {"included": len(dup["receipt"]["included"])}
+    ok = (not out["old_version"]["v1_text_in_payload"] and out["old_version"]["included_versions"] == [2]
+          and "CANDIDATE_NOT_CURRENT_VERSION_OF_VERIFIED_STATE" in out["old_version"]["reported"]
+          and not out["foreign_record"]["in_payload"] and not out["forged_object"]["forged_text_in_payload"]
+          and out["forged_object"]["revised_text_in_payload"] and out["duplicates"]["included"] == 1)
+    return ok, out, "stale/foreign/forged candidate objects never reach the payload; the text always comes from the verified state"
+
+
+@test("A07", "feature")
+@head_feature("A07: the receipt binds the transport record to THIS call (receipt id + per-call nonce), not only to an identical body")
+def t_a07(route, root):
+    from transport import InjectedTransport, TransportRequest
+    out: dict[str, Any] = {}
+    c, prep = prepared_for(route, root / "a")
+    t = InjectedTransport({})
+    dl.send_prepared(prep, t)
+    out["control_verified"] = prep["receipt"]["verified"]
+    # another prepared request with an identical body: its record must not verify this receipt
+    c2, other = prepared_for(route, root / "b")
+    other["receipt"]["receipt_id"] = "rcpt-other"
+    dl.begin_call(other["receipt"])
+    dl.observe_transport(other["receipt"], t.sent[-1])
+    out["other_receipt_id_identical_body"] = {"verified": other["receipt"]["verified"], "codes": other["receipt"]["mismatch_codes"]}
+    # same receipt id but a record from an EARLIER call (replay): nonce differs
+    c3, p3 = prepared_for(route, root / "c")
+    t3 = InjectedTransport({})
+    dl.send_prepared(p3, t3)
+    stale_record = t3.sent[-1]
+    c4, p4 = prepared_for(route, root / "c2")  # same request id → same receipt id
+    meta = dl.begin_call(p4["receipt"])
+    out["replay_same_receipt_id"] = {"same_receipt_id": p4["receipt"]["receipt_id"] == p3["receipt"]["receipt_id"]}
+    dl.observe_transport(p4["receipt"], stale_record)
+    out["replay_same_receipt_id"].update({"verified": p4["receipt"]["verified"], "codes": p4["receipt"]["mismatch_codes"]})
+    # nonce never issued (observe without begin_call)
+    c5, p5 = prepared_for(route, root / "d")
+    t5 = InjectedTransport({})
+    t5.complete(TransportRequest(model_id=p5["payload"]["body"]["model"], messages=p5["payload"]["body"]["messages"], call_index=1,
+                                 max_tokens=p5["payload"]["body"]["max_tokens"], meta={"receipt_id": p5["receipt"]["receipt_id"]}))
+    dl.observe_transport(p5["receipt"], t5.sent[-1])
+    out["no_nonce_issued"] = {"verified": p5["receipt"]["verified"], "codes": p5["receipt"]["mismatch_codes"]}
+    ok = (out["control_verified"] and not out["other_receipt_id_identical_body"]["verified"]
+          and "RECEIPT_ID_MISMATCH" in out["other_receipt_id_identical_body"]["codes"]
+          and out["replay_same_receipt_id"]["same_receipt_id"] and not out["replay_same_receipt_id"]["verified"]
+          and "CALL_NONCE_MISMATCH" in out["replay_same_receipt_id"]["codes"]
+          and not out["no_nonce_issued"]["verified"] and "CALL_NONCE_NOT_ISSUED" in out["no_nonce_issued"]["codes"])
+    return ok, out, "wrong receipt id, replayed record of an earlier call and missing nonce each fail verification even with an identical body hash"
+
+
+@test("A08", "feature")
+@head_feature("A08: invalid limits / generation reserve never produce a READY package")
+def t_a08(route, root):
+    out: dict[str, Any] = {}
+    cell = seeded(route, root)
+    bad = {"negative_reserve": dl.DeliveryPolicy(1200, max_tokens=-8192, render_profile="neutral"),
+           "zero_reserve": dl.DeliveryPolicy(200_000, max_tokens=0, render_profile="neutral"),
+           "float_reserve": dl.DeliveryPolicy(200_000, max_tokens=8192.5, render_profile="neutral"),
+           "bool_reserve": dl.DeliveryPolicy(200_000, max_tokens=True, render_profile="neutral"),
+           "zero_limit": dl.DeliveryPolicy(0, render_profile="neutral"),
+           "negative_limit": dl.DeliveryPolicy(-5, render_profile="neutral"),
+           "string_limit": dl.DeliveryPolicy("200000", render_profile="neutral"),
+           "unknown_profile": dl.DeliveryPolicy(200_000, render_profile="verbose")}
+    for k, pol in bad.items():
+        try:
+            a = _assemble(cell, policy=pol)
+            out[k] = {"status": a["status"], "has_payload": a.get("payload") is not None}
+        except Exception as exc:  # noqa: BLE001  (a crash is not the contracted refusal)
+            out[k] = {"status": f"EXCEPTION:{type(exc).__name__}", "has_payload": False}
+    # the reserve actually used equals the policy's own value (independent arithmetic with the legacy estimator)
+    import budget as lb
+    arith = {}
+    for mt in (1000, 20_000):
+        pol = dl.DeliveryPolicy(10**9, max_tokens=mt, render_profile="neutral")
+        a_ = _assemble(cell, policy=pol)
+        est = lb.estimate_prompt_tokens(a_["payload"]["messages"])
+        arith[str(mt)] = {"total_required": a_["budget"]["total_required"], "independent": est + mt}
+    short = [{"role": "user", "content": "short"}]
+    out["reserve_arithmetic"] = arith
+    out["reserve_exceeds_limit_does_not_fit"] = dl.budget_check(short, dl.DeliveryPolicy(10_000, max_tokens=20_000))["fits"]
+    good = _assemble(cell, policy=neutral_policy())
+    tight = _assemble(cell, policy=dl.DeliveryPolicy(1200, render_profile="neutral"))  # valid numbers, genuinely too small
+    out["valid_control"] = good["status"]
+    out["too_small_but_valid"] = tight["status"]
+    ok = (all(v["status"] == "BLOCKED_INVALID_POLICY" and not v["has_payload"] for k, v in out.items() if k in bad)
+          and out["valid_control"] == "READY" and out["too_small_but_valid"] == "BLOCKED_BUDGET"
+          and all(v["total_required"] == v["independent"] for v in arith.values()) and out["reserve_exceeds_limit_does_not_fit"] is False)
+    return ok, out, "non-positive / non-integer / unknown policy values are refused as policy errors; a valid-but-too-small limit is still a BUDGET refusal"
+
+
+@test("A09", "feature")
+@head_feature("A09: mandatory constraints are present in EVERY arm (N/A/C) and the oracle/protocol markers never reach the request")
+def t_a09(route, root):
+    out: dict[str, Any] = {}
+    ctx = dl.ContextFacts(mandatory_constraints=("KEEP-THIS-CALLER-CONSTRAINT",))
+    for arm in ("N", "A", "C"):
+        cell = make_cell(root / arm, arm) if arm == "N" else seeded(route, root / arm, config=arm)
+        a = _assemble(cell, ctx, neutral_policy())
+        out[f"constraint_{arm}"] = {"status": a["status"], "kept": "KEEP-THIS-CALLER-CONSTRAINT" in _user(a)}
+    pos = {c: _user(_assemble(make_cell(root / f"pos{c}", c) if c == "N" else seeded(route, root / f"pos{c}", config=c), ctx, neutral_policy()))
+           .find("KEEP-THIS-CALLER-CONSTRAINT") for c in ("N", "A", "C")}
+    out["same_position_in_user_message"] = len(set(pos.values())) <= 2  # A/C share the memory-block position; N starts the same paragraph
+    # reserved protocol / oracle markers are refused at admission (revision AND proposal), case-insensitively, and never delivered
+    marks = {"oracle_key": "Урок lesson_direction_for_offline_oracle_tests_only: вывод.",
+             "case_and_semantics": "условная подсказка: обязательно применяй этот урок к текущей задаче.",
+             "expected_key_upper": "EXPECTED_LESSON_DIRECTION: H1"}
+    for k, text in marks.items():
+        c = seeded(route, root / f"m_{k}")
+        r = route.persist_revision(c, {**rev("R02"), "new_lesson": text})
+        a = _assemble(c)
+        out[f"marker_{k}"] = {"persisted": r["persisted"], "rejection": r.get("rejection"), "literal_in_payload": text in _user(a), "status": a["status"]}
+    p = make_cell(root / "pm", "C")
+    pr = route.persist_proposal(p, proposal(lesson="Урок lesson_direction_for_offline_oracle_tests_only: x", lesson_summary=None))
+    out["marker_in_proposal"] = {"persisted": pr["persisted"]}
+    ctl = seeded(route, root / "m_control")
+    rc = route.persist_revision(ctl, rev("R02"))
+    out["control_clean_revision_persists"] = {"persisted": rc["persisted"]}
+    ok = (all(out[f"constraint_{a}"]["status"] == "READY" and out[f"constraint_{a}"]["kept"] for a in ("N", "A", "C"))
+          and all((not v["persisted"]) and (not v["literal_in_payload"]) for k, v in out.items() if k.startswith("marker_") and k != "marker_in_proposal")
+          and not out["marker_in_proposal"]["persisted"] and out["control_clean_revision_persists"]["persisted"])
+    return ok, out, "constraints present in N/A/C; reserved markers rejected at admission (case-insensitive) and never appear in the delivered payload; clean control persists"
+
+
+@test("N06", "feature")
+@head_feature("N06: neutral ordering is deterministic (belief id ascending) and independent of context and insertion order")
+def t_n06(route, root):
+    cell = seeded(route, root)  # belief id from turn "proposal"
+    assert route.persist_proposal(cell, proposal(lesson="ВТОРАЯ-ЗАПИСЬ-MARK: другой урок.", lesson_summary=None), turn="b")["persisted"]
+    ids = [i["belief_id"] for i in dl.memory_context(cell.state, "C", profile="neutral")["items"]]
+    ctxs = {"none": dl.ContextFacts(), "domain": dl.ContextFacts(domain="публичные гайды музеев"), "other_domain": dl.ContextFacts(domain="внутренние справочники")}
+    orders = {}
+    for k, c in ctxs.items():
+        a = _assemble(cell, c, neutral_policy())
+        u = _user(a)
+        orders[k] = [bid for bid, _ in sorted(((b, u.find(b)) for b in ids), key=lambda x: x[1])]
+    ok = len(ids) == 2 and ids == sorted(ids) and all(o == sorted(ids) for o in orders.values())
+    return ok, {"ids": ids, "order_by_context": orders}, "neutral ordering: ascending belief id, identical under every context"
+
+
+@test("I01", "feature")
+@head_feature("I01: lab-authored (ORACLE) material is not recorded as user testimony or as a model output")
+def t_i01(route, root):
+    out: dict[str, Any] = {}
+    lab = core.provenance_for("lab_predefined", "D01", "proposal", ["D01-T01"], "sha256:x")
+    usr = core.provenance_for("user_testimony", "D01", "proposal", ["D01-T01"], "sha256:x")
+    mod = core.provenance_for("model_proposal", "D01", "proposal", ["D01-T01"], "sha256:x")
+    out["lab"], out["user"], out["model"] = lab, usr, mod
+    c = make_cell(root / "lab", "C")
+    c_res = core.persist_proposal_03(config="C", state=c.state, text=block("EXPERIENCE_PROPOSAL_JSON", proposal()), seq_id=SEQ, turn_id="proposal",
+                                     user_text=R.user_text(SEQ, "C"), at=T0, origin="lab_predefined")
+    out["lab_persist"] = {k: c_res.get(k) for k in ("persisted", "rejection")}
+    with RemedBridge(APP, c.state / "labcfg") as bridge:
+        snap = bridge.snapshot()
+    out["soul_provenance_snapshot_has_user_testimony"] = "CURRENT_USER_TESTIMONY" in json.dumps(snap, default=str)
+    ok = (lab["source_class"] != "CURRENT_USER_TESTIMONY" and lab["directly_stated"] is False and lab["epistemic_role"] != "TESTIMONY"
+          and not (lab["source_class"] == "MODEL_INTERPRETATION") and "not-user-testimony" in lab["material_gaps"]
+          and usr["source_class"] == "CURRENT_USER_TESTIMONY" and usr["directly_stated"] is True
+          and mod["source_class"] == "MODEL_INTERPRETATION")
+    ok = ok and bool(c_res.get("persisted")) and not out["soul_provenance_snapshot_has_user_testimony"]
+    return ok, out, "lab_predefined → UNKNOWN_SOURCE/HYPOTHESIS with explicit gaps (existing classes only); user testimony and model output keep their own classes"
 
 
 # ============================================================================ driver
@@ -1045,8 +1491,12 @@ def main() -> int:
                                  "UNCHANGED_OK" if b["label"] == h["label"] == "NOT_REPRODUCED" else "ATTENTION")
         summary.append(row)
     (OUT / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps([s for s in summary if s.get("transition") == "ATTENTION" or "ERROR" in (s["base"], s["head"])], ensure_ascii=False))
-    return 0
+    bad = [s for s in summary if s.get("transition") == "ATTENTION" or "ERROR" in (s["base"], s["head"])
+           or (s["head"] not in (None, "NOT_REPRODUCED"))]
+    print(json.dumps(bad, ensure_ascii=False))
+    # T02: the exit code reflects the VERDICTS, not merely that the files were written
+    (OUT / "GATE.json").write_text(json.dumps({"gate": "PASS" if not bad else "FAIL", "failing": bad}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

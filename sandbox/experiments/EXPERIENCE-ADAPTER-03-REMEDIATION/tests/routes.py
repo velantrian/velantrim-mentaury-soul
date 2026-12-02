@@ -50,6 +50,9 @@ class Cell:
     cell: dict[str, str]
     config: str
     seq: str
+    # A02: trusted pins recorded by the RUNNER (outside the snapshot) at checkpoint time
+    trusted_head: str | None = None
+    trusted_manifest: str | None = None
 
 
 def make_cell(root: Path, config: str = "C", seq: str = SEQ, run: str = "RUN-A") -> Cell:
@@ -133,13 +136,19 @@ class HeadRoute(_Common):
 
     def checkpoint(self, cell: Cell) -> dict[str, Any]:
         try:
-            dl.write_snapshot(cell.state, cell.snap, cell.cell, cell.config, T0)
+            mf = dl.write_snapshot(cell.state, cell.snap, cell.cell, cell.config, T0)
+            cell.trusted_head = mf["manifest"]["journal_head"]
+            cell.trusted_manifest = mf["manifest_sha256"]
             return {"ok": True, "codes": []}
         except dl.SnapshotRefused as exc:
             return {"ok": False, "codes": exc.codes}
 
-    def restore(self, cell: Cell, target: Path | None = None, expected_head: str | None = None) -> dict[str, Any]:
-        return dl.restore_verified(target or cell.state, cell.snap, cell.cell, cell.config, expected_head)
+    def restore(self, cell: Cell, target: Path | None = None, expected_head: str | None = "CELL",
+                expected_manifest: str | None = "CELL") -> dict[str, Any]:
+        """Default: the pins recorded by checkpoint() (what a correct runner does). Pass None to test the missing-pin case."""
+        h = cell.trusted_head if expected_head == "CELL" else expected_head
+        m = cell.trusted_manifest if expected_manifest == "CELL" else expected_manifest
+        return dl.restore_verified(target or cell.state, cell.snap, cell.cell, cell.config, h, m)
 
     def deliver(self, cell: Cell, ctx: dl.ContextFacts | None = None, policy: dl.DeliveryPolicy | None = None, *,
                 restore: bool = False, target: Path | None = None, request_id: str = "q1") -> dict[str, Any]:

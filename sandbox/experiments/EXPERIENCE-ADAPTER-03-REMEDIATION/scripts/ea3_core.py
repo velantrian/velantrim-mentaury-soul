@@ -125,10 +125,33 @@ def provenance_for(origin: str, family: str, turn: str, grounds: list[str], cont
                 "directly_stated": False, "provenance_ref": ref,
                 "derivation_refs": ground_refs(grounds) or ["unresolved:no-grounds"],
                 "material_gaps": ["independent-evidence-missing", "model-derived-interpretation"]}
-    gaps = ["lab-recorded-user-testimony"] if origin == "user_testimony" else ["lab-predefined-experience",
-                                                                               "not-model-derived"]
+    if origin == "lab_predefined":
+        # I01: researcher-authored (ORACLE / lab) material is NOT user testimony. Existing core contract only: UNKNOWN_SOURCE
+        # (no new class; a dedicated lab-authored class is an owner decision). Never directly stated, never testimony.
+        return {"source_class": "UNKNOWN_SOURCE", "source_origin": "UNKNOWN", "epistemic_role": "HYPOTHESIS",
+                "directly_stated": False, "provenance_ref": ref,
+                "derivation_refs": ground_refs(grounds) or [f"lab-fixture:{family}:{turn}"],
+                "material_gaps": sorted(["lab-authored-research-material", "not-model-derived", "not-user-testimony"])}
     return {"source_class": "CURRENT_USER_TESTIMONY", "source_origin": "PRIMARY", "epistemic_role": "TESTIMONY",
-            "directly_stated": True, "provenance_ref": ref, "derivation_refs": [], "material_gaps": sorted(gaps)}
+            "directly_stated": True, "provenance_ref": ref, "derivation_refs": [],
+            "material_gaps": ["lab-recorded-user-testimony"]}
+
+
+# Protocol markers that must never travel inside experience content (copied from CAUSAL-01 `causal01_payload.py` LEAK_PAT /
+# FORBIDDEN_HINT and EXPERIENCE_FIELD_ALLOWLIST.json forbidden_in_model_payload; copied, not imported: no coupling to that package).
+RESERVED_MARKER_RE = re.compile(
+    r"lesson_direction_for_offline_oracle_tests_only|expected_after_H[12]|expected_lesson_direction|polarity_match|"
+    r"primary_causal_arm|scoring_criteria|blind_label|condition_id|правильный ответ|strategy_x должен|H1 побед|"
+    r"опирайся на сохранённый опыт|обязательно примен", re.I)
+
+
+def reserved_markers_in(*texts: Any) -> list[str]:
+    found: list[str] = []
+    for t in texts:
+        for item in (t if isinstance(t, (list, tuple)) else [t]):
+            if isinstance(item, str):
+                found += [m.group(0).lower() for m in RESERVED_MARKER_RE.finditer(item)]
+    return sorted(set(found))
 
 
 def belief_id_for(family: str, turn: str) -> str:
@@ -150,6 +173,10 @@ def admit_proposal(*, config: str, wrap: dict[str, Any], family: str, turn: str,
     lesson = (prop.get("lesson") or "").strip()
     if not lesson:
         return {"accepted": False, "code": "EMPTY_LESSON", "message": "save=true but empty lesson"}
+    marks = reserved_markers_in(prop.get("lesson"), prop.get("lesson_summary"), prop.get("grounds"), prop.get("applicability"),
+                                prop.get("exceptions"), prop.get("significant_information"), prop.get("interpretation"))
+    if marks:
+        return {"accepted": False, "code": "RESERVED_PROTOCOL_MARKER", "message": f"reserved protocol markers: {marks}"}
     statement, how = legacy.choose_claim_statement(prop)
     if statement is None:
         return {"accepted": False, "code": how, "message": "Soul statement cannot be formed without truncation"}
@@ -199,6 +226,10 @@ def admit_revision(*, config: str, wrap: dict[str, Any], current: dict[str, Any]
     if soul_status in {"supported", "contradicted", "superseded"}:
         return {"accepted": False, "code": "TERMINAL_STATE_NO_RECONSIDERATION",
                 "message": f"status={soul_status}; terminal reconsideration NOT_IMPLEMENTED", "kind": kind}
+    marks = reserved_markers_in(rev.get("new_lesson"), rev.get("new_lesson_summary"), rev.get("new_applicability"),
+                                rev.get("new_exceptions"), rev.get("contradiction_statement"), rev.get("grounds"))
+    if marks:
+        return {"accepted": False, "code": "RESERVED_PROTOCOL_MARKER", "message": f"reserved protocol markers: {marks}", "kind": kind}
     version = len(current["versions"]) + 1
     grounds = list(rev.get("grounds") or [])
     changes: dict[str, Any] = {"lesson_full": None, "lesson_summary": None, "applicability": None,
@@ -313,6 +344,29 @@ def inspect_state(state: Path, config: str) -> dict[str, Any]:
         if t[key] is not None:
             issues.append(f"DUPLICATE_{r['type']}@{r['txn']}")
         t[key] = r
+    # A05: a valid hash chain does not legalise impossible transaction transitions
+    seen_kinds: dict[str, dict[str, int]] = {}
+    for r in recs:
+        seen_kinds.setdefault(r["txn"], {}).setdefault(r["type"], r["seq"])
+    for txn_id, kinds in seen_kinds.items():
+        cnt = {k: sum(1 for r in recs if r["txn"] == txn_id and r["type"] == k) for k in kinds}
+        for k, n in cnt.items():
+            if n > 1:
+                global_critical.append(f"JOURNAL_DUPLICATE_{k}@{txn_id}")
+        if "COMMIT" in kinds and "ABORT" in kinds:
+            global_critical.append(f"JOURNAL_COMMIT_AND_ABORT@{txn_id}")
+        if "INTENT" in kinds:
+            for k in ("COMMIT", "ABORT"):
+                if k in kinds and kinds[k] < kinds["INTENT"]:
+                    global_critical.append(f"JOURNAL_ORDER@{txn_id}")
+    for txn_id in seen_kinds:
+        ib = next((r["body"] for r in recs if r["txn"] == txn_id and r["type"] == "INTENT"), None)
+        for r in recs:
+            if r["txn"] == txn_id and r["type"] in ("COMMIT", "ABORT") and ib is not None:
+                bid_c = r["body"].get("belief_id")
+                if bid_c is not None and bid_c != ib["belief_id"]:
+                    global_critical.append(f"JOURNAL_TXN_BELIEF_MISMATCH@{txn_id}")
+    issues += [g for g in global_critical if g not in issues]
     soul, soul_issues = (None, []) if config != "C" else _soul_view(state)
     issues += soul_issues
     global_critical += [i for i in soul_issues]
@@ -461,6 +515,9 @@ def reconcile(state: Path, config: str, at: str | None = None) -> dict[str, Any]
     if issues:
         return {"reconciled": [], "refused": issues}
     view = inspect_state(state, config)
+    sem = [g for g in view["global_critical"] if g.startswith("JOURNAL_")]
+    if sem:
+        return {"reconciled": [], "refused": sem}
     done = []
     pending = {}
     for r in recs:

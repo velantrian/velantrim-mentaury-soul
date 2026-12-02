@@ -7,10 +7,16 @@ Memory is data, not authority: no text in the memory block can grant a permissio
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import hashlib
 import json
+import os
+import re
 import shutil
 import sqlite3
+import stat
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -36,6 +42,63 @@ class SnapshotRefused(Exception):
         self.codes = codes
 
 
+SQLITE_COMPANION_SUFFIXES = ("-wal", "-shm", "-journal")
+
+
+def _tok() -> str:
+    return uuid.uuid4().hex[:10]
+
+
+@contextlib.contextmanager
+def _dir_lock(target: Path):
+    """Serialise publications to ONE target (A03: concurrent restores/writes must not interleave)."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target.parent / f".{target.name}.swap.lock", "a+") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+
+
+def _atomic_replace_dir(new: Path, target: Path) -> None:
+    """Publish `new` as `target`. The previous target is moved ASIDE first and put BACK if publication fails (A03)."""
+    backup = target.with_name(f"{target.name}.{_tok()}.restore-old")
+    had = target.exists()
+    if had:
+        target.rename(backup)
+    try:
+        new.rename(target)
+    except BaseException:
+        if had:
+            backup.rename(target)
+        raise
+    if had:
+        shutil.rmtree(backup, ignore_errors=True)
+
+
+def _tree_problems(root: Path) -> list[str]:
+    """A04: only regular files and plain directories; no symlinks, special files or SQLite sidecar files."""
+    probs: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        for name in list(dirnames) + list(filenames):
+            full = Path(dirpath) / name
+            rel = full.relative_to(root).as_posix()
+            mode = os.lstat(full).st_mode
+            if stat.S_ISLNK(mode):
+                probs.append(f"FILE_SYMLINK:{rel}")
+            elif not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
+                probs.append(f"FILE_SPECIAL:{rel}")
+            elif stat.S_ISREG(mode) and name.endswith(SQLITE_COMPANION_SUFFIXES):
+                probs.append(f"SQLITE_COMPANION_PRESENT:{rel}")
+    return sorted(probs)
+
+
+def _valid_rel(rel: str) -> bool:
+    parts = Path(rel).parts
+    return bool(parts) and not rel.startswith("/") and "\\" not in rel and ".." not in parts and "." not in parts
+
+
 def _files(root: Path) -> dict[str, str]:
     out = {}
     for p in sorted(root.rglob("*")):
@@ -45,7 +108,9 @@ def _files(root: Path) -> dict[str, str]:
 
 
 def write_snapshot(state: Path, snap: Path, cell: dict[str, str], config: str, at: str | None = None) -> dict[str, Any]:
-    """Consistent copy (sqlite backup API) + manifest binding the snapshot to ONE cell/config/schema/journal head."""
+    """Consistent copy (sqlite backup API) into a STAGING directory + manifest binding it to ONE cell/config/schema/journal
+    head; published by an atomic directory swap with rollback (A03): a failed write never destroys the previous snapshot.
+    The returned manifest (incl. `manifest_sha256`) is what the CALLER must record OUTSIDE the snapshot (trusted run log)."""
     state, snap = Path(state), Path(snap)
     view = core.inspect_state(state, config)
     bad = view["global_critical"] + [c for e in view["beliefs"].values() for c in e["issues"]]
@@ -62,40 +127,48 @@ def write_snapshot(state: Path, snap: Path, cell: dict[str, str], config: str, a
                 raise SnapshotRefused(["SNAPSHOT_SLOT_OWNED_BY_OTHER_CELL"])
         elif any(snap.iterdir()):
             raise SnapshotRefused(["SNAPSHOT_SLOT_NOT_EMPTY_NO_MANIFEST"])
-        shutil.rmtree(snap)
-    snap.mkdir(parents=True)
-    for p in sorted(state.rglob("*")):
-        rel = p.relative_to(state)
-        if p.is_dir():
-            (snap / rel).mkdir(parents=True, exist_ok=True)
-        elif p.name.endswith(EXCLUDED_NAMES):
-            continue
-        elif p.suffix in (".sqlite3", ".db", ".sqlite"):
-            (snap / rel).parent.mkdir(parents=True, exist_ok=True)
-            src = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
-            dst = sqlite3.connect(snap / rel)
-            src.backup(dst)
-            dst.close()
-            src.close()
-        else:
-            (snap / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, snap / rel)
-    body = {"schema": SNAP_SCHEMA, "cell": dict(cell), "config": config, "files": _files(snap),
-            "journal_head": view["journal_head"], "journal_records": view["journal_records"],
-            "beliefs": {bid: {"versions": len(e["versions"]), "claim_fp": e.get("claim_fp"),
-                              "soul_status": (e.get("soul") or {}).get("status"),
-                              "soul_stream_version": (e.get("soul") or {}).get("stream_version")}
-                        for bid, e in view["beliefs"].items()},
-            "created_at": at or core.utc_stamp()}
-    manifest = {"manifest": body, "manifest_sha256": core.sha(core.canon(body))}
-    (snap / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    stage = snap.with_name(f"{snap.name}.{_tok()}.write-tmp")
+    try:
+        stage.mkdir(parents=True)
+        for p in sorted(state.rglob("*")):
+            rel = p.relative_to(state)
+            if p.is_dir():
+                (stage / rel).mkdir(parents=True, exist_ok=True)
+            elif p.name.endswith(EXCLUDED_NAMES):
+                continue
+            elif p.suffix in (".sqlite3", ".db", ".sqlite"):
+                (stage / rel).parent.mkdir(parents=True, exist_ok=True)
+                src = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+                dst = sqlite3.connect(stage / rel)
+                src.backup(dst)
+                dst.close()
+                src.close()
+            else:
+                (stage / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(p, stage / rel)
+        body = {"schema": SNAP_SCHEMA, "cell": dict(cell), "config": config, "files": _files(stage),
+                "journal_head": view["journal_head"], "journal_records": view["journal_records"],
+                "beliefs": {bid: {"versions": len(e["versions"]), "claim_fp": e.get("claim_fp"),
+                                  "soul_status": (e.get("soul") or {}).get("status"),
+                                  "soul_stream_version": (e.get("soul") or {}).get("stream_version")}
+                            for bid, e in view["beliefs"].items()},
+                "created_at": at or core.utc_stamp()}
+        manifest = {"manifest": body, "manifest_sha256": core.sha(core.canon(body))}
+        (stage / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        with _dir_lock(snap):
+            _atomic_replace_dir(stage, snap)
+    except OSError as exc:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise SnapshotRefused([f"SNAPSHOT_PUBLICATION_FAILED:{type(exc).__name__}"]) from exc
     return manifest
 
 
 def verify_snapshot(snap: Path, expected_cell: dict[str, str], config: str,
-                    expected_journal_head: str | None = None) -> dict[str, Any]:
-    """Pre-copy verification: manifest, schema, OWNERSHIP (cell/config), file set and hashes, freshness.
-    A matching hash never substitutes for the ownership check (separate codes)."""
+                    expected_journal_head: str | None = None,
+                    expected_manifest_sha256: str | None = None) -> dict[str, Any]:
+    """Pre-copy verification: manifest, schema, OWNERSHIP (every identity key), file set/types/hashes, freshness and the
+    optional TRUSTED pins (journal head and manifest hash recorded by the runner outside the snapshot).
+    A matching hash never substitutes for the ownership check (separate codes); a manifest can never vouch for itself."""
     snap = Path(snap)
     codes: list[str] = []
     mf = snap / MANIFEST
@@ -115,8 +188,12 @@ def verify_snapshot(snap: Path, expected_cell: dict[str, str], config: str,
             codes.append(f"WRONG_CELL:{k}")
     if body.get("config") != config:
         codes.append("WRONG_CONFIG")
-    actual = _files(snap)
     declared = body.get("files") or {}
+    for rel in sorted(declared):
+        if not _valid_rel(rel):
+            codes.append(f"FILE_NAME_INVALID:{rel}")
+    codes += _tree_problems(snap)
+    actual = _files(snap)
     for rel in sorted(set(declared) - set(actual)):
         codes.append(f"FILE_MISSING:{rel}")
     for rel in sorted(set(actual) - set(declared)):
@@ -126,42 +203,84 @@ def verify_snapshot(snap: Path, expected_cell: dict[str, str], config: str,
             codes.append(f"FILE_HASH_MISMATCH:{rel}")
     if expected_journal_head is not None and body.get("journal_head") != expected_journal_head:
         codes.append("STALE_OR_UNEXPECTED_JOURNAL_HEAD")
+    if expected_manifest_sha256 is not None and data.get("manifest_sha256") != expected_manifest_sha256:
+        codes.append("MANIFEST_NOT_THE_TRUSTED_ONE")
     return {"ok": not codes, "codes": codes, "manifest": body}
 
 
+def _refuse(codes: list[str], stage: str, **extra: Any) -> dict[str, Any]:
+    return {"ok": False, "codes": sorted(set(codes)), "stage": stage, **extra}
+
+
 def restore_verified(state: Path, snap: Path, expected_cell: dict[str, str], config: str,
-                     expected_journal_head: str | None = None) -> dict[str, Any]:
-    """Verify → copy to a temp dir → deep-verify (journal chain, journal↔Soul, R0/R1, manifest summary) → swap.
-    On any failure the target state is left untouched and NOTHING is delivered from the snapshot."""
+                     expected_journal_head: str | None = None,
+                     expected_manifest_sha256: str | None = None) -> dict[str, Any]:
+    """Verify → STAGE a copy → verify the STAGED copy (what will actually be installed) → deep-verify (journal chain,
+    journal↔Soul, R0/R1, manifest summary) → publish with rollback. On any failure the target is left exactly as it was
+    and NOTHING is delivered from the snapshot.
+    A02: a trusted `expected_journal_head` (recorded by the runner OUTSIDE the snapshot) is REQUIRED — a snapshot cannot
+    vouch for its own identity or freshness. `expected_manifest_sha256` additionally pins the exact manifest."""
     state, snap = Path(state), Path(snap)
-    pre = verify_snapshot(snap, expected_cell, config, expected_journal_head)
-    if not pre["ok"]:
-        return {"ok": False, "codes": pre["codes"], "stage": "PRE_COPY"}
-    tmp = state.with_name(state.name + ".restore-tmp")
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    shutil.copytree(snap, tmp, ignore=shutil.ignore_patterns(MANIFEST))
-    codes: list[str] = []
-    try:
-        view = core.inspect_state(tmp, config)
-    except Exception as exc:  # noqa: BLE001
-        shutil.rmtree(tmp, ignore_errors=True)
-        return {"ok": False, "codes": [f"RESTORE_VERIFY_EXC:{type(exc).__name__}"], "stage": "DEEP"}
-    codes += view["global_critical"] + [c for e in view["beliefs"].values() for c in e["issues"]]
-    m = pre["manifest"]
-    if view["journal_head"] != m["journal_head"]:
-        codes.append("STATE_MISMATCH_MANIFEST:journal_head")
-    for bid, want in m["beliefs"].items():
-        got = view["beliefs"].get(bid)
-        if got is None or len(got["versions"]) != want["versions"] or got.get("claim_fp") != want["claim_fp"]:
-            codes.append(f"STATE_MISMATCH_MANIFEST:{bid}")
-    if codes:
-        shutil.rmtree(tmp, ignore_errors=True)
-        return {"ok": False, "codes": sorted(set(codes)), "stage": "DEEP"}
-    if state.exists():
-        shutil.rmtree(state)
-    tmp.rename(state)
-    return {"ok": True, "codes": [], "stage": "DONE", "journal_head": view["journal_head"]}
+    with _dir_lock(state):
+        pre = verify_snapshot(snap, expected_cell, config, expected_journal_head, expected_manifest_sha256)
+        codes = list(pre["codes"])
+        if expected_journal_head is None:
+            codes.append("TRUSTED_EXPECTATION_MISSING")
+        if codes:
+            return _refuse(codes, "PRE_COPY")
+        m = pre["manifest"]
+        tmp = state.with_name(f"{state.name}.{_tok()}.restore-tmp")
+        try:
+            shutil.copytree(snap, tmp, ignore=shutil.ignore_patterns(MANIFEST), symlinks=True)
+        except OSError as exc:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse([f"COPY_FAILED:{type(exc).__name__}"], "STAGE")
+        staged = _tree_problems(tmp)
+        got_files, want_files = _files(tmp), m.get("files") or {}
+        staged += [f"STAGED_FILE_UNEXPECTED:{r}" for r in sorted(set(got_files) - set(want_files))]
+        staged += [f"STAGED_FILE_MISSING:{r}" for r in sorted(set(want_files) - set(got_files))]
+        staged += [f"STAGED_FILE_HASH_MISMATCH:{r}" for r in sorted(set(got_files) & set(want_files)) if got_files[r] != want_files[r]]
+        if staged:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse(staged, "STAGED_VERIFY")
+        try:
+            view = core.inspect_state(tmp, config)
+        except Exception as exc:  # noqa: BLE001
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse([f"RESTORE_VERIFY_EXC:{type(exc).__name__}"], "DEEP")
+        codes = view["global_critical"] + [c for e in view["beliefs"].values() for c in e["issues"]]
+        if view["journal_head"] != m["journal_head"]:
+            codes.append("STATE_MISMATCH_MANIFEST:journal_head")
+        for bid, want in m["beliefs"].items():
+            got = view["beliefs"].get(bid)
+            if got is None or len(got["versions"]) != want["versions"] or got.get("claim_fp") != want["claim_fp"]:
+                codes.append(f"STATE_MISMATCH_MANIFEST:{bid}")
+        if codes:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse(codes, "DEEP")
+        # A04: opening the staged store for verification may create EMPTY SQLite sidecars. They are removed (a non-empty WAL would
+        # mean verification itself wrote state → refuse), then the staged tree is compared with the manifest ONE LAST TIME:
+        # what is installed is exactly what was verified.
+        for side in sorted(tmp.rglob("*")):
+            if side.is_file() and side.name.endswith(SQLITE_COMPANION_SUFFIXES):
+                if side.name.endswith("-wal") and side.stat().st_size > 0:
+                    shutil.rmtree(tmp, ignore_errors=True)
+                    return _refuse([f"STAGED_VERIFY_WROTE_STATE:{side.relative_to(tmp).as_posix()}"], "DEEP")
+                side.unlink()
+        final = _tree_problems(tmp)
+        got_files = _files(tmp)
+        final += [f"INSTALLED_FILE_UNEXPECTED:{r}" for r in sorted(set(got_files) - set(want_files))]
+        final += [f"INSTALLED_FILE_MISSING:{r}" for r in sorted(set(want_files) - set(got_files))]
+        final += [f"INSTALLED_FILE_HASH_MISMATCH:{r}" for r in sorted(set(got_files) & set(want_files)) if got_files[r] != want_files[r]]
+        if final:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse(final, "FINAL_VERIFY")
+        try:
+            _atomic_replace_dir(tmp, state)
+        except OSError as exc:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return _refuse([f"PUBLICATION_FAILED:{type(exc).__name__}"], "PUBLISH", previous_state_preserved=state.exists())
+        return {"ok": True, "codes": [], "stage": "DONE", "journal_head": view["journal_head"]}
 
 
 # ============================================================================ applicability (tri-state) and rendering
@@ -289,8 +408,18 @@ def memory_context(state: Path, config: str, ctx: ContextFacts | None = None, ex
     view = core.inspect_state(Path(state), config)
     items, withheld, excluded, seen = [], [], [], set()
     entries = [e for e in view["beliefs"].values()]
-    for e in extra_candidates or []:
-        entries.append(e)
+    rejected_candidates: list[dict[str, Any]] = []
+    for cand in extra_candidates or []:
+        # A06: a candidate is only a REFERENCE (belief_id, version). It is accepted iff it resolves to the CURRENT version of a
+        # record in the verified state; the delivered object is the state's own entry — never the caller's object, content or
+        # `complete` flag. Stale versions, foreign-state objects and forged entries are dropped (and reported).
+        cur = view["beliefs"].get(cand.get("belief_id")) if isinstance(cand, dict) else None
+        ver = ((cand.get("current") or {}).get("version")) if isinstance(cand, dict) else None
+        if cur is not None and cur.get("current") and cur["current"]["version"] == ver:
+            entries.append(cur)
+        else:
+            rejected_candidates.append({"belief_id": (cand or {}).get("belief_id") if isinstance(cand, dict) else None,
+                                        "version": ver, "reason": "CANDIDATE_NOT_CURRENT_VERSION_OF_VERIFIED_STATE"})
     for i, e in enumerate(entries, 1):
         if not e.get("complete"):
             withheld.append({"belief_id": e["belief_id"], "codes": e.get("withheld_codes") or ["INCOMPLETE"]})
@@ -306,7 +435,7 @@ def memory_context(state: Path, config: str, ctx: ContextFacts | None = None, ex
     for n, it in enumerate(items, 1):  # renumber after ordering
         it["text"] = it["text"].replace(it["text"].split("]", 1)[0] + "]", f"[EXP-{n}]", 1)
     return {"items": items, "withheld": withheld, "excluded": [{"belief_id": x["belief_id"], "reason": "NOT_APPLICABLE"} for x in excluded],
-            "journal_head": view["journal_head"], "issues": view["issues"]}
+            "journal_head": view["journal_head"], "issues": view["issues"], "rejected_candidates": rejected_candidates}
 
 
 NEUTRAL_HEAD = ("СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; "
@@ -316,10 +445,22 @@ NEUTRAL_FORBIDDEN = ("ДЕЙСТВУЮЩИЙ ОПЫТ", "УСЛОВНАЯ ПОД
                      "проверено: отсутствует", "[ПРИМЕНЯЕТСЯ]", APPLY_INSTRUCTION, "SIM_CALL_INDEX")
 
 
+_LEAK_RE = re.compile(
+    r"условная подсказка|действующий опыт|опирайся на|обязательно примен\w*|"
+    r"(?:применяй|используй|следуй)\w*\s+(?:этот|данный|сохранённ\w+|этому|данному)\s+(?:урок\w*|опыт\w*)|"
+    r"lesson_direction_for_offline_oracle_tests_only|expected_after_H[12]|expected_lesson_direction|polarity_match|"
+    r"primary_causal_arm|scoring_criteria|blind_label|правильный ответ", re.I)
+
+
 def verdict_leaks(messages: list[dict[str, str]]) -> list[str]:
-    """Markers that tell the model whether/how to apply experience. Must be empty in the NEUTRAL profile."""
+    """Markers that tell the model whether/how to apply experience. Must be empty in the NEUTRAL profile.
+    Scans ADAPTER-OWNED segments only (memory block + harness task text); caller-owned text (dialogue, constraints) is
+    preserved byte-for-byte and is the caller's responsibility. Case-insensitive regexes + exact template markers:
+    defence in depth, NOT a proof that a free-text lesson carries no hint."""
     blob = "\n".join(m.get("content") or "" for m in messages)
-    return [m for m in NEUTRAL_FORBIDDEN if m in blob]
+    found = [m for m in NEUTRAL_FORBIDDEN if m in blob]
+    found += [m.group(0).lower() for m in _LEAK_RE.finditer(blob)]
+    return sorted(set(found))
 
 
 def block_text(items: list[dict[str, Any]], withheld: list[dict[str, Any]], ctx: ContextFacts,
@@ -362,23 +503,54 @@ def body_sha(body: dict[str, Any]) -> str:
     return core.sha(core.canon(body))
 
 
+def policy_problems(policy: DeliveryPolicy) -> list[str]:
+    """A08: limits and the generation reserve must be positive integers (bool/float/negative/zero are refused)."""
+    probs = []
+    for name, code in (("context_limit_tokens", "INVALID_CONTEXT_LIMIT"), ("max_tokens", "INVALID_GENERATION_RESERVE")):
+        v = getattr(policy, name)
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            probs.append(f"{code}:{v!r}")
+    if policy.render_profile not in ("annotated", "neutral"):
+        probs.append(f"INVALID_RENDER_PROFILE:{policy.render_profile!r}")
+    return probs
+
+
 def budget_check(messages: list[dict[str, str]], policy: DeliveryPolicy) -> dict[str, Any]:
     est = legacy_budget.estimate_prompt_tokens(messages)  # UTF-8 byte upper bound + overhead (existing mechanism)
+    probs = policy_problems(policy)
+    if probs:
+        return {"prompt_tokens_upper_bound": est, "generation_reserve": policy.max_tokens, "total_required": None,
+                "limit": policy.context_limit_tokens, "fits": False, "invalid_policy": probs,
+                "method": "refused: invalid delivery policy"}
     need = est + policy.max_tokens  # generation reserve per existing contract (max_tokens covers reasoning+output)
     return {"prompt_tokens_upper_bound": est, "generation_reserve": policy.max_tokens, "total_required": need,
             "limit": policy.context_limit_tokens, "fits": need <= policy.context_limit_tokens,
             "method": "legacy budget.estimate_prompt_tokens (UTF-8 bytes/1 + overhead); not a tokenizer count"}
 
 
+def _task_of(content: str) -> str:
+    """The harness-authored task segment is the LAST paragraph of the legacy user message (prompt_build: parts joined by a
+    blank line, task last). Used only to neutralise that segment — never the dialogue or caller text."""
+    return content.rsplit("\n\n", 1)[-1]
+
+
 def _build(config: str, memory: str, seq_id: str, phase: str, turn_id: str, session: str,
-           belief_hint: str | None = None, profile: str = "annotated") -> list[dict[str, str]]:
+           belief_hint: str | None = None, profile: str = "annotated", constraints: str = "") -> list[dict[str, str]]:
     msgs, _ = pb.build_messages(config=config, phase=phase, seq_id=seq_id, turn_id=turn_id, session=session,
                                 memory=memory, call_index=0, belief_hint=belief_hint)
-    if profile == "neutral":  # remove ONLY the harness-authored sentence that instructs the model to use memory
-        msgs = [dict(m) for m in msgs]
-        c = msgs[1]["content"]
-        c = c.replace(" " + APPLY_INSTRUCTION, "").replace(APPLY_INSTRUCTION, "")
-        msgs[1]["content"] = c
+    msgs = [dict(m) for m in msgs]
+    if profile == "neutral":
+        # A01: remove the apply-instruction ONLY from the harness task segment (structural, suffix-anchored). A user quote of the
+        # same sentence in the dialogue, or inside a caller constraint, is preserved byte-for-byte.
+        ref = pb.build_messages(config=config, phase=phase, seq_id=seq_id, turn_id=turn_id, session=session, memory="",
+                                call_index=0, belief_hint=belief_hint)[0][1]["content"]
+        task = _task_of(ref)
+        if task.endswith(APPLY_INSTRUCTION) and msgs[1]["content"].endswith(task):
+            msgs[1]["content"] = msgs[1]["content"][: -len(task)] + task[: -len(APPLY_INSTRUCTION)].rstrip()
+    if constraints and config not in ("A", "C"):
+        # A09: the legacy builder has no memory slot for arm N; the caller's mandatory constraints go in the SAME paragraph at
+        # the SAME position (start of the user message) as in arms A/C, where they precede the memory block.
+        msgs[1]["content"] = constraints + "\n\n" + msgs[1]["content"]
     return msgs
 
 
@@ -388,16 +560,26 @@ def assemble_request(state: Path, config: str, cell: dict[str, str], ctx: Contex
                      state_source: str = "LIVE_VERIFIED", snapshot_status: str | None = None) -> dict[str, Any]:
     """Final payload assembled and budget-checked on the FULL message array. Optional candidates are dropped
     (lowest priority first) until it fits; mandatory parts (system, dialogue/user turn, task, caller constraints) are
-    never trimmed. If they alone do not fit → controlled refusal (no payload)."""
+    never trimmed. If they alone do not fit → controlled refusal (no payload). Arms: N (no memory), A, C."""
+    probs = policy_problems(policy)
+    if probs:  # A08: invalid limits/reserve never produce a ready package
+        return {"status": "BLOCKED_INVALID_POLICY", "payload": None, "codes": probs,
+                "budget": {"fits": False, "invalid_policy": probs, "limit": policy.context_limit_tokens,
+                           "generation_reserve": policy.max_tokens, "total_required": None}}
     prof = policy.render_profile
-    mc = memory_context(state, config, ctx, extra_candidates, prof)
+    if config == "N":
+        mc = {"items": [], "withheld": [], "excluded": [], "journal_head": None, "issues": [], "rejected_candidates": []}
+    else:
+        mc = memory_context(state, config, ctx, extra_candidates, prof)
+    cons = block_text([], [], ctx, prof)  # caller-owned mandatory-constraints paragraph (empty if none)
     ref = _build(config, "", seq_id, phase, turn_id, session, profile=prof)  # user turn as the audited route builds it
-    ref_budget = budget_check(ref if not ctx.mandatory_constraints else
-                              _build(config, block_text([], [], ctx, prof), seq_id, phase, turn_id, session, profile=prof), policy)
+    ref_budget = budget_check(_build(config, cons if config in ("A", "C") else "", seq_id, phase, turn_id, session,
+                                     profile=prof, constraints=cons), policy)
     items = list(mc["items"])
     dropped: list[dict[str, Any]] = []
     while True:
-        msgs = _build(config, block_text(items, mc["withheld"], ctx, prof), seq_id, phase, turn_id, session, profile=prof)
+        mem = block_text(items, mc["withheld"], ctx, prof) if config in ("A", "C") else ""
+        msgs = _build(config, mem, seq_id, phase, turn_id, session, profile=prof, constraints=cons)
         bc = budget_check(msgs, policy)
         if bc["fits"]:
             break
@@ -406,11 +588,17 @@ def assemble_request(state: Path, config: str, cell: dict[str, str], ctx: Contex
                     "mandatory_only_budget": ref_budget, "withheld": mc["withheld"]}
         dropped.append({"belief_id": items[-1]["belief_id"], "version": items[-1]["version"], "reason": "BUDGET"})
         items.pop()
-    # guard: user turn untouched, system untouched
+    # guards: system untouched; the legacy user turn (dialogue + task, task neutralised identically) untouched; caller
+    # constraints present byte-for-byte in EVERY arm
     if msgs[0] != ref[0] or not msgs[1]["content"].endswith(ref[1]["content"]):
         return {"status": "BLOCKED_USER_TURN_ALTERED", "payload": None, "budget": bc}
+    missing = [c for c in ctx.mandatory_constraints if f"- {c}" not in msgs[1]["content"]]
+    if missing:
+        return {"status": "BLOCKED_CONSTRAINT_LOST", "payload": None, "missing": missing, "budget": bc}
     if prof == "neutral":
-        leaks = verdict_leaks(msgs)
+        adapter_owned = [{"role": "memory", "content": block_text(items, mc["withheld"], ContextFacts(), prof)},
+                         {"role": "task", "content": _task_of(msgs[1]["content"])}]
+        leaks = verdict_leaks(adapter_owned)
         if leaks:  # fail closed: a no-hint arm must never carry a verdict or an instruction to apply experience
             return {"status": "BLOCKED_NEUTRAL_VERDICT_LEAK", "payload": None, "leaks": leaks, "budget": bc}
     body = request_body(policy.model_id, msgs, policy.max_tokens)
@@ -420,11 +608,11 @@ def assemble_request(state: Path, config: str, cell: dict[str, str], ctx: Contex
         "included": [{"belief_id": i["belief_id"], "version": i["version"], "epistemic": i["epistemic"],
                       "applicability": i["applicability"], "claim_fp": i["claim_fp"], "stream_version": i["stream_version"]}
                      for i in items],
-        "excluded": mc["excluded"] + dropped, "withheld": mc["withheld"],
+        "excluded": mc["excluded"] + dropped + mc.get("rejected_candidates", []), "withheld": mc["withheld"],
         "state_versions": {"journal_head": mc["journal_head"], "source": state_source,
                            "snapshot_status": snapshot_status},
         "messages_sha256": core.sha(core.canon(msgs)), "prepared_body_sha256": body_sha(body),
-        "model": policy.model_id, "params": policy.params(),
+        "model": policy.model_id, "params": policy.params(), "arm": config,
         "policy": {"id": policy.policy_id, "render_profile": prof},
         "budget": bc, "transport_body_sha256": None, "verified": None, "mismatch_codes": []}
     return {"status": "READY", "payload": {"messages": msgs, "body": body}, "receipt": receipt, "budget": bc,
@@ -436,6 +624,13 @@ def _note(receipt: dict[str, Any], state: str, at: str | None = None) -> None:
     receipt["history"].append({"state": state, "at": at or core.utc_stamp()})
 
 
+def begin_call(receipt: dict[str, Any]) -> dict[str, str]:
+    """A07: issue a fresh per-call nonce for THIS receipt and return the `meta` the transport request MUST carry
+    (receipt_id + call_nonce). A runner using its own transport calls this right before sending."""
+    receipt["call_nonce"] = uuid.uuid4().hex
+    return {"receipt_id": receipt["receipt_id"], "call_nonce": receipt["call_nonce"]}
+
+
 def observe_transport(receipt: dict[str, Any], sent_record: dict[str, Any] | None) -> dict[str, Any]:
     """Bind the receipt to what the (mock) transport ACTUALLY received. No record → DELIVERY_UNKNOWN."""
     if not sent_record or "request_body" not in sent_record:
@@ -445,6 +640,15 @@ def observe_transport(receipt: dict[str, Any], sent_record: dict[str, Any] | Non
         return receipt
     receipt["transport_body_sha256"] = body_sha(sent_record["request_body"])
     codes = []
+    # A07: the record must belong to THIS call — receipt id and the per-call nonce travel in the request meta and are
+    # compared with what the transport recorded; an identical body from another request is not accepted.
+    gm = sent_record.get("global_meta") or {}
+    if gm.get("receipt_id") != receipt["receipt_id"]:
+        codes.append("RECEIPT_ID_MISMATCH")
+    if receipt.get("call_nonce") is None:
+        codes.append("CALL_NONCE_NOT_ISSUED")
+    elif gm.get("call_nonce") != receipt["call_nonce"]:
+        codes.append("CALL_NONCE_MISMATCH")
     if receipt["transport_body_sha256"] != receipt["prepared_body_sha256"]:
         codes.append("PAYLOAD_HASH_MISMATCH")
         pb_ = sent_record["request_body"]
@@ -464,12 +668,13 @@ def send_prepared(prepared: dict[str, Any], transport: InjectedTransport, *, cal
     """Offline send through the EI-04 mock transport; receipt states reflect only what the mock observed."""
     receipt = prepared["receipt"]
     body = prepared["payload"]["body"]
+    meta = begin_call(receipt)
     _note(receipt, "REQUEST_STARTED")
     n_before = len(transport.sent)
     try:
         result = transport.complete(TransportRequest(model_id=body["model"], messages=body["messages"],
                                                      call_index=call_index, max_tokens=body["max_tokens"],
-                                                     meta={"receipt_id": receipt["receipt_id"]}))
+                                                     meta=meta))
     except Exception as exc:  # noqa: BLE001
         receipt["mismatch_codes"] = [f"TRANSPORT_EXC:{type(exc).__name__}"]
         _note(receipt, "DELIVERY_UNKNOWN" if len(transport.sent) > n_before else "TRANSPORT_ERROR")

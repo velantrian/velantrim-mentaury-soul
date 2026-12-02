@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce the whole remediation evidence set (OFFLINE: no network, no LLM, no API key).
+# Exit status is NON-ZERO if any regression verdict is bad, any mutant is not as declared, or a gate self-test fails (set -e).
 # Requires: python3.13, git; MENTAURY_APP_CHECKOUT = clean checkout at a8c41f83697fb281c051012260319b921cf2bde8.
 # Usage: MENTAURY_APP_CHECKOUT=<path> bash run_all.sh <empty_out_dir>
 set -euo pipefail
@@ -14,6 +15,7 @@ export PYTHONDONTWRITEBYTECODE=1
 cd "$HERE/tests"
 python3.13 -B regression.py "$OUT/regression" --route both
 python3.13 -B mutation_audit.py "$OUT/mutation"
+python3.13 -B gate_selftest.py "$OUT/gate_selftest" > /dev/null   # T01/T02: the drivers' exit codes really reflect verdicts
 python3.13 -B causal_compat.py "$OUT/causal_compat" > /dev/null
 python3.13 -B - "$OUT" <<'PY'
 import json, subprocess, sys, platform, hashlib
