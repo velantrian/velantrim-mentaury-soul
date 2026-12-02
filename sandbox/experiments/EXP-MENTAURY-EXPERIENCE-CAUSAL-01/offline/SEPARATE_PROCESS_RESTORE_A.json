@@ -1,0 +1,20 @@
+{
+  "pid_note": "child_process",
+  "config": "A",
+  "restore": {
+    "restored_to": "/agent/repos/velantrim-mentaury-soul/sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/offline/ei04_reconcile_state/state/RECON-CHILD-RESTORE/F/A/CF01",
+    "boundary_kind": "DURABLE_STATE_BOUNDARY"
+  },
+  "memory_meta": {
+    "config": "A",
+    "used": true,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 1344,
+  "has_notes_marker": true,
+  "has_soul_marker": false,
+  "has_oracle_field": false,
+  "soul_proof": false,
+  "notes_proof": true
+}

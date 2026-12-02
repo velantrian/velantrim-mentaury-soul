@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "stage": "A.1",
+  "stage": "A.1-FINAL-RECONCILIATION",
   "mode": "OFFLINE_PREFLIGHT_CORRECTION",
   "authorization_status": "CLOSED",
   "live_status": "NOT_RUN",
@@ -22,5 +22,31 @@
     "P0-01",
     "P0-02",
     "P0-03"
-  ]
+  ],
+  "reconciled_at": "2026-12-02T14:10:09Z",
+  "prior_tip": "7126c348f1bd300eb27a5d4805acb33934c56574",
+  "separate_process_restore": {
+    "A": {
+      "ok": true,
+      "memory_used": true,
+      "oracle_field": false
+    },
+    "C": {
+      "ok": true,
+      "memory_used": true,
+      "oracle_field": false,
+      "soul_proof": true
+    }
+  },
+  "suites": {
+    "preflight": "20/20",
+    "negatives": true,
+    "matrix": "88/88",
+    "live_guard": true
+  },
+  "packaging_policy": "SHA256SUMS excludes portable/*.tar.gz and ARCHIVE_SHA256*.txt; archive sha sidecar-only",
+  "historical_a1_archive_sha256": "04b665e1046babee09f0f111783e72d3dab41013c5f80d08658e232010fc7ab9",
+  "final_archive": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01-STAGE-A1-FINAL.tar.gz",
+  "final_archive_sha256_note": "authoritative value is portable/ARCHIVE_SHA256_FINAL.txt; if this field drifts, trust sidecar",
+  "final_archive_sha256_sidecar": "portable/ARCHIVE_SHA256_FINAL.txt"
 }

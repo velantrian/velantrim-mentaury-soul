@@ -1,0 +1,9 @@
+{
+  "n_listed": 46,
+  "ok": 46,
+  "fail": 0,
+  "failures": [],
+  "pass": true,
+  "deterministic_gzip": true,
+  "archive_sha256_location": "portable/ARCHIVE_SHA256_FINAL.txt"
+}
