@@ -12,7 +12,7 @@
 | EA3 ACCEPTED | `6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac` |
 | APP | `a8c41f83697fb281c051012260319b921cf2bde8` |
 | Branch | `cursor/causal01-wire-remediation-2584` |
-| HEAD (this package) | _(заполняется после push)_ |
+| HEAD (this package) | `ad9aa285b413bdf65dda00d22847763df0feec4c` |
 
 ## Scope
 
