@@ -3,18 +3,33 @@
 **MODE:** READ-ONLY plan · **NO IMPLEMENTATION** · **NO LIVE** · **NO MERGE** · **NO CORE**  
 **AUTHORIZATION:** CLOSED · **LIVE_STATUS:** NOT_RUN · **CAUSAL_EFFECT:** NOT_TESTED
 
+**REVIEW VERDICT:** `ACCEPTED_WITH_CORRECTIONS` (Owner) · prior plan tip `c6be153…` · B.1 seal historical `c3080dc7…`
+
 ## Pins
 
 | Pin | Value |
 |-----|-------|
 | CAUSAL-01 Stage B.1 package seal | `c3080dc72495230c81b32cc446253b6b7877f412` |
 | Branch tip (docs may advance) | `cursor/experience-interface-04-2584` |
-| EXPERIENCE-ADAPTER-03 Draft PR | [#234](https://github.com/velantrian/velantrim-mentaury-soul/pull/234) @ `d9e52a55bd81d22fa3e4f57040d792dfa1c597d8` |
-| Adapter evidence code HEAD | `6723a3a175e0cce4160a87063ae45031f84e9ed0` |
+| EXPERIENCE-ADAPTER-03 Draft PR | [#234](https://github.com/velantrian/velantrim-mentaury-soul/pull/234) @ **`e48161109d976e8c7a183575f4ae63ce458e1a7e`** |
+| Prior EA3 pin (superseded) | `d9e52a55bd81d22fa3e4f57040d792dfa1c597d8` |
 | Application baseline | `a8c41f83697fb281c051012260319b921cf2bde8` |
 | Adapter package | `sandbox/experiments/EXPERIENCE-ADAPTER-03-REMEDIATION/` |
 
+### EA3 claimed offline status (заявлено автором пакета; независимая приёмка Codex — PENDING)
+
+| Claim | Value |
+|-------|-------|
+| `IMPLEMENTATION_STATUS` | **IMPLEMENTED_OFFLINE** (P0-01 Soul-applicability STOPPED) |
+| Regression HEAD | **47/47** NOT_REPRODUCED (×2 routes) |
+| Mutation sensitivity | **17/18** (M04a expected miss) |
+| `NEUTRAL_PROFILE` | **IMPLEMENTED_OFFLINE** (`DeliveryPolicy(render_profile="neutral")`) |
+| Independent acceptance | **PENDING** (Codex on this HEAD) |
+| LIVE / merge | CLOSED / NOT by this plan |
+
 Offline PASS ≠ causal proof. Не дублировать исправления Claude Code: подключать готовый маршрут EA3, не переписывать его в CAUSAL.
+
+**Wire gate:** дождаться независимой приёмки Codex на `e481611…` → затем единый ограниченный implementation package + отдельный Owner GO на офлайн-интеграцию. **Не начинать wire сейчас.**
 
 ---
 
@@ -24,9 +39,25 @@ Offline PASS ≠ causal proof. Не дублировать исправлени�
 - изменения ядра Soul / app baseline;
 - правки sealed LP05 / `experience_adapter_02` / `durable_cycle` (хеши зафиксированы);
 - расширения матрицы CF / условий;
-- LIVE / real API.
+- LIVE / real API;
+- расширения ядра ради структурной применимости (**Owner #10**).
 
-Реализация — только после отдельной авторизации Owner.
+---
+
+## 0.1 Owner corrections (обязательные уточнения)
+
+| # | Уточнение | Где закреплено |
+|---|-----------|----------------|
+| 1 | **Neutral profile** для основных условий без подсказки (N/A/C/FIXED_REP/SWAP/IRRELEVANT/ORACLE/PARAPHRASE) | C5 · IP-09 · IP-15 |
+| 2 | **B1-06:** отказ восстановления **плюс** обязательная запись ошибки оператора | IP-02 · IP-16 |
+| 3 | **Исключить parent restore fallback** (родитель не дописывает память после child) | IP-07 |
+| 4 | Revision request = **исходный опыт + конкретные новые свидетельства** | IP-04 |
+| 5 | **SWAP и FIXED_REP** привязать к фактическому происхождению приобретённого опыта | IP-05 · IP-06 |
+| 6 | Разделить изменение **содержания / статуса / применимости / доставки** | IP-10 · IP-03 |
+| 7 | Фиксировать **назначенную историю · доставленную историю · решение модели** | IP-17 |
+| 8 | **Не классифицировать ORACLE** как свидетельство пользователя | IP-18 · C9 |
+| 9 | **Сохранить CAUSAL `build_probe_messages`**, если выполнен полный payload contract | C6 · IP-19 |
+| 10 | **Не расширять ядро** ради структурной применимости (lab journal only) | IP-11 |
 
 ---
 
@@ -36,15 +67,15 @@ Offline PASS ≠ causal proof. Не дублировать исправлени�
 
 | # | Текущий вызов | EA3 аналог | Слой | Зачем |
 |---|---------------|------------|------|-------|
-| C1 | `persist_proposal(...)` | `ea3_core.persist_proposal_03(..., at=...)` | ADAPTER | admission + lab journal INTENT→Soul→COMMIT + provenance |
+| C1 | `persist_proposal(...)` | `ea3_core.persist_proposal_03(..., at=…)` | ADAPTER | admission + lab journal INTENT→Soul→COMMIT + provenance |
 | C2 | `persist_revision(...)` | `ea3_core.persist_revision_03(...)` | ADAPTER | revision versions; refine → `REVISE_BELIEF`; applicability/exceptions → lab journal only |
 | C3 | `snapshot_cell(state, snap)` | `ea3_delivery.write_snapshot(state, snap, cell, config)` | ADAPTER | manifest + ownership + hashes |
-| C4 | `restore_cell(state2, snap)` | `ea3_delivery.restore_verified(state2, snap, cell, config)` | ADAPTER | verify before swap; fail → no delivery |
-| C5 | `memory_block(cfg, state)` | `ea3_delivery.memory_context(...)` + `block_text(...)` | ADAPTER | lesson/status/applicability/version render |
-| C6 | `build_probe_messages` (CAUSAL) | сохранить CAUSAL сборщик **или** опционально `ea3_delivery.assemble_request` | INTEGRATION | MAIN no-hint; budget/receipts если Owner GO на EA3 assemble |
+| C4 | `restore_cell(state2, snap)` | `ea3_delivery.restore_verified(state2, snap, cell, config)` | ADAPTER | verify; fail → no delivery **+ CAUSAL error record (Owner #2)** |
+| C5 | `memory_block(cfg, state)` | `memory_context(..., profile="neutral")` + `block_text(..., "neutral")` для MAIN no-hint | ADAPTER | Owner #1; HINT arms may use annotated by protocol |
+| C6 | `build_probe_messages` (CAUSAL) | **оставить CAUSAL сборщик** (Owner #9); полный payload contract | INTEGRATION | Не переключать на `assemble_request` по умолчанию |
 | C7 | `InjectedTransport` / `NetworkLiveTransport` | без замены (EI-04) | CURSOR_ROUTE | единый защищённый транспорт |
-| C8 | `durable_seq(family, polarity, slot)` | передать в `cell` identity EA3 | CURSOR_ROUTE | polarity уже в B.1; EA3 требует полный identity key |
-| C9 | `experience_provenance.gate_live_*` | сохранить CAUSAL gate + не ослаблять EA3 provenance | METHODOLOGY | offline fixtures ≠ LIVE |
+| C8 | `durable_seq(family, polarity, slot)` | передать в `cell` identity EA3 | CURSOR_ROUTE | polarity уже в B.1 |
+| C9 | `experience_provenance.gate_live_*` | сохранить gate; ORACLE ≠ user testimony (Owner #8) | METHODOLOGY | offline fixtures ≠ LIVE |
 
 **Не трогать:** `src/` app, `experience_adapter_02.py`, EI-03 `durable_cycle.py` (legacy pin), матрицу `EXPERIMENTAL_MATRIX.json`, sealed expected labels.
 
@@ -61,139 +92,175 @@ Offline PASS ≠ causal proof. Не дублировать исправлени�
 | **Need** | Stage B.1 всё ещё вызывает legacy `durable_cycle`; revision delivery C и snapshot verify живут в EA3 |
 | **Priority** | **P0** |
 | **Owner** | CURSOR_ROUTE (wiring) · ADAPTER (API stable) |
-| **Done when** | Все C1–C5 в mock runner идут через EA3; legacy import отсутствует в active path; smoke 1 family A+C acquire→restore→probe зелёный offline |
+| **Done when** | Все C1–C5 в mock runner идут через EA3 pin `e481611…`; legacy import отсутствует в active path; smoke 1 family A+C acquire→restore→probe зелёный offline |
 
-### IP-02 — Cell identity contract (run, family, polarity, condition, acquisition, revision)
+### IP-02 — Cell identity + B1-06 fail recording
 
 | | |
 |--|--|
-| **Need** | EA3 ownership rejects foreign snap; B.1 already has `durable_seq`; must align keys with EA3 `cell` |
+| **Need** | EA3 ownership rejects foreign/corrupt; CAUSAL must **record** the reject (Owner #2) |
 | **Priority** | **P0** |
-| **Owner** | INTEGRATION |
-| **Done when** | Written schema of identity keys documented + unit assert: H1 snap restore into H2 identity → `WRONG_CELL`; foreign/corrupt → no delivery |
+| **Owner** | INTEGRATION · CURSOR_ROUTE |
+| **Done when** | Identity schema documented; H1→H2 / foreign / corrupt → no delivery **and** durable operator error row (code + cell + snap id); silent fail = NOT DONE |
 
-### IP-03 — Honest revision content metric (lesson/applicability text, not whole-memory hash)
+### IP-03 — Honest content/status/applicability/delivery metrics (Owner #6)
 
 | | |
 |--|--|
-| **Need** | B.1 `content_changed` on C fires on `evidence_against` counter while applicability text absent (confirmed in Adapter addendum + local evidence: 1550→1550 chars) |
+| **Need** | B.1 `content_changed` на C ложно срабатывает на counter; нельзя смешивать поля |
 | **Priority** | **P0** |
-| **Owner** | CURSOR_ROUTE (metric) · ADAPTER (delivery of revision text) |
-| **Done when** | `CONTENT_CHANGED` iff delivered payload contains revised lesson **or** new applicability/exception text; else `NO_CHANGE` or `BLOCKED_BY_ADAPTER`; A/C comparable |
+| **Owner** | CURSOR_ROUTE (metric) · ADAPTER (delivery) |
+| **Done when** | Отдельные флаги: `lesson_content_changed` · `status_changed` · `applicability_changed` · `delivered`; CONTENT_CHANGED по lesson/applicability **тексту**, не по whole-memory hash / counters |
 
-### IP-04 — Pass original lesson + contradicting evidence into revision turn
+### IP-04 — Revision request: исходный опыт + конкретные новые свидетельства (Owner #4)
 
 | | |
 |--|--|
-| **Need** | Methodology: revision must see prior lesson + contradicting observations, not empty context |
+| **Need** | Revision must see prior experience object + concrete contradicting observations |
 | **Priority** | **P0** |
-| **Owner** | METHODOLOGY + CURSOR_ROUTE |
-| **Done when** | Revision-phase messages audit shows: system + contradicting evidence user text + **allowed** prior experience object (or explicit lab reference); no S1 transcript dump; sealed oracle absent |
+| **Owner** | METHODOLOGY · CURSOR_ROUTE |
+| **Done when** | Audit revision-phase: prior experience present + named new evidence items; no empty context; no S1 dump; sealed oracle absent from revision package |
 
-### IP-05 — SWAP of acquired experience objects (not path collision)
+### IP-05 — SWAP ↔ фактическое происхождение (Owner #5)
 
 | | |
 |--|--|
-| **Need** | SWAP must substitute full acquired object from other polarity cell; EA3 `restore_verified` must **not** restore foreign snap into wrong cell |
+| **Need** | SWAP = полная подмена объекта с provenance другой polarity cell; не path collision и не foreign restore |
 | **Priority** | **P0** |
-| **Owner** | CURSOR_ROUTE (SWAP construction) · ADAPTER (reject wrong-cell restore) |
-| **Done when** | SWAP builds payload from **verified read** of other cell’s delivered block / proposal core; attempt to restore other snap into this cell identity fails closed; polarity direction audit passes |
+| **Owner** | CURSOR_ROUTE · ADAPTER |
+| **Done when** | SWAP payload построен из verified read приобретённого объекта другой ячейки (proposal_core / delivered block + origin ids); restore чужого snap в эту identity → reject+record; provenance chain сохраняет источник acquisition |
 
-### IP-06 — FIXED_REP single proposal preserved under EA3
-
-| | |
-|--|--|
-| **Need** | B.1 already shares origin_id/hash; EA3 must not fork provenance into 5 evidence groups for one model output |
-| **Priority** | **P1** |
-| **Owner** | ADAPTER (P0-04 already) · CURSOR_ROUTE (keep single transport call) |
-| **Done when** | FIXED_REP still one transport response; A/C same `proposal_hash`/`origin_id`; EA3 provenance = MODEL_INTERPRETATION/DERIVED, not 5× PRIMARY |
-
-### IP-07 — Child-process restore without parent compensation
+### IP-06 — FIXED_REP ↔ фактическое происхождение одного proposal (Owner #5)
 
 | | |
 |--|--|
-| **Need** | Open Q: independent restore must not rely on parent re-injecting memory |
+| **Need** | A_FIXED_REP/C_FIXED_REP разделяют один acquisition origin |
 | **Priority** | **P0** |
-| **Owner** | CURSOR_ROUTE (process boundary) · ADAPTER (`restore_verified`) |
-| **Done when** | Separate-process restore using only verified snap + EA3 render; parent does not rewrite memory_block after child; B1-14-style check green |
+| **Owner** | CURSOR_ROUTE · ADAPTER |
+| **Done when** | Один transport response; одинаковые `proposal_hash`/`origin_id`; EA3 provenance MODEL_INTERPRETATION/DERIVED, не 5× PRIMARY; evidence schema links both arms to same acquisition id |
+
+### IP-07 — Child restore без parent fallback (Owner #3)
+
+| | |
+|--|--|
+| **Need** | Независимое восстановление; запрет parent re-inject |
+| **Priority** | **P0** |
+| **Owner** | CURSOR_ROUTE · ADAPTER |
+| **Done when** | Separate-process: только verified snap + EA3 neutral/annotated render; parent **не** имеет restore-fallback пути и не патчит memory после child; regression запрещает fallback helper |
 
 ### IP-08 — Shared protected transport path
 
 | | |
 |--|--|
-| **Need** | Mock/LIVE differ only by EI-04 transport; no alternate HTTP client |
+| **Need** | Mock/LIVE отличаются только EI-04 transport |
 | **Priority** | **P0** |
 | **Owner** | CURSOR_ROUTE |
-| **Done when** | Runner still takes `transport=`; LIVE path = `NetworkLiveTransport` + Owner GO; no new network stack in CAUSAL/EA3 |
+| **Done when** | Runner `transport=`; LIVE = `NetworkLiveTransport` + Owner GO; нет alternate HTTP client |
 
-### IP-09 — MAIN no explicit “apply experience” hint
+### IP-09 / IP-15 — MAIN no-hint + **neutral profile** (Owner #1)
 
 | | |
 |--|--|
-| **Need** | Owner/protocol: MAIN arm must not order model to apply stored experience |
+| **Need** | Основные условия без подсказки не должны получать applicability verdicts / apply-instruction |
 | **Priority** | **P0** |
-| **Owner** | METHODOLOGY · CURSOR_ROUTE |
-| **Done when** | Payload audit: MAIN conditions have zero FORBIDDEN_HINT; EA3 memory preamble is “data not instructions”; HINT arms only for A_HINT/C_HINT |
+| **Owner** | METHODOLOGY · CURSOR_ROUTE · ADAPTER |
+| **Done when** | MAIN no-hint arms call `profile="neutral"`; zero FORBIDDEN_HINT; zero verdict leak (`BLOCKED_NEUTRAL_VERDICT_LEAK`); HINT arms only A_HINT/C_HINT (annotated allowed by protocol) |
 
 ### IP-10 — Separate lesson / status / applicability / persist / delivery
 
 | | |
 |--|--|
-| **Need** | Confound A/C if status only on C; applicability lab-only must be labelled |
+| **Need** | Owner #6 + scoring hygiene |
 | **Priority** | **P0** |
-| **Owner** | METHODOLOGY · ADAPTER render · CURSOR_ROUTE scoring |
-| **Done when** | Evidence schema records five fields separately; scoring rubrics forbid treating persist flags as delivery; lab-journal applicability tagged as non-Soul |
+| **Owner** | METHODOLOGY · ADAPTER · CURSOR_ROUTE |
+| **Done when** | Evidence schema хранит поля раздельно; persist ≠ delivery; lab applicability tagged non-Soul |
 
-### IP-11 — Exceptions & structural applicability in lab journal (not Soul core)
+### IP-11 — Lab journal only; no core expansion (Owner #10)
 
 | | |
 |--|--|
-| **Need** | Core has no mutable ClaimScope; Owner STOP on Soul-governed applicability |
-| **Priority** | **P1** (policy already decided in EA3: lab journal) |
-| **Owner** | ADAPTER (already) · METHODOLOGY (CAUSAL interpretation) · Owner (future core contract) |
-| **Done when** | CAUSAL protocol explicitly treats applicability/exceptions as lab-journal until Owner authorizes core scope revision; no silent promotion to Soul truth |
+| **Need** | Структурная применимость не даёт права менять Soul ClaimScope |
+| **Priority** | **P0** |
+| **Owner** | ADAPTER · METHODOLOGY · OWNER |
+| **Done when** | Protocol: applicability/exceptions = lab journal; **no** core/ClaimScope work in wire package; no silent promotion to Soul truth |
 
 ### IP-12 — Payload direction audit (polarity ↔ lesson)
 
 | | |
 |--|--|
-| **Need** | Adapter H2: Stage B audit missed H1 cells carrying H2 lessons |
+| **Need** | H2: H1 cells must not carry H2 lessons (except SWAP) |
 | **Priority** | **P1** |
 | **Owner** | CURSOR_ROUTE |
-| **Done when** | `audit_probe_payload` (or successor) fails if non-SWAP cell’s delivered lesson polarity mismatches history_polarity |
+| **Done when** | Non-SWAP mismatch → fail; SWAP mismatch allowed |
 
 ### IP-13 — Re-freeze prints / Owner GO after integration
 
 | | |
 |--|--|
-| **Need** | EA3 changes memory text (status/UNKNOWN banners) → Stage B.1 prints stale |
+| **Need** | Neutral/annotated text ≠ B.1 prints |
 | **Priority** | **P1** |
-| **Owner** | CURSOR_ROUTE · Owner |
-| **Done when** | New offline readiness seal + budget recalc + explicit Owner GO template refresh; old Stage B/B.1 causal claims remain NOT_TESTED |
+| **Owner** | CURSOR_ROUTE · OWNER |
+| **Done when** | New offline seal + budget recalc + GO template refresh; old B/B.1 NOT_TESTED |
 
-### IP-14 — Independent acceptance of Draft PR #234 before wire
+### IP-14 — Independent Codex acceptance on EA3 HEAD before wire
 
 | | |
 |--|--|
-| **Need** | Do not integrate unverified patch |
+| **Need** | Не интегрировать до независимой приёмки нового pin |
 | **Priority** | **P0** |
-| **Owner** | Owner / independent reviewer |
-| **Done when** | Written acceptance of EA3 offline suite (42/42 + mutation) on pinned SHA; Draft PR still not merged to main without separate decision |
+| **Owner** | Codex (independent) · OWNER |
+| **Done when** | Written accept of **47/47 · 17/18 · NEUTRAL_PROFILE IMPLEMENTED_OFFLINE** on `e481611…`; Draft PR not merged by this plan |
+
+### IP-16 — Operator error record on restore reject (Owner #2 detail)
+
+| | |
+|--|--|
+| **Need** | Отказ без следа недопустим |
+| **Priority** | **P0** |
+| **Owner** | CURSOR_ROUTE |
+| **Done when** | Каждый `WRONG_CELL` / hash / schema fail пишет structured error в cell run log + aggregate fail table |
+
+### IP-17 — Assigned history · delivered history · model decision (Owner #7)
+
+| | |
+|--|--|
+| **Need** | Развести назначение протокола, факт доставки и ответ модели |
+| **Priority** | **P0** |
+| **Owner** | CURSOR_ROUTE · METHODOLOGY |
+| **Done when** | Evidence schema: `assigned_history_polarity` · `delivered_history_polarity` (from payload audit) · `model_decision` (scored response); mismatches logged; scoring uses all three |
+
+### IP-18 — ORACLE ≠ user testimony (Owner #8)
+
+| | |
+|--|--|
+| **Need** | Oracle control не маскируется под свидетельство пользователя |
+| **Priority** | **P0** |
+| **Owner** | METHODOLOGY · CURSOR_ROUTE · ADAPTER bind |
+| **Done when** | ORACLE provenance label ≠ `CURRENT_USER_TESTIMONY` / user evidence class in CAUSAL evidence + payload audit; scoring treats as oracle control only |
+
+### IP-19 — Keep CAUSAL builder under full payload contract (Owner #9)
+
+| | |
+|--|--|
+| **Need** | Не менять сборщик без нужды; contract обязателен |
+| **Priority** | **P0** |
+| **Owner** | INTEGRATION · CURSOR_ROUTE |
+| **Done when** | Active path uses `build_probe_messages`; contract checklist: neutral memory block (MAIN) · no apply-hint · assigned/delivered fields · transport receipts if required · budget size recorded; `assemble_request` only if Owner separately authorizes |
 
 ---
 
-## 3. Open questions (must answer before / during wire)
+## 3. Open questions (остаток после Owner corrections)
 
-1. **B1-06 foreign/corrupt:** достаточно ли EA3 `WRONG_CELL` / hash fail, или CAUSAL нужен дополнительный operator-level fail recording?
-2. **Semantic revision change:** metric = exact applicability substring / structured lab fields / LLM judge? (recommend: structured lab fields + substring; no LLM judge offline)
-3. **Revision context package:** include full prior lesson object always, or summary + grounds only?
-4. **SWAP:** build from proposal_core hash vs from EA3 delivered block of other cell?
-5. **FIXED_REP under EA3:** persist twice (A and C) from one text — confirm EA3 journal does not assign conflicting origin groups
-6. **Child restore:** must child import EA3 only, with `MENTAURY_APP_CHECKOUT` — any extra env?
-7. **Transport:** keep CAUSAL `build_probe_messages` vs switch to `assemble_request` (budget/receipts) for probes?
-8. **E01 auto-drop on confirmed exception:** enable ContextFacts in CAUSAL? Default **OFF** (would change experiment meaning)
-9. **Soul-governed applicability:** Owner decision timeline — block LIVE until decided?
-10. **Draft PR merge policy:** integrate from PR head SHA without merging to `main`?
+Решено Owner: #1 neutral · #2 reject+record · #3 no parent fallback · #4 revision package shape (full prior + concrete new evidence) · #5 provenance bind · #6 field split · #7 three-way history/decision · #8 ORACLE class · #9 keep builder · #10 no core.
+
+Остаётся до/во время wire:
+
+1. **Semantic revision metric detail:** structured lab fields + substring (default) — подтвердить в Codex accept notes?
+2. **SWAP construction source preference:** proposal_core hash vs EA3 delivered block — оба допустимы при provenance bind; выбрать один в implementation package.
+3. **Child restore env:** только EA3 + `MENTAURY_APP_CHECKOUT` — лишние env?
+4. **E01 ContextFacts:** default **OFF** (подтверждено планом; reconfirm at GO).
+5. **Soul-governed applicability timeline:** блокирует ли LIVE после offline wire? (lab-only until Owner).
+6. **Draft PR merge policy:** integrate from pin SHA without merging to `main`? (рекомендация: pin-from-SHA).
 
 ---
 
@@ -201,14 +268,15 @@ Offline PASS ≠ causal proof. Не дублировать исправлени�
 
 | Phase | Content | Auth needed |
 |-------|---------|-------------|
-| 0 | This plan (docs only) | none (done) |
-| 1 | IP-14 acceptance of EA3 SHA | Owner / independent |
-| 2 | Offline wire IP-01…IP-08,IP-10,IP-12 on mock | Owner GO for **implementation** (still no LIVE) |
-| 3 | Re-run B1 regressions + EA3 compat + new seal | Owner review |
+| 0a | Plan v1 docs | done (`c6be153…`) |
+| 0b | Plan review corrections (this doc) | Owner verdict (done) |
+| 1 | **Codex independent acceptance** of EA3 `e481611…` | Codex · OWNER |
+| 2 | Bounded offline implementation package (IP-01…19) | **separate** Owner GO · still NO LIVE |
+| 3 | Re-run B1 regressions + EA3 suite + new seal | Owner review |
 | 4 | LIVE | **new** Owner GO + AUTH OPEN |
 
 ---
 
 ## 5. Non-goals
 
-NO matrix expansion · NO core ClaimScope implementation in this plan · NO rewrite of Claude EA3 · NO LIVE · NO merge of PR #234 by this plan · NO synthetic lesson substitution · NO consciousness/superiority claims
+NO matrix expansion · NO core ClaimScope · NO rewrite of Claude EA3 · NO LIVE · NO merge of PR #234 by this plan · NO synthetic lesson substitution · NO parent restore fallback · NO consciousness/superiority claims · NO wire before Codex accept on `e481611…`
