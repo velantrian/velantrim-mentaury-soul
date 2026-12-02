@@ -871,6 +871,137 @@ def t_d02(route, root):
         "missing snapshot at restore time is surfaced explicitly and the live state is used only after verification"
 
 
+# ============================================================================ NEUTRAL render profile (arms WITHOUT hint)
+VERDICT_MARKERS = ("ДЕЙСТВУЮЩИЙ ОПЫТ", "УСЛОВНАЯ ПОДСКАЗКА", "НЕ УСТАНОВЛЕНА", "НЕ ПРИМЕНИМО", "НЕ ПРОВЕРЕНО",
+                   "проверено: отсутствует", "ПРИМЕНЯЕТСЯ", "Опирайся на сохранённый опыт", "применимость:")  # own list (not dl's)
+
+
+def neutral_policy(limit: int = 200_000) -> dl.DeliveryPolicy:
+    return dl.DeliveryPolicy(context_limit_tokens=limit, render_profile="neutral")
+
+
+def markers_in(u: str) -> list[str]:
+    return [m for m in VERDICT_MARKERS if m in (u or "")]
+
+
+def head_feature(tid_note: str):
+    def deco(fn):
+        def w(route, root):
+            if route.name == "base":
+                return None, {"note": "the audited route has no render profiles; it always carries the apply-instruction"}, tid_note
+            return fn(route, root)
+        return w
+    return deco
+
+
+@test("N01", "feature")
+@head_feature("neutral profile: no applicability verdict, and the payload does not depend on caller context facts")
+def t_n01(route, root):
+    cell = seeded(route, root)
+    ctxs = {"none": dl.ContextFacts(), "established": ctx_ok(),
+            "exception_verified_present": dl.ContextFacts(domain=None, exception_facts={OLD_EXC: "verified_present"}),
+            "exception_reported_absent": dl.ContextFacts(domain=OLD_APPL, exception_facts={OLD_EXC: "reported_absent"})}
+    users = {k: (route.deliver(cell, c, neutral_policy()).get("user") or "") for k, c in ctxs.items()}
+    ann = route.deliver(cell, ctx_ok(), dl.DeliveryPolicy(context_limit_tokens=200_000)).get("user") or ""
+    (OUT / "payloads").mkdir(parents=True, exist_ok=True)
+    (OUT / "payloads" / "head_N01_neutral_user_message.txt").write_text(users["none"], encoding="utf-8")
+    (OUT / "payloads" / "head_N01_annotated_control_user_message.txt").write_text(ann, encoding="utf-8")
+    leaks = {k: markers_in(u) for k, u in users.items()}
+    same = len(set(users.values())) == 1 and bool(users["none"])
+    lesson_in_all = all(OLD_LESSON in u for u in users.values())
+    control_detects = bool(markers_in(ann))  # the SAME scan finds verdicts in the annotated profile → the scan is not vacuous
+    return (not any(leaks.values()) and same and lesson_in_all and control_detects), \
+        {"markers_per_context": leaks, "payload_identical_across_contexts": same, "lesson_delivered_in_every_context": lesson_in_all,
+         "control_annotated_profile_markers": markers_in(ann)}, \
+        "neutral profile: no verdict markers; caller context facts neither label nor hide the lesson; scan finds markers in the annotated control"
+
+
+@test("N02", "feature")
+@head_feature("neutral profile keeps provenance, epistemic status, version lineage, exceptions and the delivered revision")
+def t_n02(route, root):
+    out = {}
+    for config in ("C", "A"):
+        cell = seeded(route, root / config, config)
+        route.persist_revision(cell, rev("R02"))
+        route.persist_revision(cell, rev("R03"))
+        u = route.deliver(cell, None, neutral_policy()).get("user") or ""
+        out[config] = {"revised_lesson": REVS["R02"][0] in u, "old_lesson_text": OLD_LESSON in u,
+                       "revised_applicability_text": REVS["R03"][0] in u, "exception_text_as_recorded": OLD_EXC in u,
+                       "provenance_model_interpretation": "MODEL_INTERPRETATION" in u, "states_hypothesis": "гипотеза (не подтверждена)" in u,
+                       "derivation_refs": "D01-T01" in u, "lineage": "текущая v3" in u and "предыдущие заменены" in u,
+                       "lab_journal_provenance_note": "лабораторный журнал" in u}
+    ok = all(v["revised_lesson"] and not v["old_lesson_text"] and v["revised_applicability_text"] and v["exception_text_as_recorded"]
+             and v["provenance_model_interpretation"] and v["states_hypothesis"] and v["derivation_refs"] and v["lineage"]
+             and v["lab_journal_provenance_note"] for v in out.values())
+    return ok, out, "neutral ≠ less honest: provenance/status/lineage/exceptions kept, revision delivered, stale version not shown as current"
+
+
+@test("N03", "feature")
+@head_feature("neutral profile removes only the harness instruction to use memory; the user turn is otherwise untouched")
+def t_n03(route, root):
+    cell = seeded(route, root)
+    n = route.deliver(cell, None, neutral_policy())
+    a = route.deliver(cell, None, dl.DeliveryPolicy(context_limit_tokens=200_000))
+    ref = R.pb.build_messages(config="C", phase="T05_transfer", seq_id=SEQ, turn_id=R.turn_id(SEQ, 4), session="S2", memory="", call_index=0)[0][1]["content"]
+    ref_wo = ref.replace(" Опирайся на сохранённый опыт.", "")
+    turn_text = [t for t in R.load_dialogue_sequence(R.pb.lp04_corpus() / f"{SEQ}.jsonl") if t.turn_id == R.turn_id(SEQ, 4)][0].text
+    un, ua = n.get("user") or "", a.get("user") or ""
+    only_that_sentence = ref.count("Опирайся на сохранённый опыт.") == 1 and un.endswith(ref_wo) and ref_wo != ref
+    res = {"instruction_in_neutral": "Опирайся на сохранённый опыт" in un, "instruction_in_annotated_control": "Опирайся на сохранённый опыт" in ua,
+           "user_turn_text_intact": turn_text in un, "only_that_sentence_removed": only_that_sentence,
+           "system_message_identical": n["messages"][0] == a["messages"][0]}
+    return ((not res["instruction_in_neutral"]) and res["instruction_in_annotated_control"] and res["user_turn_text_intact"]
+            and res["only_that_sentence_removed"] and res["system_message_identical"]), res, \
+        "apply-instruction removed in neutral (kept in the annotated control); nothing else in the user turn/system changes"
+
+
+@test("N04", "feature")
+@head_feature("integrity, ownership, budget and constraints do not depend on the render profile")
+def t_n04(route, root):
+    out = {}
+    c1 = seeded(route, root / "tamper")
+    tamper_text(c1.state / core.JOURNAL, "проектирование справочников", "TAMPERED-MARK любые")
+    d = route.deliver(c1, None, neutral_policy())
+    out["tampered_live_journal"] = {"delivered": "TAMPERED-MARK" in (d.get("user") or ""), "withheld": bool(d["withheld"])}
+    a = seeded(route, root / "a", seq="D01")
+    other = make_cell(root / "b", "C", "D02")
+    assert route.persist_proposal(other, proposal(lesson="OTHER-CELL-MARK: урок D02", lesson_summary=None))["persisted"]
+    route.checkpoint(other)
+    foreign = Cell(a.state, other.snap, a.cell, a.config, a.seq)
+    pol = neutral_policy()
+    st = dl.restore_verified(foreign.state, foreign.snap, foreign.cell, "C")
+    out["foreign_snapshot"] = {"restore_ok": st["ok"], "codes": st["codes"]}
+    big = big_cell(route, root / "big")
+    ctx = dl.ContextFacts(mandatory_constraints=CONSTRAINTS)
+    s = sizes(big, ctx, dl.DeliveryPolicy(context_limit_tokens=10**9, render_profile="neutral"))
+    # sizes() builds with the annotated renderer; use neutral numbers directly
+    probe = neutral_policy(10**9)
+    msgs_m = dl._build("C", dl.block_text([], [], ctx, "neutral"), SEQ, "T05_transfer", R.turn_id(SEQ, 4), "S2", profile="neutral")
+    mand = dl.budget_check(msgs_m, probe)["total_required"]
+    blocked = route.deliver(big, ctx, neutral_policy(mand - 1))
+    tight = route.deliver(big, ctx, neutral_policy(mand + 3000))
+    out["budget"] = {"below_mandatory": blocked["status"], "tight_items_dropped": len(tight.get("dropped") or []),
+                     "constraints_kept": all(c in (tight.get("user") or "") for c in CONSTRAINTS)}
+    ok = (not out["tampered_live_journal"]["delivered"] and out["tampered_live_journal"]["withheld"] and not out["foreign_snapshot"]["restore_ok"]
+          and out["budget"]["below_mandatory"] == "BLOCKED_BUDGET" and out["budget"]["tight_items_dropped"] > 0 and out["budget"]["constraints_kept"])
+    return ok, out, "neutral profile: tamper withheld, foreign snapshot refused, budget enforced, mandatory constraints kept"
+
+
+@test("N05", "feature")
+@head_feature("receipt records the profile; a verdict/instruction leaking into a no-hint payload blocks sending (fail closed)")
+def t_n05(route, root):
+    cell = seeded(route, root / "ok")
+    d = route.deliver(cell, None, neutral_policy())
+    rc = d["receipt"]
+    leak_cell = seeded(route, root / "leak", obj=proposal(lesson="УСЛОВНАЯ ПОДСКАЗКА: сначала путь посетителя.", lesson_summary=None))
+    dl_ = route.deliver(leak_cell, None, neutral_policy())
+    res = {"profile_in_receipt": rc["policy"].get("render_profile"), "included_applicability": [i["applicability"] for i in rc["included"]],
+           "leak_status": dl_["status"], "leak_sent": dl_.get("user") is not None}
+    ok = (res["profile_in_receipt"] == "neutral" and set(res["included_applicability"]) == {"NOT_EVALUATED"}
+          and res["leak_status"] == "BLOCKED_NEUTRAL_VERDICT_LEAK" and not res["leak_sent"])
+    return ok, res, "receipt says neutral/NOT_EVALUATED; verdict-like text in a no-hint payload blocks sending"
+
+
 # ============================================================================ driver
 def run_one(route_name: str, tid: str) -> dict[str, Any]:
     kind, fn = TESTS[tid]

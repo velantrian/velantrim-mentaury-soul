@@ -180,6 +180,37 @@ def m_slot_overwrite_silently():
     return patch(dl, "write_snapshot", bad)
 
 
+def m_neutral_renders_annotated():
+    """Neutral profile renders the annotated verdicts AND the leak guard is off → only the test's own scan can catch it."""
+    orig = dl.render_item
+    stack = contextlib.ExitStack()
+    stack.enter_context(patch(dl, "_render_item_neutral", lambda entry, n: orig(entry, dl.ContextFacts(), n, "annotated")))
+    stack.enter_context(patch(dl, "verdict_leaks", lambda messages: []))
+    return stack
+
+
+def m_neutral_keeps_instruction():
+    stack = contextlib.ExitStack()
+    stack.enter_context(patch(dl, "APPLY_INSTRUCTION", "\x00never-present"))
+    stack.enter_context(patch(dl, "verdict_leaks", lambda messages: []))
+    return stack
+
+
+def m_neutral_selection_by_context():
+    orig = dl.memory_context
+
+    def bad(state, config, ctx=None, extra_candidates=None, profile="annotated"):
+        r = orig(state, config, ctx, extra_candidates, "annotated")
+        for it in r["items"]:  # annotated verdict text leaks into a neutral block
+            pass
+        return r
+    return patch(dl, "memory_context", bad)
+
+
+def m_leak_guard_removed():
+    return patch(dl, "verdict_leaks", lambda messages: [])
+
+
 MUTANTS = [
     ("M01_legacy_provenance_classification", m_legacy_provenance, ["F01", "P02"]),
     ("M02_render_first_version_as_current", m_current_is_first_version, ["R02", "R03", "V01", "V02"]),
@@ -195,6 +226,10 @@ MUTANTS = [
     ("M11_model_evidence_qualifies_by_policy", m_model_evidence_qualifies, ["P01"]),
     ("M12_no_dedup_of_duplicate_candidates", m_no_dedupe, ["X01"]),
     ("M13_snapshot_slot_overwritten_silently", m_slot_overwrite_silently, ["D08C"]),
+    ("M14_neutral_profile_renders_verdicts", m_neutral_renders_annotated, ["N01"]),
+    ("M15_neutral_keeps_apply_instruction", m_neutral_keeps_instruction, ["N03"]),
+    ("M16_neutral_selection_by_context", m_neutral_selection_by_context, ["N01"]),
+    ("M17_neutral_leak_guard_removed", m_leak_guard_removed, ["N05"]),
 ]
 
 
