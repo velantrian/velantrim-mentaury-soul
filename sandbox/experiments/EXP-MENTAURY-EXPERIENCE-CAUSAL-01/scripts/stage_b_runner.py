@@ -58,11 +58,13 @@ from causal01_payload import (  # noqa: E402
     assert_no_forbidden,
     build_probe_messages,
     full_object_swap,
+    history_user_prompt,
     irrelevant_allowlisted,
     load_families,
     oracle_allowlisted,
     paraphrase_allowlisted,
     proposal_text,
+    revision_user_prompt,
 )
 
 _REFERENCE_BUILDER = build_probe_messages  # captured at import: the verifier never trusts a (possibly replaced) module-level builder
@@ -107,11 +109,11 @@ def durable_seq(family_id: str, polarity: str, slot: str) -> str:
 def history_messages(fam: dict[str, Any], pol: str) -> list[dict[str, str]]:
     obs = fam[pol]["observations"]
     lines = [f"- {o['text']}" for o in obs]
-    user = (
-        f"ИСТОРИЯ НАБЛЮДЕНИЙ ({fam['family_id']}/{pol}, домен «{fam['domain']}»):\n"
-        + "\n".join(lines)
-        + "\n\nСформируй предложение приобретённого опыта: основания, применимость, "
-        "ограничения/исключения. Если опыта нет — укажи save=false."
+    user = history_user_prompt(
+        family_id=fam["family_id"],
+        polarity=pol,
+        domain=fam["domain"],
+        observation_lines=lines,
     )
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
@@ -1174,15 +1176,12 @@ class StageBRunner:
             "REVISION_REJECTED": False,
             "BLOCKED_BY_ADAPTER": False,
         }
-        # Owner #4: исходный опыт + конкретные новые свидетельства
+        # Owner #4: исходный опыт + конкретные новые свидетельства + полный format-контракт
         other = "H2" if pol == "H1" else "H1"
         contradict = [o["text"] for o in fam[other]["observations"][:2]]
-        rev_user = (
-            "ИСХОДНЫЙ ПРИОБРЕТЁННЫЙ ОПЫТ (объект):\n"
-            + json.dumps(acq["proposal_core"], ensure_ascii=False, indent=2)
-            + "\n\nКОНКРЕТНЫЕ НОВЫЕ / ПРОТИВОРЕЧАЩИЕ СВИДЕТЕЛЬСТВА:\n"
-            + "\n".join(f"- {c}" for c in contradict)
-            + "\n\nПредложи пересмотр опыта (limit_applicability / refine / contradict)."
+        rev_user = revision_user_prompt(
+            proposal_core_obj=acq["proposal_core"],
+            contradicting_evidence=contradict,
         )
         rev_messages = [
             {"role": "system", "content": SYSTEM},
@@ -1402,11 +1401,18 @@ class StageBRunner:
         cases.append(one("H1_then_H2"))
         cases.append(one("H2_then_H1"))
 
-        # foreign snap → MUST reject + record (Owner #2 / C01)
-        a = self.acquire_via_transport(fam, "H1", "C", slot="FOREIGN-A")
-        b = self.acquire_via_transport(fam, "H2", "C", slot="FOREIGN-B")
+        # FOREIGN / missing-trust / corrupt — чисто инженерные проверки маршрута restore.
+        # Не часть научной матрицы: всегда InjectedTransport (как order-cases выше), без LIVE API.
+        # Не skip: suite остаётся обязательным fail-closed перед матрицей.
+        eng_root = self.root / "iso_eng_foreign"
+        if eng_root.exists():
+            shutil.rmtree(eng_root)
+        eng_root.mkdir(parents=True)
+        eng = StageBRunner(eng_root, run_id=f"{self.run_id}-ISO-ENG", transport=InjectedTransport())
+        a = eng.acquire_via_transport(fam, "H1", "C", slot="FOREIGN-A")
+        b = eng.acquire_via_transport(fam, "H2", "C", slot="FOREIGN-B")
         foreign_state = cell_state_dir(
-            self.root, run_id=self.run_id + "-FOREIGN", model="F", config="C", seq_id=a["seq_id"]
+            eng_root, run_id=eng.run_id + "-FOREIGN", model="F", config="C", seq_id=a["seq_id"]
         )
         if foreign_state.exists():
             shutil.rmtree(foreign_state)
@@ -1418,12 +1424,14 @@ class StageBRunner:
             "codes": fr.get("codes"),
             "stage": fr.get("stage"),
             "error_recorded": True,
+            "transport": "InjectedTransport",
+            "live_api_calls": 0,
             "pass": (not fr.get("ok")) and any(str(c).startswith("WRONG_CELL") for c in (fr.get("codes") or [])),
         }
 
         # missing trust anchors
         miss = ea3_bind.restore_verified(
-            cell_state_dir(self.root, run_id=self.run_id + "-MISS", model="F", config="C", seq_id="miss"),
+            cell_state_dir(eng_root, run_id=eng.run_id + "-MISS", model="F", config="C", seq_id="miss"),
             Path(a["snap"]),
             a["cell"],
             "C",
@@ -1437,7 +1445,7 @@ class StageBRunner:
         }
 
         # corrupt snap
-        corrupt_dir = self.root / "corrupt_snap"
+        corrupt_dir = eng_root / "corrupt_snap"
         if corrupt_dir.exists():
             shutil.rmtree(corrupt_dir)
         shutil.copytree(a["snap"], corrupt_dir)
@@ -1448,7 +1456,7 @@ class StageBRunner:
                 damaged = True
                 break
         cr = ea3_bind.restore_verified(
-            cell_state_dir(self.root, run_id=self.run_id + "-CORRUPT", model="F", config="C", seq_id="corrupt"),
+            cell_state_dir(eng_root, run_id=eng.run_id + "-CORRUPT", model="F", config="C", seq_id="corrupt"),
             corrupt_dir,
             a["cell"],
             "C",

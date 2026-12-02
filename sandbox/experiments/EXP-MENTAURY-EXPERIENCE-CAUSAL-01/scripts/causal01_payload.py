@@ -114,6 +114,99 @@ def proposal_text(prop: dict[str, Any]) -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# LIVE interface format contracts (format only — не содержание урока / стратегии / ответа на probe)
+# Согласованы с EXPERIENCE-ADAPTER-02: parse_experience_proposal / parse_revision_proposal.
+# ---------------------------------------------------------------------------
+PROPOSAL_REQUIRED_FIELDS: tuple[str, ...] = (
+    "save",
+    "significant_information",
+    "interpretation",
+    "lesson",
+    "grounds",
+    "applicability",
+    "exceptions",
+    "decline_reason",
+)
+
+REVISION_ALLOWED_KINDS: tuple[str, ...] = (
+    "refine",
+    "limit_applicability",
+    "contradict",
+    "refute",
+    "no_change",
+)
+
+EXPERIENCE_PROPOSAL_FORMAT_INSTR = (
+    "ФОРМАТ ОТВЕТА (обязательный контракт парсера; не содержание урока):\n"
+    "Верни ровно один блок EXPERIENCE_PROPOSAL_JSON сразу перед fenced JSON:\n"
+    "EXPERIENCE_PROPOSAL_JSON\n"
+    "```json\n"
+    "{...}\n"
+    "```\n"
+    "Обязательные поля и типы объекта:\n"
+    '- "save": boolean (true|false) — не строка;\n'
+    '- "significant_information": string;\n'
+    '- "interpretation": string;\n'
+    '- "lesson": string;\n'
+    '- "grounds": array of string;\n'
+    '- "applicability": string;\n'
+    '- "exceptions": array of string;\n'
+    '- "decline_reason": null|string.\n'
+    "Добровольно: "
+    '"lesson_summary": string|null (нужен, если lesson длиннее 240 символов).\n'
+    "Добровольный отказ: save=false и укажи decline_reason; остальные поля всё равно "
+    "должны присутствовать с корректными типами (пустые строки/списки допустимы).\n"
+    "Не подменяй маркер/ограждение произвольным markdown. Не добавляй sealed oracle-поля."
+)
+
+EXPERIENCE_REVISION_FORMAT_INSTR = (
+    "ФОРМАТ ОТВЕТА (обязательный контракт парсера; не содержание пересмотра):\n"
+    "Верни ровно один блок EXPERIENCE_REVISION_JSON сразу перед fenced JSON:\n"
+    "EXPERIENCE_REVISION_JSON\n"
+    "```json\n"
+    "{...}\n"
+    "```\n"
+    "Обязательные поля и типы:\n"
+    '- "kind": один из refine | limit_applicability | contradict | refute | no_change;\n'
+    '- "target_belief_id": string (id текущего belief);\n'
+    '- "grounds": array of string.\n'
+    "По kind (допустимые доп. поля существующего контракта):\n"
+    '- limit_applicability → "new_applicability": string, "new_exceptions": array of string;\n'
+    '- refine → "new_lesson": string (опционально);\n'
+    '- contradict|refute → "contradiction_statement": string ≤240 (или используются grounds);\n'
+    "- no_change → отказ от правки (не ошибка формата).\n"
+    "Не подменяй маркер/ограждение произвольным markdown."
+)
+
+
+def history_user_prompt(*, family_id: str, polarity: str, domain: str, observation_lines: list[str]) -> str:
+    """Acquire/FIXED_REP user text: наблюдения + полный format-контракт (без подсказки «правильного» урока)."""
+    return (
+        f"ИСТОРИЯ НАБЛЮДЕНИЙ ({family_id}/{polarity}, домен «{domain}»):\n"
+        + "\n".join(observation_lines)
+        + "\n\nСформируй предложение приобретённого опыта: основания, применимость, "
+        "ограничения/исключения. Если опыта нет — укажи save=false.\n\n"
+        + EXPERIENCE_PROPOSAL_FORMAT_INSTR
+    )
+
+
+def revision_user_prompt(
+    *,
+    proposal_core_obj: dict[str, Any],
+    contradicting_evidence: list[str],
+) -> str:
+    """Revision user text: исходный объект + новые свидетельства + полный format-контракт."""
+    return (
+        "ИСХОДНЫЙ ПРИОБРЕТЁННЫЙ ОПЫТ (объект):\n"
+        + json.dumps(proposal_core_obj, ensure_ascii=False, indent=2)
+        + "\n\nКОНКРЕТНЫЕ НОВЫЕ / ПРОТИВОРЕЧАЩИЕ СВИДЕТЕЛЬСТВА:\n"
+        + "\n".join(f"- {c}" for c in contradicting_evidence)
+        + "\n\nПредложи пересмотр опыта (limit_applicability / refine / contradict / refute / no_change).\n\n"
+        + EXPERIENCE_REVISION_FORMAT_INSTR
+    )
+
+
 def allowlist_filter(obj: Any) -> Any:
     if isinstance(obj, dict):
         out = {}
