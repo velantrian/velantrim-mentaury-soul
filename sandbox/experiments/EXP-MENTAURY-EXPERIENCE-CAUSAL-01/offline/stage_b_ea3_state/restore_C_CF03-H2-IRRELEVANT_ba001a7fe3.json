@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "ba001a7fe3024359a15ecdc664bd4186",
+  "config": "C",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:5e77c5352bb28fe77e36f7075f00554a6914f4f9122a33cebff5559683d8d185"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:5e77c5352bb28fe77e36f7075f00554a6914f4f9122a33cebff5559683d8d185",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 500,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); происхождение: UNKNOWN_SOURCE\n  Урок: При закупке канцтоваров сначала сверять остатки склада, затем оформлять заказ.\n  Область применимости (как записана): office procurement\n  Исключения (как записаны): —\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:4255d674",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": true,
+  "notes_proof": false,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}

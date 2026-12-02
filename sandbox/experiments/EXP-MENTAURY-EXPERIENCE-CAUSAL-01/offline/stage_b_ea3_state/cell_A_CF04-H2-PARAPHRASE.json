@@ -1,0 +1,11 @@
+{
+  "run_id": "CAUSAL-EA3-WIRE",
+  "model": "F",
+  "config": "A",
+  "seq_id": "CF04-H2-PARAPHRASE",
+  "polarity": "H2",
+  "family": "CF04",
+  "slot": "PARAPHRASE",
+  "arm": "A",
+  "acquisition": "H2"
+}

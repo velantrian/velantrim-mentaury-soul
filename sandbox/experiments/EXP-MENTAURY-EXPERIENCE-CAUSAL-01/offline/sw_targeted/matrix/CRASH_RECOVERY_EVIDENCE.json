@@ -1,0 +1,38 @@
+[
+  {
+    "foreign": {
+      "ok_expected_false": true,
+      "codes": [
+        "WRONG_CELL:acquisition",
+        "WRONG_CELL:polarity",
+        "WRONG_CELL:seq_id",
+        "WRONG_CELL:slot"
+      ],
+      "stage": "PRE_COPY",
+      "error_recorded": true,
+      "pass": true
+    },
+    "missing_trust": {
+      "ok_expected_false": true,
+      "codes": [
+        "TRUSTED_EXPECTATION_MISSING",
+        "RUNNER_TRUST_ANCHOR_INVALID"
+      ],
+      "pass": true
+    },
+    "corrupt": {
+      "damaged_file": true,
+      "ok_expected_false": true,
+      "codes": [
+        "FILE_HASH_MISMATCH:labcfg/mentaury_state.sqlite3"
+      ],
+      "pass": true
+    },
+    "policy": {
+      "parent_fallback_forbidden": true,
+      "model_call_on_incomplete_forbidden": true,
+      "child_restore_fail_stops_cell": true,
+      "pass": true
+    }
+  }
+]

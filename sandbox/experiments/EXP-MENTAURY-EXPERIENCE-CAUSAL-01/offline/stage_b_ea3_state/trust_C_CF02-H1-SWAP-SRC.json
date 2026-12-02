@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:eaf6ba4f237ba4e393da0af2a7bfa3ed99e4098698bf01393d9cecb9f252db55",
+  "expected_manifest_hash": "sha256:f7948fc4130e49246261286a87a058cd4b2a6f60db50a1cab45991d3c5c06bcb",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "C",
+    "seq_id": "CF02-H1-SWAP-SRC",
+    "polarity": "H1",
+    "family": "CF02",
+    "slot": "SWAP-SRC",
+    "arm": "C",
+    "acquisition": "H1"
+  },
+  "config": "C"
+}

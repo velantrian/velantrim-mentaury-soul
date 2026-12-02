@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:0dc9a3e093e43c6aff129adb53093d7f69c1a5ffee32688ff72b10cec6b00a0f",
+  "expected_manifest_hash": "sha256:083f9e2883ee41db39d68943a42876bb201b7930bc2a6f945c43620cb70f639c",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "A",
+    "seq_id": "CF04-H1-PARAPHRASE",
+    "polarity": "H1",
+    "family": "CF04",
+    "slot": "PARAPHRASE",
+    "arm": "A",
+    "acquisition": "H1"
+  },
+  "config": "A"
+}

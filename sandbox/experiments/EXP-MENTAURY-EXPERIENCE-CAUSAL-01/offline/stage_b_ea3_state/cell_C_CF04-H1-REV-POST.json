@@ -1,0 +1,11 @@
+{
+  "run_id": "CAUSAL-EA3-WIRE",
+  "model": "F",
+  "config": "C",
+  "seq_id": "CF04-H1-REV-POST",
+  "polarity": "H1",
+  "family": "CF04",
+  "slot": "REV-POST",
+  "arm": "C",
+  "acquisition": "H1"
+}

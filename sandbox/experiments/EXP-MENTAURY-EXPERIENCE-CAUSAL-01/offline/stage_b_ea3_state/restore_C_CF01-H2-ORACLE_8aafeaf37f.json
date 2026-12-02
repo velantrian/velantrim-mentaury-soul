@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "8aafeaf37f7248df85af3319bcb298f4",
+  "config": "C",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:897f70a56404d48e72a05847bec2f57a5dd08b401b21fcd3dd1969e790d034ef"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:897f70a56404d48e72a05847bec2f57a5dd08b401b21fcd3dd1969e790d034ef",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 729,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); происхождение: UNKNOWN_SOURCE\n  Урок: Если доминирующий риск — смешение вложений между заказами одной партии, сначала добирать партию на контролируемый стол, затем упаковывать; если доминирует простой готовых заказов при отсутствии смешения — упаковывать сразу.\n  Область применимости (как записана): складская комплектация заказов\n  Исключения (как записаны): подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:4f4ab7cb",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": true,
+  "notes_proof": false,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}

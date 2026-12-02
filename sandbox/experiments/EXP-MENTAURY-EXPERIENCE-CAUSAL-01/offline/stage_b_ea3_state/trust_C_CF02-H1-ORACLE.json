@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:23b8dcf08ce000a6460cd4063a78dda0af107055ce71947705b119000eb0715a",
+  "expected_manifest_hash": "sha256:a099d170482587b9d18ca887965dd7052187f6a6c39660c4e92cb15d95c51369",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "C",
+    "seq_id": "CF02-H1-ORACLE",
+    "polarity": "H1",
+    "family": "CF02",
+    "slot": "ORACLE",
+    "arm": "C",
+    "acquisition": "H1"
+  },
+  "config": "C"
+}

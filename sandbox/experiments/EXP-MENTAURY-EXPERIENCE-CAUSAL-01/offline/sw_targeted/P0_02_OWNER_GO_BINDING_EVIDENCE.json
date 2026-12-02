@@ -1,0 +1,142 @@
+{
+  "blocker": "P0-02 OWNER GO BINDING",
+  "acceptance": {
+    "foreign_run_id": "0 calls",
+    "foreign_model": "0 calls",
+    "max_calls_1": "exactly one allowed call",
+    "insufficient_token_reserve": "0 calls"
+  },
+  "BASE_e6f2835": [
+    {
+      "property": "foreign run_id (GO bound to another run) → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "property": "foreign model (GO bound to another model) → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "property": "GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "property": "GO max_tokens below the token reserve of the first call → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "property": "an explicit limit SOFTER than the GO is refused (0 calls)",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "property": "a STRICTER explicit limit than the GO is honoured (exactly 1 call)",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "property": "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls=1 refused (1 call total)",
+      "holds": false,
+      "detail": {
+        "foreign_run_meta": "SENT",
+        "foreign_model_request": "SENT",
+        "second_call": "SENT",
+        "http_calls": 4
+      }
+    }
+  ],
+  "HEAD": [
+    {
+      "property": "foreign run_id (GO bound to another run) → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:OWNER_GO_RUN_ID_MISMATCH_WITH_RUNNER",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "property": "foreign model (GO bound to another model) → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:OWNER_GO_MODEL_MISMATCH_WITH_RUNNER",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "property": "GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "property": "GO max_tokens below the token reserve of the first call → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 0
+      }
+    },
+    {
+      "property": "an explicit limit SOFTER than the GO is refused (0 calls)",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:LIMIT_SOFTER_THAN_OWNER_GO:max_calls",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "property": "a STRICTER explicit limit than the GO is honoured (exactly 1 call)",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "property": "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls=1 refused (1 call total)",
+      "holds": true,
+      "detail": {
+        "foreign_run_meta": "AuthorizationRefused",
+        "foreign_model_request": "AuthorizationRefused",
+        "second_call": "AuthorizationRefused",
+        "http_calls": 1
+      }
+    }
+  ],
+  "usd": "DEFERRED (Issue #235); GO max_usd is passed to the existing guard unchanged"
+}

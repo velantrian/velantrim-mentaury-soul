@@ -1,0 +1,369 @@
+{
+  "blocker": "P0-01 EXPERIENCE INTEGRITY",
+  "acceptance": {
+    "substitutions_blocked_before_probe": "15/15",
+    "provenance_ref_substitutions_blocked": "4/4",
+    "tampered_revision": "0 Q2, no false credit",
+    "free_valid_response": "accepted"
+  },
+  "BASE_e6f2835": [
+    {
+      "property": "SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 2/15 (explicit stop, 0 probes)",
+      "holds": false,
+      "detail": {
+        "V01_applicability_value_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V02_exceptions_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V03_extra_exception_added": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V04_exception_duplicated": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V05_exception_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V06_applicability_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V07_lesson_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V08_duplicate_lesson_field": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V09_duplicate_exceptions_field": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V10_unresolved_field_line": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V11_second_entry_appended": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V12_extra_ground_ref": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V13_ground_ref_dropped": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V14_refs_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V15_extra_paragraph_after_block": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "property": "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 0/4 (persisted / restored record, SWAP and FIXED_REP; 0 probes)",
+      "holds": false,
+      "detail": {
+        "persist:SWAP": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "restore:SWAP": {
+          "mutation_applied": false,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "restore:FIXED_REP": {
+          "mutation_applied": false,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "property": "tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credit, diagnostics kept",
+      "holds": false,
+      "detail": {
+        "tampered_persisted_revision": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        },
+        "tampered_delivered_post_revision_block": {
+          "stopped": false,
+          "statuses": {
+            "REVISION_PROPOSED": true,
+            "ACCEPTED": true,
+            "PERSISTED": true,
+            "RESTORED": true,
+            "DELIVERED": true,
+            "CONTENT_CHANGED": true,
+            "NO_CHANGE": false,
+            "REVISION_REJECTED": false,
+            "BLOCKED_BY_ADAPTER": false
+          },
+          "q2_sent": 1,
+          "false_credit": true,
+          "diagnostics_kept": true
+        }
+      }
+    },
+    {
+      "property": "free valid model responses (rephrased / multi-line / several exceptions / other grounds order) are ACCEPTED on a provider-shaped stand",
+      "holds": true,
+      "detail": {
+        "different_phrasing": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "multiline_lesson_quotes_two_exceptions": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "three_grounds_other_order": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        }
+      }
+    }
+  ],
+  "HEAD": [
+    {
+      "property": "SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 15/15 (explicit stop, 0 probes)",
+      "holds": true,
+      "detail": {
+        "V01_applicability_value_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V02_exceptions_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V03_extra_exception_added": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V04_exception_duplicated": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V05_exception_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V06_applicability_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V07_lesson_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V08_duplicate_lesson_field": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V09_duplicate_exceptions_field": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V10_unresolved_field_line": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V11_second_entry_appended": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V12_extra_ground_ref": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V13_ground_ref_dropped": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V14_refs_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V15_extra_paragraph_after_block": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "property": "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 4/4 (persisted / restored record, SWAP and FIXED_REP; 0 probes)",
+      "holds": true,
+      "detail": {
+        "persist:SWAP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "restore:SWAP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "probes_sent": 0
+        },
+        "restore:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "property": "tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credit, diagnostics kept",
+      "holds": true,
+      "detail": {
+        "tampered_persisted_revision": {
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        },
+        "tampered_delivered_post_revision_block": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        }
+      }
+    },
+    {
+      "property": "free valid model responses (rephrased / multi-line / several exceptions / other grounds order) are ACCEPTED on a provider-shaped stand",
+      "holds": true,
+      "detail": {
+        "different_phrasing": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "multiline_lesson_quotes_two_exceptions": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "three_grounds_other_order": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        }
+      }
+    }
+  ]
+}

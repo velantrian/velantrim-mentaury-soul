@@ -1,0 +1,44 @@
+{
+ "T1_substring_block_verification": {
+  "detected": true,
+  "failed_properties": [
+   "SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 1/15 (explicit stop, 0 probes)",
+   "tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credit, diagnos"
+  ]
+ },
+ "T2_provenance_ref_not_compared": {
+  "detected": true,
+  "failed_properties": [
+   "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 0/4 (persisted / restored record, SWAP and FIXED_RE"
+  ]
+ },
+ "T3_restored_record_not_inspected": {
+  "detected": true,
+  "failed_properties": [
+   "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 2/4 (persisted / restored record, SWAP and FIXED_RE"
+  ]
+ },
+ "T4_runner_go_binding_off(layer1)": {
+  "detected": true,
+  "failed_properties": [
+   "an explicit limit SOFTER than the GO is refused (0 calls)"
+  ]
+ },
+ "T5_transport_go_enforcement_off(layer2)": {
+  "detected": true,
+  "failed_properties": [
+   "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls="
+  ]
+ },
+ "T6_both_go_layers_off": {
+  "detected": true,
+  "failed_properties": [
+   "foreign run_id (GO bound to another run) → 0 calls",
+   "foreign model (GO bound to another model) → 0 calls",
+   "GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+   "GO max_tokens below the token reserve of the first call → 0 calls",
+   "an explicit limit SOFTER than the GO is refused (0 calls)",
+   "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls="
+  ]
+ }
+}

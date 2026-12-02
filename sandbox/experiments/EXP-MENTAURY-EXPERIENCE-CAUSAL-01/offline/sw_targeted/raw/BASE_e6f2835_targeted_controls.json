@@ -1,0 +1,275 @@
+{
+  "controls": 11,
+  "holds": 2,
+  "violated": [
+    "P0-01:SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 2/15 (explicit stop, 0 probes)",
+    "P0-01:PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 0/4 (persisted / restored record, SWAP an",
+    "P0-01:tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credi",
+    "P0-02:foreign run_id (GO bound to another run) → 0 calls",
+    "P0-02:foreign model (GO bound to another model) → 0 calls",
+    "P0-02:GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+    "P0-02:GO max_tokens below the token reserve of the first call → 0 calls",
+    "P0-02:an explicit limit SOFTER than the GO is refused (0 calls)",
+    "P0-02:transport-level enforcement: foreign run_id / model refused, second call beyond "
+  ],
+  "rows": [
+    {
+      "id": "P0-01",
+      "property": "SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 2/15 (explicit stop, 0 probes)",
+      "holds": false,
+      "detail": {
+        "V01_applicability_value_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V02_exceptions_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V03_extra_exception_added": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V04_exception_duplicated": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V05_exception_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V06_applicability_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V07_lesson_superstring": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V08_duplicate_lesson_field": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V09_duplicate_exceptions_field": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V10_unresolved_field_line": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V11_second_entry_appended": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V12_extra_ground_ref": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V13_ground_ref_dropped": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V14_refs_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "V15_extra_paragraph_after_block": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 0/4 (persisted / restored record, SWAP and FIXED_REP; 0 probes)",
+      "holds": false,
+      "detail": {
+        "persist:SWAP": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "persist:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "restore:SWAP": {
+          "mutation_applied": false,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        },
+        "restore:FIXED_REP": {
+          "mutation_applied": false,
+          "stopped": false,
+          "stop_reason": null,
+          "probes_sent": 1
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credit, diagnostics kept",
+      "holds": false,
+      "detail": {
+        "tampered_persisted_revision": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        },
+        "tampered_delivered_post_revision_block": {
+          "stopped": false,
+          "statuses": {
+            "REVISION_PROPOSED": true,
+            "ACCEPTED": true,
+            "PERSISTED": true,
+            "RESTORED": true,
+            "DELIVERED": true,
+            "CONTENT_CHANGED": true,
+            "NO_CHANGE": false,
+            "REVISION_REJECTED": false,
+            "BLOCKED_BY_ADAPTER": false
+          },
+          "q2_sent": 1,
+          "false_credit": true,
+          "diagnostics_kept": true
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "free valid model responses (rephrased / multi-line / several exceptions / other grounds order) are ACCEPTED on a provider-shaped stand",
+      "holds": true,
+      "detail": {
+        "different_phrasing": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "multiline_lesson_quotes_two_exceptions": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "three_grounds_other_order": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        }
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "foreign run_id (GO bound to another run) → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "foreign model (GO bound to another model) → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "GO max_tokens below the token reserve of the first call → 0 calls",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "an explicit limit SOFTER than the GO is refused (0 calls)",
+      "holds": false,
+      "detail": {
+        "refusal": null,
+        "run": "RAN",
+        "http_calls": 2
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "a STRICTER explicit limit than the GO is honoured (exactly 1 call)",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls=1 refused (1 call total)",
+      "holds": false,
+      "detail": {
+        "foreign_run_meta": "SENT",
+        "foreign_model_request": "SENT",
+        "second_call": "SENT",
+        "http_calls": 4
+      }
+    }
+  ]
+}

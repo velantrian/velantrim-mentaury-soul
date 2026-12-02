@@ -1,0 +1,11 @@
+{
+  "run_id": "CAUSAL-EA3-WIRE",
+  "model": "F",
+  "config": "C",
+  "seq_id": "CF01-H2-ORACLE",
+  "polarity": "H2",
+  "family": "CF01",
+  "slot": "ORACLE",
+  "arm": "C",
+  "acquisition": "H2"
+}

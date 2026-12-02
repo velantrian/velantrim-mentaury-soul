@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:ec93147c734d532f85e7a87f81c5f6c8b5342c7dc31fa08a25007d6b7171ca7e",
+  "expected_manifest_hash": "sha256:3e2b50ef2a5497525ff9386a767147554f48773aaae05579fb2044afa890ca39",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "A",
+    "seq_id": "CF04-H1-FIXED_REP-A",
+    "polarity": "H1",
+    "family": "CF04",
+    "slot": "FIXED_REP-A",
+    "arm": "A",
+    "acquisition": "H1"
+  },
+  "config": "A"
+}

@@ -45,3 +45,7 @@ Independent comparative acceptance: **PREFER_CLAUDE · HOLD_WITH_BLOCKERS**. Sel
 Results (explicit denominators): controls REM-01…06 **13/13 on HEAD vs 2/13 on BASE**; field mutations 6/6 + 6/6 + 8/8 blocked with 0 probes; matrix 88/88 · 8/8 · 2/2; HINT parity 16/16; official preflight 22/22 exit 0; prior W1–W7 controls 16/16; control mutation check 6/6; real API calls 0. Report: `offline/sw_remediation/SELECTED_WIRE_REMEDIATION_REPORT.md`.
 
 Status: `REMEDIATION_COMPLETE_READY_FOR_INDEPENDENT_ACCEPTANCE` (author verdict; independent acceptance by Codex PENDING). `LIVE_AUTHORIZATION: CLOSED · MERGE: NOT_AUTHORIZED · CAUSAL_EFFECT: NOT_TESTED`.
+
+## Addendum 2 — targeted remediation (P0-01 experience integrity · P0-02 Owner GO binding)
+
+BASE `e6f28356f18a14a5e455c94d4bfb1f7a22ba0076`. P0-01: delivered memory block verified structurally field-by-field (15/15 substitutions and 4/4 `provenance_ref` substitutions blocked before probe, tampered revision → 0 Q2, free valid responses accepted); P0-02: Owner GO bound to the actual run_id / model / limits at runner construction and per request at the authorized transport (foreign run_id / model → 0 calls, `max_calls=1` → exactly one call, insufficient token reserve → 0 calls). Regression: 88/88 · 8/8 · 2/2, HINT 16/16, preflight 22/22, prior controls 16/16 + 13/13. USD DEFERRED (Issue #235). EA3, core, matrix, rubric unchanged. Report: `offline/sw_targeted/TARGETED_REMEDIATION_REPORT.md`. `LIVE_AUTHORIZATION: CLOSED · MERGE: NOT_AUTHORIZED · CAUSAL_EFFECT: NOT_TESTED`.

@@ -1,0 +1,33 @@
+{
+ "manifest": {
+  "schema": "ea3-snapshot/v1",
+  "cell": {
+   "run_id": "CAUSAL-EA3-WIRE",
+   "model": "F",
+   "config": "C",
+   "seq_id": "CF01-H1-FOREIGN-A",
+   "polarity": "H1",
+   "family": "CF01",
+   "slot": "FOREIGN-A",
+   "arm": "C",
+   "acquisition": "H1"
+  },
+  "config": "C",
+  "files": {
+   "ea3_journal.jsonl": "81d5a805ebd95ad79103e28bc2d662bf7ac15eaf8329fe6ed505ca24c70e19c4",
+   "labcfg/mentaury_state.sqlite3": "d24f61e6a8889e6560e67a2c3e48246a8fed382ad36fd8e636c247596ceb4767"
+  },
+  "journal_head": "sha256:e622ad033ab556039c0e8c1d9d78908aca41a53223f91f780cd4297601be6914",
+  "journal_records": 2,
+  "beliefs": {
+   "ea2-cf01-proposal": {
+    "versions": 1,
+    "claim_fp": "deedc4b0f8d91e39c46a233b8675c5809b53dd3a17ce82b7edc85212a6b809a5",
+    "soul_status": "hypothesis",
+    "soul_stream_version": 2
+   }
+  },
+  "created_at": "2026-12-02T22:30:00Z"
+ },
+ "manifest_sha256": "sha256:784dd205ecc149d2d1bec76d7f71e1165423579136d16bad538004c72f61f642"
+}

@@ -1,0 +1,22 @@
+{
+  "matrix": {
+    "probe": {
+      "ok": 88,
+      "total": 88,
+      "stopped": 0,
+      "model_declined_save": 0
+    },
+    "revision": {
+      "ok": 8,
+      "total": 8
+    },
+    "selective": {
+      "ok": 2,
+      "total": 2
+    },
+    "api_calls_real": 0,
+    "mock_calls": 156,
+    "requests_audited": 156,
+    "requests_audit_pass": true
+  }
+}

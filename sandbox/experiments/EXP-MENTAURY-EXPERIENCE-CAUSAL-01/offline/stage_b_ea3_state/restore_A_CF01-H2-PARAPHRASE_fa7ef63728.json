@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "fa7ef63728e74b1e884c27644007a738",
+  "config": "A",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:8dc046b4b762757f1c75c58e21e7768dbdba682e82ec1e5ced5036a24ce3c1f0"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:8dc046b4b762757f1c75c58e21e7768dbdba682e82ec1e5ced5036a24ce3c1f0",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 518,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: текстовая память без статусов Soul; происхождение: UNKNOWN_SOURCE\n  Урок: Факты без сформированного урока.\n  Область применимости (как записана): складская комплектация заказов\n  Исключения (как записаны): —\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:2e8d6417, ground-text:a8543acb, ground-text:b159c843",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": false,
+  "notes_proof": true,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}

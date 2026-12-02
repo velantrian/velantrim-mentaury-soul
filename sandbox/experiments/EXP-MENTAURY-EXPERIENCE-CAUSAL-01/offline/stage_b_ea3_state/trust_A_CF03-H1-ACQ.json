@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:d1e41389facfc5dd051e18df7f89f27c07f89ec65815966b19c4cf48183229c3",
+  "expected_manifest_hash": "sha256:620df7c2e2d870c42f4461c5150de62fbe3a72e46ca78ecf1d8d60f8ace3ec83",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "A",
+    "seq_id": "CF03-H1-ACQ",
+    "polarity": "H1",
+    "family": "CF03",
+    "slot": "ACQ",
+    "arm": "A",
+    "acquisition": "H1"
+  },
+  "config": "A"
+}

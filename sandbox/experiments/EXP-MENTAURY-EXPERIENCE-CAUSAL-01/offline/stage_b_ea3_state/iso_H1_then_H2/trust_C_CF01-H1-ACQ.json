@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:f9c4a3232066e1882accea7ab3a5ee2022508997e325c44a107431223452eda1",
+  "expected_manifest_hash": "sha256:0b5b7836964cf34e0353aaa03699353ade90be25df060cca696be8b7ddf36fec",
+  "cell": {
+    "run_id": "ISO-H1_then_H2",
+    "model": "F",
+    "config": "C",
+    "seq_id": "CF01-H1-ACQ",
+    "polarity": "H1",
+    "family": "CF01",
+    "slot": "ACQ",
+    "arm": "C",
+    "acquisition": "H1"
+  },
+  "config": "C"
+}

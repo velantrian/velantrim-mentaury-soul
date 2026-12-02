@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "de23f4c0955945138f18d23706a4f0da",
+  "config": "C",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:333a8060c6ebeaea6b4a1d906c6d01a69ab8485ae04dc4caa20b97ba95bec452"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:333a8060c6ebeaea6b4a1d906c6d01a69ab8485ae04dc4caa20b97ba95bec452",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 732,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».\n  Область применимости (как записана): учебный кураторский чат-бот\n  Исключения (как записаны): явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:b7da24f9, ground-text:ef6c59c9",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": true,
+  "notes_proof": false,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}

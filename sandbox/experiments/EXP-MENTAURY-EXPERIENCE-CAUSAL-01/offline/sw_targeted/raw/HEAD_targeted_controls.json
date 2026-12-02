@@ -1,0 +1,255 @@
+{
+  "controls": 11,
+  "holds": 11,
+  "violated": [],
+  "rows": [
+    {
+      "id": "P0-01",
+      "property": "SUBSTITUTIONS_BLOCKED_BEFORE_PROBE = 15/15 (explicit stop, 0 probes)",
+      "holds": true,
+      "detail": {
+        "V01_applicability_value_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V02_exceptions_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V03_extra_exception_added": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V04_exception_duplicated": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V05_exception_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V06_applicability_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V07_lesson_superstring": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V08_duplicate_lesson_field": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V09_duplicate_exceptions_field": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V10_unresolved_field_line": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V11_second_entry_appended": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V12_extra_ground_ref": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V13_ground_ref_dropped": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V14_refs_moved_into_lesson": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        },
+        "V15_extra_paragraph_after_block": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "PROVENANCE_REF_SUBSTITUTIONS_BLOCKED = 4/4 (persisted / restored record, SWAP and FIXED_REP; 0 probes)",
+      "holds": true,
+      "detail": {
+        "persist:SWAP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "persist:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "PERSISTED_DIFFERS_FROM_RESPONSE",
+          "probes_sent": 0
+        },
+        "restore:SWAP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "probes_sent": 0
+        },
+        "restore:FIXED_REP": {
+          "mutation_applied": true,
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "probes_sent": 0
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "tampered revision: explicit stop, 0 Q2, no false DELIVERED/CONTENT_CHANGED credit, diagnostics kept",
+      "holds": true,
+      "detail": {
+        "tampered_persisted_revision": {
+          "stopped": true,
+          "stop_reason": "RESTORED_OBJECT_MISMATCH",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        },
+        "tampered_delivered_post_revision_block": {
+          "stopped": true,
+          "stop_reason": "DELIVERY_VERIFICATION_FAILED",
+          "q2_sent": 0,
+          "false_credit": false,
+          "diagnostics_kept": true
+        }
+      }
+    },
+    {
+      "id": "P0-01",
+      "property": "free valid model responses (rephrased / multi-line / several exceptions / other grounds order) are ACCEPTED on a provider-shaped stand",
+      "holds": true,
+      "detail": {
+        "different_phrasing": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "multiline_lesson_quotes_two_exceptions": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        },
+        "three_grounds_other_order": {
+          "stopped": false,
+          "stop_reason": null,
+          "stop_codes": [],
+          "probes_sent": 1,
+          "http_calls": 2
+        }
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "foreign run_id (GO bound to another run) → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:OWNER_GO_RUN_ID_MISMATCH_WITH_RUNNER",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "foreign model (GO bound to another model) → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:OWNER_GO_MODEL_MISMATCH_WITH_RUNNER",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "GO max_calls=1 (no separate limits passed) → exactly ONE allowed call",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "GO max_tokens below the token reserve of the first call → 0 calls",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 0
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "an explicit limit SOFTER than the GO is refused (0 calls)",
+      "holds": true,
+      "detail": {
+        "refusal": "AuthorizationRefused:LIMIT_SOFTER_THAN_OWNER_GO:max_calls",
+        "run": "REFUSED_AT_CONSTRUCTION",
+        "http_calls": 0
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "a STRICTER explicit limit than the GO is honoured (exactly 1 call)",
+      "holds": true,
+      "detail": {
+        "refusal": null,
+        "run": "RunStopped",
+        "http_calls": 1
+      }
+    },
+    {
+      "id": "P0-02",
+      "property": "transport-level enforcement: foreign run_id / model refused, second call beyond max_calls=1 refused (1 call total)",
+      "holds": true,
+      "detail": {
+        "foreign_run_meta": "AuthorizationRefused",
+        "foreign_model_request": "AuthorizationRefused",
+        "second_call": "AuthorizationRefused",
+        "http_calls": 1
+      }
+    }
+  ]
+}

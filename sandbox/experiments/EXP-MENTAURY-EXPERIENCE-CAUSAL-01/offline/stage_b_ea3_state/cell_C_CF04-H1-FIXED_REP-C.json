@@ -1,0 +1,11 @@
+{
+  "run_id": "CAUSAL-EA3-WIRE",
+  "model": "F",
+  "config": "C",
+  "seq_id": "CF04-H1-FIXED_REP-C",
+  "polarity": "H1",
+  "family": "CF04",
+  "slot": "FIXED_REP-C",
+  "arm": "C",
+  "acquisition": "H1"
+}

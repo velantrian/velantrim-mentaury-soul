@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "178e893af65348ea86337c5304956b8e",
+  "config": "C",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:e622ad033ab556039c0e8c1d9d78908aca41a53223f91f780cd4297601be6914"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:e622ad033ab556039c0e8c1d9d78908aca41a53223f91f780cd4297601be6914",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 776,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».\n  Область применимости (как записана): складская комплектация заказов\n  Исключения (как записаны): подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:b04448a9, ground-text:d67664ed",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": true,
+  "notes_proof": false,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}

@@ -1,0 +1,16 @@
+{
+  "expected_journal_head": "sha256:618921cb29bef68e584f96aefaa35dce155ed0382f3e4b93de0acd200c2930aa",
+  "expected_manifest_hash": "sha256:9fd3ff9e145969abc5e44aa08c1c82b5f2b9c087563f90ca1fc62552127dc91e",
+  "cell": {
+    "run_id": "CAUSAL-EA3-WIRE",
+    "model": "F",
+    "config": "A",
+    "seq_id": "CF03-H1-REV-POST",
+    "polarity": "H1",
+    "family": "CF03",
+    "slot": "REV-POST",
+    "arm": "A",
+    "acquisition": "H1"
+  },
+  "config": "A"
+}

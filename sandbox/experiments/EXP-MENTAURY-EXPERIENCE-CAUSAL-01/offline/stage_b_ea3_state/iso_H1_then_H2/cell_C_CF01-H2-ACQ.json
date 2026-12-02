@@ -1,0 +1,11 @@
+{
+  "run_id": "ISO-H1_then_H2",
+  "model": "F",
+  "config": "C",
+  "seq_id": "CF01-H2-ACQ",
+  "polarity": "H2",
+  "family": "CF01",
+  "slot": "ACQ",
+  "arm": "C",
+  "acquisition": "H2"
+}

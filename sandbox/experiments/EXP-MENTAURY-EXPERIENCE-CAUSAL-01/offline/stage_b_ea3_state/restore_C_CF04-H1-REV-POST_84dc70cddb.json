@@ -1,0 +1,33 @@
+{
+  "pid_note": "child_process",
+  "nonce": "84dc70cddb7b4924962d9ff60a1fffe8",
+  "config": "C",
+  "restore": {
+    "ok": true,
+    "codes": [],
+    "stage": "DONE",
+    "journal_head": "sha256:d1a85bb2f0493715a1a0830b0e0e45d1905c30084e4ffc5dceebdd54c21110c7"
+  },
+  "memory_meta": {
+    "used": true,
+    "profile": "neutral",
+    "hint_flag_ignored_by_render": false,
+    "n_items": 1,
+    "withheld": [],
+    "rejected_candidates": [],
+    "journal_head": "sha256:d1a85bb2f0493715a1a0830b0e0e45d1905c30084e4ffc5dceebdd54c21110c7",
+    "belief_count": 1,
+    "n": 1
+  },
+  "memory_used": true,
+  "memory_chars": 1082,
+  "memory_text": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf04-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».\n  Область применимости (как записана): после противоречащих наблюдений в «городской велопрокат — инцидент доступности» — предпочтение «сначала расширить фильтры и карточку в приложении»\n  Исключения (как записаны): авария API карт — полевая проверка невозможна удалённо\n  Основания (ссылки на источники, не независимые свидетельства): ground-text:1685233b, ground-text:ebea3c35\n  Версии: v1, v2 (limit_applicability); текущая v2, предыдущие заменены\n  Происхождение уточнений применимости/исключений: лабораторный журнал, по предложению модели; ядро Soul их структурно не хранит",
+  "has_notes_marker": true,
+  "has_soul_marker": true,
+  "has_oracle_field": false,
+  "soul_proof": true,
+  "notes_proof": false,
+  "incomplete_withheld_only": false,
+  "parent_fallback_forbidden": true,
+  "profile": "neutral"
+}
