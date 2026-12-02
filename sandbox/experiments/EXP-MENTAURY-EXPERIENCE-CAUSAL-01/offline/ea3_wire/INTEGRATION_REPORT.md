@@ -1,7 +1,7 @@
 # CAUSAL-01 × EA3 — BOUNDED OFFLINE INTEGRATION REPORT
 
 **MODE:** Offline mock · **AUTH:** CLOSED · **LIVE:** NOT_RUN · **API=0** · **CAUSAL_EFFECT:** NOT_TESTED  
-**VERDICT:** `OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE`
+**VERDICT (superseded):** `OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE` — independent acceptance returned HOLD_WITH_BLOCKERS W1–W7; several claims below (C01–C05 PASS, «HINT differs only by hint line») were NOT true at that commit. Current state: `WIRE_REMEDIATION_W1_W7.md`.
 
 ## Exact pins
 

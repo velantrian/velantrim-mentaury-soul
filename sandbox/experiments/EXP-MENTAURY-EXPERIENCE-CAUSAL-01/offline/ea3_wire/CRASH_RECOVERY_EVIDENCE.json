@@ -16,7 +16,7 @@
       "ok_expected_false": true,
       "codes": [
         "TRUSTED_EXPECTATION_MISSING",
-        "RUNNER_TRUST_ANCHOR_ABSENT"
+        "RUNNER_TRUST_ANCHOR_INVALID"
       ],
       "pass": true
     },
@@ -24,7 +24,7 @@
       "damaged_file": true,
       "ok_expected_false": true,
       "codes": [
-        "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+        "FILE_HASH_MISMATCH:labcfg/mentaury_state.sqlite3"
       ],
       "pass": true
     },

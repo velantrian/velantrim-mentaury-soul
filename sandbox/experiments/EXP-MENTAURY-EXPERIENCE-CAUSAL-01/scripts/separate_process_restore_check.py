@@ -34,6 +34,7 @@ def main() -> int:
     ap.add_argument("--cell-json", required=True, help="полная идентичность ячейки JSON")
     ap.add_argument("--trust-json", required=True, help="внешние якоря expected_journal_head + expected_manifest_hash")
     ap.add_argument("--hint", action="store_true")
+    ap.add_argument("--nonce", required=True, help="per-call nonce echoed in the result (W2: a stale/foreign result file is rejected)")
     args = ap.parse_args()
 
     root = Path(args.root)
@@ -46,6 +47,7 @@ def main() -> int:
     if not restore_meta.get("ok"):
         out = {
             "pid_note": "child_process",
+            "nonce": args.nonce,
             "config": args.config,
             "restore": restore_meta,
             "memory_meta": {},
@@ -69,6 +71,7 @@ def main() -> int:
     incomplete = bool(meta.get("withheld")) and not meta.get("used")
     out = {
         "pid_note": "child_process",
+        "nonce": args.nonce,
         "config": args.config,
         "restore": restore_meta,
         "memory_meta": meta,

@@ -41,7 +41,7 @@
         "ok_expected_false": true,
         "codes": [
           "TRUSTED_EXPECTATION_MISSING",
-          "RUNNER_TRUST_ANCHOR_ABSENT"
+          "RUNNER_TRUST_ANCHOR_INVALID"
         ],
         "pass": true
       },
@@ -49,7 +49,7 @@
         "damaged_file": true,
         "ok_expected_false": true,
         "codes": [
-          "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+          "FILE_HASH_MISMATCH:labcfg/mentaury_state.sqlite3"
         ],
         "pass": true
       },
@@ -83,13 +83,13 @@
         "acquisition": "H1"
       },
       "detail": "PRE_COPY",
-      "at": "2026-12-02T17:35:39Z"
+      "at": "2026-12-02T19:21:56Z"
     },
     {
       "kind": "MISSING_TRUST",
       "codes": [
         "TRUSTED_EXPECTATION_MISSING",
-        "RUNNER_TRUST_ANCHOR_ABSENT"
+        "RUNNER_TRUST_ANCHOR_INVALID"
       ],
       "cell": {
         "run_id": "CAUSAL-EA3-WIRE",
@@ -103,12 +103,12 @@
         "acquisition": "H1"
       },
       "detail": null,
-      "at": "2026-12-02T17:35:39Z"
+      "at": "2026-12-02T19:21:56Z"
     },
     {
       "kind": "CORRUPT_SNAP",
       "codes": [
-        "FILE_HASH_MISMATCH:ea3_journal.jsonl"
+        "FILE_HASH_MISMATCH:labcfg/mentaury_state.sqlite3"
       ],
       "cell": {
         "run_id": "CAUSAL-EA3-WIRE",
@@ -122,7 +122,7 @@
         "acquisition": "H1"
       },
       "detail": null,
-      "at": "2026-12-02T17:35:39Z"
+      "at": "2026-12-02T19:21:56Z"
     }
   ],
   "trust_anchor_keys": [

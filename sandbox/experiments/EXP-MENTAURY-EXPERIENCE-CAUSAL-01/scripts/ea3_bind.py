@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -169,6 +170,26 @@ def write_checkpoint(state: Path, snap: Path, cell: dict[str, str], config: str,
     return {"ok": True, "codes": [], "trusted": trusted, "manifest": mf}
 
 
+TRUST_KEYS = {"expected_journal_head", "expected_manifest_hash", "cell", "config"}
+
+
+def trust_problems(trusted: Any) -> list[str]:
+    """Strict anchor validation (W1)."""
+    if not isinstance(trusted, dict) or not trusted:
+        return ["TRUSTED_EXPECTATION_MISSING"]
+    codes: list[str] = []
+    unknown = sorted(set(trusted) - TRUST_KEYS)
+    if unknown:
+        codes.append("TRUST_UNKNOWN_KEYS:" + ",".join(unknown))
+    for k, pat in (("expected_journal_head", r"^sha256:[0-9a-f]{64}$"), ("expected_manifest_hash", r"^sha256:[0-9a-f]{64}$")):
+        v = trusted.get(k)
+        if v is None or v == "":
+            codes.append("TRUSTED_EXPECTATION_MISSING:" + k)
+        elif not isinstance(v, str) or not re.match(pat, v):
+            codes.append("TRUST_ANCHOR_MALFORMED:" + k)
+    return codes
+
+
 def restore_verified(
     state: Path,
     snap: Path,
@@ -177,16 +198,12 @@ def restore_verified(
     trusted: dict[str, Any] | None,
 ) -> dict[str, Any]:
     """Восстановление только с внешними якорями. Нет якорей / mismatch → отказ (C01)."""
-    if not trusted:
-        return {
-            "ok": False,
-            "codes": ["TRUSTED_EXPECTATION_MISSING", "RUNNER_TRUST_ANCHOR_ABSENT"],
-            "stage": "PRE_COPY",
-            "previous_state_preserved": True,
-        }
-    head = trusted.get("expected_journal_head")
-    mhash = trusted.get("expected_manifest_hash")
-    return ea3_delivery.restore_verified(state, snap, cell, config, head, mhash)
+    # W1: BOTH anchors are mandatory in this route (EA3 itself only requires the head), shapes are validated and unknown keys
+    # are refused (a typo must never silently drop an anchor).
+    codes = trust_problems(trusted)
+    if codes:
+        return {"ok": False, "codes": codes + ["RUNNER_TRUST_ANCHOR_INVALID"], "stage": "PRE_COPY", "previous_state_preserved": True}
+    return ea3_delivery.restore_verified(state, snap, cell, config, trusted["expected_journal_head"], trusted["expected_manifest_hash"])
 
 
 def render_memory(
@@ -196,8 +213,9 @@ def render_memory(
     hint: bool,
     constraints: tuple[str, ...] | None = None,
 ) -> tuple[str, dict[str, Any]]:
-    """Neutral для no-hint; annotated допускается только для HINT. extra_candidates=None."""
-    profile = "annotated" if hint else "neutral"
+    """W3: ONE render profile (neutral) for every arm. HINT differs from no-hint ONLY by the hint line added by the payload
+    builder; `hint` is kept for the audit trail and has NO influence on the memory block. extra_candidates=None."""
+    profile = "neutral"
     ctx = ContextFacts(mandatory_constraints=constraints or ())
     # Ограничения вставляются в build_probe_messages CAUSAL — здесь не дублируем в block,
     # чтобы N/A/C имели один и тот же constraint prefix вне memory.
@@ -207,6 +225,7 @@ def render_memory(
     meta = {
         "used": bool(mc["items"]),
         "profile": profile,
+        "hint_flag_ignored_by_render": bool(hint),
         "n_items": len(mc["items"]),
         "withheld": mc["withheld"],
         "rejected_candidates": mc.get("rejected_candidates") or [],
@@ -217,23 +236,35 @@ def render_memory(
     return text, meta
 
 
-def lesson_fields_changed(text_pre: str, text_post: str, *, new_applicability: str | None = None) -> dict[str, Any]:
-    """Метрики содержания: не whole-memory hash / counters."""
-    pre = text_pre or ""
-    post = text_post or ""
-    appl = (new_applicability or "").strip()
-    appl_delivered = bool(appl) and appl in post and appl not in pre
-    # эвристика смены урока: длина блока EXP выросла существенно или новый маркер
-    lesson_content_changed = appl_delivered or (len(post) - len(pre) >= 40 and "заменен" in post.lower()) or (
-        "REFINED-MARK" in post and "REFINED-MARK" not in pre
-    ) or ("LIMIT-MARK" in post and "LIMIT-MARK" not in pre)
-    return {
-        "lesson_content_changed": lesson_content_changed,
-        "applicability_changed": appl_delivered,
-        "status_changed": ("HYPOTHESIS" in post) != ("HYPOTHESIS" in pre) or ("статус" in post.lower()) != ("статус" in pre.lower()),
-        "delivered": bool(post),
-        "appl_needle": appl[:120] if appl else None,
-    }
+def current_fields(state: Path, config: str) -> dict[str, Any]:
+    """Structured CURRENT version of the (single) belief in a verified state — lesson/applicability/exceptions + version."""
+    view = ea3_core.inspect_state(Path(state), config)
+    ent = next(iter(view["beliefs"].values()), None)
+    if not ent or not ent.get("current"):
+        return {}
+    c = ent["current"]
+    return {"belief_id": ent["belief_id"], "version": c.get("version"), "kind": c.get("kind"), "lesson_full": c.get("lesson_full"),
+            "applicability": c.get("applicability"), "exceptions": list(c.get("exceptions") or []),
+            "n_versions": len(ent["versions"])}
+
+
+def structured_delta(pre: dict[str, Any], post: dict[str, Any], text_post: str) -> dict[str, Any]:
+    """W5: content change = a CHANGED field of the CURRENT version (lesson / applicability / exceptions) in the verified state AND the
+    new value is present in the memory text that is actually delivered. No literals, no counters, no whole-memory hash, no
+    length/lineage heuristics."""
+    out: dict[str, Any] = {"version_pre": pre.get("version"), "version_post": post.get("version"), "fields": {}}
+    for f in ("lesson_full", "applicability", "exceptions"):
+        a, b = pre.get(f), post.get(f)
+        changed = a != b
+        new_values = [] if not changed else ([x for x in (b or []) if x not in (a or [])] if f == "exceptions" else [b] if b else [])
+        delivered = bool(new_values) and all(v in (text_post or "") for v in new_values)
+        out["fields"][f] = {"changed": changed, "new_value_delivered": delivered if changed else None}
+    ch = [f for f, d in out["fields"].items() if d["changed"]]
+    out["changed_fields"] = ch
+    out["content_changed_in_state"] = bool(ch)
+    out["content_changed_and_delivered"] = bool(ch) and all(out["fields"][f]["new_value_delivered"] for f in ch)
+    out["version_advanced"] = (post.get("version") or 0) > (pre.get("version") or 0)
+    return out
 
 
 def dump_trust(path: Path, trusted: dict[str, Any]) -> None:

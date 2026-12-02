@@ -1,0 +1,195 @@
+{
+  "controls": 16,
+  "failed": [],
+  "all_pass": true,
+  "results": [
+    {
+      "id": "W1",
+      "check": "both anchors mandatory; head-only / manifest-only / typo / unknown / malformed / wrong are refused",
+      "pass": true,
+      "detail": {
+        "both": true,
+        "none": false,
+        "empty": false,
+        "head_only": false,
+        "manifest_only": false,
+        "head_none": false,
+        "manifest_none": false,
+        "typo_key": false,
+        "unknown_extra_key": false,
+        "malformed_head": false,
+        "wrong_head": false,
+        "wrong_manifest": false
+      }
+    },
+    {
+      "id": "W2",
+      "check": "good child verifies (control)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "W2",
+      "check": "exit0-without-result / exit7 / SIGKILL / partial JSON / stale-wrong-nonce result: not ok, no memory returned, cell stopped",
+      "pass": true,
+      "detail": {
+        "exit0_no_output": {
+          "ok": false,
+          "memory_text_empty": true,
+          "cell_stopped": true
+        },
+        "exit7": {
+          "ok": false,
+          "memory_text_empty": true,
+          "cell_stopped": true
+        },
+        "sigkill": {
+          "ok": false,
+          "memory_text_empty": true,
+          "cell_stopped": true
+        },
+        "partial_json_exit0": {
+          "ok": false,
+          "memory_text_empty": true,
+          "cell_stopped": true
+        },
+        "stale_result_wrong_nonce_exit0": {
+          "ok": false,
+          "memory_text_empty": true,
+          "cell_stopped": true
+        }
+      }
+    },
+    {
+      "id": "W3",
+      "check": "HINT payload == no-hint payload + exactly the hint line (A and C)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "W4",
+      "check": "mock response that differs from the script is refused (no hash of a fixture is ever reported)",
+      "pass": true,
+      "detail": "MOCK_RESPONSE_ALTERED"
+    },
+    {
+      "id": "W4",
+      "check": "FIXED_REP hash = independent hash of the ACTUAL response; both arms persisted the same response content",
+      "pass": true,
+      "detail": {
+        "hash": "9398a59d99c9",
+        "indep": "9398a59d99c9",
+        "arms": {
+          "A": true,
+          "C": true
+        }
+      }
+    },
+    {
+      "id": "W4",
+      "check": "SWAP: hash = hash of the acquired source object; its lesson is in the delivered text; delivered history is the other polarity",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "W5",
+      "check": "lineage/counter-only change → NOT a content change; quoted applicability → change; undelivered change → not delivered; new exception → change",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "W5",
+      "check": "revision cell: structured delta on the verified state; no 'LIMIT-MARK' literal anywhere; every request audited; post-revision Q byte-exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "W6",
+      "check": "ORACLE/IRRELEVANT/PARAPHRASE on a LIVE-shaped transport: no model call for the control object, fixture content delivered, origin lab_predefined",
+      "pass": true,
+      "detail": {
+        "ORACLE": {
+          "ran": true,
+          "acquisition_http_calls": 0,
+          "origin": "lab_predefined",
+          "admission": "fixture_no_model_call",
+          "fixture_lesson_delivered": true,
+          "fixture_lesson_in_probe_payload": true
+        },
+        "IRRELEVANT": {
+          "ran": true,
+          "acquisition_http_calls": 0,
+          "origin": "lab_predefined",
+          "admission": "fixture_no_model_call",
+          "fixture_lesson_delivered": true,
+          "fixture_lesson_in_probe_payload": true
+        },
+        "PARAPHRASE": {
+          "ran": true,
+          "acquisition_http_calls": 0,
+          "origin": "lab_predefined",
+          "admission": "fixture_no_model_call",
+          "fixture_lesson_delivered": true,
+          "fixture_lesson_in_probe_payload": true
+        }
+      }
+    },
+    {
+      "id": "W7",
+      "check": "finish_reason=length stops the cell (fail closed), no persistence of a truncated acquisition",
+      "pass": true,
+      "detail": {
+        "stopped": true,
+        "stop_reason": "TRANSPORT_ERROR_NO_RETRY"
+      }
+    },
+    {
+      "id": "W7",
+      "check": "cumulative token cap stops the RUN",
+      "pass": true,
+      "detail": "SPEND_LIMIT_AFTER_CALL"
+    },
+    {
+      "id": "W7",
+      "check": "max_calls stops the run; calls never exceed the cap",
+      "pass": true,
+      "detail": {
+        "calls": 2,
+        "stop": {
+          "reason": "ISOLATION_SUITE_STOPPED",
+          "codes": [
+            "MOCK_RESPONSE_ALTERED",
+            "RESPONSE_DIFFERS_FROM_SCRIPT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "W7",
+      "check": "consecutive transport errors stop the run; no retry",
+      "pass": true,
+      "detail": {
+        "calls": 1,
+        "stop": {
+          "reason": "ISOLATION_SUITE_STOPPED",
+          "codes": [
+            "TRANSPORT_ERROR_NO_RETRY",
+            "{'class': 'HTTP_500', 'message': 'provider returned non-200'}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "W7",
+      "check": "missing/invalid usage from a real-provider response stops the run",
+      "pass": true,
+      "detail": "USAGE_INVALID_STOP_RUN"
+    },
+    {
+      "id": "W7",
+      "check": "oversized request (context limit) is refused before sending",
+      "pass": true,
+      "detail": "CONTEXT_LIMIT_WOULD_BE_EXCEEDED"
+    }
+  ]
+}

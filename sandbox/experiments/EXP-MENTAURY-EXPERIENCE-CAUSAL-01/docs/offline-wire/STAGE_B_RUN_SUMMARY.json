@@ -19,7 +19,7 @@
     "max_tokens": 8192
   },
   "api_calls_real": 0,
-  "mock_transport_calls": 180,
+  "mock_transport_calls": 156,
   "probe_cells": {
     "ok": 88,
     "total": 88,
@@ -37,9 +37,28 @@
   "n_payloads_audited": 88,
   "n_fixed_rep_origins": 8,
   "n_error_records": 3,
+  "run_stopped": null,
+  "spend_guard": {
+    "limits": {
+      "max_calls": 204,
+      "max_tokens": 2500000,
+      "max_usd": 1.0,
+      "retries": 0,
+      "context_limit_tokens": 128000,
+      "max_consecutive_errors": 2,
+      "fail_closed_on_length": true
+    },
+    "calls": 156,
+    "tokens": 57941,
+    "usd": 0.032752
+  },
+  "request_audit": {
+    "n": 156,
+    "all_pass": true
+  },
   "builder": "causal01_payload.build_probe_messages",
   "render_profile_main": "neutral",
   "extra_candidates": null,
   "lp04_corpus_used": false,
-  "finished_at": "2026-12-02T17:35:55Z"
+  "finished_at": "2026-12-02T19:22:21Z"
 }

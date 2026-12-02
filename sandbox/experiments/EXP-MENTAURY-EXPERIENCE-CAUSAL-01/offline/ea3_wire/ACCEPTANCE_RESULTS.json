@@ -1,20 +1,15 @@
 {
   "experiment": "EXP-MENTAURY-EXPERIENCE-CAUSAL-01",
-  "milestone": "EA3_OFFLINE_WIRE",
+  "milestone": "EA3_OFFLINE_WIRE_W1_W7_REMEDIATION",
   "authorization": "CLOSED",
   "live_status": "NOT_RUN",
   "causal_effect": "NOT_TESTED",
   "api_calls_real": 0,
+  "supersedes": "self-reported C01–C05 PASS of the previous wire commit (independent acceptance: HOLD_WITH_BLOCKERS W1–W7)",
   "pins": {
     "ea3_accepted_head": "6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac",
-    "integration_plan_tip": "b14221e9e24e8feaefd44cb05dfa8bfc8bdd4a2a",
-    "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-    "branch": "cursor/causal01-ea3-offline-wire-2584"
-  },
-  "phase2_control_pair": {
-    "family": "CF01",
-    "conditions": ["C/H1", "C/H2"],
-    "ok": true
+    "wire_head_before_remediation": "27931d43f9710b6dfad4b275ea3b712f0f43188e",
+    "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8"
   },
   "phase3_matrix": {
     "probe_cells_ok": 88,
@@ -24,31 +19,30 @@
     "selective_cells_ok": 2,
     "selective_cells_total": 2,
     "snapshot_isolation_pass": true,
-    "payload_audit_all_pass": true,
-    "mock_transport_calls": 180
+    "all_requests_audited": 156,
+    "all_requests_audit_pass": true,
+    "mock_transport_calls": 156,
+    "note": "mock calls 180 → 156: ORACLE/IRRELEVANT/PARAPHRASE objects are admitted from the fixture directly (W6), no model call"
   },
-  "C01_C05": {
-    "C01_restore_fail_closed_no_parent_fallback": "PASS",
-    "C02_revision_form_persist_restore_deliver": "PASS",
-    "C03_swap_fixed_rep_acquisition_provenance": "PASS",
-    "C04_auth_closed_no_network": "PASS",
-    "C05_assigned_delivered_model_decision": "PASS"
+  "spend_guard": {
+    "limits": {
+      "max_calls": 204,
+      "max_tokens": 2500000,
+      "max_usd": 1.0,
+      "retries": 0,
+      "context_limit_tokens": 128000,
+      "max_consecutive_errors": 2,
+      "fail_closed_on_length": true
+    },
+    "calls": 156,
+    "tokens": 57941,
+    "usd": 0.032752
   },
-  "owner_requirements": {
-    "trusted_anchors_outside_snapshot": true,
-    "build_probe_messages_kept": true,
-    "neutral_profile_main": true,
-    "lp04_corpus_not_used_for_causal": true,
-    "system_q_constraints_identity_NAC": true,
-    "hint_differs_only_by_hint_line": true,
-    "crash_publish_restore_or_stop": true,
-    "no_parent_restore_fallback": true,
-    "no_model_on_incomplete": true,
-    "oracle_lab_predefined_not_user_testimony": true,
-    "extra_candidates_null": true,
-    "no_core_change": true,
-    "no_matrix_expansion": true
+  "W1_W7_negative_controls": {
+    "n": 16,
+    "all_pass": true,
+    "file": "W1_W7_NEGATIVE_CONTROLS.json"
   },
-  "verdict": "OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE",
-  "note": "Offline PASS ≠ causal proof. LIVE requires separate Owner GO."
+  "status": "REMEDIATION_APPLIED_PENDING_INDEPENDENT_REACCEPTANCE",
+  "note": "This file records the author's run only; it is NOT an acceptance verdict."
 }

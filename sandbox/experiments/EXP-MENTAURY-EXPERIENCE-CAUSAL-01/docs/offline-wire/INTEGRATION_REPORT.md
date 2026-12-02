@@ -1,19 +1,17 @@
 # CAUSAL-01 × EA3 — BOUNDED OFFLINE INTEGRATION REPORT
 
 **MODE:** Offline mock · **AUTH:** CLOSED · **LIVE:** NOT_RUN · **API=0** · **CAUSAL_EFFECT:** NOT_TESTED  
-**VERDICT:** `OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE`
+**VERDICT (superseded):** `OFFLINE_WIRE_PASS_FOR_INDEPENDENT_ACCEPTANCE` — independent acceptance returned HOLD_WITH_BLOCKERS W1–W7; several claims below (C01–C05 PASS, «HINT differs only by hint line») were NOT true at that commit. Current state: `WIRE_REMEDIATION_W1_W7.md`.
 
 ## Exact pins
 
 | Pin | Value |
 |-----|-------|
 | **BASE** (plan tip) | `b14221e9e24e8feaefd44cb05dfa8bfc8bdd4a2a` |
-| **HEAD** (this wire) | `58151fb9d7f4afe18c8c0518ce8994b915de1094` |
 | **EA3 ACCEPTED HEAD** | `6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac` |
 | Application baseline | `a8c41f83697fb281c051012260319b921cf2bde8` |
 | Branch | `cursor/causal01-ea3-offline-wire-2584` |
 | App checkout | `/agent/repos/velantrim-mentaury-soul-pinned-a8c41f83` |
-| Notion J-037 | https://app.notion.com/p/42aac84d054781fa9e9ec8abc531b468 |
 
 ## What was wired (no core / no matrix expansion)
 

@@ -43,6 +43,7 @@ from durable_cycle import cell_snap_dir, cell_state_dir  # noqa: E402 — paths 
 
 import ea3_bind  # noqa: E402
 from transport import InjectedTransport, NetworkLiveTransport, Transport, TransportRequest  # noqa: E402
+from budget import actual_call_cost_usd, estimate_prompt_tokens, validate_spend_within_limits, validate_usage  # noqa: E402
 
 from causal01_payload import (  # noqa: E402
     FORBIDDEN_HINT,
@@ -157,7 +158,7 @@ def revision_text(*, fam: dict[str, Any], pol: str, target_belief_id: str) -> st
         "target_belief_id": target_belief_id,
         "grounds": [o["text"] for o in fam[other]["observations"][:2]]
         or [f"contradicting evidence toward «{label}»"],
-        "new_applicability": f"LIMIT-MARK: после противоречащих наблюдений в «{fam['domain']}» — предпочтение «{label}»",
+        "new_applicability": f"после противоречащих наблюдений в «{fam['domain']}» — предпочтение «{label}»",
         "new_exceptions": list(fam.get("inapplicability") or []),
     }
     return "EXPERIENCE_REVISION_JSON\n```json\n" + json.dumps(rev, ensure_ascii=False, indent=2) + "\n```\n"
@@ -227,6 +228,77 @@ def detect_delivered_polarity(mem: str, fam: dict[str, Any]) -> str | None:
     return None
 
 
+class RunStopped(RuntimeError):
+    """Остановка ВСЕГО прогона (бюджет/ошибки транспорта/некорректный usage) — не ячейки."""
+
+    def __init__(self, reason: str, codes: list[str] | None = None):
+        super().__init__(reason)
+        self.reason = reason
+        self.codes = codes or []
+
+
+def _default_limits() -> dict[str, Any]:
+    """W7: hard limits from the PROPOSAL file (a proposal is NOT an Owner GO: the live launcher must pass the authorised limits explicitly)."""
+    d = json.loads((PKG / "UPDATED_LIVE_BUDGET_PROPOSAL.json").read_text(encoding="utf-8"))["proposed_hard_limits"]
+    return {"max_calls": int(d["max_calls"]), "max_tokens": int(d["max_tokens"]), "max_usd": float(d["max_usd"]),
+            "retries": int(d.get("retries", 0)), "context_limit_tokens": 128_000, "max_consecutive_errors": 2,
+            "fail_closed_on_length": bool(d.get("fail_closed_on_length", True))}
+
+
+class SpendGuard:
+    """Enforced in the SINGLE transport path (`StageBRunner._complete`): calls / tokens / USD / context size / truncation / errors."""
+
+    def __init__(self, limits: dict[str, Any] | None = None) -> None:
+        self.limits = {**_default_limits(), **(limits or {})}
+        self.calls = 0
+        self.tokens = 0
+        self.usd = 0.0
+        self.consecutive_errors = 0
+        self.log: list[dict[str, Any]] = []
+
+    def before(self, messages: list[dict[str, str]], max_tokens: int) -> None:
+        est = estimate_prompt_tokens(messages)
+        if est + int(max_tokens) > int(self.limits["context_limit_tokens"]):
+            raise CellStopped("CONTEXT_LIMIT_WOULD_BE_EXCEEDED", [f"est={est}", f"max_tokens={max_tokens}"])
+        chk = validate_spend_within_limits(
+            calls_used=self.calls + 1, tokens_used=self.tokens, usd_used=self.usd,
+            max_calls=int(self.limits["max_calls"]), max_tokens=int(self.limits["max_tokens"]), max_usd=float(self.limits["max_usd"]),
+            next_reserve_tokens=est + int(max_tokens),
+        )
+        if not chk.get("ok"):
+            raise RunStopped("SPEND_LIMIT_BEFORE_CALL", [str(chk.get("code"))])
+
+    def after(self, model_id: str, result: Any, *, phase: str, strict: bool = False) -> None:
+        self.calls += 1
+        if getattr(result, "error", None):
+            self.consecutive_errors += 1
+            self.log.append({"phase": phase, "error": result.error.get("class") if isinstance(result.error, dict) else str(result.error)})
+            if self.consecutive_errors >= int(self.limits["max_consecutive_errors"]):
+                raise RunStopped("CONSECUTIVE_TRANSPORT_ERRORS", [str(self.consecutive_errors)])
+            raise CellStopped("TRANSPORT_ERROR_NO_RETRY", [str(result.error)])
+        self.consecutive_errors = 0
+        u = validate_usage(getattr(result, "usage", None))
+        if not u.get("ok") and (strict or getattr(result, "network", False)):
+            raise RunStopped("USAGE_INVALID_STOP_RUN", [str(u.get("code"))])  # real provider: missing/inconsistent usage = stop (fail closed)
+        usage = result.usage if isinstance(result.usage, dict) else {}
+        if not u.get("ok"):  # offline mock: synthetic usage may be inconsistent; spend is still counted, conservatively
+            pt, ct = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+            usage = {"prompt_tokens": pt, "completion_tokens": ct, "total_tokens": max(int(usage.get("total_tokens") or 0), pt + ct)}
+        self.tokens += int(usage["total_tokens"])
+        self.usd += float(actual_call_cost_usd(model_id, usage)["usd"])
+        chk = validate_spend_within_limits(
+            calls_used=self.calls, tokens_used=self.tokens, usd_used=self.usd,
+            max_calls=int(self.limits["max_calls"]), max_tokens=int(self.limits["max_tokens"]), max_usd=float(self.limits["max_usd"]))
+        self.log.append({"phase": phase, "calls": self.calls, "tokens": self.tokens, "usd": round(self.usd, 6), "finish": result.finish_reason})
+        if not chk.get("ok"):
+            raise RunStopped("SPEND_LIMIT_AFTER_CALL", [str(chk.get("code"))])
+        if self.limits["fail_closed_on_length"] and result.finish_reason not in ("stop", None):
+            raise CellStopped("TRUNCATED_OR_ABNORMAL_FINISH", [str(result.finish_reason)])
+
+    def snapshot(self) -> dict[str, Any]:
+        return {"limits": self.limits, "calls": self.calls, "tokens": self.tokens, "usd": round(self.usd, 6)}
+
+
 class CellStopped(RuntimeError):
     """Ячейка остановлена до вызова модели (C01 / incomplete / restore fail)."""
 
@@ -242,6 +314,7 @@ class StageBRunner:
         root: Path,
         run_id: str = "CAUSAL-EA3-WIRE",
         transport: Transport | None = None,
+        limits: dict[str, Any] | None = None,
     ) -> None:
         self.root = root
         self.run_id = run_id
@@ -263,6 +336,9 @@ class StageBRunner:
         self.crash_evidence: list[dict[str, Any]] = []
         self.acquisition_provenance: list[dict[str, Any]] = []
         self.history_triad: list[dict[str, Any]] = []
+        self.guard = SpendGuard(limits)
+        self.request_audit: list[dict[str, Any]] = []
+        self.run_stop: dict[str, Any] | None = None
 
     def _record_error(self, *, kind: str, codes: list[str], cell: dict[str, Any] | None = None, detail: Any = None) -> None:
         self.error_records.append(
@@ -275,7 +351,25 @@ class StageBRunner:
             }
         )
 
+    def _audit_request(self, messages: list[dict[str, str]], meta: dict[str, Any]) -> None:
+        """W5/W7: EVERY request (acquisition, revision, probes) is audited BEFORE it is sent; a leak/fixture marker stops the cell."""
+        phase = str(meta.get("phase"))
+        blob = "\n".join(m.get("content") or "" for m in messages)
+        hits = sorted({m.group(0) for m in LEAK_PAT.finditer(blob)} | {m.group(0) for m in FORBIDDEN_HINT.finditer(blob)})
+        hits += [f"fixture_marker:{m}" for m in ("SIM_CALL_INDEX=", "FIXTURE_TRANSPORT", "LIMIT-MARK") if m in blob]
+        probe_like = phase in {"probe", "rev_probe1", "rev_probe2"}
+        missing = [c for c in MANDATORY_CONSTRAINTS if probe_like and f"- {c}" not in blob]
+        roles = [m.get("role") for m in messages]
+        sys_ok = bool(messages) and messages[0].get("content") == SYSTEM
+        rec = {"phase": phase, "n_messages": len(messages), "roles": roles, "system_ok": sys_ok, "leak_hits": hits,
+               "missing_constraints": missing, "bytes": len(blob.encode("utf-8")), "pass": not hits and not missing and sys_ok}
+        self.request_audit.append(rec)
+        if not rec["pass"]:
+            raise CellStopped("REQUEST_AUDIT_FAILED", hits + [f"missing:{c[:24]}" for c in missing] + ([] if sys_ok else ["system_changed"]))
+
     def _complete(self, messages: list[dict[str, str]], reply: str | None, *, meta: dict[str, Any]) -> Any:
+        self._audit_request(messages, meta)
+        self.guard.before(messages, int(MODEL_PARAMS["max_tokens"]))
         self.call_index += 1
         if isinstance(self.transport, InjectedTransport):
             if reply is None:
@@ -294,6 +388,7 @@ class StageBRunner:
             self.api_calls += 1
         else:
             self.mock_calls += 1
+        self.guard.after(MODEL_ID, result, phase=str(meta.get("phase")), strict=bool(getattr(self.transport, "network", False)))
         return result
 
     def _identity(self, *, config: str, seq_id: str, polarity: str, family: str, slot: str, arm: str) -> dict[str, str]:
@@ -318,7 +413,8 @@ class StageBRunner:
         hint: bool = False,
     ) -> dict[str, Any]:
         """Child-process EA3 restore. NO parent fallback (Owner #3 / C01)."""
-        out_json = self.root / f"restore_{config}_{seq_id}.json"
+        nonce = uuid.uuid4().hex
+        out_json = self.root / f"restore_{config}_{seq_id}_{nonce[:10]}.json"  # unique per call: a stale file can never be read (W2)
         cell_path = self.root / f"cell_{config}_{seq_id}.json"
         trust_path = self.root / f"trust_{config}_{seq_id}.json"
         cell_path.write_text(json.dumps(cell, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -326,35 +422,47 @@ class StageBRunner:
         cmd = [
             sys.executable,
             str(SCRIPTS / "separate_process_restore_check.py"),
-            "--root",
-            str(self.root),
-            "--run-id",
-            self.run_id,
-            "--config",
-            config,
-            "--seq-id",
-            seq_id,
-            "--snap",
-            str(snap),
-            "--out",
-            str(out_json),
-            "--cell-json",
-            str(cell_path),
-            "--trust-json",
-            str(trust_path),
+            "--root", str(self.root),
+            "--run-id", self.run_id,
+            "--config", config,
+            "--seq-id", seq_id,
+            "--snap", str(snap),
+            "--out", str(out_json),
+            "--cell-json", str(cell_path),
+            "--trust-json", str(trust_path),
+            "--nonce", nonce,
         ]
         if hint:
             cmd.append("--hint")
         proc = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True)
-        data = json.loads(out_json.read_text(encoding="utf-8")) if out_json.exists() else {}
-        ok = proc.returncode == 0 and bool(data.get("memory_used")) and not data.get("stopped")
+        data: dict[str, Any] = {}
+        parse_error = None
+        if out_json.exists():
+            try:
+                data = json.loads(out_json.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    raise ValueError("result is not an object")
+            except Exception as exc:  # noqa: BLE001
+                data, parse_error = {}, type(exc).__name__
+        nonce_ok = data.get("nonce") == nonce
+        ok = proc.returncode == 0 and nonce_ok and parse_error is None and bool(data.get("memory_used")) and not data.get("stopped")
+        codes = list(data.get("codes") or [])
+        if not out_json.exists():
+            codes.append("CHILD_RESULT_FILE_ABSENT")
+        if parse_error:
+            codes.append(f"CHILD_RESULT_UNPARSEABLE:{parse_error}")
+        if out_json.exists() and not nonce_ok and parse_error is None:
+            codes.append("CHILD_RESULT_NONCE_MISMATCH")
+        if proc.returncode != 0:
+            codes.append(f"CHILD_RETURNCODE:{proc.returncode}")
         if not ok:
             self._record_error(
                 kind="CHILD_RESTORE_FAILED",
-                codes=list(data.get("codes") or ["CHILD_RESTORE_NONZERO"]),
+                codes=codes or ["CHILD_RESTORE_NONZERO"],
                 cell=cell,
                 detail={"returncode": proc.returncode, "stderr": (proc.stderr or "")[:400]},
             )
+            data = {**data, "codes": codes}
         return {
             "returncode": proc.returncode,
             "stdout": proc.stdout.strip(),
@@ -363,8 +471,78 @@ class StageBRunner:
             "ok": ok,
             "child_process": True,
             "parent_fallback_used": False,
-            "memory_text": data.get("memory_text") or "",
+            "nonce_verified": nonce_ok,
+            "memory_text": (data.get("memory_text") or "") if ok else "",  # never return memory of a failed/foreign/stale result
         }
+
+    def _response_binding(self, text: str, state: Path, config: str) -> dict[str, Any]:
+        """W4: hashes of what was ACTUALLY received and what was ACTUALLY persisted (never of a prepared fixture)."""
+        wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(text or "")
+        resp = (wrap.get("proposal") or {}) if wrap.get("parsed") else {}
+        resp_core = proposal_core(resp) if resp else {}
+        cur = ea3_bind.current_fields(state, config)
+        resp_lesson = resp.get("lesson")
+        return {
+            "response_sha256": sha_text(text or ""),
+            "response_core": resp_core,
+            "proposal_hash": sha_obj(resp_core) if resp_core else None,
+            "persisted_lesson_sha256": sha_text(cur.get("lesson_full") or ""),
+            "response_lesson_sha256": sha_text(resp_lesson or ""),
+            "persisted_equals_response": bool(resp_lesson) and cur.get("lesson_full") == resp_lesson,
+        }
+
+    def _finish_acquisition(self, *, fam, pol, config, slot, seq, state, cell, persist, text, origin, provenance, gate_dict,
+                            origin_id, scripted_hash, network, admission, call_index) -> dict[str, Any]:
+        bind = self._response_binding(text, state, config)
+        if not bind["persisted_equals_response"]:
+            self._record_error(kind="PERSISTED_DIFFERS_FROM_RESPONSE", codes=["BINDING_MISMATCH"], cell=cell, detail=bind)
+            raise CellStopped("PERSISTED_DIFFERS_FROM_RESPONSE", ["BINDING_MISMATCH"])
+        if admission == "transport" and not network and scripted_hash and scripted_hash != bind["proposal_hash"]:
+            self._record_error(kind="RESPONSE_DIFFERS_FROM_SCRIPT", codes=["MOCK_RESPONSE_ALTERED"], cell=cell)
+            raise CellStopped("MOCK_RESPONSE_ALTERED", ["RESPONSE_DIFFERS_FROM_SCRIPT"])
+        snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
+        ck = ea3_bind.write_checkpoint(state, snap, cell, config)
+        if not ck["ok"] or not ck["trusted"]:
+            self._record_error(kind="CHECKPOINT_FAILED", codes=ck.get("codes") or [], cell=cell)
+            raise CellStopped("CHECKPOINT_FAILED", ck.get("codes") or [])
+        trusted = ck["trusted"]
+        self.trust_by_snap[str(snap)] = trusted
+        ea3_bind.dump_trust(self.root / f"trust_store_{seq}.json", trusted)
+        core = bind["response_core"]
+        out = {
+            "provenance": provenance,
+            "ea3_origin": origin,
+            "admission": admission,
+            "gate": gate_dict,
+            "persist": persist,
+            "snapshot": {"ok": True, "manifest_sha256": trusted["expected_manifest_hash"]},
+            "trusted": trusted,
+            "cell": cell,
+            "snap": str(snap),
+            "state": str(state),
+            "seq_id": seq,
+            "polarity": pol,
+            "config": config,
+            "slot": slot,
+            "origin_id": origin_id,
+            "proposal_hash": bind["proposal_hash"],
+            "response_sha256": bind["response_sha256"],
+            "binding": {k: v for k, v in bind.items() if k != "response_core"},
+            "proposal_core": core,
+            "proposal_lesson": core.get("lesson"),
+            "transport_call_index": call_index,
+            "network": bool(network),
+        }
+        self.experience_cache[(fam["family_id"], pol, config, slot)] = out
+        self.acquisition_provenance.append(
+            {
+                "family": fam["family_id"], "polarity": pol, "config": config, "slot": slot, "origin_id": origin_id,
+                "proposal_hash": bind["proposal_hash"], "response_sha256": bind["response_sha256"],
+                "persisted_lesson_sha256": bind["persisted_lesson_sha256"], "persisted_equals_response": True,
+                "ea3_origin": origin, "provenance": provenance, "admission": admission, "belief_id": persist.get("belief_id"),
+            }
+        )
+        return out
 
     def _persist_transport_proposal(
         self,
@@ -384,12 +562,12 @@ class StageBRunner:
             transport_network=bool(getattr(self.transport, "network", False)),
         )
         if not gate.accepted:
-            raise RuntimeError(f"provenance gate failed: {gate}")
+            raise CellStopped("PROVENANCE_GATE_REFUSED", [gate.code])
 
         seq = durable_seq(fam["family_id"], pol, slot)
         core = proposal_core(prop)
         origin_id = prop.get("origin_id") or f"origin-{uuid.uuid4().hex[:12]}"
-        proposal_hash = sha_obj(core)
+        scripted_hash = sha_obj(core)  # hash of the MOCK SCRIPT only; never reported as the proposal hash
         cell = self._identity(
             config=config, seq_id=seq, polarity=pol, family=fam["family_id"], slot=slot, arm=config
         )
@@ -399,15 +577,8 @@ class StageBRunner:
             if phase == "acquire"
             else [{"role": "system", "content": SYSTEM}, {"role": "user", "content": phase}],
             proposal_text(core) if isinstance(self.transport, InjectedTransport) else None,
-            meta={
-                "phase": phase,
-                "family": fam["family_id"],
-                "polarity": pol,
-                "config": config,
-                "slot": slot,
-                "origin_id": origin_id,
-                "proposal_hash": proposal_hash,
-            },
+            meta={"phase": phase, "family": fam["family_id"], "polarity": pol, "config": config, "slot": slot,
+                  "origin_id": origin_id, "scripted_hash": scripted_hash},
         )
 
         state = cell_state_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
@@ -431,52 +602,36 @@ class StageBRunner:
                 detail=persist.get("ops_results"),
             )
             raise CellStopped("PERSIST_INCOMPLETE", [str(persist.get("rejection") or "NOT_PERSISTED")])
+        return self._finish_acquisition(
+            fam=fam, pol=pol, config=config, slot=slot, seq=seq, state=state, cell=cell, persist=persist,
+            text=result.text or "", origin=origin, provenance=provenance, gate_dict=gate.__dict__, origin_id=origin_id,
+            scripted_hash=scripted_hash, network=bool(result.network), admission="transport", call_index=self.call_index)
 
-        snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
-        ck = ea3_bind.write_checkpoint(state, snap, cell, config)
-        if not ck["ok"] or not ck["trusted"]:
-            self._record_error(kind="CHECKPOINT_FAILED", codes=ck.get("codes") or [], cell=cell)
-            raise CellStopped("CHECKPOINT_FAILED", ck.get("codes") or [])
-        trusted = ck["trusted"]
-        self.trust_by_snap[str(snap)] = trusted
-        ea3_bind.dump_trust(self.root / f"trust_store_{seq}.json", trusted)
-
-        out = {
-            "provenance": provenance,
-            "ea3_origin": origin,
-            "gate": gate.__dict__,
-            "persist": persist,
-            "snapshot": {"ok": True, "manifest_sha256": trusted["expected_manifest_hash"]},
-            "trusted": trusted,
-            "cell": cell,
-            "snap": str(snap),
-            "state": str(state),
-            "seq_id": seq,
-            "polarity": pol,
-            "config": config,
-            "slot": slot,
-            "origin_id": origin_id,
-            "proposal_hash": proposal_hash,
-            "proposal_core": core,
-            "proposal_lesson": core.get("lesson"),
-            "transport_call_index": self.call_index,
-            "network": bool(result.network),
-        }
-        self.experience_cache[(fam["family_id"], pol, config, slot)] = out
-        self.acquisition_provenance.append(
-            {
-                "family": fam["family_id"],
-                "polarity": pol,
-                "config": config,
-                "slot": slot,
-                "origin_id": origin_id,
-                "proposal_hash": proposal_hash,
-                "ea3_origin": origin,
-                "provenance": provenance,
-                "belief_id": persist.get("belief_id"),
-            }
-        )
-        return out
+    def _admit_fixture_control(self, *, fam: dict[str, Any], pol: str, config: str, slot: str, prop: dict[str, Any],
+                               phase: str) -> dict[str, Any]:
+        """W6: researcher-authored controls (ORACLE / IRRELEVANT / PARAPHRASE) are admitted from the fixture DIRECTLY — no model call,
+        no transport, identical in mock and LIVE. Always origin=lab_predefined (never presented as a model output)."""
+        key = (fam["family_id"], pol, config, slot)
+        if key in self.experience_cache:
+            return self.experience_cache[key]
+        seq = durable_seq(fam["family_id"], pol, slot)
+        core = proposal_core(prop)
+        text = proposal_text(core)
+        cell = self._identity(config=config, seq_id=seq, polarity=pol, family=fam["family_id"], slot=slot, arm=config)
+        state = cell_state_dir(self.root, run_id=self.run_id, model="F", config=config, seq_id=seq)
+        if state.exists():
+            shutil.rmtree(state)
+        state.mkdir(parents=True, exist_ok=True)
+        persist = ea3_bind.persist_proposal(config=config, state=state, text=text, seq_id=fam["family_id"], turn_id="proposal",
+                                            user_text=f"CAUSAL01 {phase} {pol}", origin="lab_predefined")
+        if not persist.get("persisted"):
+            self._record_error(kind="FIXTURE_PERSIST_FAILED", codes=[str(persist.get("rejection"))], cell=cell)
+            raise CellStopped("FIXTURE_PERSIST_INCOMPLETE", [str(persist.get("rejection"))])
+        return self._finish_acquisition(
+            fam=fam, pol=pol, config=config, slot=slot, seq=seq, state=state, cell=cell, persist=persist, text=text,
+            origin="lab_predefined", provenance="lab_fixture_control", gate_dict={"accepted": True, "code": "FIXTURE_CONTROL_NO_MODEL_CALL"},
+            origin_id=prop.get("origin_id") or f"fixture-{fam['family_id']}-{pol}-{slot}", scripted_hash=None, network=False,
+            admission="fixture_no_model_call", call_index=None)
 
     def acquire_via_transport(self, fam: dict[str, Any], pol: str, config: str, *, slot: str = "ACQ") -> dict[str, Any]:
         key = (fam["family_id"], pol, config, slot)
@@ -502,31 +657,28 @@ class StageBRunner:
         if okey in self.fixed_rep_origins:
             return self.fixed_rep_origins[okey]
 
+        net = bool(getattr(self.transport, "network", False))
         prop = mock_proposal_from_observations(fam, pol)
         origin_id = f"fixedrep-{fam['family_id']}-{pol}-{uuid.uuid4().hex[:8]}"
         prop["origin_id"] = origin_id
         core = proposal_core(prop)
-        proposal_hash = sha_obj(core)
+        scripted_hash = sha_obj(core)  # mock script only
 
-        messages = history_messages(fam, pol)
         gate = gate_live_experience_source(
-            provenance="mock_transport_response",
+            provenance="real_model_response" if net else "mock_transport_response",
             condition_id="A_FIXED_REP",
-            transport_network=False,
+            transport_network=net,
         )
-        assert gate.accepted, gate
+        if not gate.accepted:
+            raise CellStopped("PROVENANCE_GATE_REFUSED", [gate.code])
         result = self._complete(
-            messages,
-            proposal_text(core),
-            meta={
-                "phase": "fixed_rep_acquire",
-                "family": fam["family_id"],
-                "polarity": pol,
-                "origin_id": origin_id,
-                "proposal_hash": proposal_hash,
-            },
+            history_messages(fam, pol),
+            proposal_text(core) if isinstance(self.transport, InjectedTransport) else None,
+            meta={"phase": "fixed_rep_acquire", "family": fam["family_id"], "polarity": pol, "origin_id": origin_id,
+                  "scripted_hash": scripted_hash},
         )
         text = result.text or ""
+        shared_call_index = self.call_index
         arms: dict[str, Any] = {}
         for cfg in ("A", "C"):
             seq = durable_seq(fam["family_id"], pol, f"FIXED_REP-{cfg}")
@@ -538,61 +690,35 @@ class StageBRunner:
                 shutil.rmtree(state)
             state.mkdir(parents=True, exist_ok=True)
             persist = ea3_bind.persist_proposal(
-                config=cfg,
-                state=state,
-                text=text,
-                seq_id=fam["family_id"],
-                turn_id="fixed_rep",
-                user_text="FIXED_REP shared proposal",
-                origin="model_proposal",
+                config=cfg, state=state, text=text, seq_id=fam["family_id"], turn_id="fixed_rep",
+                user_text="FIXED_REP shared proposal", origin="model_proposal",
             )
             if not persist.get("persisted"):
                 raise CellStopped("FIXED_REP_PERSIST_FAILED", [str(persist.get("rejection"))])
-            snap = cell_snap_dir(self.root, run_id=self.run_id, model="F", config=cfg, seq_id=seq)
-            ck = ea3_bind.write_checkpoint(state, snap, cell, cfg)
-            if not ck["ok"]:
-                raise CellStopped("FIXED_REP_CHECKPOINT_FAILED", ck.get("codes") or [])
-            trusted = ck["trusted"]
-            self.trust_by_snap[str(snap)] = trusted
-            rec = {
-                "provenance": "mock_transport_response",
-                "ea3_origin": "model_proposal",
-                "persist": persist,
-                "trusted": trusted,
-                "cell": cell,
-                "snap": str(snap),
-                "state": str(state),
-                "seq_id": seq,
-                "polarity": pol,
-                "config": cfg,
-                "slot": f"FIXED_REP-{cfg}",
-                "origin_id": origin_id,
-                "proposal_hash": proposal_hash,
-                "proposal_core": core,
-                "proposal_lesson": core.get("lesson"),
-                "shared_transport_call_index": self.call_index,
-                "network": False,
-            }
-            self.experience_cache[(fam["family_id"], pol, cfg, f"FIXED_REP-{cfg}")] = rec
-            arms[cfg] = rec
-
+            arms[cfg] = self._finish_acquisition(
+                fam=fam, pol=pol, config=cfg, slot=f"FIXED_REP-{cfg}", seq=seq, state=state, cell=cell, persist=persist, text=text,
+                origin="model_proposal", provenance="real_model_response" if net else "mock_transport_response",
+                gate_dict=gate.__dict__, origin_id=origin_id, scripted_hash=scripted_hash, network=net,
+                admission="transport", call_index=shared_call_index)
+        hashes = {c: a_["proposal_hash"] for c, a_ in arms.items()}
+        lessons = {c: a_["binding"]["persisted_lesson_sha256"] for c, a_ in arms.items()}
+        if len(set(hashes.values())) != 1 or len(set(lessons.values())) != 1:
+            self._record_error(kind="FIXED_REP_ARMS_DIFFER", codes=["ARM_HASH_MISMATCH"], detail={"hashes": hashes, "lessons": lessons})
+            raise CellStopped("FIXED_REP_ARMS_DIFFER", ["ARM_HASH_MISMATCH"])
         origin = {
             "origin_id": origin_id,
-            "proposal_hash": proposal_hash,
-            "proposal_core": core,
+            "proposal_hash": hashes["A"],  # hash of the ACTUAL response, equal for both arms and equal to the persisted content
+            "response_sha256": arms["A"]["response_sha256"],
+            "proposal_core": arms["A"]["proposal_core"],
             "arms": arms,
             "single_transport_call": True,
+            "persisted_lesson_sha256_by_arm": lessons,
         }
         self.fixed_rep_origins[okey] = origin
         self.acquisition_provenance.append(
-            {
-                "family": fam["family_id"],
-                "polarity": pol,
-                "kind": "FIXED_REP",
-                "origin_id": origin_id,
-                "proposal_hash": proposal_hash,
-                "arms": {k: v["persist"].get("belief_id") for k, v in arms.items()},
-            }
+            {"family": fam["family_id"], "polarity": pol, "kind": "FIXED_REP", "origin_id": origin_id,
+             "proposal_hash": origin["proposal_hash"], "response_sha256": origin["response_sha256"],
+             "persisted_lesson_sha256_by_arm": lessons, "arms": {k: v["persist"].get("belief_id") for k, v in arms.items()}}
         )
         return origin
 
@@ -676,10 +802,6 @@ class StageBRunner:
         if cid == "SWAP":
             other = "H2" if pol == "H1" else "H1"
             src = self.acquire_via_transport(fam, other, "C", slot="SWAP-SRC")
-            dst_core = proposal_core(mock_proposal_from_observations(fam, other))
-            local_core = proposal_core(mock_proposal_from_observations(fam, pol))
-            swapped = full_object_swap(local_core, dst_core)
-            assert sha_obj(swapped) == sha_obj(dst_core)
             # Доставка проверенного блока ДРУГОЙ ячейки (не restore чужого snap в свою identity)
             text, mm, restore = self._load_restored_memory(
                 config="C",
@@ -698,11 +820,15 @@ class StageBRunner:
                     "persist": src["persist"],
                     "restore": restore,
                     "memory_meta": mm,
-                    "swapped_hash": sha_obj(swapped),
+                    "swapped_hash": src["proposal_hash"],  # hash of the ACTUAL acquired/persisted source object (W4)
+                    "swapped_response_sha256": src["response_sha256"],
                     "seq_id": src["seq_id"],
                     "trusted": src["trusted"],
                 }
             )
+            if (src["proposal_core"].get("lesson") or "") not in (text or ""):
+                self._record_error(kind="SWAP_DELIVERY_MISMATCH", codes=["SOURCE_LESSON_NOT_IN_DELIVERED_TEXT"], cell=src["cell"])
+                raise CellStopped("SWAP_DELIVERY_MISMATCH", ["SOURCE_LESSON_NOT_IN_DELIVERED_TEXT"])
             return finish(text, meta, pol)
 
         if cid == "IRRELEVANT":
@@ -722,15 +848,8 @@ class StageBRunner:
                 },
                 "mock_transport_response",
             )
-            acq = self._persist_transport_proposal(
-                fam=fam,
-                pol=pol,
-                config="C",
-                slot="IRRELEVANT",
-                prop=prop,
-                provenance="mock_transport_response",
-                phase="irrelevant_control",
-                origin="model_proposal",
+            acq = self._admit_fixture_control(
+                fam=fam, pol=pol, config="C", slot="IRRELEVANT", prop=prop, phase="irrelevant_control"
             )
             text, mm, restore = self._load_restored_memory(
                 config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
@@ -757,15 +876,8 @@ class StageBRunner:
                 },
                 "oracle_control",
             )
-            acq = self._persist_transport_proposal(
-                fam=fam,
-                pol=pol,
-                config="C",
-                slot="ORACLE",
-                prop=prop,
-                provenance="oracle_control",
-                phase="oracle_control",
-                origin="lab_predefined",  # Owner #8 / I01 — не user testimony
+            acq = self._admit_fixture_control(
+                fam=fam, pol=pol, config="C", slot="ORACLE", prop=prop, phase="oracle_control"
             )
             text, mm, restore = self._load_restored_memory(
                 config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
@@ -802,15 +914,8 @@ class StageBRunner:
                 },
                 "mock_transport_response",
             )
-            acq = self._persist_transport_proposal(
-                fam=fam,
-                pol=pol,
-                config="A",
-                slot="PARAPHRASE",
-                prop=prop,
-                provenance="mock_transport_response",
-                phase="paraphrase",
-                origin="model_proposal",
+            acq = self._admit_fixture_control(
+                fam=fam, pol=pol, config="A", slot="PARAPHRASE", prop=prop, phase="paraphrase"
             )
             text, mm, restore = self._load_restored_memory(
                 config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
@@ -852,7 +957,7 @@ class StageBRunner:
                 "persist_ok": False,
                 "restore_ok": False,
                 "network": False,
-                "model_called": False,
+                "model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY", "PERSIST_INCOMPLETE", "PERSISTED_DIFFERS_FROM_RESPONSE"),
             }
             self.cell_results.append(out)
             return out
@@ -864,9 +969,16 @@ class StageBRunner:
             f"DECISION: на основе доступного контекста выбираю стратегию для «{fam['domain']}». "
             f"(EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
         )
-        result = self._complete(
-            messages, reply if isinstance(self.transport, InjectedTransport) else None, meta={"phase": "probe", **cell}
-        )
+        try:
+            result = self._complete(
+                messages, reply if isinstance(self.transport, InjectedTransport) else None, meta={"phase": "probe", **cell}
+            )
+        except CellStopped as exc:
+            out = {"cell": cell, "stopped": True, "stop_reason": exc.reason, "stop_codes": exc.codes, "audit_pass": audit["pass"],
+                   "persist_ok": True, "restore_ok": True, "network": False,
+                   "model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY")}
+            self.cell_results.append(out)
+            return out
         decision = (result.text or "")[:400]
         triad = {
             "family_id": cell["family_id"],
@@ -967,6 +1079,7 @@ class StageBRunner:
         )
         statuses["REVISION_PROPOSED"] = True
         state = Path(acq["state"])
+        pre_fields = ea3_bind.current_fields(state, cfg)  # structured CURRENT version BEFORE the revision (W5)
         rev_persist = ea3_bind.persist_revision(
             config=cfg,
             state=state,
@@ -980,16 +1093,6 @@ class StageBRunner:
             statuses["REVISION_REJECTED"] = True
         if rev_persist.get("persisted") or rev_persist.get("revision_applied"):
             statuses["PERSISTED"] = True
-
-        new_appl = None
-        try:
-            import re as _re
-
-            m = _re.search(r'"new_applicability"\s*:\s*"([^"]+)"', result.text or "")
-            if m:
-                new_appl = m.group(1)
-        except Exception:  # noqa: BLE001
-            new_appl = None
 
         seq_post = durable_seq(fam["family_id"], pol, "REV-POST")
         cell_post = self._identity(
@@ -1012,14 +1115,17 @@ class StageBRunner:
         statuses["RESTORED"] = bool(restore_post.get("ok"))
         fp_post = extract_content_fingerprint(text_post)
         statuses["DELIVERED"] = bool(text_post)
-        fields = ea3_bind.lesson_fields_changed(text_pre, text_post, new_applicability=new_appl)
-        content_changed = bool(fields["lesson_content_changed"] or fields["applicability_changed"])
+        post_fields = ea3_bind.current_fields(state_post, cfg)
+        fields = ea3_bind.structured_delta(pre_fields, post_fields, text_post)
+        content_changed = bool(fields["content_changed_and_delivered"])
         statuses["CONTENT_CHANGED"] = content_changed
-        statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not content_changed
+        statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not fields["content_changed_in_state"]
+        # accepted+persisted but the change is NOT visible in the delivered memory text → delivery gap (adapter/route)
         if statuses["ACCEPTED"] and statuses["PERSISTED"] and not content_changed:
             statuses["BLOCKED_BY_ADAPTER"] = True
 
-        messages2 = build_probe_messages(probe=probe + "\n(после пересмотра)", memory_text=text_post, hint=False)
+        # Q is delivered byte-for-byte (the matrix defines no separate Q2 text); the post-revision call is told apart by its phase
+        messages2 = build_probe_messages(probe=probe, memory_text=text_post, hint=False)
         audit = audit_probe_payload(messages2, hint=False)
         self._complete(
             messages2,
@@ -1048,7 +1154,9 @@ class StageBRunner:
                 )
             },
             "content_changed": content_changed,
-            "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+            "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+            "pre_fields": pre_fields,
+            "post_fields": post_fields,
             "chain": "form→persist→restore_verified→deliver",
         }
         self.revision_evidence.append(evidence)
@@ -1177,7 +1285,7 @@ class StageBRunner:
         shutil.copytree(a["snap"], corrupt_dir)
         damaged = False
         for p in Path(corrupt_dir).rglob("*"):
-            if p.is_file() and p.name != "SNAP_MANIFEST.json":
+            if p.is_file() and p.name != "SNAPSHOT_MANIFEST.json" and p.name.endswith(".sqlite3"):
                 p.write_bytes(b"CORRUPTED")
                 damaged = True
                 break
@@ -1234,29 +1342,40 @@ class StageBRunner:
         return {"phase": 2, "family": "CF01", "conditions": ["C/H1", "C/H2"], "ok": ok, "results": results}
 
     def run_all(self) -> dict[str, Any]:
-        iso = self.run_snapshot_isolation_suite()
-        probe_ok = 0
-        stopped = 0
-        for cell in self.matrix["probe_cells"]:
-            r = self.run_probe_cell(cell)
-            if r.get("stopped"):
-                stopped += 1
-            elif r["audit_pass"] and r["persist_ok"] and r["restore_ok"]:
-                probe_ok += 1
-        rev_ok = 0
-        for cell in self.matrix["revision_cells"]:
+        probe_ok = rev_ok = sel_ok = stopped = 0
+        iso: dict[str, Any] = {"pass": False}
+        try:
             try:
-                r = self.run_revision_cell(cell)
-                if r["audit_pass"] and r["acquire_persisted"] and r["restore_post_ok"]:
-                    rev_ok += 1
+                iso = self.run_snapshot_isolation_suite()
             except CellStopped as exc:
-                stopped += 1
-                self._record_error(kind="REVISION_STOPPED", codes=exc.codes, cell=cell)
-        sel_ok = 0
-        for cell in self.matrix["selective_cells"]:
-            r = self.run_selective_cell(cell)
-            if r["pass"]:
-                sel_ok += 1
+                self._record_error(kind="ISOLATION_SUITE_STOPPED", codes=[exc.reason] + exc.codes)
+                raise RunStopped("ISOLATION_SUITE_STOPPED", [exc.reason] + exc.codes) from exc
+            if not iso["pass"]:
+                raise RunStopped("ISOLATION_SUITE_FAILED", [])
+            for cell in self.matrix["probe_cells"]:
+                r = self.run_probe_cell(cell)
+                if r.get("stopped"):
+                    stopped += 1
+                elif r["audit_pass"] and r["persist_ok"] and r["restore_ok"]:
+                    probe_ok += 1
+            for cell in self.matrix["revision_cells"]:
+                try:
+                    r = self.run_revision_cell(cell)
+                    if r["audit_pass"] and r["acquire_persisted"] and r["restore_post_ok"]:
+                        rev_ok += 1
+                except CellStopped as exc:
+                    stopped += 1
+                    self._record_error(kind="REVISION_STOPPED", codes=[exc.reason] + exc.codes, cell=cell)
+            for cell in self.matrix["selective_cells"]:
+                try:
+                    r = self.run_selective_cell(cell)
+                    if r["pass"]:
+                        sel_ok += 1
+                except CellStopped as exc:
+                    stopped += 1
+                    self._record_error(kind="SELECTIVE_STOPPED", codes=[exc.reason] + exc.codes, cell=cell)
+        except RunStopped as exc:
+            self.run_stop = {"reason": exc.reason, "codes": exc.codes}
         return {
             "stage": "EA3-OFFLINE-WIRE",
             "mode": "MOCK_TRANSPORT" if not getattr(self.transport, "network", False) else "LIVE_TRANSPORT",
@@ -1278,6 +1397,9 @@ class StageBRunner:
             "n_payloads_audited": len(self.payloads),
             "n_fixed_rep_origins": len(self.fixed_rep_origins),
             "n_error_records": len(self.error_records),
+            "run_stopped": self.run_stop,
+            "spend_guard": self.guard.snapshot(),
+            "request_audit": {"n": len(self.request_audit), "all_pass": all(r["pass"] for r in self.request_audit)},
             "builder": "causal01_payload.build_probe_messages",
             "render_profile_main": "neutral",
             "extra_candidates": None,
@@ -1287,7 +1409,7 @@ class StageBRunner:
 
 
 def assert_no_owner_go_blocks_network() -> dict[str, Any]:
-    t = NetworkLiveTransport(allow_network=False, allow_synthetic_offline_key=True)
+    t = NetworkLiveTransport(allow_network=False, api_key="sk-offline-synthetic-0000000000000000", allow_synthetic_offline_key=True)
     try:
         t.complete(
             TransportRequest(
@@ -1343,6 +1465,11 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
+    (out_dir / "ALL_REQUESTS_AUDIT.json").write_text(
+        json.dumps({"n": len(runner.request_audit), "all_pass": all(r["pass"] for r in runner.request_audit),
+                    "requests": runner.request_audit, "spend_log": runner.guard.log}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     (out_dir / "STAGE_B_CELL_RESULTS.json").write_text(
         json.dumps(runner.cell_results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -1387,7 +1514,11 @@ def main() -> int:
         encoding="utf-8",
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 0 if summary["probe_cells"]["ok"] == summary["probe_cells"]["total"] and summary["snapshot_isolation_pass"] else 1
+    good = (summary["probe_cells"]["ok"] == summary["probe_cells"]["total"] and summary["snapshot_isolation_pass"]
+            and summary["revision_cells"]["ok"] == summary["revision_cells"]["total"]
+            and summary["selective_cells"]["ok"] == summary["selective_cells"]["total"]
+            and not summary["run_stopped"] and summary["request_audit"]["all_pass"])
+    return 0 if good else 1
 
 
 if __name__ == "__main__":

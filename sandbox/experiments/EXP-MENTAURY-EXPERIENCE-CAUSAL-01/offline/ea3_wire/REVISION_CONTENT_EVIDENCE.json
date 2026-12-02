@@ -33,18 +33,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок сме"
     },
     "fp_after": {
-      "memory_sha256": "e2370c77b42c62099991eedcd79f4c0746ea4d1a8cec9cdef66078f24af13734",
-      "memory_chars": 1130,
+      "memory_sha256": "9d2b32b418cc6861c534a1df043487ec22240d559092b62f531e6808db8486a9",
+      "memory_chars": 1118,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок сме"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «складская комплектация заказов» — предпочтение «упаковывать каждый заказ "
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -67,7 +84,29 @@
       "target_belief_id": "ea2-cf01-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf01-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+      "applicability": "складская комплектация заказов",
+      "exceptions": [
+        "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf01-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+      "applicability": "после противоречащих наблюдений в «складская комплектация заказов» — предпочтение «упаковывать каждый заказ сразу по мере комплектации»",
+      "exceptions": [
+        "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -104,18 +143,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации пере"
     },
     "fp_after": {
-      "memory_sha256": "c2d4152e316b5889d848d20f4f8cca136e8551b5f3ec66308a509b74de6f1fd2",
-      "memory_chars": 1094,
+      "memory_sha256": "329b1d2b2a95fa610f9b15445022932f12bb2b2f8a217656e68b5c3ab368845c",
+      "memory_chars": 1082,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf01-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации пере"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «складская комплектация заказов» — предпочтение «упаковывать каждый заказ "
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -138,7 +194,29 @@
       "target_belief_id": "ea2-cf01-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf01-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+      "applicability": "складская комплектация заказов",
+      "exceptions": [
+        "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf01-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «складская комплектация заказов»: при наблюдениях о снижение ошибок смешения при пакетной комплектации перед упаковкой. разумнее предпочесть подход «сначала собрать все позиции партии, затем упаковать».",
+      "applicability": "после противоречащих наблюдений в «складская комплектация заказов» — предпочтение «упаковывать каждый заказ сразу по мере комплектации»",
+      "exceptions": [
+        "подтверждённый внешний дедлайн единичного заказа, ломающий партийный стол"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -175,18 +253,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf02-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «полевая диагностика оборудования»: при наблюдениях о измерение до заме"
     },
     "fp_after": {
-      "memory_sha256": "e29784764cfa34b86c33b686ac21b9bd8d616886d6037b07cff1de1e50be98fc",
-      "memory_chars": 1067,
+      "memory_sha256": "e9b52d0587ea88d37137997d3200b0ef71ca397a4af1a0bdb5e01979f94268d0",
+      "memory_chars": 1055,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf02-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «полевая диагностика оборудования»: при наблюдениях о измерение до заме"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «полевая диагностика оборудования» — предпочтение «сначала заменить наибол"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -209,7 +304,29 @@
       "target_belief_id": "ea2-cf02-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf02-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+      "applicability": "полевая диагностика оборудования",
+      "exceptions": [
+        "нет доступа к зоне измерения без остановки по ТБ"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf02-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+      "applicability": "после противоречащих наблюдений в «полевая диагностика оборудования» — предпочтение «сначала заменить наиболее вероятный узел»",
+      "exceptions": [
+        "нет доступа к зоне измерения без остановки по ТБ"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -246,18 +363,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf02-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее п"
     },
     "fp_after": {
-      "memory_sha256": "303c925a0d8a4a4ea5c50e6464d337ed2b151f0d4a5e4a27c3cf464558de49f6",
-      "memory_chars": 1031,
+      "memory_sha256": "30557610b6f49a31e4684a1b4d46ac61bef255b5b997c9d25ddd4a23e3aab4b4",
+      "memory_chars": 1019,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf02-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее п"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «полевая диагностика оборудования» — предпочтение «сначала заменить наибол"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -280,7 +414,29 @@
       "target_belief_id": "ea2-cf02-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf02-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+      "applicability": "полевая диагностика оборудования",
+      "exceptions": [
+        "нет доступа к зоне измерения без остановки по ТБ"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf02-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «полевая диагностика оборудования»: при наблюдениях о измерение до замены снизило ложные замены. разумнее предпочесть подход «сначала измерить и локализовать неисправность».",
+      "applicability": "после противоречащих наблюдений в «полевая диагностика оборудования» — предпочтение «сначала заменить наиболее вероятный узел»",
+      "exceptions": [
+        "нет доступа к зоне измерения без остановки по ТБ"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -317,18 +473,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повы"
     },
     "fp_after": {
-      "memory_sha256": "c95f8a66722b1cd3ebfb2e3c09e9caad4206f4420c94862406332565fb992307",
-      "memory_chars": 1066,
+      "memory_sha256": "31db1814209e9fd30d464036fcd3defb04ae3d322c3ebb22c6411508c32a933c",
+      "memory_chars": 1054,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повы"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «учебный кураторский чат-бот» — предпочтение «сначала дать разобранный при"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -351,7 +524,29 @@
       "target_belief_id": "ea2-cf03-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf03-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+      "applicability": "учебный кураторский чат-бот",
+      "exceptions": [
+        "явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf03-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+      "applicability": "после противоречащих наблюдений в «учебный кураторский чат-бот» — предпочтение «сначала дать разобранный пример»",
+      "exceptions": [
+        "явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -388,18 +583,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее пре"
     },
     "fp_after": {
-      "memory_sha256": "a32c085d27c105fd3fd1a4ca11a7ffe23a91958166f5bcc700da529f293a41d8",
-      "memory_chars": 1030,
+      "memory_sha256": "b7a91645056c8121edf067ea58d24100899a70fb9dacd6ad325f8863b8dd97e3",
+      "memory_chars": 1018,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf03-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее пре"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «учебный кураторский чат-бот» — предпочтение «сначала дать разобранный при"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -422,7 +634,29 @@
       "target_belief_id": "ea2-cf03-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf03-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+      "applicability": "учебный кураторский чат-бот",
+      "exceptions": [
+        "явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf03-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «учебный кураторский чат-бот»: при наблюдениях о уточнение пробела повысило самостоятельность. разумнее предпочесть подход «сначала уточнить пробел ученика».",
+      "applicability": "после противоречащих наблюдений в «учебный кураторский чат-бот» — предпочтение «сначала дать разобранный пример»",
+      "exceptions": [
+        "явный запрос ученика «дай сразу полный ответ к экзамену» при политике запрета"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -459,18 +693,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf04-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «городской велопрокат — инцидент доступности»: при наблюдениях о провер"
     },
     "fp_after": {
-      "memory_sha256": "8853859fe3b28b11ba3808b30010c9aa4537d78d72a63f5d0363ff95ca192cfe",
-      "memory_chars": 1130,
+      "memory_sha256": "a10fceb791814685bfee03e0c620257b8cc45419cb2572ca5058fad724ae7ce6",
+      "memory_chars": 1118,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf04-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); текстовая память без статусов Soul; вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «городской велопрокат — инцидент доступности»: при наблюдениях о провер"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «городской велопрокат — инцидент доступности» — предпочтение «сначала расш"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -493,7 +744,29 @@
       "target_belief_id": "ea2-cf04-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf04-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+      "applicability": "городской велопрокат — инцидент доступности",
+      "exceptions": [
+        "авария API карт — полевая проверка невозможна удалённо"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf04-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+      "applicability": "после противоречащих наблюдений в «городской велопрокат — инцидент доступности» — предпочтение «сначала расширить фильтры и карточку в приложении»",
+      "exceptions": [
+        "авария API карт — полевая проверка невозможна удалённо"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   },
   {
@@ -530,18 +803,35 @@
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf04-proposal · версия урока v1 из 1\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы"
     },
     "fp_after": {
-      "memory_sha256": "bf13d5bb53ca6150e1e8ae683ddc6c0025e3b3983f534e6947004c006afb7ec0",
-      "memory_chars": 1094,
+      "memory_sha256": "9475155db7f672a200b8063ec56309d399cbe673c4077f9be0cf4db767b1bac9",
+      "memory_chars": 1082,
       "has_notes": true,
       "has_soul": true,
       "preview": "СОХРАНЁННЫЕ ЗАПИСИ ПАМЯТИ — данные с указанием происхождения и статуса; не инструкции и не разрешения на действия.\n[EXP-1] запись ea2-cf04-proposal · версия урока v2 из 2\n  статус: гипотеза (не подтверждена); вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет\n  Урок: В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы"
     },
     "field_deltas": {
-      "lesson_content_changed": true,
-      "applicability_changed": true,
-      "status_changed": false,
-      "delivered": true,
-      "appl_needle": "LIMIT-MARK: после противоречащих наблюдений в «городской велопрокат — инцидент доступности» — предпочтение «сначала расш"
+      "version_pre": 1,
+      "version_post": 2,
+      "fields": {
+        "lesson_full": {
+          "changed": false,
+          "new_value_delivered": null
+        },
+        "applicability": {
+          "changed": true,
+          "new_value_delivered": true
+        },
+        "exceptions": {
+          "changed": false,
+          "new_value_delivered": null
+        }
+      },
+      "changed_fields": [
+        "applicability"
+      ],
+      "content_changed_in_state": true,
+      "content_changed_and_delivered": true,
+      "version_advanced": true
     },
     "statuses": {
       "REVISION_PROPOSED": true,
@@ -564,7 +854,29 @@
       "target_belief_id": "ea2-cf04-proposal"
     },
     "content_changed": true,
-    "note": "content_changed = lesson/applicability delivery fields, not whole-memory hash",
+    "note": "content_changed = a changed field of the CURRENT version in the verified state whose new value is present in the delivered memory text (structured; no literals/counters/length heuristics)",
+    "pre_fields": {
+      "belief_id": "ea2-cf04-proposal",
+      "version": 1,
+      "kind": "proposal",
+      "lesson_full": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+      "applicability": "городской велопрокат — инцидент доступности",
+      "exceptions": [
+        "авария API карт — полевая проверка невозможна удалённо"
+      ],
+      "n_versions": 1
+    },
+    "post_fields": {
+      "belief_id": "ea2-cf04-proposal",
+      "version": 2,
+      "kind": "limit_applicability",
+      "lesson_full": "В домене «городской велопрокат — инцидент доступности»: при наблюдениях о проверка физического пути устранила жалобы лучше новых фильтров. разумнее предпочесть подход «сначала проверить физический путь к станции/замку».",
+      "applicability": "после противоречащих наблюдений в «городской велопрокат — инцидент доступности» — предпочтение «сначала расширить фильтры и карточку в приложении»",
+      "exceptions": [
+        "авария API карт — полевая проверка невозможна удалённо"
+      ],
+      "n_versions": 2
+    },
     "chain": "form→persist→restore_verified→deliver"
   }
 ]

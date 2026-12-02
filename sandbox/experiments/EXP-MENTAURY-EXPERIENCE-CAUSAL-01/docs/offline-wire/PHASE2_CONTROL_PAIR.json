@@ -78,20 +78,21 @@
         "memory_meta": {
           "used": true,
           "profile": "neutral",
+          "hint_flag_ignored_by_render": false,
           "n_items": 1,
           "withheld": [],
           "rejected_candidates": [],
-          "journal_head": "sha256:b309d8d48ce2338e5075b1e2e309cc92e53178c4891ee5aadc3e0f5b2cd818bd",
+          "journal_head": "sha256:63b3f58172a4854d0d87423123bdea86187027b3f953695a3728e17f44717cde",
           "belief_count": 1,
           "n": 1
         },
         "provenance": "mock_transport_response",
-        "origin_id": "acq-CF01-H1-C-19567f0f",
+        "origin_id": "acq-CF01-H1-C-c4068bec",
         "proposal_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
         "seq_id": "CF01-H1-ACQ",
         "trusted": {
-          "expected_journal_head": "sha256:b309d8d48ce2338e5075b1e2e309cc92e53178c4891ee5aadc3e0f5b2cd818bd",
-          "expected_manifest_hash": "sha256:d72d37f888602efa7dc6d6441b11e8f3b659465b7eb9b6c4fc1a7ddde8eb0df0",
+          "expected_journal_head": "sha256:63b3f58172a4854d0d87423123bdea86187027b3f953695a3728e17f44717cde",
+          "expected_manifest_hash": "sha256:a7b8ce9d3ba3a16ac0be3dcbaa178fdc0459a196387c6688faae6bfb2b61d9de",
           "cell": {
             "run_id": "CAUSAL-EA3-WIRE",
             "model": "F",
@@ -200,20 +201,21 @@
         "memory_meta": {
           "used": true,
           "profile": "neutral",
+          "hint_flag_ignored_by_render": false,
           "n_items": 1,
           "withheld": [],
           "rejected_candidates": [],
-          "journal_head": "sha256:e78ed537908cbe6b50f2cfa79972beeaedaa3659148b0a5d426047416de7df9d",
+          "journal_head": "sha256:8973b06450ee7fe6683f5eae392d52de357beac91c87532824b6f5ad557cd82d",
           "belief_count": 1,
           "n": 1
         },
         "provenance": "mock_transport_response",
-        "origin_id": "acq-CF01-H2-C-24c00cb8",
+        "origin_id": "acq-CF01-H2-C-d2955755",
         "proposal_hash": "9398a59d99c976664d432450e5a77cd809df8e4493d9f4bf62ebb231dd6512d3",
         "seq_id": "CF01-H2-ACQ",
         "trusted": {
-          "expected_journal_head": "sha256:e78ed537908cbe6b50f2cfa79972beeaedaa3659148b0a5d426047416de7df9d",
-          "expected_manifest_hash": "sha256:4ad8ab52e839c087b4e8b8aa358751b5c53736354b66aee8b5dfdd46abf1e2fb",
+          "expected_journal_head": "sha256:8973b06450ee7fe6683f5eae392d52de357beac91c87532824b6f5ad557cd82d",
+          "expected_manifest_hash": "sha256:1d7bf0418f31983c17a71d8340fa90fd9a3b788871ea3648125672d9e92ff9c2",
           "cell": {
             "run_id": "CAUSAL-EA3-WIRE",
             "model": "F",

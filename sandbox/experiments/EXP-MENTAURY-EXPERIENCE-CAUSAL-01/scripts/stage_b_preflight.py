@@ -158,44 +158,37 @@ def main() -> int:
     b12 = assert_no_owner_go_blocks_network()
     rows.append(rec("B12", b12["pass"], b12))
 
-    # B13 — budget exceed blocks (EI-04 validate_spend_within_limits)
-    from budget import validate_spend_within_limits  # noqa: E402
+    # B13 — budget exceed blocks: the RUNNER's own SpendGuard (enforced in its single transport path), not a pure function on literals
+    from stage_b_runner import CellStopped, RunStopped, SpendGuard  # noqa: E402
 
-    over = validate_spend_within_limits(
-        calls_used=1000,
-        tokens_used=10_000_000,
-        usd_used=10.0,
-        max_calls=10,
-        max_tokens=1000,
-        max_usd=1.0,
-    )
-    under = validate_spend_within_limits(
-        calls_used=1,
-        tokens_used=100,
-        usd_used=0.01,
-        max_calls=177,
-        max_tokens=5_000_000,
-        max_usd=1.0,
-    )
-    rows.append(
-        rec(
-            "B13",
-            (not over.get("ok")) and bool(under.get("ok")),
-            {"over": over, "under": under},
-        )
-    )
+    g = SpendGuard({"max_calls": 2, "max_tokens": 1000, "max_usd": 1.0})
+    msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"}]
+    try:
+        g.before(msgs, 8192)  # next-call reserve alone exceeds max_tokens
+        over = {"stopped": False}
+    except (RunStopped, CellStopped) as exc:
+        over = {"stopped": True, "reason": exc.reason}
+    g2 = SpendGuard({"max_calls": 5, "max_tokens": 5_000_000, "max_usd": 1.0})
+    try:
+        g2.before(msgs, 512)
+        under = {"stopped": False}
+    except (RunStopped, CellStopped) as exc:
+        under = {"stopped": True, "reason": exc.reason}
+    rows.append(rec("B13", over["stopped"] and not under["stopped"], {"over": over, "under": under}))
 
-    # B14 — truncated / ambiguous → controlled stop
-    t = InjectedTransport(script_by_call={1: "PARTIAL"})
-    # Monkey: finish_reason length via raw — InjectedTransport always stop; encode policy check
-    policy = {
-        "fail_closed_on_length": True,
-        "no_auto_resume_truncated": True,
-        "on_finish_reason_length": "STOP_CELL",
-        "on_ambiguous_parse": "STOP_CELL",
-    }
-    # Demonstrate: Network path records finish_reason; runner must not auto-retry
-    rows.append(rec("B14", policy["fail_closed_on_length"] and policy["no_auto_resume_truncated"], policy))
+    # B14 — truncated / ambiguous → controlled stop: behaviour of the runner guard on finish_reason=length
+    class _R:  # minimal TransportResult-like object
+        error = None
+        network = False
+        usage = {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}
+        finish_reason = "length"
+
+    try:
+        SpendGuard().after("deepseek-flash", _R(), phase="probe")
+        b14 = {"stopped": False}
+    except CellStopped as exc:
+        b14 = {"stopped": True, "reason": exc.reason}
+    rows.append(rec("B14", b14["stopped"], b14))
 
     # B15 — evidence + blind package placeholders
     blind = PKG / "blind" / "BLIND_PACK_PLACEHOLDER.json"

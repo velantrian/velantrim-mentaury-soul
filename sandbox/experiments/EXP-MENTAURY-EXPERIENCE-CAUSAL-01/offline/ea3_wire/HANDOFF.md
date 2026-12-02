@@ -26,4 +26,6 @@ python3 -B sandbox/experiments/EXP-MENTAURY-EXPERIENCE-CAUSAL-01/scripts/stage_b
 
 ## STOP
 
-Independent acceptance PENDING. LIVE NOT authorized. Do not merge to main without Owner GO.
+Independent acceptance of the previous wire: HOLD_WITH_BLOCKERS (W1–W7); remediation applied — see `WIRE_REMEDIATION_W1_W7.md`; re-acceptance PENDING. LIVE NOT authorized. Do not merge to main without Owner GO.
+
+Controls: `python3 -B scripts/wire_w1_w7_controls.py` (offline; exit≠0 on any failure).
