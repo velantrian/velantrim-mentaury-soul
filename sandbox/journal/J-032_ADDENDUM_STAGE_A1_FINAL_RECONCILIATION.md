@@ -12,6 +12,8 @@
 ## Baseline
 
 - Expected prior tip: `7126c348f1bd300eb27a5d4805acb33934c56574`
+- Reconciliation HEAD: `4acf98aa8d519f2e00c223f5099d0902d40c751b`
+- Notion: https://app.notion.com/p/42aac84d054781f59143e3607d169621
 
 ## Cause (7/27 SHA mismatches)
 
