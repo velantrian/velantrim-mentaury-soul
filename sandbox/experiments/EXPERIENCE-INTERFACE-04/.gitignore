@@ -1,6 +1,8 @@
 offline/matrix_runs/
 offline/fixture_runs/
 offline/live_runs/
+offline/live_logs/
+offline/VERIFIED_HASHES.json
 offline/OWNER_GO*_atoms/
 offline/SMOKE_AUTH_LIVE.json
 offline/LIVE_AUTH_*.json
