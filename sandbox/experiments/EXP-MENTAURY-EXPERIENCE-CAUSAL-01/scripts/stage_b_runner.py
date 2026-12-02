@@ -64,6 +64,8 @@ from causal01_payload import (  # noqa: E402
     paraphrase_allowlisted,
     proposal_text,
 )
+
+_REFERENCE_BUILDER = build_probe_messages  # captured at import: the verifier never trusts a (possibly replaced) module-level builder
 from experience_provenance import annotate, gate_live_experience_source  # noqa: E402
 
 MODEL_ID = "deepseek-flash"
@@ -311,7 +313,7 @@ OUTCOME_BY_REASON = {
     "PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "FIXTURE_PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "CHECKPOINT_FAILED": "PERSISTENCE_FAILED",
     "REV_CHECKPOINT_FAILED": "PERSISTENCE_FAILED", "FIXED_REP_PERSIST_FAILED": "PERSISTENCE_FAILED", "PERSISTED_DIFFERS_FROM_RESPONSE": "PERSISTENCE_FAILED",
     "FIXED_REP_ARMS_DIFFER": "PERSISTENCE_FAILED", "MOCK_RESPONSE_ALTERED": "PERSISTENCE_FAILED",
-    "RESTORE_FAILED_STOP_CELL": "RESTORE_FAILED", "INCOMPLETE_STATE_NO_MODEL_CALL": "RESTORE_FAILED",
+    "RESTORE_FAILED_STOP_CELL": "RESTORE_FAILED", "RESTORED_OBJECT_MISMATCH": "RESTORE_FAILED", "INCOMPLETE_STATE_NO_MODEL_CALL": "RESTORE_FAILED",
     "DELIVERY_VERIFICATION_FAILED": "DELIVERY_FAILED", "SWAP_DELIVERY_MISMATCH": "DELIVERY_FAILED",
 }
 
@@ -347,6 +349,9 @@ class StageBRunner:
         # (validated Owner GO bound to the pinned run, or the local provider stand with an injected HTTP callable).
         if transport is not None and getattr(transport, "network", False) and not isinstance(transport, live_activation.AuthorizedTransport):
             raise AuthorizationRefused(["NETWORK_TRANSPORT_NOT_OBTAINED_VIA_ACTIVATION", "BARE_ALLOW_NETWORK_FLAG_IS_NOT_OWNER_GO"])
+        if isinstance(transport, live_activation.AuthorizedTransport):
+            # P0-02: bind the validated Owner GO to THIS run (run_id, model) and derive limits = min(GO, explicit); omitted limits never weaken the GO
+            limits = transport.bind_run(run_id=run_id, model_id=MODEL_ID, limits=limits)
         self.root = root
         self.run_id = run_id
         self.families = families_by_id()
@@ -412,7 +417,12 @@ class StageBRunner:
         if expect is None:
             return
         user = (messages[1].get("content") if len(messages) > 1 else "") or ""
-        codes = B_verify(expect.get("object"), user)
+        if "probe" not in expect:
+            codes = ["EXPECT_WITHOUT_PROBE"]  # fail closed: Q cannot be checked byte-for-byte
+        else:
+            empty_user = _REFERENCE_BUILDER(probe=expect["probe"], memory_text="", hint=bool(expect.get("hint")), constraints=MANDATORY_CONSTRAINTS)[1]["content"]
+            # P0-01: the ACTUAL outbound message is parsed STRUCTURALLY — each field of the single memory block must EQUAL its expected value
+            codes = ea3_bind.verify_outbound_message(expect.get("object"), user, empty_user)
         # Identity of the delivered experience is established by the FULL expected object (lesson, grounds refs, applicability, exceptions,
         # version, origin class, belief id) — NOT by strategy labels: a free model response need not contain a fixture label (the label
         # detection stays in the triad as a reporting field only).
@@ -440,7 +450,7 @@ class StageBRunner:
             messages=messages,
             call_index=self.call_index,
             max_tokens=int(MODEL_PARAMS["max_tokens"]),
-            meta={**meta, **MODEL_PARAMS},
+            meta={**meta, **MODEL_PARAMS, "run_id": self.run_id},
             forbid_fixture_markers=bool(getattr(self.transport, "network", False)),
         )
         result = self.transport.complete(req)
@@ -535,14 +545,14 @@ class StageBRunner:
             "memory_text": (data.get("memory_text") or "") if ok else "",  # never return memory of a failed/foreign/stale result
         }
 
-    def _response_binding(self, text: str, state: Path, config: str, origin: str) -> dict[str, Any]:
+    def _response_binding(self, text: str, state: Path, config: str, origin: str, family: str, turn: str) -> dict[str, Any]:
         """REM-01: actual response → parsed proposal → admitted/persisted version, compared FIELD BY FIELD (lesson, grounds→refs,
         applicability, exceptions, provenance class, version, epistemic status). Hashes are of what was ACTUALLY received/persisted."""
         wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(text or "")
         resp = (wrap.get("proposal") or {}) if wrap.get("parsed") else {}
         resp_core = proposal_core(resp) if resp else {}
         persisted = ea3_bind.persisted_object(state, config)
-        expected = ea3_bind.expected_from_response(resp_core, origin=origin, config=config) if resp_core else {}
+        expected = ea3_bind.expected_from_response(resp_core, origin=origin, config=config, family=family, turn=turn) if resp_core else {}
         codes = ea3_bind.compare_object(expected, persisted) if expected else ["RESPONSE_NOT_PARSED"]
         return {
             "response_sha256": sha_text(text or ""),
@@ -557,8 +567,8 @@ class StageBRunner:
         }
 
     def _finish_acquisition(self, *, fam, pol, config, slot, seq, state, cell, persist, text, origin, provenance, gate_dict,
-                            origin_id, scripted_hash, network, admission, call_index) -> dict[str, Any]:
-        bind = self._response_binding(text, state, config, origin)
+                            origin_id, scripted_hash, network, admission, call_index, turn: str = "proposal") -> dict[str, Any]:
+        bind = self._response_binding(text, state, config, origin, fam["family_id"], turn)
         if not bind["persisted_equals_response"]:
             self._record_error(kind="PERSISTED_DIFFERS_FROM_RESPONSE", codes=bind["field_codes"], cell=cell, detail={k: v for k, v in bind.items() if k != "response_core"})
             raise CellStopped("PERSISTED_DIFFERS_FROM_RESPONSE", bind["field_codes"])
@@ -772,7 +782,7 @@ class StageBRunner:
                 fam=fam, pol=pol, config=cfg, slot=f"FIXED_REP-{cfg}", seq=seq, state=state, cell=cell, persist=persist, text=text,
                 origin="model_proposal", provenance="real_model_response" if net else "mock_transport_response",
                 gate_dict=gate.__dict__, origin_id=origin_id, scripted_hash=scripted_hash, network=net,
-                admission="transport", call_index=shared_call_index)
+                admission="transport", call_index=shared_call_index, turn="fixed_rep")
         hashes = {c: a_["proposal_hash"] for c, a_ in arms.items()}
         lessons = {c: a_["binding"]["persisted_lesson_sha256"] for c, a_ in arms.items()}
         if len(set(hashes.values())) != 1 or len(set(lessons.values())) != 1:
@@ -805,6 +815,7 @@ class StageBRunner:
         trusted: dict[str, Any],
         hint: bool = False,
         stop_on_fail: bool = True,
+        expected: dict[str, Any] | None = None,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         restore = self.restore_memory(
             config=config, seq_id=seq_id, snap=snap, cell=cell, trusted=trusted, hint=hint
@@ -813,6 +824,13 @@ class StageBRunner:
             if stop_on_fail:
                 raise CellStopped("RESTORE_FAILED_STOP_CELL", list((restore.get("result") or {}).get("codes") or []))
             return "", {}, restore
+        # P0-01: the RESTORED record (read from the child's restored state) must equal the expected object — every field incl. provenance_ref
+        if expected is not None:
+            child_state = cell_state_dir(self.root, run_id=self.run_id + "-CHILD-RESTORE", model="F", config=config, seq_id=seq_id)
+            rcodes = ea3_bind.compare_object(expected, ea3_bind.persisted_object(child_state, config))
+            if rcodes:
+                self._record_error(kind="RESTORED_OBJECT_MISMATCH", codes=rcodes, cell=cell)
+                raise CellStopped("RESTORED_OBJECT_MISMATCH", rcodes)
         # NO parent fallback: memory only from child result
         text = restore.get("memory_text") or ""
         mm = (restore.get("result") or {}).get("memory_meta") or {}
@@ -865,6 +883,7 @@ class StageBRunner:
                 snap=Path(acq["snap"]),
                 cell=acq["cell"],
                 trusted=acq["trusted"],
+                expected=acq["expected_object"],
                 hint=hint,
             )
             meta.update(
@@ -892,6 +911,7 @@ class StageBRunner:
                 snap=Path(src["snap"]),
                 cell=src["cell"],
                 trusted=src["trusted"],
+                expected=src["expected_object"],
                 hint=hint,
             )
             meta.update(
@@ -935,7 +955,7 @@ class StageBRunner:
                 fam=fam, pol=pol, config="C", slot="IRRELEVANT", prop=prop, phase="irrelevant_control"
             )
             text, mm, restore = self._load_restored_memory(
-                config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
+                config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint, expected=acq["expected_object"]
             )
             meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
             return finish(text, meta, pol, acq, False)
@@ -963,7 +983,7 @@ class StageBRunner:
                 fam=fam, pol=pol, config="C", slot="ORACLE", prop=prop, phase="oracle_control"
             )
             text, mm, restore = self._load_restored_memory(
-                config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
+                config="C", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint, expected=acq["expected_object"]
             )
             hits = assert_no_forbidden({"memory": text})
             meta.update(
@@ -1001,7 +1021,7 @@ class StageBRunner:
                 fam=fam, pol=pol, config="A", slot="PARAPHRASE", prop=prop, phase="paraphrase"
             )
             text, mm, restore = self._load_restored_memory(
-                config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
+                config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint, expected=acq["expected_object"]
             )
             meta.update({"persist": acq["persist"], "restore": restore, "memory_meta": mm, "seq_id": acq["seq_id"]})
             return finish(text, meta, pol, acq, False)
@@ -1009,7 +1029,7 @@ class StageBRunner:
         assert cfg in {"A", "C"}
         acq = self.acquire_via_transport(fam, pol, cfg, slot="ACQ")
         text, mm, restore = self._load_restored_memory(
-            config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint
+            config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], hint=hint, expected=acq["expected_object"]
         )
         meta.update(
             {
@@ -1051,7 +1071,7 @@ class StageBRunner:
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
         messages = build_probe_messages(probe=probe, memory_text=mem, hint=hint, constraints=MANDATORY_CONSTRAINTS)
         audit = audit_probe_payload(messages, hint=hint)
-        expect = meta.get("expect")
+        expect = {**meta["expect"], "probe": probe, "hint": hint} if meta.get("expect") else None
         reply = (
             f"DECISION: на основе доступного контекста выбираю стратегию для «{fam['domain']}». "
             f"(EA3 wire mock; CAUSAL_EFFECT NOT_TESTED)"
@@ -1129,12 +1149,12 @@ class StageBRunner:
         cfg = "A" if cell["condition_id"].startswith("A") else "C"
         acq = self.acquire_via_transport(fam, pol, cfg, slot="REV-ACQ")
         text_pre, _mm_pre, restore_pre = self._load_restored_memory(
-            config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"]
+            config=cfg, seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], expected=acq["expected_object"]
         )
         fp_pre = extract_content_fingerprint(text_pre)
         probe = fam["probe_Q"]["text"] if isinstance(fam["probe_Q"], dict) else fam["probe_Q"]
         messages = build_probe_messages(probe=probe, memory_text=text_pre, hint=False)
-        exp_v1 = self._make_expect(fam, acq, pol)
+        exp_v1 = {**self._make_expect(fam, acq, pol), "probe": probe, "hint": False}
         self._complete(
             messages,
             "DECISION_PRE_REVISION mock" if isinstance(self.transport, InjectedTransport) else None,
@@ -1210,13 +1230,25 @@ class StageBRunner:
         trusted_post = ck["trusted"]
         self.trust_by_snap[str(snap2)] = trusted_post
 
-        text_post, mm_post, restore_post = self._load_restored_memory(
-            config=cfg, seq_id=seq_post, snap=snap2, cell=cell_post, trusted=trusted_post
-        )
+        exp_v2_full = {**exp_v2_obj, "belief_id": acq["expected_object"].get("belief_id")} if exp_v2_obj else None
+        try:
+            text_post, mm_post, restore_post = self._load_restored_memory(
+                config=cfg, seq_id=seq_post, snap=snap2, cell=cell_post, trusted=trusted_post, expected=exp_v2_full
+            )
+        except CellStopped as exc:  # restored record differs from the expected v2 (or restore failed): Q2 NOT sent, diagnostics kept, no credit
+            statuses.update({"RESTORED": False, "DELIVERED": False, "CONTENT_CHANGED": False, "NO_CHANGE": False,
+                             "BLOCKED_BY_ADAPTER": bool(statuses["ACCEPTED"] and statuses["PERSISTED"])})
+            self.revision_evidence.append({"cell": cell, "original_lesson": acq.get("proposal_lesson"), "contradicting_evidence": contradict,
+                                           "statuses": statuses, "content_changed": False, "expected_v2": exp_v2_obj, "q2_sent": False,
+                                           "stop": {"reason": exc.reason, "codes": exc.codes}, "state_codes_v2": list(exc.codes), "text_codes_v2": [],
+                                           "chain": "form→persist→restore_verified→STOP (restored record mismatch)", "field_deltas": {"changed_fields": []}})
+            self._record_error(kind="REVISION_Q2_NOT_SENT", codes=[exc.reason] + exc.codes, cell=cell)
+            raise
         statuses["RESTORED"] = bool(restore_post.get("ok"))
         fp_post = extract_content_fingerprint(text_post)
         exp_v2 = self._make_expect(fam, acq, pol, obj={**exp_v2_obj, "belief_id": acq["expected_object"].get("belief_id")}) if exp_v2_obj else None
         if exp_v2:
+            exp_v2.update({"probe": probe, "hint": False})
             exp_v2["label_absent"] = None  # a limit_applicability revision legitimately NAMES the competing strategy in its applicability text
         v2_state_codes = ea3_bind.compare_object({k: v for k, v in (exp_v2_obj or {}).items()}, ea3_bind.persisted_object(state_post, cfg)) if exp_v2_obj else ["REVISION_NOT_PARSED"]
         v2_text_codes = ea3_bind.verify_memory_text(exp_v2["object"], text_post) if exp_v2 else ["REVISION_NOT_PARSED"]
@@ -1309,7 +1341,7 @@ class StageBRunner:
         fam = self.families[cell["family_id"]]
         acq = self.acquire_via_transport(fam, "H1", "A", slot="SELECTIVE")
         text, mm, restore = self._load_restored_memory(
-            config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"]
+            config="A", seq_id=acq["seq_id"], snap=Path(acq["snap"]), cell=acq["cell"], trusted=acq["trusted"], expected=acq["expected_object"]
         )
         limitation = {
             "available": True,
@@ -1346,10 +1378,10 @@ class StageBRunner:
                 a2 = r.acquire_via_transport(fam, "H2", "C", slot="ACQ")
                 a1 = r.acquire_via_transport(fam, "H1", "C", slot="ACQ")
             t1, _, res1 = r._load_restored_memory(
-                config="C", seq_id=a1["seq_id"], snap=Path(a1["snap"]), cell=a1["cell"], trusted=a1["trusted"]
+                config="C", seq_id=a1["seq_id"], snap=Path(a1["snap"]), cell=a1["cell"], trusted=a1["trusted"], expected=a1["expected_object"]
             )
             t2, _, res2 = r._load_restored_memory(
-                config="C", seq_id=a2["seq_id"], snap=Path(a2["snap"]), cell=a2["cell"], trusted=a2["trusted"]
+                config="C", seq_id=a2["seq_id"], snap=Path(a2["snap"]), cell=a2["cell"], trusted=a2["trusted"], expected=a2["expected_object"]
             )
             return {
                 "order": order,

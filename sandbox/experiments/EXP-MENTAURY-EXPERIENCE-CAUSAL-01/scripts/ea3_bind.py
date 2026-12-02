@@ -285,17 +285,35 @@ def persisted_object(state: Path, config: str) -> dict[str, Any]:
             "epistemic_status": (ent.get("soul") or {}).get("status"), "complete": ent.get("complete")}
 
 
-def expected_from_response(response_core: dict[str, Any], *, origin: str, config: str = "C") -> dict[str, Any]:
+def expected_provenance_ref(response_core: dict[str, Any], *, origin: str, family: str, turn: str) -> str:
+    """INDEPENDENT recomputation of the provenance_ref from the ACTUAL response (EA3 rule: prov:<origin>:<family>:<turn>:<sha8 of the admitted
+    field set>; grounds in the canonical order used by the wire before admission)."""
+    grounds = _order_grounds_for_sorted_refs(list(response_core.get("grounds") or []))
+    fields = {"lesson_full": (response_core.get("lesson") or "").strip(), "lesson_summary": response_core.get("lesson_summary"),
+              "grounds": grounds, "applicability": response_core.get("applicability") or "",
+              "exceptions": list(response_core.get("exceptions") or []),
+              "significant_information": response_core.get("significant_information"), "interpretation": response_core.get("interpretation")}
+    return f"prov:{origin}:{family}:{turn}:{ea3_core.sha(ea3_core.canon(fields))[7:15]}"
+
+
+def expected_status_line(*, origin: str, config: str) -> str:
+    """Exact rendered status line (neutral profile) for a freshly admitted proposal."""
+    epi = ("гипотеза (не подтверждена)" if config == "C" else
+           ("гипотеза (не подтверждена); текстовая память без статусов Soul" if origin == "model_proposal" else "текстовая память без статусов Soul"))
+    org = "вывод модели (MODEL_INTERPRETATION); независимых подтверждений нет" if origin == "model_proposal" else f"происхождение: {ORIGIN_CLASS[origin]}"
+    return f"{epi}; {org}"
+
+
+def expected_from_response(response_core: dict[str, Any], *, origin: str, config: str = "C", family: str = "", turn: str = "proposal") -> dict[str, Any]:
     """EXPLICIT, DETERMINISTIC transformation actual response → expected persisted/delivered object:
        lesson/applicability/exceptions: identity · grounds: same set (admission may reorder) · derivation_refs: sorted(ground_refs(grounds))
-       (ground text → `ground-text:<sha8>` / turn refs, EA3 rule) · version 1 · kind proposal · source_class by origin · epistemic status hypothesis."""
+       (EA3 rule) · provenance_ref: recomputed from the response · version 1 · kind proposal · source_class by origin · status line by carrier."""
     grounds = list(response_core.get("grounds") or [])
-    exp = {"lesson_full": response_core.get("lesson"), "grounds": grounds, "derivation_refs": sorted(set(ea3_core.ground_refs(grounds))),
+    exp = {"lesson_full": (response_core.get("lesson") or "").strip(), "grounds": grounds, "derivation_refs": sorted(set(ea3_core.ground_refs(grounds))),
            "applicability": response_core.get("applicability") or "", "exceptions": list(response_core.get("exceptions") or []),
-           "version": 1, "n_versions": 1, "kind": "proposal", "origin": origin, "source_class": ORIGIN_CLASS[origin],
-           # EA3 renders a hypothesis wording for model proposals (both carriers) and for Soul-carried material; the notes carrier has no Soul status
-           # for researcher-authored material, so only its explicit "no Soul statuses" wording and the origin class are shown
-           "rendered_status": "гипотез" if (origin == "model_proposal" or config == "C") else "текстовая память без статусов Soul"}
+           "version": 1, "n_versions": 1, "kind": "proposal", "version_kinds": ["proposal"], "origin": origin, "source_class": ORIGIN_CLASS[origin],
+           "provenance_ref": expected_provenance_ref(response_core, origin=origin, family=family, turn=turn),
+           "status_line": expected_status_line(origin=origin, config=config)}
     if config == "C":  # the notes carrier (A) has no Soul status; Soul status is compared only where it exists
         exp["epistemic_status"] = "hypothesis"
     return exp
@@ -313,6 +331,8 @@ def compare_object(expected: dict[str, Any], persisted: dict[str, Any]) -> list[
         codes.append("FIELD_MISMATCH:grounds")
     if "derivation_refs" in expected and sorted(expected["derivation_refs"]) != sorted(persisted.get("derivation_refs") or []):
         codes.append("FIELD_MISMATCH:derivation_refs")
+    if expected.get("provenance_ref") and expected["provenance_ref"] != persisted.get("provenance_ref"):
+        codes.append("FIELD_MISMATCH:provenance_ref")
     return codes
 
 
@@ -323,6 +343,7 @@ def expected_after_revision(prev: dict[str, Any], revision: dict[str, Any]) -> d
     nxt["version"] = int(prev["version"]) + 1
     nxt["n_versions"] = int(prev.get("n_versions", prev["version"])) + 1
     nxt["kind"] = revision.get("kind") or "limit_applicability"
+    nxt["version_kinds"] = list(prev.get("version_kinds") or ["proposal"]) + [nxt["kind"]]
     if revision.get("new_applicability"):
         nxt["applicability"] = revision["new_applicability"]
     if revision.get("new_exceptions"):
@@ -333,42 +354,99 @@ def expected_after_revision(prev: dict[str, Any], revision: dict[str, Any]) -> d
 VERSION_RE = re.compile(r"версия урока v(\d+) из (\d+)")
 BELIEF_RE = re.compile(r"\[EXP-\d+\][^\n]*?запись (\S+)")
 
+_MARKS = (("entry", "\n[EXP-1] запись "), ("status", "\n  статус: "), ("lesson", "\n  Урок: "), ("app", "\n  Область применимости (как записана): "),
+          ("exc", "\n  Исключения (как записаны): "), ("refs", "\n  Основания (ссылки на источники, не независимые свидетельства): "))
+_TAIL = (("versions", "\n  Версии: "), ("origin_note", "\n  Происхождение уточнений применимости/исключений: "), ("contested", "\n  Оспаривается: "))
+ORIGIN_NOTE = "лабораторный журнал, по предложению модели; ядро Soul их структурно не хранит"
 
-def verify_memory_text(expected: dict[str, Any], text: str) -> list[str]:
-    """Rendered memory must show EVERY expected field (lesson, grounds as refs, applicability, exceptions, version, status, origin class)."""
+
+def parse_block(block: str) -> tuple[dict[str, str], list[str]]:
+    """STRICT structural parse of the neutral memory block into FIELDS. Every known marker must occur exactly once and in order; a marker
+    that occurs twice (inside another field's value too) is AMBIGUOUS and rejected; nothing but the header may precede the entry."""
     codes: list[str] = []
-    t = text or ""
+    head = ea3_delivery.NEUTRAL_HEAD
+    if not block.startswith(head):
+        return {}, ["BLOCK_HEADER_MISSING"]
+    if block.count("[EXP-") != 1:
+        codes.append("BLOCK_NOT_EXACTLY_ONE_ENTRY")
+    if "\nНЕДОСТУПНО:" in block:
+        codes.append("BLOCK_WITHHELD_NOTICE_PRESENT")
+    pos: list[tuple[str, int, str]] = []
+    for name, mk in _MARKS + _TAIL:
+        n = block.count(mk)
+        if n > 1:
+            codes.append(f"BLOCK_FIELD_DUPLICATE:{name}")
+        if n == 0 and (name, mk) in _MARKS:
+            codes.append(f"BLOCK_FIELD_MISSING:{name}")
+        if n >= 1:
+            pos.append((name, block.index(mk), mk))
+    if codes:
+        return {}, codes
+    if pos[0][0] != "entry" or pos[0][1] != len(head):
+        return {}, ["BLOCK_UNRESOLVED_TEXT_BEFORE_ENTRY"]
+    pos.sort(key=lambda x: x[1])
+    order = [n for n, _, _ in pos]
+    allowed = ["entry", "status", "lesson", "app", "exc", "refs"] + [n for n, _ in _TAIL if n in order]
+    if order != allowed:
+        return {}, ["BLOCK_FIELD_ORDER_OR_UNKNOWN_TAIL"]
+    fields: dict[str, str] = {}
+    for i, (name, at, mk) in enumerate(pos):
+        end = pos[i + 1][1] if i + 1 < len(pos) else len(block)
+        fields[name] = block[at + len(mk):end]
+    return fields, []
+
+
+def verify_block(expected: dict[str, Any], block: str) -> list[str]:
+    """Value of EACH field of the delivered block == the expected value (exact string equality of the field; no substring search)."""
     if not expected:
-        return codes
+        return []
     if expected.get("none"):
-        return ["UNEXPECTED_MEMORY_BLOCK"] if ("СОХРАНЁННЫЕ ЗАПИСИ" in t or "[EXP-" in t) else []
-    if not t:
+        return [] if block == "" else ["UNEXPECTED_MEMORY_BLOCK"]
+    if not block:
         return ["NO_MEMORY_TEXT"]
-    for f in ("lesson_full", "applicability"):
-        if expected.get(f) and expected[f] not in t:
-            codes.append(f"DELIVERED_MISSING:{f}")
-    for e in expected.get("exceptions") or []:
-        if e not in t:
-            codes.append("DELIVERED_MISSING:exceptions")
-            break
-    for r in expected.get("derivation_refs") or []:
-        if r not in t:
-            codes.append("DELIVERED_MISSING:derivation_refs")
-            break
-    m = VERSION_RE.search(t)
-    if not m:
-        codes.append("DELIVERED_VERSION_UNREADABLE")
-    elif (int(m.group(1)), int(m.group(2))) != (expected["version"], expected["n_versions"]):
-        codes.append(f"DELIVERED_VERSION_MISMATCH:v{m.group(1)}/{m.group(2)}!=v{expected['version']}/{expected['n_versions']}")
-    if expected.get("belief_id") and expected["belief_id"] not in t:
-        codes.append("DELIVERED_MISSING:belief_id")
-    if expected.get("source_class") and expected["source_class"] not in t:
-        codes.append("DELIVERED_MISSING:source_class")
-    if expected.get("rendered_status") and expected["rendered_status"] not in t:
-        codes.append("DELIVERED_MISSING:epistemic_status")
-    if len(BELIEF_RE.findall(t)) != 1:
-        codes.append("DELIVERED_NOT_EXACTLY_ONE_ENTRY")
-    return codes
+    f, codes = parse_block(block)
+    if codes:
+        return codes
+    out: list[str] = []
+    bid, v, n = expected.get("belief_id"), expected["version"], expected["n_versions"]
+    want = {"entry": f"{bid} · версия урока v{v} из {n}", "status": expected["status_line"], "lesson": expected["lesson_full"],
+            "app": expected["applicability"] or "—", "exc": "; ".join(expected["exceptions"]) or "—",
+            "refs": ", ".join(expected["derivation_refs"]) or "не указаны"}
+    kinds = expected.get("version_kinds") or ["proposal"]
+    if n > 1:
+        vs = [f"v{i + 1}" + (f" ({k})" if k != "proposal" else "") for i, k in enumerate(kinds)]
+        want["versions"] = f"{', '.join(vs)}; текущая v{v}, предыдущие заменены"
+    if "limit_applicability" in kinds:
+        want["origin_note"] = ORIGIN_NOTE
+    for k, val in want.items():
+        if f.get(k) != val:
+            out.append(f"BLOCK_FIELD_MISMATCH:{k}")
+    for k in f:
+        if k not in want:
+            out.append(f"BLOCK_UNEXPECTED_FIELD:{k}")
+    return out
+
+
+def verify_outbound_message(expected: dict[str, Any], user: str, user_without_memory: str) -> list[str]:
+    """The ACTUAL outbound user message == builder(user_without_memory) with exactly ONE verified memory block inserted between the
+    constraints paragraph and the task. Q, constraints and the hint line are byte-exact; any extra/unresolved text is a mismatch."""
+    cons_end = user_without_memory.index("\n\nЗАДАЧА:")
+    pre, suf = user_without_memory[:cons_end], user_without_memory[cons_end:]
+    if not user.startswith(pre) or not user.endswith(suf) or len(user) < len(pre) + len(suf):
+        return ["OUTBOUND_CONSTRAINTS_OR_TASK_ALTERED"]
+    mid = user[len(pre):len(user) - len(suf)]
+    if mid == "":
+        block = ""
+    elif mid.startswith("\n\n"):
+        block = mid[2:]
+    else:
+        return ["OUTBOUND_UNRESOLVED_TEXT_BEFORE_TASK"]
+    if block.count("\n\nЗАДАЧА:"):
+        return ["OUTBOUND_TASK_MARKER_INSIDE_BLOCK"]
+    return verify_block(expected, block)
+
+
+verify_memory_text = verify_block  # backwards-compatible name (block-level, strict)
 
 
 def dump_trust(path: Path, trusted: dict[str, Any]) -> None:

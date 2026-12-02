@@ -28,6 +28,7 @@ REPO = PKG.parents[2]
 sys.path.insert(0, str(REPO / "sandbox/experiments/EXPERIENCE-INTERFACE-04/scripts"))
 
 from transport import NetworkLiveTransport, TransportRequest, TransportResult  # noqa: E402
+from budget import estimate_prompt_tokens  # noqa: E402
 
 REQUIRED_FIELDS = ("owner_go_id", "owner_signature", "issued_at", "expires_at", "application_baseline", "corpus_archive_sha256",
                    "scoring_rubric_sha256", "evaluation_criteria_sha256", "run_id", "model_id", "max_calls", "max_tokens", "max_usd",
@@ -106,7 +107,12 @@ def validate_owner_go(go: Any, run_pin: dict[str, Any], now: datetime | None = N
 
 
 class AuthorizedTransport:
-    """Network-class transport that can only be obtained through `activate` / `offline_provider_stand`; re-validates on EVERY call."""
+    """Network-class transport that can only be obtained through `activate` / `offline_provider_stand`.
+
+    P0-02: the validated Owner GO is bound to what is ACTUALLY executed. (1) `bind_run` (called by the runner at construction) refuses a
+    runner whose run_id / model differ from the GO and derives the effective limits as min(GO, explicitly passed) — omitted limits never
+    weaken the GO and a softer explicit limit is refused; (2) `complete` re-validates the GO and enforces run_id, model, call count and the
+    token reserve of EVERY request itself (defence in depth, independent of the runner's own guard)."""
 
     name = "authorized_network_live"
     network = True
@@ -115,13 +121,58 @@ class AuthorizedTransport:
         self._inner, self.go, self.run_pin, self.stand, self._now = inner, go, run_pin, stand, now_fn
         self.sent = inner.sent
         self.authorized = True
+        self.calls_made = 0
+        self.tokens_used = 0
+
+    def bind_run(self, *, run_id: str, model_id: str, limits: dict[str, Any] | None) -> dict[str, Any]:
+        if self.stand:
+            return dict(limits or {})
+        go, codes = self.go, []
+        if run_id != go["run_id"]:
+            codes.append("OWNER_GO_RUN_ID_MISMATCH_WITH_RUNNER")
+        if model_id != go["model_id"]:
+            codes.append("OWNER_GO_MODEL_MISMATCH_WITH_RUNNER")
+        eff: dict[str, Any] = {"max_calls": go["max_calls"], "max_tokens": go["max_tokens"], "max_usd": float(go["max_usd"]), "retries": 0}
+        lim = dict(limits or {})
+        for k in ("max_calls", "max_tokens", "max_usd"):
+            if k in lim:
+                v = lim[k]
+                if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0:
+                    codes.append(f"LIMIT_INVALID:{k}")
+                elif v > eff[k]:
+                    codes.append(f"LIMIT_SOFTER_THAN_OWNER_GO:{k}")  # a softer limit than the GO is never allowed
+                else:
+                    eff[k] = v  # a STRICTER limit is allowed
+        if lim.get("retries", 0) != 0:
+            codes.append("LIMIT_SOFTER_THAN_OWNER_GO:retries")
+        if lim.get("fail_closed_on_length") is False:
+            codes.append("LIMIT_SOFTER_THAN_OWNER_GO:fail_closed_on_length")
+        for k, v in lim.items():
+            if k not in eff:
+                eff[k] = v
+        if codes:
+            raise AuthorizationRefused(codes)
+        return eff
 
     def complete(self, request: TransportRequest) -> TransportResult:
         if not self.stand:
-            codes = validate_owner_go(self.go, self.run_pin, self._now())
+            go = self.go
+            codes = validate_owner_go(go, self.run_pin, self._now())
+            if request.model_id != go["model_id"]:
+                codes.append("OWNER_GO_MODEL_MISMATCH_REQUEST")
+            if (request.meta or {}).get("run_id") != go["run_id"]:
+                codes.append("OWNER_GO_RUN_ID_MISMATCH_REQUEST")
+            if self.calls_made + 1 > go["max_calls"]:
+                codes.append("OWNER_GO_MAX_CALLS_EXHAUSTED")
+            if self.tokens_used + estimate_prompt_tokens(request.messages) + int(request.max_tokens) > go["max_tokens"]:
+                codes.append("OWNER_GO_TOKEN_RESERVE_INSUFFICIENT")
             if codes:
                 raise AuthorizationRefused(codes)
-        return self._inner.complete(request)
+            self.calls_made += 1  # counted at send time: a failing call still consumes the allowance
+        res = self._inner.complete(request)
+        if not self.stand and isinstance(getattr(res, "usage", None), dict):
+            self.tokens_used += int(res.usage.get("total_tokens") or 0)
+        return res
 
 
 def activate(owner_go_path: Path | str | None, *, run_pin: dict[str, Any], api_key: str | None = None,
@@ -174,7 +225,7 @@ def selftest() -> dict[str, Any]:
         before = spy["calls"]
         try:
             t, _ = activate(path, run_pin=run_pin, api_key="sk-offline-synthetic-0000000000000000", http_transport=http, now=now)
-            t.complete(TransportRequest(model_id="deepseek-flash", messages=[{"role": "user", "content": "x"}], call_index=1, max_tokens=8))
+            t.complete(TransportRequest(model_id="deepseek-flash", messages=[{"role": "user", "content": "x"}], call_index=1, max_tokens=8, meta={"run_id": "SELFTEST-RUN"}))
             return {"label": label, "refused": False, "http_calls": spy["calls"] - before}
         except AuthorizationRefused as exc:
             return {"label": label, "refused": True, "codes": exc.codes[:3], "http_calls": spy["calls"] - before}
@@ -201,6 +252,26 @@ def selftest() -> dict[str, Any]:
         attempt("missing_field", write("m.json", {k: v for k, v in good.items() if k != "max_usd"})),
     ]
     ok = attempt("valid_go_reaches_spy_only", write("ok.json", good))
+    # P0-02: the GO is bound to the ACTUAL request (run_id, model, call allowance, token reserve) — refusals leave the spy untouched
+    before = spy["calls"]
+    t2, lim2 = activate(write("b.json", {**good, "max_calls": 1, "max_tokens": 50000}), run_pin=pin, api_key="sk-offline-synthetic-0000000000000000", http_transport=http, now=now)
+    msgs = [{"role": "user", "content": "x"}]
+    binding = {}
+    for name, kw in (("foreign_run_in_request", dict(model_id="deepseek-flash", meta={"run_id": "OTHER"})), ("foreign_model_in_request", dict(model_id="other-model", meta={"run_id": "SELFTEST-RUN"})),
+                     ("token_reserve_too_small", dict(model_id="deepseek-flash", meta={"run_id": "SELFTEST-RUN"}, max_tokens=60000))):
+        try:
+            t2.complete(TransportRequest(messages=msgs, call_index=1, **{"max_tokens": 8, **kw}))
+            binding[name] = "SENT"
+        except RuntimeError as exc:
+            binding[name] = "REFUSED:" + ",".join(getattr(exc, "codes", [])[:1])
+    t2.complete(TransportRequest(model_id="deepseek-flash", messages=msgs, call_index=1, max_tokens=8, meta={"run_id": "SELFTEST-RUN"}))
+    try:
+        t2.complete(TransportRequest(model_id="deepseek-flash", messages=msgs, call_index=2, max_tokens=8, meta={"run_id": "SELFTEST-RUN"}))
+        binding["second_call_beyond_max_calls_1"] = "SENT"
+    except RuntimeError as exc:
+        binding["second_call_beyond_max_calls_1"] = "REFUSED:" + ",".join(getattr(exc, "codes", [])[:1])
+    binding["http_calls"] = spy["calls"] - before
+    binding_ok = all(v.startswith("REFUSED") for k, v in binding.items() if k != "http_calls") and binding["http_calls"] == 1
     # the bare flag is not an authorization: the experiment runner refuses a raw network-class transport
     flag = {"label": "bare_allow_network_flag_in_runner"}
     try:
@@ -210,9 +281,9 @@ def selftest() -> dict[str, Any]:
         flag["refused"] = False
     except RuntimeError as exc:  # AuthorizationRefused (class identity differs when this file runs as __main__)
         flag.update({"refused": hasattr(exc, "codes"), "codes": list(getattr(exc, "codes", [str(exc)]))[:2]})
-    flag["http_calls"] = spy["calls"] - sum(c["http_calls"] for c in cases) - ok["http_calls"]
-    all_pass = all(c["refused"] and c["http_calls"] == 0 for c in cases) and (not ok["refused"]) and ok["http_calls"] == 1 and flag["refused"] and flag["http_calls"] == 0
-    return {"all_pass": all_pass, "refusal_cases": cases, "valid_case": ok, "bare_flag": flag, "total_spy_calls": spy["calls"],
+    flag["http_calls"] = spy["calls"] - sum(c["http_calls"] for c in cases) - ok["http_calls"] - binding["http_calls"]
+    all_pass = binding_ok and all(c["refused"] and c["http_calls"] == 0 for c in cases) and (not ok["refused"]) and ok["http_calls"] == 1 and flag["refused"] and flag["http_calls"] == 0
+    return {"all_pass": all_pass, "refusal_cases": cases, "valid_case": ok, "run_binding": binding, "bare_flag": flag, "total_spy_calls": spy["calls"],
             "declared_limit": "owner_signature is checked for presence/shape only (no cryptographic identity verification in this layer)"}
 
 
