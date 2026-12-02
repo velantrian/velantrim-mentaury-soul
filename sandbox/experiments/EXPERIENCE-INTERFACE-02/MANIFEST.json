@@ -1,0 +1,10 @@
+{
+  "package": "EXPERIENCE-INTERFACE-02",
+  "date": "2026-12-02",
+  "base": "6a06c299a9010f3e156fbd31858929dd33ec5eee",
+  "acceptance": "26/26",
+  "experiment_status": "NOT_RUN",
+  "live_authorization": "CLOSED",
+  "api_calls": 0,
+  "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE"
+}

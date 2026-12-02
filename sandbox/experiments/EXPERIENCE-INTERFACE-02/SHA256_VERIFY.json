@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-02T06:39:10Z",
+  "sha256_files": 24,
+  "sha256_verify": {
+    "ok": true,
+    "checked": 24,
+    "mismatches": [],
+    "missing": []
+  },
+  "zero_mismatches_required": true,
+  "excluded_from_sums": [
+    "SHA256SUMS",
+    "SHA256_VERIFY.json"
+  ]
+}

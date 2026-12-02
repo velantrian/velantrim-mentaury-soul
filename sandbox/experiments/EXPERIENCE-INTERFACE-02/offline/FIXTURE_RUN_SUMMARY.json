@@ -1,0 +1,36 @@
+{
+  "run_id": "EI02-ACCEPT-204",
+  "mode": "FIXTURE_TRANSPORT",
+  "package": "EXPERIENCE-INTERFACE-02",
+  "planned_calls": 204,
+  "completed_calls": 204,
+  "external_api_calls": 0,
+  "repo_root": "/agent/repos/velantrim-mentaury-soul",
+  "metrics": {
+    "proposal": {
+      "marker_detected": 28,
+      "json_extracted": 28,
+      "schema_valid": 28,
+      "admission_attempted": 28,
+      "admission_accepted": 28,
+      "persisted": 14,
+      "restored": 14,
+      "revision_applied": 0
+    },
+    "revision": {
+      "marker_detected": 28,
+      "json_extracted": 28,
+      "schema_valid": 28,
+      "admission_attempted": 28,
+      "admission_accepted": 28,
+      "persisted": 28,
+      "restored": 14,
+      "revision_applied": 28
+    },
+    "notes": [],
+    "integrity_rule": "diagnostic_acceptance_does_not_equal_durable_persistence; count admission_accepted separately from persisted/restored"
+  },
+  "pass": true,
+  "disclaimer": "Fixture PASS != real-model success",
+  "at": "2026-12-02T06:38:51Z"
+}

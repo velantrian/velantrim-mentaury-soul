@@ -1,0 +1,39 @@
+{
+  "experiment": "LIVE-PILOT-05",
+  "status": "NOT_RUN",
+  "research_question": "How does LLM intellectual capability affect experience formation/revision/application under identical Soul architecture?",
+  "models": {
+    "F": {
+      "label": "DeepSeek Flash",
+      "provider_model_id": "deepseek-flash",
+      "id_resolution": "verified_in_LP04_and_docs",
+      "id_confirmed_at_execution": false
+    },
+    "P": {
+      "label": "DeepSeek Pro",
+      "provider_model_id": "deepseek-v4-pro",
+      "id_resolution": "deepseek_docs_models_pricing_2026",
+      "id_confirmed_at_execution": false,
+      "availability_note": "Reconfirm before Owner GO; provider changelog mentions Pro routing/phase-out risk"
+    }
+  },
+  "memory_configs": {
+    "N": "ordinary_llm_no_durable_experience",
+    "A": "llm_plus_text_experience_memory",
+    "C": "llm_plus_mentaury_soul"
+  },
+  "cells": [
+    {"cell": "F-N", "model": "F", "config": "N", "planned_calls": 68},
+    {"cell": "F-A", "model": "F", "config": "A", "planned_calls": 68},
+    {"cell": "F-C", "model": "F", "config": "C", "planned_calls": 68},
+    {"cell": "P-N", "model": "P", "config": "N", "planned_calls": 68},
+    {"cell": "P-A", "model": "P", "config": "A", "planned_calls": 68},
+    {"cell": "P-C", "model": "P", "config": "C", "planned_calls": 68}
+  ],
+  "planned_calls_total": 408,
+  "calls_per_model": 204,
+  "corpus_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "experience_contract": "EXPERIENCE-INTERFACE-02",
+  "admission_policy": "experience_adapter_02_unchanged",
+  "AC_prompts_equivalent": true
+}

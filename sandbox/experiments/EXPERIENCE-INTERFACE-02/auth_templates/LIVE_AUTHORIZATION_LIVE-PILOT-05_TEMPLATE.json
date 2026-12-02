@@ -1,0 +1,26 @@
+{
+  "experiment": "LIVE-PILOT-05",
+  "authorization_class": "REAL_LIVE",
+  "owner_go": false,
+  "live_authorization": "CLOSED",
+  "experiment_status": "NOT_RUN",
+  "run_id": "LP05-LIVE-PENDING",
+  "expected_commit": "SET_TO_EXECUTION_HEAD_BEFORE_GO",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "corpus_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "models": {
+    "F": "deepseek-flash",
+    "P": "deepseek-v4-pro"
+  },
+  "planned_calls": 408,
+  "max_calls": 408,
+  "max_total_tokens": 5000000,
+  "budget_usd_max": 15.0,
+  "retries": 0,
+  "thinking": true,
+  "reasoning_effort": "max",
+  "temperature": 0,
+  "stream": false,
+  "previous_owner_go": "CONSUMED",
+  "note": "Template only. Do not activate. Confirm provider model ids before Owner GO."
+}

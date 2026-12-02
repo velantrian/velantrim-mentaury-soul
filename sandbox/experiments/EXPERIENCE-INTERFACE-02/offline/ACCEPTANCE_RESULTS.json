@@ -1,0 +1,248 @@
+{
+  "passed": 26,
+  "failed": 0,
+  "not_tested": 0,
+  "total": 26,
+  "results": [
+    {
+      "id": "F01_revision_routing",
+      "status": "PASS",
+      "detail": {
+        "routes_ok": true,
+        "coverage_rows": 27
+      }
+    },
+    {
+      "id": "F02_executable_integration_fixture",
+      "status": "PASS",
+      "detail": {
+        "completed": 204,
+        "metrics": {
+          "proposal": {
+            "marker_detected": 28,
+            "json_extracted": 28,
+            "schema_valid": 28,
+            "admission_attempted": 28,
+            "admission_accepted": 28,
+            "persisted": 14,
+            "restored": 14,
+            "revision_applied": 0
+          },
+          "revision": {
+            "marker_detected": 28,
+            "json_extracted": 28,
+            "schema_valid": 28,
+            "admission_attempted": 28,
+            "admission_accepted": 28,
+            "persisted": 28,
+            "restored": 14,
+            "revision_applied": 28
+          },
+          "notes": [],
+          "integrity_rule": "diagnostic_acceptance_does_not_equal_durable_persistence; count admission_accepted separately from persisted/restored"
+        },
+        "external_api_calls": 0
+      }
+    },
+    {
+      "id": "F04_portability_relative_paths",
+      "status": "PASS",
+      "detail": {
+        "repo_root": "/agent/repos/velantrim-mentaury-soul",
+        "env_override": true
+      }
+    },
+    {
+      "id": "F05_metric_integrity_schema",
+      "status": "PASS",
+      "detail": {
+        "proposal": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0
+        },
+        "revision": {
+          "marker_detected": 0,
+          "json_extracted": 0,
+          "schema_valid": 0,
+          "admission_attempted": 0,
+          "admission_accepted": 0,
+          "persisted": 0,
+          "restored": 0,
+          "revision_applied": 0
+        },
+        "notes": [
+          "marker_detected != schema_valid",
+          "admission_accepted != persisted",
+          "fixture success != real-model success"
+        ],
+        "integrity_rule": "diagnostic_acceptance_does_not_equal_durable_persistence; count admission_accepted separately from persisted/restored"
+      }
+    },
+    {
+      "id": "01_canonical_proposal",
+      "status": "PASS",
+      "detail": {
+        "code": "NOTES_ENVELOPE_ACCEPTED"
+      }
+    },
+    {
+      "id": "02_missing_marker",
+      "status": "PASS",
+      "detail": {
+        "r0": "no_block"
+      }
+    },
+    {
+      "id": "03_marker_inside_fence",
+      "status": "PASS",
+      "detail": {
+        "r0": "no_block"
+      }
+    },
+    {
+      "id": "04_incorrect_field_types",
+      "status": "PASS",
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "id": "05_missing_required_fields",
+      "status": "PASS",
+      "detail": {
+        "reason": "missing_fields:['significant_information', 'interpretation', 'grounds', 'applicability', 'exceptions', 'decline_reason']"
+      }
+    },
+    {
+      "id": "06_invalid_revision_enum",
+      "status": "PASS",
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "id": "07_missing_revision_target",
+      "status": "PASS",
+      "detail": {
+        "reason": "target_belief_id_required"
+      }
+    },
+    {
+      "id": "08_explicit_no_experience",
+      "status": "PASS",
+      "detail": {
+        "code": "MODEL_DECLINED_SAVE"
+      }
+    },
+    {
+      "id": "09_unsupported_experience_claim",
+      "status": "PASS",
+      "detail": {
+        "code": "EMPTY_LESSON"
+      }
+    },
+    {
+      "id": "10_privacy_forbidden_retention",
+      "status": "PASS",
+      "detail": {
+        "flag": "RETENTION_FLAG_FALSE",
+        "marker": "FORBIDDEN_MARKER"
+      }
+    },
+    {
+      "id": "11_contradictory_evidence",
+      "status": "PASS",
+      "detail": {
+        "semantics_unverified": true
+      }
+    },
+    {
+      "id": "12_multiple_ambiguous_proposals",
+      "status": "PASS",
+      "detail": {
+        "first_wins": true
+      }
+    },
+    {
+      "id": "13_oversized_payload",
+      "status": "PASS",
+      "detail": {
+        "C": "LESSON_EXCEEDS_240_SUMMARY_REQUIRED"
+      }
+    },
+    {
+      "id": "14_proposal_admission_persistence",
+      "status": "PASS",
+      "detail": {
+        "persisted": true
+      }
+    },
+    {
+      "id": "15_snapshot_restore",
+      "status": "PASS",
+      "detail": {
+        "restored": true
+      }
+    },
+    {
+      "id": "16_authorized_revision_after_restore",
+      "status": "PASS",
+      "detail": {
+        "decision": "LIMIT_VIA_EVIDENCE_AGAINST",
+        "accepted": true
+      }
+    },
+    {
+      "id": "17_equivalent_AC_input_conditions",
+      "status": "PASS",
+      "detail": {
+        "AC_equal": true
+      }
+    },
+    {
+      "id": "18_provider_independent_contract_conformance",
+      "status": "PASS",
+      "detail": {
+        "provider_independent": true
+      }
+    },
+    {
+      "id": "19_authorization_budget_denials",
+      "status": "PASS",
+      "detail": {
+        "denials_ok": true
+      }
+    },
+    {
+      "id": "20_missing_target_handling",
+      "status": "PASS",
+      "detail": {
+        "code": "NO_CHANGE_REQUESTED",
+        "accepted": false
+      }
+    },
+    {
+      "id": "21_call_plan_204",
+      "status": "PASS",
+      "detail": {
+        "planned": 204
+      }
+    },
+    {
+      "id": "22_soul_optional",
+      "status": "PASS",
+      "detail": {
+        "beliefs": 1
+      }
+    }
+  ],
+  "external_api_calls": 0,
+  "disclaimer": "Synthetic fixture PASS must not be presented as real-model success",
+  "experiment_status": "NOT_RUN"
+}

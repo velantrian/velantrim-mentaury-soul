@@ -1,0 +1,19 @@
+{
+  "package": "EXPERIENCE-INTERFACE-02",
+  "at": "2026-12-02T06:39:10Z",
+  "base_commit": "6a06c299a9010f3e156fbd31858929dd33ec5eee",
+  "repo_root": "/agent/repos/velantrim-mentaury-soul",
+  "acceptance_exit": 0,
+  "acceptance": "26/26",
+  "external_api_calls": 0,
+  "experiment_status": "NOT_RUN",
+  "live_authorization": "CLOSED",
+  "owner_go": false,
+  "verdict": "READY_FOR_INDEPENDENT_ACCEPTANCE",
+  "artifact_order": [
+    "RUN_META.json",
+    "SHA256SUMS",
+    "SHA256_VERIFY.json"
+  ],
+  "note": "RUN_META written before SHA256SUMS; verify written after checksums"
+}

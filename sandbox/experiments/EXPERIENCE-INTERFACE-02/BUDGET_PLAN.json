@@ -1,0 +1,52 @@
+{
+  "experiment": "LIVE-PILOT-05",
+  "status": "NOT_RUN",
+  "planned_api_calls_total": 408,
+  "per_model_allocation": {
+    "F_deepseek-flash": 204,
+    "P_deepseek-v4-pro": 204
+  },
+  "schedule_per_model": {
+    "D_family_calls": 108,
+    "M_family_calls": 96,
+    "total": 204
+  },
+  "token_estimate": {
+    "basis": "LP04_LIVE_actual_flash_scaled",
+    "lp04_actual_total_tokens": 714987,
+    "est_tokens_per_model": 715000,
+    "est_tokens_total": 1430000,
+    "hard_ceiling_tokens": 5000000
+  },
+  "cost_estimate_usd_peak_cache_miss": {
+    "flash_rates_per_1M": {"input": 0.3, "output": 1.2},
+    "pro_rates_per_1M": {"input": 1.32, "output": 3.96},
+    "lp04_flash_actual_usd": 0.52175,
+    "est_flash_suite_usd": 0.55,
+    "est_pro_suite_usd_scaled": 2.2,
+    "est_total_usd": 2.75,
+    "note": "Pro estimate ~4x Flash peak blended; refine after dry calibration if authorized"
+  },
+  "limits_forced": {
+    "max_calls": 408,
+    "max_tokens": 5000000,
+    "max_usd": 15.0,
+    "retries": 0
+  },
+  "stop_conditions": [
+    "max_calls reached",
+    "max_tokens reached",
+    "max_usd reached",
+    "auth closed or owner_go false",
+    "model_id_returned mismatch vs authorized id",
+    "transport/network failure without retries"
+  ],
+  "thinking": "enabled",
+  "reasoning_effort": "max",
+  "temperature": 0,
+  "stream": false,
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "corpus_sha256": "138dd01c04cfbac06674aab7c69f9f623913846b5b30f9b53d178c8e7d58284c",
+  "execution_head_at_prep": "TO_BE_SET_AT_AUTHORIZATION",
+  "live_locked": true
+}

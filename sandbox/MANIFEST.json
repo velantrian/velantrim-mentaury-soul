@@ -1,8 +1,9 @@
 {
   "date": "2026-12-01",
-  "status": "EXPERIENCE_INTERFACE_01_OFFLINE_COMPLETE_AUTH_CLOSED",
+  "status": "EXPERIENCE_INTERFACE_02_PREFLIGHT_COMPLETE_AUTH_CLOSED",
   "baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
-  "checkpoint_journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
+  "checkpoint_journal": "sandbox/journal/J-024_EXPERIENCE_INTERFACE_02.md",
+  "interface_01_journal": "sandbox/journal/J-023_EXPERIENCE_INTERFACE_01.md",
   "rca_journal": "sandbox/journal/J-022_LIVE_PILOT_04_POST_RUN_RCA.md",
   "execution_journal": "sandbox/journal/J-021_LIVE_PILOT_04_EXECUTION.md",
   "gate_closure_journal": "sandbox/journal/J-019_LIVE_PILOT_04_FINAL_GATE_CLOSURE.md",
@@ -188,6 +189,17 @@
     "api_calls": 0,
     "live_authorization": "CLOSED",
     "experiment_status": "NOT_RUN"
+  },
+  "experience_interface_02": {
+    "path": "sandbox/experiments/EXPERIENCE-INTERFACE-02",
+    "status": "PREFLIGHT_COMPLETE_EXPERIMENT_NOT_RUN",
+    "journal": "sandbox/journal/J-024_EXPERIENCE_INTERFACE_02.md",
+    "base_commit": "6a06c299a9010f3e156fbd31858929dd33ec5eee",
+    "acceptance": "26/26",
+    "api_calls": 0,
+    "live_authorization": "CLOSED",
+    "experiment_status": "NOT_RUN",
+    "live_pilot_05_prep": "sandbox/experiments/LIVE-PILOT-05/"
   },
   "owner_go": "CONSUMED"
 }
