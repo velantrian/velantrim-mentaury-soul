@@ -1,0 +1,68 @@
+{
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "results": [
+    {
+      "id": "P_utf8_bytes_estimate",
+      "status": "PASS",
+      "observed": {
+        "ascii": 113,
+        "cyrillic": 120
+      }
+    },
+    {
+      "id": "P_thinking_enabled_body_and_usage",
+      "status": "PASS",
+      "observed": {
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "reasoning_effort",
+          "stream",
+          "temperature",
+          "thinking"
+        ],
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "total_tokens": 15,
+          "reasoning_tokens": 3,
+          "cached_prompt_tokens": 2
+        }
+      }
+    },
+    {
+      "id": "P_spend_and_no_double_count",
+      "status": "PASS",
+      "observed": {
+        "cost": {
+          "usd": 8.412e-05,
+          "prompt_tokens": 100,
+          "cached_prompt_tokens": 20,
+          "cache_miss_tokens": 80,
+          "completion_tokens": 50,
+          "reasoning_tokens": 10,
+          "total_tokens": 150,
+          "pricing": {
+            "input_cache_miss": 0.3,
+            "input_cache_hit": 0.006,
+            "output": 1.2,
+            "input": 0.3,
+            "source": "DeepSeek peak; cache-hit reported post-hoc when usage provides it"
+          }
+        },
+        "reserve_method": "utf8_bytes/1 + overhead + full max_tokens (covers reasoning+output, no double-count) + peak cache-miss"
+      }
+    },
+    {
+      "id": "P_usage_model_gates",
+      "status": "PASS",
+      "observed": {
+        "gates": true
+      }
+    }
+  ],
+  "external_api_calls": 0
+}

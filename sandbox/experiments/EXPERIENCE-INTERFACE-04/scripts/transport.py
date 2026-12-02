@@ -18,13 +18,19 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Protocol
 
+from budget import LP05_REASONING_EFFORT, LP05_TEMPERATURE, LP05_THINKING
 
 LIVE_ENDPOINT = "https://api.deepseek.com/chat/completions"
 TransportFn = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
 
-# LP05 contract (DeepSeek docs): peak models deepseek-flash / deepseek-v4-pro;
-# thinking disabled for controlled synthetic/LIVE pilot budget.
-LIVE_BODY_DEFAULTS = {"temperature": 0, "stream": False, "thinking": {"type": "disabled"}}
+# LP05 contract (DeepSeek docs): deepseek-flash / deepseek-v4-pro;
+# thinking enabled (LP04 parity); temperature ignored by provider in thinking mode.
+LIVE_BODY_DEFAULTS = {
+    "temperature": LP05_TEMPERATURE,
+    "stream": False,
+    "thinking": LP05_THINKING,
+    "reasoning_effort": LP05_REASONING_EFFORT,
+}
 
 
 def utc_now() -> str:
@@ -334,18 +340,32 @@ class NetworkLiveTransport:
         usage = raw.get("usage") if isinstance(raw, dict) else {}
         if not isinstance(usage, dict):
             usage = {}
-        # Preserve reasoning_tokens if present (no double-count in orchestrator)
-        usage_norm = {
-            "prompt_tokens": int(usage["prompt_tokens"]) if "prompt_tokens" in usage else None,
-            "completion_tokens": int(usage["completion_tokens"]) if "completion_tokens" in usage else None,
-            "total_tokens": int(usage["total_tokens"]) if "total_tokens" in usage else None,
-        }
+        usage_norm: dict[str, int] = {}
+        for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+            if k in usage and usage[k] is not None:
+                usage_norm[k] = int(usage[k])
+        # reasoning / cache from nested details when present
+        ctd = usage.get("completion_tokens_details") if isinstance(usage.get("completion_tokens_details"), dict) else {}
+        ptd = usage.get("prompt_tokens_details") if isinstance(usage.get("prompt_tokens_details"), dict) else {}
         if "reasoning_tokens" in usage:
             usage_norm["reasoning_tokens"] = int(usage["reasoning_tokens"])
-        # Drop Nones for validate_usage to see incompleteness
-        usage_out = {k: v for k, v in usage_norm.items() if v is not None}
+        elif ctd.get("reasoning_tokens") is not None:
+            usage_norm["reasoning_tokens"] = int(ctd["reasoning_tokens"])
+        if ptd.get("cached_tokens") is not None:
+            usage_norm["cached_prompt_tokens"] = int(ptd["cached_tokens"])
+        elif usage.get("prompt_cache_hit_tokens") is not None:
+            usage_norm["cached_prompt_tokens"] = int(usage["prompt_cache_hit_tokens"])
+
+        # reasoning_content for evidence (not billed twice)
+        reasoning_preview = None
+        try:
+            reasoning_preview = (choice.get("message") or {}).get("reasoning_content")
+        except Exception:  # noqa: BLE001
+            reasoning_preview = None
         capture["response_preview"] = (text or "")[:200]
+        capture["reasoning_preview"] = (reasoning_preview or "")[:200] if reasoning_preview else None
         capture["finish_reason"] = finish_reason
+        capture["usage"] = usage_norm
         err = None
         if finish_reason and finish_reason != "stop":
             err = {"class": f"FINISH_{str(finish_reason).upper()}", "message": "truncated/non-stop finish — not full success"}
@@ -353,7 +373,7 @@ class NetworkLiveTransport:
             text=text,
             raw=raw,
             http_status=status,
-            usage=usage_out,  # type: ignore[arg-type]
+            usage=usage_norm,
             network=uses_real_network,
             model_id_requested=request.model_id,
             model_id_returned=raw.get("model"),

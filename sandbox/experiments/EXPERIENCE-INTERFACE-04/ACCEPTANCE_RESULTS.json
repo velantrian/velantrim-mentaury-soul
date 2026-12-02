@@ -266,46 +266,52 @@
       "observed": {
         "reason": "LIVE refused: token ceiling would be exceeded",
         "reserve": {
-          "prompt_tokens_est": 4064,
+          "prompt_tokens_est": 4108,
           "completion_tokens_reserved": 512,
           "reasoning_tokens_reserved": 0,
-          "total_tokens_reserved": 4576,
-          "usd_reserved": 0.0018336,
+          "total_tokens_reserved": 4620,
+          "usd_reserved": 0.0018467999999999998,
           "pricing": {
-            "input": 0.3,
+            "input_cache_miss": 0.3,
+            "input_cache_hit": 0.006,
             "output": 1.2,
-            "source": "DeepSeek peak cache-miss / peak output"
+            "input": 0.3,
+            "source": "DeepSeek peak; cache-hit reported post-hoc when usage provides it"
           },
-          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "method": "utf8_bytes/1 + overhead + full max_tokens (covers reasoning+output, no double-count) + peak cache-miss",
           "thinking": {
-            "type": "disabled"
+            "type": "enabled"
           },
+          "reasoning_effort": "high",
           "temperature": 0,
-          "max_tokens_contract": 2048
+          "max_tokens_contract": 512
         },
-        "tokens_used": 4995425
+        "tokens_used": 4995381
       },
       "evidence": {
         "reason": "LIVE refused: token ceiling would be exceeded",
         "reserve": {
-          "prompt_tokens_est": 4064,
+          "prompt_tokens_est": 4108,
           "completion_tokens_reserved": 512,
           "reasoning_tokens_reserved": 0,
-          "total_tokens_reserved": 4576,
-          "usd_reserved": 0.0018336,
+          "total_tokens_reserved": 4620,
+          "usd_reserved": 0.0018467999999999998,
           "pricing": {
-            "input": 0.3,
+            "input_cache_miss": 0.3,
+            "input_cache_hit": 0.006,
             "output": 1.2,
-            "source": "DeepSeek peak cache-miss / peak output"
+            "input": 0.3,
+            "source": "DeepSeek peak; cache-hit reported post-hoc when usage provides it"
           },
-          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "method": "utf8_bytes/1 + overhead + full max_tokens (covers reasoning+output, no double-count) + peak cache-miss",
           "thinking": {
-            "type": "disabled"
+            "type": "enabled"
           },
+          "reasoning_effort": "high",
           "temperature": 0,
-          "max_tokens_contract": 2048
+          "max_tokens_contract": 512
         },
-        "tokens_used": 4995425
+        "tokens_used": 4995381
       }
     },
     {
@@ -315,11 +321,11 @@
       "expected": "PASS",
       "observed": {
         "reason": "LIVE refused: budget would be exceeded",
-        "reserve_usd": 0.0021186
+        "reserve_usd": 0.0021766800000000003
       },
       "evidence": {
         "reason": "LIVE refused: budget would be exceeded",
-        "reserve_usd": 0.0021186
+        "reserve_usd": 0.0021766800000000003
       }
     },
     {
@@ -417,11 +423,11 @@
       "expected": "PASS",
       "observed": {
         "n_items": 90,
-        "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6"
+        "mapping_sha256": "3f0240bd8e1086b90b598b927553948c49536ed7a5e2d40d812f884d61a62cb5"
       },
       "evidence": {
         "n_items": 90,
-        "mapping_sha256": "caa36e00a350050d0b18527e3e9127d1d1bdc07ef8ae6d3f185552e3ec1934d6"
+        "mapping_sha256": "3f0240bd8e1086b90b598b927553948c49536ed7a5e2d40d812f884d61a62cb5"
       }
     }
   ],
@@ -453,11 +459,11 @@
         "expected": "PASS",
         "observed": {
           "n": 1,
-          "pid": 25997
+          "pid": 27066
         },
         "evidence": {
           "n": 1,
-          "pid": 25997
+          "pid": 27066
         }
       },
       {
@@ -581,40 +587,46 @@
         "command": "acceptance:R_P0_04_conservative_budget",
         "expected": "PASS",
         "observed": {
-          "prompt_tokens_est": 417,
+          "prompt_tokens_est": 775,
           "completion_tokens_reserved": 512,
           "reasoning_tokens_reserved": 0,
-          "total_tokens_reserved": 929,
-          "usd_reserved": 0.0007394999999999999,
+          "total_tokens_reserved": 1287,
+          "usd_reserved": 0.0008468999999999999,
           "pricing": {
-            "input": 0.3,
+            "input_cache_miss": 0.3,
+            "input_cache_hit": 0.006,
             "output": 1.2,
-            "source": "DeepSeek peak cache-miss / peak output"
+            "input": 0.3,
+            "source": "DeepSeek peak; cache-hit reported post-hoc when usage provides it"
           },
-          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "method": "utf8_bytes/1 + overhead + full max_tokens (covers reasoning+output, no double-count) + peak cache-miss",
           "thinking": {
-            "type": "disabled"
+            "type": "enabled"
           },
+          "reasoning_effort": "high",
           "temperature": 0,
-          "max_tokens_contract": 2048
+          "max_tokens_contract": 512
         },
         "evidence": {
-          "prompt_tokens_est": 417,
+          "prompt_tokens_est": 775,
           "completion_tokens_reserved": 512,
           "reasoning_tokens_reserved": 0,
-          "total_tokens_reserved": 929,
-          "usd_reserved": 0.0007394999999999999,
+          "total_tokens_reserved": 1287,
+          "usd_reserved": 0.0008468999999999999,
           "pricing": {
-            "input": 0.3,
+            "input_cache_miss": 0.3,
+            "input_cache_hit": 0.006,
             "output": 1.2,
-            "source": "DeepSeek peak cache-miss / peak output"
+            "input": 0.3,
+            "source": "DeepSeek peak; cache-hit reported post-hoc when usage provides it"
           },
-          "method": "conservative_chars/1 + full max_tokens + peak tariff; thinking=disabled → no double-count",
+          "method": "utf8_bytes/1 + overhead + full max_tokens (covers reasoning+output, no double-count) + peak cache-miss",
           "thinking": {
-            "type": "disabled"
+            "type": "enabled"
           },
+          "reasoning_effort": "high",
           "temperature": 0,
-          "max_tokens_contract": 2048
+          "max_tokens_contract": 512
         }
       },
       {
@@ -742,10 +754,10 @@
         "command": "acceptance:A04_repeat_run_id_preserves_results",
         "expected": "PASS",
         "observed": {
-          "preserved_bytes": 3125508
+          "preserved_bytes": 3227702
         },
         "evidence": {
-          "preserved_bytes": 3125508
+          "preserved_bytes": 3227702
         }
       },
       {

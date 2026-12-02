@@ -10,7 +10,14 @@ from pathlib import Path
 from typing import Any
 
 from auth_gates import AuthError, validate_live_auth
-from budget import LP05_MAX_TOKENS, conservative_next_call_reserve, validate_usage
+from budget import (
+    LP05_MAX_TOKENS,
+    actual_call_cost_usd,
+    adaptive_max_tokens,
+    conservative_next_call_reserve,
+    validate_spend_within_limits,
+    validate_usage,
+)
 from corpus_verify import assert_clean_checkout, verify_application_baseline_clean, verify_corpus_integrity
 from evidence import EvidenceJournal
 from fixture_scripts import belief_id_for, build_script_map
@@ -251,8 +258,9 @@ def run_matrix(
                         line for line in m["content"].splitlines() if not line.startswith("SIM_CALL_INDEX=")
                     )
 
+        call_max_tokens = adaptive_max_tokens(messages) if live_mode else DEFAULT_MAX_TOKENS
         reserve = conservative_next_call_reserve(
-            model_id=model_id, messages=messages, max_tokens=DEFAULT_MAX_TOKENS
+            model_id=model_id, messages=messages, max_tokens=call_max_tokens
         )
 
         try:
@@ -287,7 +295,7 @@ def run_matrix(
             model_id=model_id,
             messages=messages,
             call_index=pc.global_index,
-            max_tokens=DEFAULT_MAX_TOKENS,
+            max_tokens=call_max_tokens,
             meta={
                 "sequence_id": pc.sequence_id,
                 "config": pc.config,
@@ -306,8 +314,9 @@ def run_matrix(
                 "call_index": pc.call_index,
                 "messages": messages,
                 "model_id_requested": model_id,
-                "network": will_network or bool(getattr(transport, "network", False) and getattr(transport, "allow_network", False)),
-                "max_tokens": DEFAULT_MAX_TOKENS,
+                "network": will_network
+                or bool(getattr(transport, "network", False) and getattr(transport, "allow_network", False)),
+                "max_tokens": call_max_tokens,
             },
             fsync=True,
         )
@@ -407,13 +416,41 @@ def run_matrix(
             break
 
         usage["calls"] += 1
+        actual_cost: dict[str, Any] | None = None
         if usage_check.get("ok"):
             used_tokens = int(result_t.usage["total_tokens"])
+            actual_cost = actual_call_cost_usd(model_id, result_t.usage)
+            usage["tokens"] += used_tokens
+            usage["usd"] += float(actual_cost["usd"])
+            if live_mode:
+                spend = validate_spend_within_limits(
+                    calls_used=int(usage["calls"]),
+                    tokens_used=int(usage["tokens"]),
+                    usd_used=float(usage["usd"]),
+                    max_calls=int(auth.get("max_calls") or PLANNED_TOTAL),
+                    max_tokens=int(auth.get("max_total_tokens") or 5_000_000),
+                    max_usd=float(auth.get("budget_usd_max") or 15.0),
+                )
+                if not spend.get("ok"):
+                    evidence.append(
+                        {"event": "LIVE_STOP", "reason": spend, "global_index": pc.global_index},
+                        fsync=True,
+                    )
+                    rows.append(
+                        {
+                            "global_index": pc.global_index,
+                            "transport_error": spend,
+                            "live_stop": True,
+                            "usage": result_t.usage,
+                            "actual_cost": actual_cost,
+                        }
+                    )
+                    break
         else:
             # fixture path may have incomplete usage — charge reserve, never invent zero
             used_tokens = int(reserve["total_tokens_reserved"])
-        usage["tokens"] += used_tokens
-        usage["usd"] += float(reserve["usd_reserved"])
+            usage["tokens"] += used_tokens
+            usage["usd"] += float(reserve["usd_reserved"])
 
         model_output = result_t.text
         row: dict[str, Any] = {
@@ -437,11 +474,13 @@ def run_matrix(
             "http_status": result_t.http_status,
             "usage": result_t.usage,
             "usage_check": usage_check,
+            "actual_cost": actual_cost,
             "finish_reason": result_t.finish_reason,
             "started_at": result_t.started_at,
             "finished_at": result_t.finished_at,
             "latency_ms": result_t.latency_ms,
             "budget_reserve": reserve,
+            "max_tokens": call_max_tokens,
             "model_output_chars": len(model_output or ""),
             "transport_error": result_t.error,
         }

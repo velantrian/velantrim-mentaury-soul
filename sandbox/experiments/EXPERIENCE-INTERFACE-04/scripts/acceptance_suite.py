@@ -453,7 +453,8 @@ def main() -> int:
         assert captured["body"]["model"] == "deepseek-flash"
         assert captured["body"]["stream"] is False
         assert captured["body"]["temperature"] == 0
-        assert captured["body"]["thinking"] == {"type": "disabled"}
+        assert captured["body"]["thinking"] == {"type": "enabled"}
+        assert captured["body"]["reasoning_effort"] in {"high", "max", "low"}
         assert captured["body"]["max_tokens"] == 128
 
         auth = make_test_only_auth(run_id="LP05-NET", head=head)
@@ -922,7 +923,7 @@ def main() -> int:
         assert res.api_key_present
         assert captured["auth"] == f"Bearer {synth}"
         assert captured["body"]["max_tokens"] == 2048
-        assert captured["body"]["thinking"] == {"type": "disabled"}
+        assert captured["body"]["thinking"] == {"type": "enabled"}
         assert t.sent[0]["headers_redacted"]["Authorization"] == "Bearer ***"
         assert synth not in json.dumps(t.sent)
         return {"key_wired": True, "redacted": True, "max_tokens": 2048}
