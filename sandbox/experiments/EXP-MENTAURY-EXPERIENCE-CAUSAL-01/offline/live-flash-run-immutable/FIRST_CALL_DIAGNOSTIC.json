@@ -1,0 +1,21 @@
+{
+  "event": "FIRST_LIVE_ACQUIRE_NOT_PERSISTED",
+  "cell_slot": "FOREIGN-A",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 284,
+    "completion_tokens": 1315,
+    "total_tokens": 1599,
+    "reasoning_tokens": 506,
+    "cached_prompt_tokens": 0
+  },
+  "response_starts_with_prose_not_EXPERIENCE_PROPOSAL_JSON": true,
+  "response_preview_redacted_len": 200,
+  "fail_closed_codes": [
+    "NOT_PERSISTED",
+    "PERSIST_INCOMPLETE",
+    "ISOLATION_SUITE_STOPPED"
+  ],
+  "interpretation": "Fail-closed сработал корректно: свободный markdown без EXPERIENCE_PROPOSAL_JSON не допущен в admission/persist. Это технический отказ маршрута, не MODEL_DECLINED_SAVE."
+}

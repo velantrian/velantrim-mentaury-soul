@@ -1,0 +1,96 @@
+{
+  "stage": "EA3-OFFLINE-WIRE",
+  "mode": "LIVE_TRANSPORT",
+  "transport_name": "authorized_network_live",
+  "authorization_status": "OPEN",
+  "live_status": "RUN_STOPPED_OR_INTERRUPTED",
+  "causal_effect": "NOT_TESTED",
+  "ea3_accepted_head": "6c5c75008f76ed073434dbc0fb1c7e6f0cbc26ac",
+  "wire_plan_base": "b14221e9e24e8feaefd44cb05dfa8bfc8bdd4a2a",
+  "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+  "model_id": "deepseek-flash",
+  "model_params": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "stream": false,
+    "max_tokens": 8192
+  },
+  "api_calls_real": 1,
+  "mock_transport_calls": 0,
+  "probe_cells": {
+    "ok": 0,
+    "total": 88,
+    "stopped": 0,
+    "model_declined_save": 0
+  },
+  "experience_outcomes": {},
+  "revision_cells": {
+    "ok": 0,
+    "total": 8
+  },
+  "selective_cells": {
+    "ok": 0,
+    "total": 2
+  },
+  "snapshot_isolation_pass": false,
+  "n_payloads_audited": 0,
+  "n_fixed_rep_origins": 0,
+  "n_error_records": 2,
+  "run_stopped": {
+    "reason": "ISOLATION_SUITE_STOPPED",
+    "codes": [
+      "PERSIST_INCOMPLETE",
+      "NOT_PERSISTED"
+    ]
+  },
+  "spend_guard": {
+    "limits": {
+      "max_calls": 156,
+      "max_tokens": 2500000,
+      "max_usd": 1.0,
+      "retries": 0,
+      "context_limit_tokens": 128000,
+      "max_consecutive_errors": 2,
+      "fail_closed_on_length": true
+    },
+    "calls": 1,
+    "tokens": 1599,
+    "usd": 0.001663
+  },
+  "request_audit": {
+    "n": 1,
+    "all_pass": true
+  },
+  "builder": "causal01_payload.build_probe_messages",
+  "render_profile_main": "neutral",
+  "extra_candidates": null,
+  "lp04_corpus_used": false,
+  "finished_at": "2026-12-02T23:11:10Z",
+  "run_id": "CAUSAL01-LIVE-FLASH-001",
+  "owner_go_id": "GO-CAUSAL01-LIVE-FLASH-001",
+  "activation": {
+    "ok": true,
+    "at": "2026-12-02T23:10:52Z",
+    "transport": "authorized_network_live",
+    "go_limits": {
+      "max_calls": 156,
+      "max_tokens": 2500000,
+      "max_usd": 1.0,
+      "retries": 0
+    },
+    "run_pin": {
+      "run_id": "CAUSAL01-LIVE-FLASH-001",
+      "model_id": "deepseek-flash",
+      "application_baseline": "a8c41f83697fb281c051012260319b921cf2bde8",
+      "corpus_archive_sha256": "5e2d93099c9b72f75ddce80081a105aa12c41216a09e3f9598fc3d2281560462",
+      "scoring_rubric_sha256": "3e1b2b5f3d4a3d45d3cc029a5b3dd719f8f6a3408acc31881257f0307c2c97c0",
+      "evaluation_criteria_sha256": "333d0f177bf6006bc0c1466b5a3e194d39f0af18d4527a2c3668f9d12a20701d"
+    }
+  },
+  "transport_calls_made": 1,
+  "transport_tokens_used": 1599,
+  "started_at": "2026-12-02T23:10:52Z"
+}

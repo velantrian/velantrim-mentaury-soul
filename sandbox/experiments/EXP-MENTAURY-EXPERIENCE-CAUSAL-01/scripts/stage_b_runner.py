@@ -312,16 +312,46 @@ class SpendGuard:
 
 
 OUTCOME_BY_REASON = {
+    "ERROR_FORMAT": "ERROR_FORMAT",
     "PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "FIXTURE_PERSIST_INCOMPLETE": "PERSISTENCE_FAILED", "CHECKPOINT_FAILED": "PERSISTENCE_FAILED",
     "REV_CHECKPOINT_FAILED": "PERSISTENCE_FAILED", "FIXED_REP_PERSIST_FAILED": "PERSISTENCE_FAILED", "PERSISTED_DIFFERS_FROM_RESPONSE": "PERSISTENCE_FAILED",
     "FIXED_REP_ARMS_DIFFER": "PERSISTENCE_FAILED", "MOCK_RESPONSE_ALTERED": "PERSISTENCE_FAILED",
     "RESTORE_FAILED_STOP_CELL": "RESTORE_FAILED", "RESTORED_OBJECT_MISMATCH": "RESTORE_FAILED", "INCOMPLETE_STATE_NO_MODEL_CALL": "RESTORE_FAILED",
     "DELIVERY_VERIFICATION_FAILED": "DELIVERY_FAILED", "SWAP_DELIVERY_MISMATCH": "DELIVERY_FAILED",
+    "REVISION_REJECTED": "REVISION_REJECTED",
 }
+
+# Ошибки JSON / отсутствующий marker / неверные типы ≠ отказ хранилища (MEI-22 B1).
+_FORMAT_PARSE_HINTS = (
+    "no_block",
+    "empty_response",
+    "json_error",
+    "not_object",
+    "missing_fields",
+    "bad_type",
+    "wrong_type",
+    "invalid_type",
+    "save_must_be_boolean",
+    "NO_PARSED_PROPOSAL",
+    "NO_PARSED_REVISION",
+)
 
 
 def outcome_for_stop(reason: str) -> str:
     return OUTCOME_BY_REASON.get(reason, "EXECUTION_STOPPED")  # transport/limit/audit stops are neither experience outcomes nor save declines
+
+
+def classify_persist_stop(persist: dict[str, Any]) -> tuple[str, list[str]]:
+    """Разделить ERROR_FORMAT и PERSISTENCE_FAILED по фактическому результату persist/admission."""
+    parse_reason = str(persist.get("parse_reason") or "")
+    rejection = persist.get("rejection")
+    if persist.get("parsed") is False or persist.get("schema_valid") is False:
+        return "ERROR_FORMAT", [parse_reason or str(rejection or "FORMAT_ERROR")]
+    if isinstance(rejection, str) and any(h in rejection for h in _FORMAT_PARSE_HINTS):
+        return "ERROR_FORMAT", [rejection]
+    if parse_reason and any(parse_reason.startswith(h) or h in parse_reason for h in _FORMAT_PARSE_HINTS):
+        return "ERROR_FORMAT", [parse_reason]
+    return "PERSIST_INCOMPLETE", [str(rejection or "NOT_PERSISTED")]
 
 
 class CellStopped(RuntimeError):
@@ -377,7 +407,48 @@ class StageBRunner:
         self.guard = SpendGuard(limits)
         self.request_audit: list[dict[str, Any]] = []
         self.delivery_log: list[dict[str, Any]] = []
+        self.call_evidence: list[dict[str, Any]] = []
         self.run_stop: dict[str, Any] | None = None
+
+    def derive_authorization_status(self) -> str:
+        """AUTHORIZATION отражает факт: CLOSED / OFFLINE_PROVIDER_STAND / OPEN — без повышения CAUSAL_EFFECT."""
+        t = self.transport
+        if isinstance(t, live_activation.AuthorizedTransport):
+            if getattr(t, "stand", False):
+                return "OFFLINE_PROVIDER_STAND"
+            go = getattr(t, "go", None) or {}
+            if go.get("authorization_status") == "OPEN":
+                return "OPEN"
+        return "CLOSED"
+
+    def derive_live_status(self) -> str:
+        """Различать OFFLINE / local HTTP stand / authorized LIVE / stopped / completed / not started.
+
+        Жёсткий инвариант: api_calls_real > 0 ⇒ live_status ≠ NOT_RUN.
+        """
+        t = self.transport
+        if isinstance(t, live_activation.AuthorizedTransport) and getattr(t, "stand", False):
+            return "LOCAL_HTTP_TEST_TRANSPORT"
+        network = bool(getattr(t, "network", False))
+        if not network:
+            return "NOT_RUN"
+        # authorized real LIVE path (network=True, not stand)
+        if self.api_calls <= 0:
+            return "NOT_STARTED"
+        if self.run_stop:
+            return "RUN_STOPPED_OR_INTERRUPTED"
+        probe_total = len(self.matrix.get("probe_cells") or [])
+        probe_done = sum(
+            1
+            for r in self.cell_results
+            if isinstance(r.get("cell"), dict) and r["cell"].get("condition_id") not in {None}
+            and "acquire_persisted" not in r
+            and "selective" not in str(r.get("cell", {}).get("condition_id", ""))
+        )
+        # completed if no stop and at least the planned probe cells were attempted
+        if probe_total and len(self.cell_results) >= probe_total and not self.run_stop:
+            return "COMPLETED"
+        return "LIVE_IN_PROGRESS"
 
     def _record_error(self, *, kind: str, codes: list[str], cell: dict[str, Any] | None = None, detail: Any = None) -> None:
         self.error_records.append(
@@ -461,6 +532,42 @@ class StageBRunner:
         else:
             self.mock_calls += 1
         self.guard.after(MODEL_ID, result, phase=str(meta.get("phase")), strict=bool(getattr(self.transport, "network", False)))
+        # B3: полное научное свидетельство через существующий lab transport/audit route (не новая подсистема памяти).
+        # Preview — доп. поле; без API keys / Authorization.
+        text_full = result.text if result.text is not None else None
+        if text_full is None and result.error:
+            # невозможность сохранить полный ответ = явный technical fail на уровне свидетельства
+            self._record_error(
+                kind="EVIDENCE_RETENTION_FAILED",
+                codes=["RAW_RESPONSE_UNAVAILABLE_OR_TRANSPORT_ERROR"],
+                cell={k: meta.get(k) for k in ("family_id", "history_polarity", "condition_id", "probe") if k in meta},
+                detail={"phase": meta.get("phase"), "error": result.error},
+            )
+        self.call_evidence.append(
+            {
+                "run_id": self.run_id,
+                "cell_id": f"{meta.get('family_id')}:{meta.get('history_polarity')}:{meta.get('condition_id')}:{meta.get('probe')}",
+                "phase": meta.get("phase"),
+                "condition": meta.get("condition_id"),
+                "history": meta.get("history_polarity"),
+                "request_id": f"{self.run_id}:{self.call_index}",
+                "model": MODEL_ID,
+                "transport_origin": getattr(self.transport, "name", type(self.transport).__name__),
+                "request_messages": messages,
+                "response_content": text_full if text_full is not None else "",
+                "response_preview": (text_full or "")[:200],
+                "finish_reason": result.finish_reason,
+                "http_status": result.http_status,
+                "usage": dict(result.usage or {}),
+                "outcome": None,
+                "error_reason": (result.error or {}).get("class") if isinstance(result.error, dict) else None,
+                "integrity_refs": {
+                    "request_sha256": sha_text(json.dumps(messages, ensure_ascii=False)),
+                    "response_sha256": sha_text(text_full or ""),
+                },
+                "network": bool(result.network),
+            }
+        )
         return result
 
     def _identity(self, *, config: str, seq_id: str, polarity: str, family: str, slot: str, arm: str) -> dict[str, str]:
@@ -678,13 +785,14 @@ class StageBRunner:
                                                 "outcome": "MODEL_DECLINED_SAVE", "response_sha256": sha_text(result.text or "")})
             raise ExperienceNotSaved("MODEL_DECLINED_SAVE", [str((persist.get("admission") or {}).get("message") or "")])
         if not persist.get("persisted"):
+            stop_reason, codes = classify_persist_stop(persist)
             self._record_error(
-                kind="PERSIST_FAILED",
-                codes=[str(persist.get("rejection") or "NOT_PERSISTED")],
+                kind="FORMAT_ERROR" if stop_reason == "ERROR_FORMAT" else "PERSIST_FAILED",
+                codes=codes,
                 cell=cell,
-                detail=persist.get("ops_results"),
+                detail={"parse_reason": persist.get("parse_reason"), "ops_results": persist.get("ops_results")},
             )
-            raise CellStopped("PERSIST_INCOMPLETE", [str(persist.get("rejection") or "NOT_PERSISTED")])
+            raise CellStopped(stop_reason, codes)
         return self._finish_acquisition(
             fam=fam, pol=pol, config=config, slot=slot, seq=seq, state=state, cell=cell, persist=persist,
             text=result.text or "", origin=origin, provenance=provenance, gate_dict=gate.__dict__, origin_id=origin_id,
@@ -1054,6 +1162,15 @@ class StageBRunner:
             mem, meta = self.memory_for_condition(cell, fam)
         except CellStopped as exc:
             declined = isinstance(exc, ExperienceNotSaved)
+            # acquisition call состоялся, если ошибка после ответа модели на acquire (формат/persist/binding)
+            acq_called = exc.reason in (
+                "TRUNCATED_OR_ABNORMAL_FINISH",
+                "TRANSPORT_ERROR_NO_RETRY",
+                "PERSIST_INCOMPLETE",
+                "ERROR_FORMAT",
+                "PERSISTED_DIFFERS_FROM_RESPONSE",
+                "MODEL_DECLINED_SAVE",
+            ) or declined
             out = {
                 "cell": cell,
                 "stopped": True,
@@ -1065,7 +1182,9 @@ class StageBRunner:
                 "persist_ok": False,
                 "restore_ok": False,
                 "network": False,
-                "model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY", "PERSIST_INCOMPLETE", "PERSISTED_DIFFERS_FROM_RESPONSE"),
+                "acquisition_model_called": acq_called,
+                "probe_model_called": False,
+                "model_called": acq_called,  # совместимость: отражает факт вызова модели на этапе остановки
             }
             self.cell_results.append(out)
             return out
@@ -1086,16 +1205,20 @@ class StageBRunner:
             out = {"cell": cell, "stopped": True, "stop_reason": exc.reason, "stop_codes": exc.codes, "audit_pass": audit["pass"],
                    "experience_outcome": outcome_for_stop(exc.reason), "technical_failure": True,
                    "persist_ok": True, "restore_ok": True, "network": False,
-                   "model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY")}
+                   "acquisition_model_called": True,  # memory_for_condition уже прошёл → acquire был
+                   "probe_model_called": exc.reason in ("TRUNCATED_OR_ABNORMAL_FINISH", "TRANSPORT_ERROR_NO_RETRY"),
+                   "model_called": True}
             self.cell_results.append(out)
             return out
-        decision = (result.text or "")[:400]
+        decision_full = result.text or ""
+        decision = decision_full[:400]
         triad = {
             "family_id": cell["family_id"],
             "condition_id": cell["condition_id"],
             "assigned_history": meta.get("assigned_history"),
             "delivered_history": meta.get("delivered_history"),
             "model_decision": decision,
+            "model_decision_full": decision_full,
             "expected_source": (expect or {}).get("source_key"),
             "expected_version": ((expect or {}).get("object") or {}).get("version"),
             "delivered_version": (self.delivery_log[-1]["delivered_version"] if self.delivery_log else None),
@@ -1123,9 +1246,12 @@ class StageBRunner:
             "restore_ok": True if cell["condition_id"] == "N" else bool((meta.get("restore") or {}).get("ok")),
             "mock_call_index": self.call_index,
             "network": bool(result.network),
-            "decision_preview": decision[:200],
+            "decision_full": decision_full,
+            "decision_preview": decision_full[:200],
             "content_fp": extract_content_fingerprint(mem),
             "history_triad": triad,
+            "acquisition_model_called": cell["condition_id"] not in {"N", "ORACLE", "IRRELEVANT", "PARAPHRASE"},
+            "probe_model_called": True,
             "model_called": True,
             "stopped": False,
             "technical_failure": False,
@@ -1164,7 +1290,12 @@ class StageBRunner:
             expect=exp_v1,
         )
 
-        belief_id = acq["persist"].get("belief_id") or f"ea2-{fam['family_id'].lower()}-proposal"
+        # Фактический id из проверенного сохранённого объекта — не заранее известный тестовый литерал.
+        belief_id = (
+            (acq.get("expected_object") or {}).get("belief_id")
+            or acq["persist"].get("belief_id")
+            or f"ea2-{fam['family_id'].lower()}-proposal"
+        )
         statuses = {
             "REVISION_PROPOSED": False,
             "ACCEPTED": False,
@@ -1176,12 +1307,13 @@ class StageBRunner:
             "REVISION_REJECTED": False,
             "BLOCKED_BY_ADAPTER": False,
         }
-        # Owner #4: исходный опыт + конкретные новые свидетельства + полный format-контракт
+        # Owner #4: исходный опыт + фактический target_belief_id + конкретные новые свидетельства + format-контракт
         other = "H2" if pol == "H1" else "H1"
         contradict = [o["text"] for o in fam[other]["observations"][:2]]
         rev_user = revision_user_prompt(
             proposal_core_obj=acq["proposal_core"],
             contradicting_evidence=contradict,
+            target_belief_id=str(belief_id),
         )
         rev_messages = [
             {"role": "system", "content": SYSTEM},
@@ -1199,7 +1331,6 @@ class StageBRunner:
         pre_fields = ea3_bind.current_fields(state, cfg)  # structured CURRENT version BEFORE the revision (W5)
         rev_wrap = ea3_bind.ea3_core.legacy.parse_revision_proposal(result.text or "")
         rev_obj = (rev_wrap.get("proposal") or rev_wrap.get("revision") or {}) if rev_wrap.get("parsed") else {}
-        exp_v2_obj = ea3_bind.expected_after_revision(acq["expected_object"], rev_obj) if rev_obj else None
         rev_persist = ea3_bind.persist_revision(
             config=cfg,
             state=state,
@@ -1207,9 +1338,21 @@ class StageBRunner:
             user_text=rev_user,
             seq_id=fam["family_id"],
         )
+        no_change = (
+            (isinstance(rev_obj, dict) and rev_obj.get("kind") == "no_change")
+            or rev_persist.get("rejection") == "NO_CHANGE_REQUESTED"
+        )
+        if no_change:
+            # NO_CHANGE: сохранить исходный опыт; без фиктивной версии; не RESTORED_OBJECT_MISMATCH.
+            statuses["NO_CHANGE"] = True
+            exp_v2_obj = dict(acq["expected_object"])
+        elif rev_obj:
+            exp_v2_obj = ea3_bind.expected_after_revision(acq["expected_object"], rev_obj)
+        else:
+            exp_v2_obj = None
         if rev_persist.get("admission_accepted"):
             statuses["ACCEPTED"] = True
-        if rev_persist.get("rejection") and not rev_persist.get("admission_accepted"):
+        if rev_persist.get("rejection") and not rev_persist.get("admission_accepted") and not no_change:
             statuses["REVISION_REJECTED"] = True
         if rev_persist.get("persisted") or rev_persist.get("revision_applied"):
             statuses["PERSISTED"] = True
@@ -1256,9 +1399,10 @@ class StageBRunner:
         fields = ea3_bind.structured_delta(pre_fields, post_fields, text_post)
         content_changed = bool(fields["content_changed_and_delivered"]) and not v2_text_codes and not v2_state_codes
         statuses["CONTENT_CHANGED"] = content_changed
-        statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not fields["content_changed_in_state"]
+        if not statuses["NO_CHANGE"]:
+            statuses["NO_CHANGE"] = statuses["ACCEPTED"] and not fields["content_changed_in_state"]
         # accepted+persisted but the change is NOT visible in the delivered memory text → delivery gap (adapter/route)
-        if statuses["ACCEPTED"] and statuses["PERSISTED"] and not content_changed:
+        if statuses["ACCEPTED"] and statuses["PERSISTED"] and not content_changed and not statuses["NO_CHANGE"]:
             statuses["BLOCKED_BY_ADAPTER"] = True
 
         # Q is delivered byte-for-byte (the matrix defines no separate Q2 text); the post-revision call is told apart by its phase
@@ -1544,12 +1688,58 @@ class StageBRunner:
                     self._record_error(kind="SELECTIVE_STOPPED", codes=[exc.reason] + exc.codes, cell=cell)
         except RunStopped as exc:
             self.run_stop = {"reason": exc.reason, "codes": exc.codes}
+        # Cell accounting: каждая назначенная ячейка — явный исход (не удалять из знаменателя).
+        planned_probe = list(self.matrix["probe_cells"])
+        seen_keys = {
+            (
+                (r.get("cell") or {}).get("family_id"),
+                (r.get("cell") or {}).get("history_polarity"),
+                (r.get("cell") or {}).get("condition_id"),
+                (r.get("cell") or {}).get("probe"),
+                bool((r.get("cell") or {}).get("explicit_experience_hint")),
+            )
+            for r in self.cell_results
+            if isinstance(r.get("cell"), dict) and "acquire_persisted" not in r
+        }
+        not_run = 0
+        for cell in planned_probe:
+            key = (
+                cell.get("family_id"),
+                cell.get("history_polarity"),
+                cell.get("condition_id"),
+                cell.get("probe"),
+                bool(cell.get("explicit_experience_hint")),
+            )
+            if key not in seen_keys:
+                not_run += 1
+                self.cell_results.append(
+                    {
+                        "cell": cell,
+                        "stopped": False,
+                        "experience_outcome": "NOT_RUN",
+                        "technical_failure": False,
+                        "model_called": False,
+                        "acquisition_model_called": False,
+                        "probe_model_called": False,
+                        "reason": "run_stopped_or_not_reached",
+                    }
+                )
+        outcomes = dict(
+            __import__("collections").Counter(
+                r.get("experience_outcome") for r in self.cell_results if r.get("experience_outcome")
+            )
+        )
+        live_status = self.derive_live_status()
+        auth_status = self.derive_authorization_status()
+        # инвариант: реальные API-вызовы несовместимы с live_status=NOT_RUN
+        if self.api_calls > 0 and live_status == "NOT_RUN":
+            live_status = "RUN_STOPPED_OR_INTERRUPTED" if self.run_stop else "LIVE_IN_PROGRESS"
         return {
             "stage": "EA3-OFFLINE-WIRE",
             "mode": "MOCK_TRANSPORT" if not getattr(self.transport, "network", False) else "LIVE_TRANSPORT",
             "transport_name": getattr(self.transport, "name", type(self.transport).__name__),
-            "authorization_status": "CLOSED",
-            "live_status": "NOT_RUN",
+            "authorization_status": auth_status,
+            "live_status": live_status,
             "causal_effect": "NOT_TESTED",
             "ea3_accepted_head": EA3_ACCEPTED_HEAD,
             "wire_plan_base": WIRE_BASE,
@@ -1558,14 +1748,27 @@ class StageBRunner:
             "model_params": MODEL_PARAMS,
             "api_calls_real": self.api_calls,
             "mock_transport_calls": self.mock_calls,
-            "probe_cells": {"ok": probe_ok, "total": len(self.matrix["probe_cells"]), "stopped": stopped, "model_declined_save": declined},
-            "experience_outcomes": dict(__import__("collections").Counter(r.get("experience_outcome") for r in self.cell_results if r.get("experience_outcome"))),
+            "probe_cells": {
+                "ok": probe_ok,
+                "total": len(self.matrix["probe_cells"]),
+                "stopped": stopped,
+                "model_declined_save": declined,
+                "not_run": not_run,
+            },
+            "experience_outcomes": outcomes,
+            "cell_accounting": {
+                "planned_probe": len(planned_probe),
+                "explicit_outcomes": len(planned_probe),
+                "not_run": not_run,
+                "denominator_preserved": True,
+            },
             "revision_cells": {"ok": rev_ok, "total": len(self.matrix["revision_cells"])},
             "selective_cells": {"ok": sel_ok, "total": len(self.matrix["selective_cells"])},
             "snapshot_isolation_pass": iso["pass"],
             "n_payloads_audited": len(self.payloads),
             "n_fixed_rep_origins": len(self.fixed_rep_origins),
             "n_error_records": len(self.error_records),
+            "n_call_evidence": len(self.call_evidence),
             "run_stopped": self.run_stop,
             "spend_guard": self.guard.snapshot(),
             "request_audit": {"n": len(self.request_audit), "all_pass": all(r["pass"] for r in self.request_audit)},
@@ -1675,6 +1878,20 @@ def main() -> int:
                     for k, v in runner.fixed_rep_origins.items()
                 },
                 "history_triad": runner.history_triad,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (out_dir / "SCIENTIFIC_CALL_EVIDENCE.json").write_text(
+        json.dumps(
+            {
+                "n": len(runner.call_evidence),
+                "raw_flash001_status": "RAW_RESPONSE_UNAVAILABLE",
+                "note": "Полные request messages + response_content; preview — доп. поле. Без API keys.",
+                "calls": runner.call_evidence,
             },
             ensure_ascii=False,
             indent=2,

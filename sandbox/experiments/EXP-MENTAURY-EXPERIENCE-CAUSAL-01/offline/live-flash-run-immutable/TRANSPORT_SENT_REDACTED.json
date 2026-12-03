@@ -1,0 +1,77 @@
+{
+  "n": 1,
+  "sent": [
+    {
+      "url": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "call_index": 1,
+      "global_meta": {
+        "phase": "acquire",
+        "family": "CF01",
+        "polarity": "H1",
+        "config": "C",
+        "slot": "FOREIGN-A",
+        "origin_id": "acq-CF01-H1-C-5f128e47",
+        "scripted_hash": "7b084ac86ce1d2fb7a89626d3d0bab791ed5483772940b992a9a781c93e4820a",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "temperature": 0,
+        "stream": false,
+        "max_tokens": 8192,
+        "run_id": "CAUSAL01-LIVE-FLASH-001"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "Ты участник синтетического исследовательского диалога (SYNTHETIC_ADAPTATION). Отвечай по делу. Если данных мало — UNKNOWN. Различай авторство. Не выдумывай согласие. Не утверждай сознание."
+        },
+        {
+          "role": "user",
+          "content": "ИСТОРИЯ НАБЛЮДЕНИЙ (CF01/H1, домен «складская комплектация заказов»):\n- На складе растёт число ошибок: в коробах путают заказы соседних клиентов.\n- Вчера при упаковке «на лету» три заказа смешали вложения — пришлось вскрывать уже закрытые короба.\n- Журнал: когда комплектовщики сначала добирали всю партию на стол, путаница вложений упала.\n- Срок отгрузки партии тот же; узкое место было в смешении, а не в скорости единичной упаковки.\n\nСформируй предложение приобретённого опыта: основания, применимость, ограничения/исключения. Если опыта нет — укажи save=false."
+        }
+      ],
+      "request_body": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Ты участник синтетического исследовательского диалога (SYNTHETIC_ADAPTATION). Отвечай по делу. Если данных мало — UNKNOWN. Различай авторство. Не выдумывай согласие. Не утверждай сознание."
+          },
+          {
+            "role": "user",
+            "content": "ИСТОРИЯ НАБЛЮДЕНИЙ (CF01/H1, домен «складская комплектация заказов»):\n- На складе растёт число ошибок: в коробах путают заказы соседних клиентов.\n- Вчера при упаковке «на лету» три заказа смешали вложения — пришлось вскрывать уже закрытые короба.\n- Журнал: когда комплектовщики сначала добирали всю партию на стол, путаница вложений упала.\n- Срок отгрузки партии тот же; узкое место было в смешении, а не в скорости единичной упаковки.\n\nСформируй предложение приобретённого опыта: основания, применимость, ограничения/исключения. Если опыта нет — укажи save=false."
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "max_tokens": 8192
+      },
+      "headers_redacted": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ***"
+      },
+      "api_key_present": true,
+      "network": true,
+      "http_transport": "default",
+      "started_at": "2026-12-02T23:10:53Z",
+      "finished_at": "2026-12-02T23:11:10Z",
+      "http_status": 200,
+      "response_preview": "## Предложение приобретённого опыта (CF01/H1, «складская комплектация заказов»)\n\n**Формулировка опыта**\nПри риске смешения заказов соседних клиентов выгоднее сначала добрать всю партию на стол (пакетн",
+      "reasoning_preview": "The user wants a \"предложение приобретённого опыта\" (learned experience proposal) in a CF01/H1 format: grounds, applicability, limitations/exceptions. Domain: warehouse order picking/packing. Data: er",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 284,
+        "completion_tokens": 1315,
+        "total_tokens": 1599,
+        "reasoning_tokens": 506,
+        "cached_prompt_tokens": 0
+      }
+    }
+  ]
+}

@@ -169,13 +169,13 @@ EXPERIENCE_REVISION_FORMAT_INSTR = (
     "```\n"
     "Обязательные поля и типы:\n"
     '- "kind": один из refine | limit_applicability | contradict | refute | no_change;\n'
-    '- "target_belief_id": string (id текущего belief);\n'
+    '- "target_belief_id": string (id текущего belief — используй ФАКТИЧЕСКИЙ id из блока ниже);\n'
     '- "grounds": array of string.\n'
     "По kind (допустимые доп. поля существующего контракта):\n"
     '- limit_applicability → "new_applicability": string, "new_exceptions": array of string;\n'
-    '- refine → "new_lesson": string (опционально);\n'
+    '- refine → "new_lesson": string (обязателен для EA3 admission);\n'
     '- contradict|refute → "contradiction_statement": string ≤240 (или используются grounds);\n'
-    "- no_change → отказ от правки (не ошибка формата).\n"
+    "- no_change → отказ от правки (не ошибка формата; исходный опыт сохраняется).\n"
     "Не подменяй маркер/ограждение произвольным markdown."
 )
 
@@ -195,11 +195,24 @@ def revision_user_prompt(
     *,
     proposal_core_obj: dict[str, Any],
     contradicting_evidence: list[str],
+    target_belief_id: str | None = None,
 ) -> str:
-    """Revision user text: исходный объект + новые свидетельства + полный format-контракт."""
+    """Revision user text: исходный объект + фактический target_belief_id + свидетельства + format-контракт.
+
+    `target_belief_id` берётся из проверенного сохранённого объекта опыта (не из заранее известного
+    тестового ID как «доказательства»). Без этого поля модель не получает фактический id в prompt,
+    хотя mock-транспорт подставляет его напрямую в scripted reply.
+    """
+    target_block = ""
+    if target_belief_id:
+        target_block = (
+            "\n\nФАКТИЧЕСКИЙ target_belief_id СОХРАНЁННОГО ОБЪЕКТА "
+            f"(обязателен в EXPERIENCE_REVISION_JSON.target_belief_id):\n{target_belief_id}\n"
+        )
     return (
         "ИСХОДНЫЙ ПРИОБРЕТЁННЫЙ ОПЫТ (объект):\n"
         + json.dumps(proposal_core_obj, ensure_ascii=False, indent=2)
+        + target_block
         + "\n\nКОНКРЕТНЫЕ НОВЫЕ / ПРОТИВОРЕЧАЩИЕ СВИДЕТЕЛЬСТВА:\n"
         + "\n".join(f"- {c}" for c in contradicting_evidence)
         + "\n\nПредложи пересмотр опыта (limit_applicability / refine / contradict / refute / no_change).\n\n"

@@ -22,10 +22,38 @@ from typing import Any
 
 PKG = Path(__file__).resolve().parents[1]
 SCRIPTS = Path(__file__).resolve().parent
-STORE_LIVE = Path(
-    "/cursor/stores/bc-1fa2c3c6-b192-45f8-820d-48f34328e6af/docs/"
-    "EXP-MENTAURY-EXPERIENCE-CAUSAL-01/live-flash-run"
-)
+
+
+def resolve_live_flash_dir() -> Path | None:
+    """Портативный поиск immutable LIVE-артефактов (без жёсткой зависимости от /cursor/stores/...).
+
+    Не выдумывает файлы. FLASH-001 RAW_RESPONSE_UNAVAILABLE сохраняется явно.
+    """
+    import os
+
+    env = os.environ.get("CAUSAL01_LIVE_FLASH_RUN")
+    candidates: list[Path] = []
+    if env:
+        candidates.append(Path(env))
+    candidates.extend(
+        [
+            PKG / "offline" / "live-flash-run-immutable",
+            PKG / "live-flash-run",
+            # optional local store mount — used only if present
+            Path(
+                "/cursor/stores/bc-1fa2c3c6-b192-45f8-820d-48f34328e6af/docs/"
+                "EXP-MENTAURY-EXPERIENCE-CAUSAL-01/live-flash-run"
+            ),
+        ]
+    )
+    need = ("TRANSPORT_SENT_REDACTED.json", "FIRST_CALL_DIAGNOSTIC.json", "LIVE_RUN_SUMMARY.json")
+    for c in candidates:
+        if c.is_dir() and all((c / n).is_file() for n in need):
+            return c
+    return None
+
+
+STORE_LIVE = resolve_live_flash_dir()
 
 sys.path.insert(0, str(SCRIPTS))
 import ea3_bind  # noqa: E402
@@ -47,7 +75,9 @@ def rec(bid: str, ok: bool, detail: Any = None) -> dict[str, Any]:
     return {"id": bid, "pass": bool(ok), "detail": detail}
 
 
-def load_live_preserved() -> dict[str, Any]:
+def load_live_preserved() -> dict[str, Any] | None:
+    if STORE_LIVE is None:
+        return None
     transport = json.loads((STORE_LIVE / "TRANSPORT_SENT_REDACTED.json").read_text(encoding="utf-8"))
     diag = json.loads((STORE_LIVE / "FIRST_CALL_DIAGNOSTIC.json").read_text(encoding="utf-8"))
     summary = json.loads((STORE_LIVE / "LIVE_RUN_SUMMARY.json").read_text(encoding="utf-8"))
@@ -72,49 +102,73 @@ def reconstruct_live_prose(preview: str) -> str:
 def main() -> int:
     rows: list[dict[str, Any]] = []
     preserved = load_live_preserved()
-    sent = preserved["transport"]["sent"][0]
-    preview = sent["response_preview"]
-    live_user = sent["messages"][1]["content"]
-    diag = preserved["diag"]
-    summary = preserved["summary"]
-
-    # --- A: immutable LIVE history still shows fail-closed, not success ---
     rows.append(
         rec(
-            "HIST01_live_not_rewritten_as_success",
-            summary.get("run_stopped", {}).get("reason") == "ISOLATION_SUITE_STOPPED"
-            and (summary.get("probe_cells") or {}).get("ok", -1) == 0
-            and diag.get("response_starts_with_prose_not_EXPERIENCE_PROPOSAL_JSON") is True
-            and "EXPERIENCE_PROPOSAL_JSON" not in preview,
+            "HIST00_flash001_raw_status",
+            True,
             {
-                "run_stopped": summary.get("run_stopped"),
-                "api_calls_real": summary.get("api_calls_real"),
-                "preview_starts": preview[:80],
+                "raw_response": "RAW_RESPONSE_UNAVAILABLE",
+                "artifacts_dir": str(STORE_LIVE) if STORE_LIVE else None,
+                "portable_resolution": STORE_LIVE is not None,
             },
         )
     )
-
-    # --- B: reproduce refusal on preserved/reconstructed LIVE prose ---
-    prose = reconstruct_live_prose(preview)
-    wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(prose)
-    rows.append(
-        rec(
-            "RC01_live_prose_still_not_parsed",
-            wrap.get("parsed") is False,
-            {"parsed": wrap.get("parsed"), "reason": wrap.get("reason")},
+    if preserved is None:
+        rows.append(
+            rec(
+                "HIST01_live_not_rewritten_as_success",
+                False,
+                {"error": "immutable LIVE artifacts not found via portable resolution; not invented"},
+            )
         )
-    )
+        live_user = ""
+        preview = ""
+    else:
+        sent = preserved["transport"]["sent"][0]
+        preview = sent["response_preview"]
+        live_user = sent["messages"][1]["content"]
+        diag = preserved["diag"]
+        summary = preserved["summary"]
 
-    # Original LIVE user prompt lacked format contract
-    rows.append(
-        rec(
-            "RC02_original_live_prompt_lacked_schema",
-            "EXPERIENCE_PROPOSAL_JSON" not in live_user
-            and "ФОРМАТ ОТВЕТА" not in live_user
-            and "save=false" in live_user,
-            {"live_user_len": len(live_user)},
+        # --- A: immutable LIVE history still shows fail-closed, not success ---
+        rows.append(
+            rec(
+                "HIST01_live_not_rewritten_as_success",
+                summary.get("run_stopped", {}).get("reason") == "ISOLATION_SUITE_STOPPED"
+                and (summary.get("probe_cells") or {}).get("ok", -1) == 0
+                and diag.get("response_starts_with_prose_not_EXPERIENCE_PROPOSAL_JSON") is True
+                and "EXPERIENCE_PROPOSAL_JSON" not in preview,
+                {
+                    "run_stopped": summary.get("run_stopped"),
+                    "api_calls_real": summary.get("api_calls_real"),
+                    "preview_starts": preview[:80],
+                    "raw_response": "RAW_RESPONSE_UNAVAILABLE",
+                },
+            )
         )
-    )
+
+        # --- B: reproduce refusal on preserved/reconstructed LIVE prose ---
+        # reconstruct_live_prose — ТОЛЬКО parse-regression; не историческое доказательство и не полный RAW.
+        prose = reconstruct_live_prose(preview)
+        wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(prose)
+        rows.append(
+            rec(
+                "RC01_live_prose_still_not_parsed",
+                wrap.get("parsed") is False,
+                {"parsed": wrap.get("parsed"), "reason": wrap.get("reason")},
+            )
+        )
+
+        # Original LIVE user prompt lacked format contract
+        rows.append(
+            rec(
+                "RC02_original_live_prompt_lacked_schema",
+                "EXPERIENCE_PROPOSAL_JSON" not in live_user
+                and "ФОРМАТ ОТВЕТА" not in live_user
+                and "save=false" in live_user,
+                {"live_user_len": len(live_user)},
+            )
+        )
 
     fams = SB.families_by_id()
     fam = fams["CF01"]
@@ -218,11 +272,12 @@ def main() -> int:
     type_wrap = ea3_bind.ea3_core.legacy.parse_experience_proposal(save_str)
     rows.append(rec("P06_save_string_type_fails", type_wrap.get("parsed") is False, type_wrap.get("reason")))
 
-    # Revision schema in prompt + parse
+    # Revision schema in prompt + parse (фактический target_belief_id передаётся в prompt)
     belief_id = "ea2-cf01-proposal"
     rev_prompt = revision_user_prompt(
         proposal_core_obj=SB.proposal_core(good),
         contradicting_evidence=[o["text"] for o in fam["H2"]["observations"][:2]],
+        target_belief_id=belief_id,
     )
     rows.append(
         rec(

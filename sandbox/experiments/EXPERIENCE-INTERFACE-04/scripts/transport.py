@@ -169,6 +169,11 @@ class InjectedTransport:
                 "has_dialog_marker": "ДИАЛОГ:" in last_user,
                 "messages": request.messages,
                 "request_body": body,
+                "response_content": reply,
+                "response_preview": (reply or "")[:200],
+                "finish_reason": "stop",
+                "usage": usage,
+                "http_status": 200,
                 "network": False,
                 "started_at": started,
                 "finished_at": finished,
@@ -357,13 +362,16 @@ class NetworkLiveTransport:
             usage_norm["cached_prompt_tokens"] = int(usage["prompt_cache_hit_tokens"])
 
         # reasoning_content for evidence (not billed twice)
-        reasoning_preview = None
+        reasoning_content = None
         try:
-            reasoning_preview = (choice.get("message") or {}).get("reasoning_content")
+            reasoning_content = (choice.get("message") or {}).get("reasoning_content")
         except Exception:  # noqa: BLE001
-            reasoning_preview = None
+            reasoning_content = None
+        # B3 / MEI-22: полный ответ — обязательное научное свидетельство; preview — доп. поле, не замена.
+        capture["response_content"] = text or ""
         capture["response_preview"] = (text or "")[:200]
-        capture["reasoning_preview"] = (reasoning_preview or "")[:200] if reasoning_preview else None
+        capture["reasoning_content"] = reasoning_content
+        capture["reasoning_preview"] = (reasoning_content or "")[:200] if reasoning_content else None
         capture["finish_reason"] = finish_reason
         capture["usage"] = usage_norm
         err = None
